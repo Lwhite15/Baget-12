@@ -126,14 +126,17 @@ elif P.get("mode") == "chat":
     print("timeline", dict(scouts=scouts, chat=chat, typed=typed, reply=reply, finds=finds, duration=duration))
     if chat is None or typed is None: sys.exit("Couldn't find the chat in the recording.")
     if reply is None: sys.exit("The scout's reply never showed on screen (the app may have closed): no chat reel from this recording.")
-    add(scouts, 2.5, 1.2, *pick([("I just text my AI scout", "like it's my friend"),
-                                 ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
-                                 ("Your scouts work for you.", "Talk to them like a friend")]))
+    xmas = P.get("theme") == "christmas"
+    add(scouts, 2.5, 1.2, *(("Christmas shopping this year?", "I just text my AI scout") if xmas else
+                            pick([("I just text my AI scout", "like it's my friend"),
+                                  ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
+                                  ("Your scouts work for you.", "Talk to them like a friend")])))
     add(max(chat, typed - 9), 4, 2.5, "Ask in plain words:", P.get("hook", ""))
     if reply is not None:
-        add(reply - 0.6, 3.5, 1, "It answers in seconds", "with real picks")
-        add(reply + 4, 3.5, 1.6, "then keeps hunting", "while you get on with your day")
-    add(finds, 3, 1, "New finds land", "in your feed")
+        add(reply - 0.6, 3.5, 1, "It answers in seconds", "with real gift picks" if xmas else "with real picks")
+        add(reply + 4, 3.5, 1.6, *(("then checks price and stock", "so it's here before Christmas") if xmas else
+                                   ("then keeps hunting", "while you get on with your day")))
+    add(finds, 3, 1, "Gift ideas land" if xmas else "New finds land", "in your feed")
     hook = "talking to my AI scouts"
 elif P.get("mode") == "drops":
     # Never miss a drop: the texts (restocks, price drops, new drops), then a find up close with its price check.
@@ -263,6 +266,10 @@ ask_comments = pick({
     "longterm": ["What should my scouts hunt next? 👇", "Would you let AI shop for you? Be honest 👇"],
     "chat": ["What would you ask your scout for? 👇", "Would you let AI shop for you? Be honest 👇"],
 }.get(mode, ["What should I ask it for next? 👇"]))
+if P.get("theme") == "christmas":
+    first_line = "Did my Christmas shopping by texting my AI scouts. They find the gift, check it'll arrive in time, and I just say yes 🎄"
+    tags = "#christmasgifts #giftideas #christmas"
+    ask_comments = "Who's the hardest person on your Christmas list? 👇"
 open(out_txt, "w").write(
     f"{first_line}\n\n"
     f"Baget sends your own AI scouts across the web, checks the price and stock, and texts you when they find something worth it. You decide what to buy.\n\n"

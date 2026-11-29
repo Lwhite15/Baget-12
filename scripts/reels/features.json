@@ -27,5 +27,14 @@
       "prompt": "Find a desk lamp that looks expensive but costs under $120.",
       "key": "under $120"
     }
-  ]
+  ],
+  "dates": {
+    "2026-11-30": {
+      "mode": "chat",
+      "theme": "christmas",
+      "hook": "\"Christmas gift for my brother\"",
+      "prompt": "Christmas gift for my brother. He's into sneakers and streetwear. Under $150, and it has to arrive before Christmas.",
+      "key": "under $150"
+    }
+  }
 }

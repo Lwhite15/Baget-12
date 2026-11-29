@@ -22,6 +22,9 @@ on:
       name:
         description: "File name suffix, for a test Reel that must not replace today's (e.g. test → YYYY-MM-DD-test.mp4)"
         default: ""
+      day:
+        description: "Make the Reel planned for this date (YYYY-MM-DD, e.g. to preview a dated one from features.json \"dates\"); use with a name"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -53,11 +56,18 @@ jobs:
       - name: Pick today's feature
         run: |
           OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT/qa"
-          python3 - "$OUT/qa/prompt.json" "${{ inputs.feature }}" "${{ inputs.index }}" <<'PY'
+          python3 - "$OUT/qa/prompt.json" "${{ inputs.feature }}" "${{ inputs.index }}" "${{ inputs.day }}" <<'PY'
           import json, sys, datetime
           F = json.load(open("scripts/reels/features.json"))
-          day = datetime.datetime.utcnow().date()
+          day = datetime.date.fromisoformat(sys.argv[4].strip()) if sys.argv[4].strip() else datetime.datetime.utcnow().date()
           n = day.toordinal()
+          dated = F.get("dates", {}).get(day.isoformat())
+          if dated and not sys.argv[2].strip() and not sys.argv[3].strip():
+              # A Reel planned for this date (holidays and the like) replaces the rotation.
+              p = dict(dated, date=day.isoformat())
+              json.dump(p, open(sys.argv[1], "w"))
+              print(f"::notice::Today's Reel (planned for {day}): {p['mode']} {p.get('prompt', '')}")
+              sys.exit(0)
           mode = sys.argv[2].strip() or F["rotation"][n % len(F["rotation"])]
           i = int(sys.argv[3]) if sys.argv[3].strip() else n // len(F["rotation"])
           if mode == "ask":
