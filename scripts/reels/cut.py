@@ -143,19 +143,15 @@ elif P.get("mode") == "drops":
     # The Finds screen after the texts (Coming soon, then All): product photos, so the Reel isn't only text.
     finds_list = lambda t: "finds" in t and any(w in t for w in ("best match", "sort", "saved", "scouts hunting")) and "no drops coming" not in t
     feed = first(finds_list, after=(inbox_end or inbox or 0) + 0.5)
-    empty = first(has("no drops coming"), after=feed or 0)   # an empty Coming soon list: never show it
-    feed2 = first(finds_list, after=(empty or 1e9) + 1)       # back on All
-    print("timeline", dict(inbox=inbox, inbox_end=inbox_end, feed=feed, empty=empty, feed2=feed2, detail=detail, duration=duration))
+    print("timeline", dict(inbox=inbox, inbox_end=inbox_end, feed=feed, detail=detail, duration=duration))
     if inbox is None: sys.exit("Couldn't find the texts in the recording.")
     span = max(6, (inbox_end or inbox + 12) - inbox)
     add(inbox, 3.5, max(1.2, span * 0.4 / 3.5), *pick([("This restocked at 6am.", "My phone caught it before I did"),
                                                    ("Stop paying resale.", "My scouts text me restocks at retail"),
                                                    ("POV: your phone buzzes", "and it's the pair you wanted")]))
     add(inbox + span * 0.45, 3.5, max(1.2, span * 0.5 / 3.5), "Restocks in your size,", "price drops, new releases")
-    if feed is not None:
-        room = ((empty - feed - 0.8) / 1.2) if empty and empty > feed else 4.5
-        add(feed, min(4.5, room), 1.2, "Found at retail,", "not resale prices")
-    add(feed2, 4, 1.2, "Every find checked:", "in stock, real price")
+    add(feed, 4, 1.2, "Found at retail,", "not resale prices")
+    if feed is not None and detail is None: add(feed + 5.5, 4, 1.4, "Every find checked:", "in stock, real price")
     if detail is not None:
         add(detail, 3.5, 1, *checked(detail))
         add(detail + 4.5, 3.5, 1.2, "and where it's", "cheaper elsewhere")
