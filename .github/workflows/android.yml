@@ -160,12 +160,14 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
+          profile: pixel_2   # 1080x1920: full-size screenshots fit Google Play's 2:1 limit
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash launch.sh
       - name: Publish the screenshots to the android-shots branch
         if: always()
         run: |
           [ -d shots ] || exit 0
+          mkdir -p store-shots && cp shots/*.png store-shots/ 2>/dev/null || true
           cd shots && rm -f *.png && git init -q && git checkout -q -b android-shots
           git -c user.name="Baget CI" -c user.email="ci@baget.invalid" add . && git -c user.name="Baget CI" -c user.email="ci@baget.invalid" commit -qm "Launch test screenshots, run ${{ github.run_number }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-shots
@@ -175,4 +177,11 @@ jobs:
         with:
           name: android-launch-shots
           path: shots/
+          if-no-files-found: ignore
+      - name: Keep full-size screenshots (for the Google Play listing)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-store-shots
+          path: store-shots/
           if-no-files-found: ignore
