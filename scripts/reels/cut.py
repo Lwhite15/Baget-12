@@ -44,6 +44,24 @@ def last(pred, after=0.0):
     return hit
 has = lambda *ws: (lambda t: any(w in t for w in ws))
 
+# What wins in short-form hype/AI-shopping content (see scripts/reels/README.md): a hook in the first two seconds
+# (a notification, a price, a counter-take), the price big on screen, under 30 seconds, and a caption that asks for a
+# comment. Hooks rotate by day so no two Reels in a row open the same way.
+import datetime
+DAYN = datetime.date.fromisoformat(P["date"][:10]).toordinal() if P.get("date") else 0
+pick = lambda opts: opts[DAYN % len(opts)]
+def price_near(t0, span=8.0):
+    """The first price the screen shows in [t0, t0 + span], e.g. '$185', or None."""
+    if t0 is None: return None
+    for i, t in enumerate(texts):
+        if t0 <= T(i) <= t0 + span:
+            m = re.search(r"\$\s?(\d{1,3}(?:,\d{3})*|\d{2,6})(?![\d,])", t)
+            if m and 0 < int(m.group(1).replace(",", "")) < 200000: return "$" + m.group(1)
+    return None
+def checked(d):
+    p = price_near(d)
+    return (f"Found it for {p}", "in stock, price checked") if p else ("Every find checked:", "in stock, real price")
+
 segs = []  # (start, end, speed, line1, line2)
 def add(a, length, speed, l1, l2):
     if a is None: return
@@ -61,7 +79,10 @@ if P.get("mode") == "longterm":
     print("timeline", dict(today=today, scouts=scouts, inbox=inbox, finds=finds, detail=detail, duration=duration))
     if today is None or finds is None: sys.exit("Couldn't find the screens in the recording.")
     days, count = P.get("days"), P.get("finds")
-    add(today, 5, 1.2, "Set it up once.", "Your scouts never stop hunting")
+    H1 = pick([("I set this up once.", "It's still finding me grails"),
+               ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
+               ("Stop refreshing drop pages.", "My AI scouts do it for me")])
+    add(today, 4, 1.2, *H1)
     add(scouts, 6.5, 1.4, f"{days} days in," if days else "Weeks later,", "every scout still learning your taste")
     add(inbox, 8, 1.5, "Still texting you", "new finds, restocks, price drops")
     add(finds, 7, 1.5, f"{count:,} finds and counting" if count else "Hundreds of finds", "most you'd never find yourself")
@@ -69,7 +90,7 @@ if P.get("mode") == "longterm":
     # The detail screen often gets only a second or two of the recording: hold it rather than skip it.
     if detail is not None:
         span = float(P.get("detail_len") or max(1.2, min(duration, detail + 0.6 + 7.8) - (detail + 0.6)))
-        add(detail, 4.5, min(1.3, span / 4.5), "Every find checked:", "in stock, real price")
+        add(detail, 4.5, min(1.3, span / 4.5), *checked(detail))
     hook = "a team of AI scouts that never stops hunting"
 elif P.get("mode") == "friends":
     # A friend's profile (sample data): taste match, shared taste DNA, grails, twin finds, gift radar, Taste Cards.
@@ -82,7 +103,9 @@ elif P.get("mode") == "friends":
     friends = first(lambda t: "friends" in t and "taste dna" not in t, after=(mine or card or profile or 0) + 2)
     print("timeline", dict(profile=profile, both=both, grails=grails, gift=gift, card=card, mine=mine, friends=friends, duration=duration))
     if profile is None: sys.exit("Couldn't find the friend profile in the recording.")
-    add(profile, 3.5, 1, "Add your friends.", "See how your taste lines up")
+    add(profile, 3.5, 1, *pick([("My friend and I swapped Taste Cards.", "Now I know exactly what to get them"),
+                                ("Gift season hack:", "AI that knows your friends' taste"),
+                                ("Add your friends.", "See how your taste lines up")]))
     add(both, 3, 1.2, "The taste you share", "and where you differ")
     add(grails, 3, 1.2, "Their grails,", "and finds you both love")
     add(gift, 3.5, 1.2, "Birthday coming up?", "Gift ideas that fit their taste")
@@ -103,7 +126,9 @@ elif P.get("mode") == "chat":
     print("timeline", dict(scouts=scouts, chat=chat, typed=typed, reply=reply, finds=finds, duration=duration))
     if chat is None or typed is None: sys.exit("Couldn't find the chat in the recording.")
     if reply is None: sys.exit("The scout's reply never showed on screen (the app may have closed): no chat reel from this recording.")
-    add(scouts, 2.5, 1.2, "Your scouts work for you.", "Talk to them like a friend")
+    add(scouts, 2.5, 1.2, *pick([("I just text my AI scout", "like it's my friend"),
+                                 ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
+                                 ("Your scouts work for you.", "Talk to them like a friend")]))
     add(max(chat, typed - 9), 4, 2.5, "Ask in plain words:", P.get("hook", ""))
     if reply is not None:
         add(reply - 0.6, 3.5, 1, "It answers in seconds", "with real picks")
@@ -118,10 +143,12 @@ elif P.get("mode") == "drops":
     print("timeline", dict(inbox=inbox, inbox_end=inbox_end, detail=detail, duration=duration))
     if inbox is None: sys.exit("Couldn't find the texts in the recording.")
     span = max(6, (inbox_end or inbox + 12) - inbox)
-    add(inbox, 4, max(1.2, span * 0.4 / 4), "Your scouts text you", "the moment something drops")
+    add(inbox, 4, max(1.2, span * 0.4 / 4), *pick([("This restocked at 6am.", "My phone caught it before I did"),
+                                                   ("Stop paying resale.", "My scouts text me restocks at retail"),
+                                                   ("POV: your phone buzzes", "and it's the pair you wanted")]))
     add(inbox + span * 0.45, 4.5, max(1.2, span * 0.5 / 4.5), "Restocks in your size,", "price drops, new releases")
     if detail is not None:
-        add(detail, 3.5, 1, "Every find checked:", "in stock, real price")
+        add(detail, 3.5, 1, *checked(detail))
         add(detail + 4.5, 3.5, 1.2, "and where it's", "cheaper elsewhere")
     hook = "never missing a drop"
 else:
@@ -142,7 +169,7 @@ else:
 
     # Open on the payoff (real finds for this ask), then a quick run through how it got there.
     hook = P.get("hook", "")
-    add(finds + 1.0, 3, 1, "I asked Baget for", hook)
+    add(finds + 1.0, 3, 1, pick(["I asked AI for", "POV: you ask AI for", "I asked Baget for"]), hook)
     if typing is not None:
         end = taste if taste and taste > typing else typing + 10
         add(typing - 1, 3, max(1.6, (end - typing) / 3), "Say it in", "your own words")
@@ -153,8 +180,16 @@ else:
         add(quiz, 3, max(2, span / 3), "A few quick swipes", "teach it your taste")
     add(found, 2.5, 1.5, "Minutes later:", "your scouts are hunting")
     add(finds + 4.0, 4, 1.2, "Real stores, real prices,", "picked for you")
-    add(detail, 4.5, 1.3, "Every find checked:", "in stock, real price")
+    add(detail, 4.5, 1.3, *checked(detail))
     add(chat, 6, 2, "Ask for more", "and it digs deeper")
+
+# Under 30 seconds with the end card: keep the opening and drop the tail.
+keep, total = [], 0.0
+for sgm in segs:
+    d = (sgm[1] - sgm[0]) / sgm[2]
+    if keep and total + d > 26.5: break
+    keep.append(sgm); total += d
+segs = keep
 
 def bg():
     b = Image.new("RGB", (W, H), NAVY); g = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(g)
@@ -195,10 +230,10 @@ e = bg().convert("RGBA"); d = ImageDraw.Draw(e)
 logo = Image.new("RGBA", (300, 300)); ld = ImageDraw.Draw(logo); ld.rounded_rectangle((0, 0, 300, 300), 70, fill=BLUE)
 lf = font("InterDisplay-Black.otf", 230); ld.text(((300 - ld.textlength("b", font=lf)) / 2, 0), "b", font=lf, fill=WHITE)
 e.alpha_composite(logo, ((W - 300) // 2, 560))
-for txt, face, size, col, y in [("Baget", "InterDisplay-ExtraBold.otf", 120, WHITE, 920), ("Your personal shopping curator", "InterDisplay-Bold.otf", 60, CYAN, 1080), ("Free on the App Store", "Inter-Medium.otf", 52, MUTED, 1190)]:
+for txt, face, size, col, y in [("Baget", "InterDisplay-ExtraBold.otf", 120, WHITE, 920), ("AI scouts find it. You decide.", "InterDisplay-Bold.otf", 60, CYAN, 1080), ("Free on the App Store", "Inter-Medium.otf", 52, MUTED, 1190)]:
     ls, f = lines_for(d, txt, face, size); d.text(((W - d.textlength(ls[0], font=f)) / 2, y), ls[0], font=f, fill=col)
 e.convert("RGB").save(f"{work}/end.png")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", f"{work}/end.png", "-t", "3", "-r", "30", "-vf", "format=yuv420p", "-c:v", "libx264", "-crf", "19", f"{work}/end.mp4"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", f"{work}/end.png", "-t", "2.5", "-r", "30", "-vf", "format=yuv420p", "-c:v", "libx264", "-crf", "19", f"{work}/end.mp4"], check=True)
 files.append(f"{work}/end.mp4")
 open(f"{work}/list.txt", "w").write("".join(f"file '{f}'\n" for f in files))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/list.txt", "-c", "copy", "-movflags", "+faststart", out_mp4], check=True)
@@ -209,11 +244,21 @@ first_line = {
     "longterm": (f"{P['days']} days ago" if P.get("days") else "A few weeks ago") + " I set up my AI scouts. They're still finding things for me every day 👀",
     "friends": "My friends and I swap Taste Cards now. Baget shows how our taste lines up and what to get them for their birthday 🎁",
     "chat": "I just text my AI scouts what I want, in plain words, and they go find it 👀",
-    "drops": "I haven't missed a drop since. My AI scouts text me restocks, price drops and what's coming soon 🔔",
+    "drops": pick(["I haven't missed a drop since. My AI scouts text me restocks, price drops and what's coming soon 🔔",
+                   "Stopped paying resale. My AI scouts text me the second something restocks at retail 🔔"]),
 }.get(mode, f"I asked my AI personal shopper for {hook}. Here's what it found 👀")
-tags = {"friends": "#friends #gifts", "chat": "#aiassistant", "drops": "#restock #drops"}.get(mode, f"#{tag}")
+tags = {"friends": "#friends #giftideas", "chat": "#aiassistant", "drops": "#restock #sneakers #hypebeast",
+        "longterm": "#sneakers #streetwear #grails"}.get(mode, f"#{tag}")
+# A question at the end: comments are what push a Reel out to new people.
+ask_comments = pick({
+    "drops": ["What pair are you still waiting on? 👇", "Retail or resale, what did you pay for your last pair? 👇"],
+    "friends": ["Tag the friend you'd swap Taste Cards with 👇", "What's the hardest person on your list to shop for? 👇"],
+    "longterm": ["What should my scouts hunt next? 👇", "Would you let AI shop for you? Be honest 👇"],
+    "chat": ["What would you ask your scout for? 👇", "Would you let AI shop for you? Be honest 👇"],
+}.get(mode, ["What should I ask it for next? 👇"]))
 open(out_txt, "w").write(
     f"{first_line}\n\n"
-    f"Baget sends your own AI scouts across the web, checks the price and stock, and tells you when they find something worth it.\n\n"
-    f"Free on the App Store (US).\n\n#baget #personalshopper #aishopping {tags} #shoppingfinds #founditonbaget\n")
+    f"Baget sends your own AI scouts across the web, checks the price and stock, and texts you when they find something worth it. You decide what to buy.\n\n"
+    f"{ask_comments}\n\n"
+    f"Free on the App Store (US).\n\n#baget #aishopping #personalshopper {tags} #shoppingfinds #founditonbaget\n")
 print("segments", [(round(a, 1), round(b, 1), sp, l1) for a, b, sp, l1, _ in segs])
