@@ -105,7 +105,7 @@ elif P.get("mode") == "friends":
     if profile is None: sys.exit("Couldn't find the friend profile in the recording.")
     add(profile, 3.5, 1, *pick([("My friend and I swapped Taste Cards.", "Now I know exactly what to get them"),
                                 ("Gift season hack:", "AI that knows your friends' taste"),
-                                ("Add your friends.", "See how your taste lines up")]))
+                                ("We're a 78% taste match.", "Here's what Baget says to get her")]))
     add(both, 3, 1.2, "The taste you share", "and where you differ")
     add(grails, 3, 1.2, "Their grails,", "and finds you both love")
     add(gift, 3.5, 1.2, "Birthday coming up?", "Gift ideas that fit their taste")
@@ -140,13 +140,16 @@ elif P.get("mode") == "drops":
     inbox = first(has("mark all read", "background and alerts"))
     inbox_end = last(has("mark all read", "background and alerts"), after=inbox or 0)
     detail = first(lambda t: "match" in t and not any(w in t for w in ("finds", "sort", "saved", "mark all", "scouts hunting")), after=(inbox_end or 0) + 1)
-    print("timeline", dict(inbox=inbox, inbox_end=inbox_end, detail=detail, duration=duration))
+    # The Finds screen after the texts (Coming soon, then All): product photos, so the Reel isn't only text.
+    feed = first(lambda t: "finds" in t and any(w in t for w in ("best match", "sort", "saved", "coming soon", "scouts hunting")), after=(inbox_end or inbox or 0) + 0.5)
+    print("timeline", dict(inbox=inbox, inbox_end=inbox_end, feed=feed, detail=detail, duration=duration))
     if inbox is None: sys.exit("Couldn't find the texts in the recording.")
     span = max(6, (inbox_end or inbox + 12) - inbox)
-    add(inbox, 4, max(1.2, span * 0.4 / 4), *pick([("This restocked at 6am.", "My phone caught it before I did"),
+    add(inbox, 3.5, max(1.2, span * 0.4 / 3.5), *pick([("This restocked at 6am.", "My phone caught it before I did"),
                                                    ("Stop paying resale.", "My scouts text me restocks at retail"),
                                                    ("POV: your phone buzzes", "and it's the pair you wanted")]))
-    add(inbox + span * 0.45, 4.5, max(1.2, span * 0.5 / 4.5), "Restocks in your size,", "price drops, new releases")
+    add(inbox + span * 0.45, 3.5, max(1.2, span * 0.5 / 3.5), "Restocks in your size,", "price drops, new releases")
+    add(feed, 4.5, 1.2, "What's dropping next,", "before anyone else sees it")
     if detail is not None:
         add(detail, 3.5, 1, *checked(detail))
         add(detail + 4.5, 3.5, 1.2, "and where it's", "cheaper elsewhere")
@@ -242,7 +245,9 @@ tag = re.sub(r"[^a-z]", "", P.get("pill", "shopping").lower())
 mode = P.get("mode", "ask")
 first_line = {
     "longterm": (f"{P['days']} days ago" if P.get("days") else "A few weeks ago") + " I set up my AI scouts. They're still finding things for me every day 👀",
-    "friends": "My friends and I swap Taste Cards now. Baget shows how our taste lines up and what to get them for their birthday 🎁",
+    "friends": pick(["My friends and I swap Taste Cards now. Baget shows how our taste lines up and what to get them for their birthday 🎁",
+                     "Gift season hack: my AI scouts know my friends' taste better than I do 🎁",
+                     "78% taste match with my friend, and Baget already picked her birthday gift 🎁"]),
     "chat": "I just text my AI scouts what I want, in plain words, and they go find it 👀",
     "drops": pick(["I haven't missed a drop since. My AI scouts text me restocks, price drops and what's coming soon 🔔",
                    "Stopped paying resale. My AI scouts text me the second something restocks at retail 🔔"]),

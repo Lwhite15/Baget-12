@@ -827,14 +827,28 @@ struct BirthdayCard: View {
 enum FriendPreview {
     static var enabled: Bool { ProcessInfo.processInfo.arguments.contains("-BagetFriendPreview") }
     static let friend = Friend(id: "preview", name: "Hetty", handle: "@hetty", hunts: [.fragrance, .cars], likes: [], isSample: false, replies: [])
-    static func listing(_ id: String, _ title: String, _ brand: String, _ price: Double, _ source: String) -> ListingRow {
-        ListingRow(id: id, title: title, brand: brand, category: "fragrance", sku: "", price: price, market: nil, source: source, url: "https://example.com/\(id)",
+    /// Real fragrance finds with photos from the signed-in demo account, so the preview shows product pictures (Reels
+    /// need them), not initials. Empty before the account's finds load; the sample rows are used then.
+    @MainActor static var photos: [Item] {
+        Catalog.cloud.values.filter { $0.category == .fragrance && ($0.imageURL ?? "").hasPrefix("http") && $0.price > 0 }
+            .sorted { $0.id < $1.id }
+    }
+    @MainActor static func listing(_ id: String, _ title: String, _ brand: String, _ price: Double, _ source: String) -> ListingRow {
+        let real = photos
+        if !real.isEmpty {
+            let slot = ["g1", "g2", "t1", "x1", "x2", "x3"].firstIndex(of: id) ?? 0
+            let it = real[slot % real.count]
+            return ListingRow(id: it.id, title: it.title, brand: it.brand, category: "fragrance", sku: "", price: it.price, market: nil, source: it.source,
+                              url: it.url ?? "https://example.com/\(id)", imageUrl: it.imageURL, dropAt: nil, soldOut: false, creator: nil, traits: [], tags: [],
+                              sizesInStock: nil, firstSeenAt: nil, offers: nil, lowPrice: nil, lowStore: nil, about: it.about, brandAbout: it.brandAbout)
+        }
+        return ListingRow(id: id, title: title, brand: brand, category: "fragrance", sku: "", price: price, market: nil, source: source, url: "https://example.com/\(id)",
                    imageUrl: nil, dropAt: nil, soldOut: false, creator: nil, traits: [], tags: [], sizesInStock: nil, firstSeenAt: nil, offers: nil,
                    lowPrice: nil, lowStore: nil, about: nil, brandAbout: nil)
     }
     static var card: TasteCard { TasteCard(archetype: "The Fresh Minimalist", signature: ["Le Labo", "Frédéric Malle"], notes: ["vetiver", "lime", "sandalwood"],
                                            hunts: ["Fragrance", "Cars"], grail: "Vetiver Extraordinaire", palette: ["#d9e8c4", "#9fb88a", "#e9dcc3", "#6f5a43", "#f4f1ea"], number: 42) }
-    static var profile: FriendProfile {
+    @MainActor static var profile: FriendProfile {
         var p = FriendProfile(friendId: "preview", handle: "hetty", name: "Hetty", since: Calendar.current.date(byAdding: .day, value: -8, to: .now), shares: true, theyShare: true)
         p.match = 78
         p.dna = [.init(label: "Woody", who: "both", strength: 0.9), .init(label: "Niche", who: "both", strength: 0.75),

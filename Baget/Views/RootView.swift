@@ -138,7 +138,8 @@ struct RootView: View {
             HowToView()
         }
         #if DEBUG
-        .sheet(isPresented: Binding(get: { friendPreview && !store.needsWelcome }, set: { friendPreview = $0 })) {
+        // After the account's finds load, so the sample friend shows real product photos.
+        .sheet(isPresented: Binding(get: { friendPreview && !store.needsWelcome && !store.state.finds.isEmpty }, set: { friendPreview = $0 })) {
             FriendProfileView(friend: FriendPreview.friend, preview: FriendPreview.profile).environment(store).environment(router)
                 .presentationDetents([.large]).presentationBackground(Theme.panel).preferredColorScheme(.dark)
         }
