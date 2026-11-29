@@ -126,7 +126,11 @@ Without any of the secrets below it still builds and runs, with sample data only
    ($99.99). Under Users and permissions, invite the same service account's email with "View financial data" and
    "Manage orders and subscriptions", so the server can confirm purchases.
 6. **Google Play.** New personal developer accounts must run a closed test with at least 12 testers for 14 days before
-   the app can go public. Upload the `.aab` from a build to the closed test track.
+   the app can go public. Upload the first `.aab` by hand in Play Console (Google requires that for a new app).
+7. **Later uploads.** Create a service account in Google Cloud, invite its email in Play Console > Users and
+   permissions with "Release apps to testing tracks" (and production when ready), and add its JSON key as the
+   `PLAY_SERVICE_ACCOUNT_JSON` secret. The "Play upload" workflow then sends the newest green build's `.aab` to the
+   chosen track. It only runs by hand, when Larry says to publish.
 
 ## Product photos
 

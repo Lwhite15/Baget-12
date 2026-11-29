@@ -1,0 +1,69 @@
+# Sends an Android build to Google Play. Never runs on its own: only when Larry says to publish a build.
+#
+# It takes the signed .aab from a green "Android" workflow run (the newest one on main unless a run id is given)
+# and uploads it to the chosen Play track.
+#
+# Secret it needs:
+#   PLAY_SERVICE_ACCOUNT_JSON   the Google Play service account key (JSON), created in Google Cloud and granted
+#                               "Release" access in Play Console → Users and permissions.
+#
+# Note: Google requires the very first .aab for a new app to be uploaded by hand in Play Console. After that, use this.
+name: Play upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Play track"
+        type: choice
+        options: [internal, alpha, beta, production]
+        default: internal
+      status:
+        description: "Release status (use 'draft' while the app has never been published)"
+        type: choice
+        options: [draft, completed]
+        default: draft
+      run_id:
+        description: "Android workflow run id to ship (empty: newest green run on main)"
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pick the build
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" -w Android -b main --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          fi
+          [ -n "$RUN_ID" ] || { echo "::error::No green Android build found."; exit 1; }
+          echo "::notice::Shipping the build from Android run $RUN_ID"
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: baget-android
+          path: out
+          run-id: ${{ steps.pick.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Find the bundle
+        id: aab
+        run: |
+          AAB=$(ls out/*.aab | head -1)
+          [ -n "$AAB" ] || { echo "::error::That run has no .aab."; exit 1; }
+          [ -n "${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}" ] || { echo "::error::Add the PLAY_SERVICE_ACCOUNT_JSON secret first."; exit 1; }
+          echo "file=$AAB" >> "$GITHUB_OUTPUT"
+      - uses: r0adkll/upload-google-play@v1.1.3
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: app.baget
+          releaseFiles: ${{ steps.aab.outputs.file }}
+          track: ${{ inputs.track }}
+          status: ${{ inputs.status }}
