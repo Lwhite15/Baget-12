@@ -205,6 +205,26 @@ final class QAWalkthrough: XCTestCase {
             if tap("Hunting one specific thing?", timeout: 3) { snap("new-scout-specific", wait: 1) } else { note("MISSING specific hunt option") }
             closeSheet()
         } else { note("MISSING Send a new scout") }
+        // Trending: the strip on Today, a card's "why it's trending" screen, Send a scout, and See all.
+        let trendTitle = app.staticTexts["Trending on Baget"]
+        var tries = 0
+        while !(trendTitle.exists && trendTitle.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+        if trendTitle.exists {
+            app.swipeUp(velocity: .slow); snap("trending-strip", wait: 1.5)
+            let card = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'scouts' OR label CONTAINS[c] 'Selling out' OR label CONTAINS[c] 'Releases' OR label CONTAINS[c] 'Dropped' OR label CONTAINS[c] 'Popular on Baget'")).firstMatch
+            if card.waitForExistence(timeout: 3) && card.isHittable {
+                card.tap(); snap("trending-detail", wait: 3)
+                if tap("Send a scout after it", timeout: 3) {
+                    snap("trending-sent", wait: 2)
+                    // No scout fits: it opens a new scout aimed at the item instead.
+                    if app.staticTexts["Trending"].exists == false { note("trending: Send a scout opened the new-scout setup"); closeSheet() }
+                } else { note("MISSING Send a scout after it") }
+                closeSheet()
+            } else { note("MISSING Trending card") }
+            let trendAll = app.buttons.matching(identifier: "See all").firstMatch
+            if trendAll.exists && trendAll.isHittable { trendAll.tap(); snap("trending-all", wait: 3); app.swipeUp(); snap("trending-all-scroll", wait: 1.5); closeSheet() }
+        } else { note("PROBLEM: no Trending on Baget strip on Today") }
+        tap("Today", timeout: 2)
         if tap("See all", timeout: 2) { snap("for-you-all", wait: 3); tap("Done", timeout: 2) }
 
         // Finds.

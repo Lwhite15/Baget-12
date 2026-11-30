@@ -228,6 +228,7 @@ struct TrendingDetail: View {
         }
         .navigationTitle("Trending")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
     }
 
     private func send(_ item: Item) {
