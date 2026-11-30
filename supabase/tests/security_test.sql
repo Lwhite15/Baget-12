@@ -810,6 +810,15 @@ set role authenticated;
 select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
 select t.ok((select (x ->> 'scouts')::int >= 2 and (x ->> 'stores')::int = 2 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Trend Runner 9 Silver'), 'a product several scouts found trends, counted once across stores');
 select t.ok((select count(*) = 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Trend Runner 9 Silver'), 'one card per product');
+reset role;
+insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price, last_seen_at) values
+  ('tr|a3', 'TREND RUNNER 9 SILVER Sneakers Grade School', 'Trendco', 'sneakers', 'https://f.example/1', 'https://img.example/t6.jpg', '{mesh}', 90, now());
+insert into public.finds (user_id, agent_id, listing_id, score, why, status)
+  select 'eeeeeeee-0000-0000-0000-000000000005'::uuid, (select id from public.agents where name = 'Trend A' and user_id = 'eeeeeeee-0000-0000-0000-000000000005'), id, 60, '{}'::text[], 'open'
+    from public.listings where fingerprint = 'tr|a3';
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
+select t.ok((select count(*) = 1 from public.trending(20) x where x -> 'listing' ->> 'title' ilike 'trend runner 9%'), 'the same product under another title shows once');
 select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' like 'Adult%'), 'never adult');
 select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Passed Pick Watch'), 'never what you passed on');
 select t.ok(exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Release Lamp Small Batch' and x ->> 'release_at' is not null), 'a release this week shows');
