@@ -1,5 +1,5 @@
 -- The demo account (@maya, screenshots@example.com) used for the daily Reels: room for more scouts (comp plan, 12) and
--- three new scouts in hype categories beyond fragrance: streetwear, trading cards, bags. They start hunting on the next sweep.
+-- three new scouts (only where the demo account exists, so not in the test database) in hype categories beyond fragrance: streetwear, trading cards, bags. They start hunting on the next sweep.
 update public.profiles set plan = 'comp' where id = '0a99e1e0-5eed-4d3e-8a00-0000000054a7';
 
 insert into public.agents (user_id, name, mission_category, keywords, traits, makers, creators, size, mode, voice, learned, icon)
@@ -12,4 +12,5 @@ select '0a99e1e0-5eed-4d3e-8a00-0000000054a7', s.name, s.cat, s.keywords, s.trai
     ('Bag Check', 'accessories', array['Arc''teryx Mantis', 'Porter Yoshida', 'Telfar shopping bag'],
        array['nylon', 'crossbody', 'black', 'tech fabric'], array['Arc''teryx', 'Porter', 'Telfar'], '', 'chill')
   ) as s(name, cat, keywords, traits, makers, size, voice)
- where not exists (select 1 from public.agents a where a.user_id = '0a99e1e0-5eed-4d3e-8a00-0000000054a7' and a.name = s.name);
+ where exists (select 1 from public.profiles p where p.id = '0a99e1e0-5eed-4d3e-8a00-0000000054a7' and p.plan = 'comp')
+   and not exists (select 1 from public.agents a where a.user_id = '0a99e1e0-5eed-4d3e-8a00-0000000054a7' and a.name = s.name);
