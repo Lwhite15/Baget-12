@@ -107,6 +107,7 @@ enum ActiveSheet: Identifiable, Hashable {
     case pro
     case feedback
     case newScout, forYou
+    case trending, trendingItem(String)
 
     var id: String {
         switch self {
@@ -127,6 +128,8 @@ enum ActiveSheet: Identifiable, Hashable {
         case .feedback: return "feedback"
         case .newScout: return "newScout"
         case .forYou: return "forYou"
+        case .trending: return "trending"
+        case .trendingItem(let i): return "trending-\(i)"
         }
     }
 }

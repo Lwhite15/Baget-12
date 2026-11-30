@@ -56,6 +56,8 @@ struct RootView: View {
                 case .feedback: FeedbackView()
                 case .newScout: NewScoutSheet()
                 case .forYou: ForYouScreen()
+                case .trending: TrendingScreen()
+                case .trendingItem(let id): NavigationStack { TrendingDetail(itemID: id) }
                 case .ask(let fid):
                     if let f = store.state.finds.first(where: { $0.id == fid }) {
                         // The scout that found it may have been deleted: ask whichever current scout fits best.

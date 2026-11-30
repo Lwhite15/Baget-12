@@ -41,6 +41,10 @@ final class AppStore {
     var tasteTop: [TasteFeature] = []
     var forYouLoading = false
     var forYouLoadedAt: Date?
+    /// Trending: what's hot across Baget this week (not just your interests).
+    var trending: [TrendingItem] = []
+    var trendingLoading = false
+    var trendingLoadedAt: Date?
     @ObservationIgnored private var saveGeneration = 0
     /// Sample-mode "not for me" picks (signed in, the server remembers them).
     var forYouDismissed: Set<String> = []
