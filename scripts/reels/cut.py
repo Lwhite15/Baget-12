@@ -129,7 +129,9 @@ elif P.get("mode") in ("chat", "reply"):
     typed = first(has(key), after=chat or 0)          # the ask, fully typed
     # The reply pushes the scout's greeting off the top of the chat.
     home = ("fitness", "reminders", "utilities", "contacts")   # the simulator's home screen: the app went away
-    reply = first(lambda t: "tell me what you" not in t and "your scouts" not in t and "finds" not in t and "done" in t.replace("bone", "done")
+    # (The reply itself may mention finds, so only the Finds screen is ruled out, not the word.)
+    finds_screen = lambda t: "finds" in t and ("best match" in t or "scouts hunting" in t or "sort:" in t)
+    reply = first(lambda t: "tell me what you" not in t and "your scouts" not in t and not finds_screen(t) and "done" in t.replace("bone", "done")
                   and not any(w in t for w in home), after=(typed or 0) + 1)
     finds = first(lambda t: "finds" in t and ("best match" in t or "scouts hunting" in t), after=(reply or chat or 0) + 3)
     print("timeline", dict(scouts=scouts, chat=chat, typed=typed, reply=reply, finds=finds, duration=duration))
