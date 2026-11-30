@@ -104,13 +104,13 @@ elif P.get("mode") == "friends":
     print("timeline", dict(profile=profile, both=both, grails=grails, gift=gift, card=card, mine=mine, friends=friends, duration=duration))
     if profile is None: sys.exit("Couldn't find the friend profile in the recording.")
     if P.get("theme") == "christmas":
-        # Christmas: stop guessing what people want; the gift list comes from their actual taste.
-        add(profile, 3.5, 1, "Stop asking what they want", "for Christmas")
-        add(both, 3, 1.2, "My AI already knows", "their taste")
-        add(grails, 3, 1.2, "Their grails,", "the stuff they'd actually want")
-        add(gift, 3.5, 1.2, "Their Christmas gift,", "picked from what they love")
-        add(card, 3, 1, "Swap Taste Cards", "before you shop")
-        add(mine, 2.5, 1, "Send them yours", "so you never get socks again")
+        # Christmas: take the guessing out of gift giving. Read their Taste Card, get them something they actually want.
+        add(profile, 3.5, 1, "Stop guessing what to get them.", "Read their Taste Card")
+        add(both, 3, 1.2, "See what they're into", "and where it's not your taste")
+        add(grails, 3, 1.2, "Their grails,", "the stuff they actually want")
+        add(gift, 3.5, 1.2, "Gift ideas picked", "from their taste, not a guess")
+        add(card, 3, 1, "Swap Taste Cards", "before you Christmas shop")
+        add(mine, 2.5, 1, "Send them yours", "so they get it right too")
     else:
         add(profile, 3.5, 1, *pick([("My friend and I swapped Taste Cards.", "Now I know exactly what to get them"),
                                     ("Gift season hack:", "AI that knows your friends' taste"),
@@ -276,10 +276,10 @@ ask_comments = pick({
     "chat": ["What would you ask your scout for? 👇", "Would you let AI shop for you? Be honest 👇"],
 }.get(mode, ["What should I ask it for next? 👇"]))
 if P.get("theme") == "christmas":
-    first_line = {"friends": "Stopped guessing what my friends want for Christmas. We swapped Taste Cards and Baget picked their gifts from what they actually love 🎄"}.get(
+    first_line = {"friends": "Took the guessing out of Christmas gifts. Why struggle to figure out what someone wants when you can read their Taste Card and get them something they'll actually love? 🎄"}.get(
         mode, "Did my Christmas shopping by texting my AI scouts. They find the gift, check it'll arrive in time, and I just say yes 🎄")
     tags = "#christmasgifts #giftideas #christmas"
-    ask_comments = {"friends": "Tag the friend who's impossible to shop for 👇"}.get(mode, "Who's the hardest person on your Christmas list? 👇")
+    ask_comments = {"friends": "Who's the hardest person on your list to shop for? Tag them 👇"}.get(mode, "Who's the hardest person on your Christmas list? 👇")
 open(out_txt, "w").write(
     f"{first_line}\n\n"
     f"Baget sends your own AI scouts across the web, checks the price and stock, and texts you when they find something worth it. You decide what to buy.\n\n"
