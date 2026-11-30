@@ -529,18 +529,17 @@ final class QAWalkthrough: XCTestCase {
                 field.tap(); Thread.sleep(forTimeInterval: 0.6)
                 typeSlowly(field, ask)
                 Thread.sleep(forTimeInterval: 1)
-                let before = Set(app.staticTexts.allElementsBoundByIndex.map(\.label))
+                // Long texts on screen: the ask adds one, the scout's answer another.
+                let long = app.staticTexts.matching(NSPredicate(format: "label.length > 60"))
+                let before = long.count
                 tap("Send", timeout: 3)
                 scene("reply")
                 // Wait for the scout's answer (up to 2 minutes), then give it time on screen.
                 let deadline = Date().addingTimeInterval(120)
                 var answered = false
                 while Date() < deadline && !answered {
-                    Thread.sleep(forTimeInterval: 2)
-                    answered = app.staticTexts.allElementsBoundByIndex.contains { e in
-                        let l = e.label
-                        return l.count > 60 && !before.contains(l) && !l.contains(ask) && !l.lowercased().contains("thinking")
-                    }
+                    Thread.sleep(forTimeInterval: 3)
+                    answered = long.count >= before + 2
                 }
                 note(answered ? "reply in" : "no reply in 2 minutes")
                 Thread.sleep(forTimeInterval: 8)
