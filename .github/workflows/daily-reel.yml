@@ -143,7 +143,8 @@ jobs:
           else
             export TEST_RUNNER_QA_SHOT_EMAIL="screenshots@example.com" TEST_RUNNER_QA_SHOT_PASSWORD="$SHOT_PW" TEST_RUNNER_QA_FEATURE="$FEATURE"
             if [ "$FEATURE" = chat ] || [ "$FEATURE" = reply ]; then
-              export TEST_RUNNER_QA_FEATURE=chat TEST_RUNNER_QA_PROMPT="$(jq -r .prompt "$OUT/qa/prompt.json")" TEST_RUNNER_QA_SCOUT="$(jq -r '.scout // ""' "$OUT/qa/prompt.json")"
+              export TEST_RUNNER_QA_FEATURE=chat TEST_RUNNER_QA_PROMPT="$(jq -r .prompt "$OUT/qa/prompt.json")" TEST_RUNNER_QA_SCOUT="$(jq -r '.scout // ""' "$OUT/qa/prompt.json")" \
+                TEST_RUNNER_QA_ALL_SCOUTS="$(jq -r '.demo_scouts | join(",")' scripts/reels/features.json)"
             fi
             case "$FEATURE" in
               longterm) export TEST_RUNNER_QA_LONGTERM=1; TEST=testLongTermReel ;;

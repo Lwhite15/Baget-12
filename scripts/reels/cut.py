@@ -137,7 +137,7 @@ elif P.get("mode") in ("chat", "reply"):
     # The asked scout's own finds (Finds scrolled to its section), so the payoff matches the ask.
     if P.get("scout") and finds is not None:
         sc = P["scout"].lower()
-        own = first(lambda t: sc in t and "% match" in t and "best match" not in t, after=finds + 1)
+        own = first(lambda t: sc in t and "% match" in t, after=finds + 1)
         if own is not None: finds = own
     print("timeline", dict(scouts=scouts, chat=chat, typed=typed, reply=reply, finds=finds, duration=duration))
     if chat is None or typed is None: sys.exit("Couldn't find the chat in the recording.")

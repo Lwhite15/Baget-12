@@ -47,5 +47,15 @@
     "hook": "\"cream low-tops, size 10, under $150\""
   },
   "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Sneaker Scout\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Sneaker Scout, Streetwear Plug, Card Vault, Bag Check, Watch Desk, Scent Hunter, Mid-Century Hunter, Air-Cooled Garage.",
-  "reply": []
+  "reply": [],
+  "demo_scouts": [
+    "Sneaker Scout",
+    "Streetwear Plug",
+    "Card Vault",
+    "Bag Check",
+    "Watch Desk",
+    "Scent Hunter",
+    "Mid-Century Hunter",
+    "Air-Cooled Garage"
+  ]
 }

@@ -529,8 +529,21 @@ final class QAWalkthrough: XCTestCase {
                 field.tap(); Thread.sleep(forTimeInterval: 0.6)
                 typeSlowly(field, ask)
                 Thread.sleep(forTimeInterval: 1)
+                let before = Set(app.staticTexts.allElementsBoundByIndex.map(\.label))
                 tap("Send", timeout: 3)
-                scene("reply"); Thread.sleep(forTimeInterval: 30)
+                scene("reply")
+                // Wait for the scout's answer (up to 2 minutes), then give it time on screen.
+                let deadline = Date().addingTimeInterval(120)
+                var answered = false
+                while Date() < deadline && !answered {
+                    Thread.sleep(forTimeInterval: 2)
+                    answered = app.staticTexts.allElementsBoundByIndex.contains { e in
+                        let l = e.label
+                        return l.count > 60 && !before.contains(l) && !l.contains(ask) && !l.lowercased().contains("thinking")
+                    }
+                }
+                note(answered ? "reply in" : "no reply in 2 minutes")
+                Thread.sleep(forTimeInterval: 8)
                 slowScroll(1, pause: 3)
             }
             closeSheet(); Thread.sleep(forTimeInterval: 1)
@@ -546,8 +559,20 @@ final class QAWalkthrough: XCTestCase {
 
     /// Scrolls Finds (grouped by scout) until the named scout's section header sits near the top. False if not found.
     private func scrollToScoutFinds(_ scout: String) -> Bool {
-        let header = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", scout)).firstMatch
-        for _ in 0..<14 {
+        // Finds lists scouts with the most new finds first: collapse the sections above this scout's (tap their headers).
+        let others = (ProcessInfo.processInfo.environment["QA_ALL_SCOUTS"] ?? "").split(separator: ",").map(String.init).filter { $0 != scout }
+        let header = app.staticTexts.matching(NSPredicate(format: "label == %@", scout)).firstMatch
+        var done: Set<String> = []
+        for _ in 0..<16 {
+            if !(header.exists && header.isHittable) {
+                if let name = others.first(where: { n in
+                    let e = self.app.staticTexts.matching(NSPredicate(format: "label == %@", n)).firstMatch
+                    return !done.contains(n) && e.exists && e.isHittable && e.frame.minY > 150 }) {
+                    app.staticTexts.matching(NSPredicate(format: "label == %@", name)).firstMatch.tap()
+                    done.insert(name); Thread.sleep(forTimeInterval: 0.8); continue
+                }
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.6); continue
+            }
             if header.exists && header.isHittable {
                 if header.frame.minY > 260 {
                     let from = header.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
