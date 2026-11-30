@@ -8,6 +8,9 @@ on:
         description: "Also send a read-only test message to every agent (uses Claude credit; may add finds)"
         type: boolean
         default: false
+      chat_say:
+        description: "Send this one message to a scout on Baget's own demo account and print the reply (uses Claude credit)"
+        default: ""
       trace_title:
         description: "Trace the photo lookup for the newest listing whose title contains this"
         default: ""
@@ -35,6 +38,11 @@ jobs:
           s=$(curl -sS -m 60 -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/sweep" -H "Content-Type: application/json" \
                 -H "x-baget-secret: ${BAGET_CRON_SECRET}" -d '{"check_sources":true}')
           echo "::notice::data sources: $(echo "$s" | cut -c1-600)"
+          if [ -n "${{ inputs.chat_say }}" ]; then
+            c=$(curl -sS -m 150 -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/chat" -H "Content-Type: application/json" \
+                  -H "x-baget-secret: ${BAGET_CRON_SECRET}" -d "$(jq -nc --arg s "${{ inputs.chat_say }}" '{trace: true, house: true, agent_index: 0, say: $s}')")
+            echo "::notice::chat reply: $(echo "$c" | jq -r '.reply // .error // .' | tr '\n' ' ' | cut -c1-600) | actions: $(echo "$c" | jq -c '[.actions[]?.type]' 2>/dev/null)"
+          fi
           if [ "${{ inputs.chat_test }}" = "true" ]; then
           for i in 0 1 2 3 4 5; do
             c=$(curl -sS -m 150 -w ' [HTTP %{http_code} in %{time_total}s]' -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/chat" -H "Content-Type: application/json" \
