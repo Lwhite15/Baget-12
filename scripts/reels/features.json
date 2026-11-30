@@ -30,11 +30,9 @@
   ],
   "dates": {
     "2026-11-30": {
-      "mode": "chat",
+      "mode": "friends",
       "theme": "christmas",
-      "hook": "\"Christmas gift for my brother\"",
-      "prompt": "Christmas gift for my brother. He's into sneakers and streetwear. Under $150, and it has to arrive before Christmas.",
-      "key": "under $150"
+      "hook": "\"Stop asking what they want for Christmas\""
     }
   }
 }

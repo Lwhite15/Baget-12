@@ -103,14 +103,23 @@ elif P.get("mode") == "friends":
     friends = first(lambda t: "friends" in t and "taste dna" not in t, after=(mine or card or profile or 0) + 2)
     print("timeline", dict(profile=profile, both=both, grails=grails, gift=gift, card=card, mine=mine, friends=friends, duration=duration))
     if profile is None: sys.exit("Couldn't find the friend profile in the recording.")
-    add(profile, 3.5, 1, *pick([("My friend and I swapped Taste Cards.", "Now I know exactly what to get them"),
-                                ("Gift season hack:", "AI that knows your friends' taste"),
-                                ("We're a 78% taste match.", "Here's what Baget says to get her")]))
-    add(both, 3, 1.2, "The taste you share", "and where you differ")
-    add(grails, 3, 1.2, "Their grails,", "and finds you both love")
-    add(gift, 3.5, 1.2, "Birthday coming up?", "Gift ideas that fit their taste")
-    add(card, 3, 1, "Swap Taste Cards", "with your crew")
-    add(mine, 2.5, 1, "Yours updates", "as your taste changes")
+    if P.get("theme") == "christmas":
+        # Christmas: stop guessing what people want; the gift list comes from their actual taste.
+        add(profile, 3.5, 1, "Stop asking what they want", "for Christmas")
+        add(both, 3, 1.2, "My AI already knows", "their taste")
+        add(grails, 3, 1.2, "Their grails,", "the stuff they'd actually want")
+        add(gift, 3.5, 1.2, "Their Christmas gift,", "picked from what they love")
+        add(card, 3, 1, "Swap Taste Cards", "before you shop")
+        add(mine, 2.5, 1, "Send them yours", "so you never get socks again")
+    else:
+        add(profile, 3.5, 1, *pick([("My friend and I swapped Taste Cards.", "Now I know exactly what to get them"),
+                                    ("Gift season hack:", "AI that knows your friends' taste"),
+                                    ("We're a 78% taste match.", "Here's what Baget says to get her")]))
+        add(both, 3, 1.2, "The taste you share", "and where you differ")
+        add(grails, 3, 1.2, "Their grails,", "and finds you both love")
+        add(gift, 3.5, 1.2, "Birthday coming up?", "Gift ideas that fit their taste")
+        add(card, 3, 1, "Swap Taste Cards", "with your crew")
+        add(mine, 2.5, 1, "Yours updates", "as your taste changes")
     hook = "the friends feature"
 elif P.get("mode") == "chat":
     # Ask a scout for something in plain words; it replies and goes hunting.
@@ -267,9 +276,10 @@ ask_comments = pick({
     "chat": ["What would you ask your scout for? 👇", "Would you let AI shop for you? Be honest 👇"],
 }.get(mode, ["What should I ask it for next? 👇"]))
 if P.get("theme") == "christmas":
-    first_line = "Did my Christmas shopping by texting my AI scouts. They find the gift, check it'll arrive in time, and I just say yes 🎄"
+    first_line = {"friends": "Stopped guessing what my friends want for Christmas. We swapped Taste Cards and Baget picked their gifts from what they actually love 🎄"}.get(
+        mode, "Did my Christmas shopping by texting my AI scouts. They find the gift, check it'll arrive in time, and I just say yes 🎄")
     tags = "#christmasgifts #giftideas #christmas"
-    ask_comments = "Who's the hardest person on your Christmas list? 👇"
+    ask_comments = {"friends": "Tag the friend who's impossible to shop for 👇"}.get(mode, "Who's the hardest person on your Christmas list? 👇")
 open(out_txt, "w").write(
     f"{first_line}\n\n"
     f"Baget sends your own AI scouts across the web, checks the price and stock, and texts you when they find something worth it. You decide what to buy.\n\n"
