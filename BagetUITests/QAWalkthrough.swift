@@ -211,7 +211,7 @@ final class QAWalkthrough: XCTestCase {
         while !(trendTitle.exists && trendTitle.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
         if trendTitle.exists {
             app.swipeUp(velocity: .slow); snap("trending-strip", wait: 1.5)
-            let card = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'scouts' OR label CONTAINS[c] 'Selling out' OR label CONTAINS[c] 'Releases' OR label CONTAINS[c] 'Dropped' OR label CONTAINS[c] 'Popular on Baget'")).firstMatch
+            let card = app.buttons.matching(identifier: "trending-card").firstMatch
             if card.waitForExistence(timeout: 3) && card.isHittable {
                 card.tap(); snap("trending-detail", wait: 3)
                 if tap("Send a scout after it", timeout: 3) {

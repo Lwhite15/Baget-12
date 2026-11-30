@@ -71,7 +71,8 @@ private fun TrendingCard(t: TrendingItem, item: Item) {
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box {
             Plate(item, if (item.brand.isBlank()) item.category.info.label else item.brand, height = 120.dp)
-            RankBadge("#${t.rank}", Modifier.padding(8.dp))
+            // The rank sits top-right: the plate's brand label is top-left.
+            RankBadge("#${t.rank}", Modifier.align(Alignment.TopEnd).padding(8.dp))
         }
         Txt(item.title, size = T.footnote, weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.heightIn(min = 34.dp))
         Txt(priceAndStore(item), size = T.caption2, color = T.muted, maxLines = 1)
@@ -163,7 +164,7 @@ fun TrendingDetailSheet(itemID: String) {
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Box {
                 Plate(item, if (item.brand.isBlank()) item.category.info.label else item.brand, height = 240.dp)
-                if (t != null) RankBadge("#${t.rank} TRENDING", Modifier.padding(12.dp))
+                if (t != null) RankBadge("#${t.rank} TRENDING", Modifier.align(Alignment.TopEnd).padding(12.dp))
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Txt(item.title, size = T.title2, weight = FontWeight.Black)
