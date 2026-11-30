@@ -44,9 +44,10 @@ private const val STRIP_SIZE = 8
 fun TrendingStrip() {
     val store = AppStore
     val s = store.observe()
-    LaunchedEffect(s.accountID) {
+    // Reloads after signing in (the sample tour's picks must not linger), and every half hour.
+    LaunchedEffect(s.accountID, store.isCloud) {
         val at = store.trendingLoadedAt
-        if (at == null || at < now() - 1_800_000) store.loadTrending()
+        if (at == null || at < now() - 1_800_000 || store.trendingFromCloud != store.isCloud) store.loadTrending()
     }
     val picks = store.trending.filter { Catalog.item(it.id) != null }.take(STRIP_SIZE)
     if (picks.isEmpty()) return

@@ -71,6 +71,7 @@ extension AppStore {
     func loadTrending(limit: Int = 40) async {
         guard isCloud else {
             trending = sampleTrending(limit: limit)
+            trendingFromCloud = false
             trendingLoadedAt = .now
             return
         }
@@ -85,6 +86,7 @@ extension AppStore {
             let items = rows.map { TrendingItem(id: $0.listing.id, rank: $0.rank, scouts: $0.scouts, people: $0.people, stores: $0.stores,
                                                 soldOutStores: $0.soldOutStores, drop: $0.drop, releaseAt: $0.releaseAt) }
             if items != trending { trending = items }
+            trendingFromCloud = true
             trendingLoadedAt = .now
         } catch {
             // Keep whatever is on screen.

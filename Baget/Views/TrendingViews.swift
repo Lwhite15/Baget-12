@@ -36,8 +36,10 @@ struct TrendingStrip: View {
                 }
             }
         }
-        .task {
-            if store.trendingLoadedAt == nil || store.trendingLoadedAt! < .now.addingTimeInterval(-1800) { await store.loadTrending() }
+        // Reloads after signing in (the sample tour's picks must not linger), and every half hour.
+        .task(id: store.isCloud) {
+            let stale = store.trendingLoadedAt.map { $0 < .now.addingTimeInterval(-1800) } ?? true
+            if stale || store.trendingFromCloud != store.isCloud { await store.loadTrending() }
         }
     }
 

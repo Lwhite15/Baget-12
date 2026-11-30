@@ -45,6 +45,8 @@ final class AppStore {
     var trending: [TrendingItem] = []
     var trendingLoading = false
     var trendingLoadedAt: Date?
+    /// Whether `trending` came from the server (false: the sample tour's picks, from before signing in).
+    var trendingFromCloud = false
     @ObservationIgnored private var saveGeneration = 0
     /// Sample-mode "not for me" picks (signed in, the server remembers them).
     var forYouDismissed: Set<String> = []

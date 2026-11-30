@@ -54,6 +54,7 @@ suspend fun AppStore.loadTrending(limit: Int = 40) {
         val found = state.finds.map { it.itemID }.toSet()
         trending = Catalog.items.filter { it.id !in found }.take(minOf(limit, 12))
             .mapIndexed { i, it -> TrendingItem(it.id, i + 1, 0, 0, 1, 0, null, null) }
+        trendingFromCloud = false
         trendingLoadedAt = now()
         return
     }
@@ -66,6 +67,7 @@ suspend fun AppStore.loadTrending(limit: Int = 40) {
         state.listings.addAll(rows.map { it.listing.item }.filter { it.id !in known })
         val items = rows.map { TrendingItem(it.listing.id, it.rank, it.scouts, it.people, it.stores, it.soldOutStores, it.drop, parseDate(it.releaseAt)) }
         if (items != trending) trending = items
+        trendingFromCloud = true
         trendingLoadedAt = now()
     } catch (e: Exception) {
         // Keep whatever is on screen.

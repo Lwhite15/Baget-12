@@ -92,6 +92,8 @@ object AppStore {
     var trending by mutableStateOf<List<TrendingItem>>(emptyList())
     var trendingLoading = false
     var trendingLoadedAt by mutableStateOf<Long?>(null)
+    /** Whether `trending` came from the server (false: the sample tour's picks, from before signing in). */
+    var trendingFromCloud = false
     /** Free or Pro, and (Free) whether the scouts are in their hunting window. Null until loaded or when not signed in. */
     var plan by mutableStateOf<PlanInfo?>(null)
     var purchasing by mutableStateOf(false)
