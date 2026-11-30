@@ -9,7 +9,7 @@ on:
         type: boolean
         default: false
       chat_say:
-        description: "Send this one message to a scout on Baget's own demo account and print the reply (uses Claude credit)"
+        description: "Send this one message to a scout on Baget's own screenshots account and print the reply (uses Claude credit)"
         default: ""
       trace_title:
         description: "Trace the photo lookup for the newest listing whose title contains this"

@@ -72,8 +72,8 @@ export const handler = handle(async (req) => {
   let user: { id: string };
   if (isScheduler(req) && body.trace) {
     // Diagnose: chat as the newest agent's owner, exactly as the app would.
-    // house: Baget's own demo account, so a test message never lands on a real person's scout.
-    const who = body.house ? "&user_id=eq.0a99e1e0-5eed-4d3e-8a00-00000000d3e0" : "";
+    // house: Baget's own screenshots account, so a test message never lands on a real person's scout.
+    const who = body.house ? "&user_id=eq.0a99e1e0-5eed-4d3e-8a00-0000000054a7" : "";
     const ags = await db.select<{ id: string; user_id: string; name: string }>("agents", `select=id,user_id,name${who}&order=created_at.desc&limit=12`);
     const ag = ags[Math.min(ags.length - 1, Math.max(0, Number(body.agent_index ?? 0)))];
     if (!ag) return json({ none: true });
