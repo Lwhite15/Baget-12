@@ -530,7 +530,7 @@ final class QAWalkthrough: XCTestCase {
                 typeSlowly(field, ask)
                 Thread.sleep(forTimeInterval: 1)
                 // Long texts on screen: the ask adds one, the scout's answer another.
-                let long = app.staticTexts.matching(NSPredicate(format: "label.length > 60"))
+                let long = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "(?s).{61,}"))
                 let before = long.count
                 tap("Send", timeout: 3)
                 scene("reply")
