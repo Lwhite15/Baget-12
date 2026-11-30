@@ -824,3 +824,11 @@ select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing'
 select t.ok(exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Release Lamp Small Batch' and x ->> 'release_at' is not null), 'a release this week shows');
 select t.ok(exists (select 1 from public.trending(20, 'furniture') x) and not exists (select 1 from public.trending(20, 'furniture') x where x -> 'listing' ->> 'category' <> 'furniture'), 'filters by category');
 reset role;
+
+-- Store names lose research notes; review and guide pages are tagged intel (and stay out of Trending).
+reset role;
+insert into public.listings (fingerprint, title, source, url, image_url, category) values
+  ('src|guide', 'Source Note Test Perfume', 'fragrancelord.com (guide, no price seen)', 'https://fragrancelord.com/x', 'https://img.example/x.jpg', 'fragrance'),
+  ('src|store', 'Source Note Test Watch', 'Tissot US (tissotwatches.com)', 'https://tissotwatches.com/x', 'https://img.example/y.jpg', 'watches');
+select t.ok((select source = 'fragrancelord.com' and 'intel' = any(tags) from public.listings where fingerprint = 'src|guide'), 'a research note leaves the store name; a guide page is tagged intel');
+select t.ok((select source = 'Tissot US (tissotwatches.com)' from public.listings where fingerprint = 'src|store'), 'a store name with its site in brackets is kept');
