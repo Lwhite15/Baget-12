@@ -210,8 +210,14 @@ final class QAWalkthrough: XCTestCase {
         var tries = 0
         while !(trendTitle.exists && trendTitle.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
         if trendTitle.exists {
-            app.swipeUp(velocity: .slow); snap("trending-strip", wait: 1.5)
             let card = app.buttons.matching(identifier: "trending-card").firstMatch
+            // Drag from below the swipe deck (a swipe on the deck would pass a card) until the row is on screen.
+            var drags = 0
+            while card.exists && card.frame.maxY > app.frame.height - 120 && drags < 5 {
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.88)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)))
+                drags += 1
+            }
+            snap("trending-strip", wait: 1.5)
             if card.waitForExistence(timeout: 3) && card.isHittable {
                 card.tap(); snap("trending-detail", wait: 3)
                 if tap("Send a scout after it", timeout: 3) {
