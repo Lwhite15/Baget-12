@@ -505,8 +505,10 @@ struct OnboardingView: View {
                                           department: department)
             working = false
             made = ids.count
-            pushOn = await store.pushAllowed
+            // On to "Your scouts are hunting" first: asking iOS for the notification setting can stall, and setup
+            // must never sit on the photos step after the scouts are built.
             withAnimation { step = 4 }
+            Task { pushOn = await store.pushAllowed }
             Task { await store.loadForYou() }
             Task { await store.loadProProducts() }
             watchFirstHunt()
