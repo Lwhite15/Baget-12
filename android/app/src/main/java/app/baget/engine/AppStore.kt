@@ -88,6 +88,10 @@ object AppStore {
     var forYouLoading = false
     var forYouLoadedAt by mutableStateOf<Long?>(null)
     val forYouDismissed = mutableSetOf<String>()
+    /** Trending: what's hot across Baget this week (not just your interests). */
+    var trending by mutableStateOf<List<TrendingItem>>(emptyList())
+    var trendingLoading = false
+    var trendingLoadedAt by mutableStateOf<Long?>(null)
     /** Free or Pro, and (Free) whether the scouts are in their hunting window. Null until loaded or when not signed in. */
     var plan by mutableStateOf<PlanInfo?>(null)
     var purchasing by mutableStateOf(false)

@@ -40,6 +40,8 @@ sealed class Sheet {
     data class Reminder(val itemID: String, val findID: String?) : Sheet()
     data object NewScout : Sheet()
     data object ForYou : Sheet()
+    data object Trending : Sheet()
+    data class TrendingDetail(val itemID: String) : Sheet()
 }
 
 /** The scout you just sent from "Send a new scout" (its confirmation card shows on Today). */

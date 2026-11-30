@@ -123,6 +123,8 @@ fun TodayScreen() {
             if (deckIDs.isNotEmpty()) {
                 if (layout == "grid") TodayGrid(deckIDs) else TodayDeck(deckIDs, deckIndex) { deckIndex = it }
             }
+            // What everyone else is into: a short row between Today's Drop and your own picks.
+            TrendingStrip()
             ForYouSection(ForYouMode.TODAY, exclude = deckItemIDs, pullUp = pullUp, nearBottom = nearBottom)
         }
         // Back to top, once the greeting has scrolled away.

@@ -276,6 +276,8 @@ private fun SheetDialog(sheet: Sheet) {
                 is Sheet.Reminder -> ReminderSheet(sheet.itemID, sheet.findID)
                 Sheet.NewScout -> NewScoutSheet()
                 Sheet.ForYou -> ForYouFullSheet()
+                Sheet.Trending -> TrendingSheet()
+                is Sheet.TrendingDetail -> TrendingDetailSheet(sheet.itemID)
             }
             Toast(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 24.dp))
         }
