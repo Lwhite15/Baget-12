@@ -3,29 +3,33 @@
     "longterm",
     "friends",
     "ask",
-    "chat",
+    "reply",
     "drops"
   ],
   "chat": [
     {
       "hook": "\"a gift for my dad, under $150\"",
       "prompt": "Find a gift for my dad. He loves coffee and old watches. Under $150.",
-      "key": "under $150"
+      "key": "under $150",
+      "scout": "Watch Desk"
     },
     {
       "hook": "\"a cheaper Santal 33\"",
       "prompt": "Find me something that smells like Le Labo Santal 33 but under $100.",
-      "key": "under $100"
+      "key": "under $100",
+      "scout": "Scent Hunter"
     },
     {
       "hook": "\"an outfit for a wedding\"",
       "prompt": "I need an outfit for a fall wedding. Smart but not stiff, under $400 total.",
-      "key": "$400 total"
+      "key": "$400 total",
+      "scout": "Streetwear Plug"
     },
     {
       "hook": "\"a desk lamp that looks expensive\"",
       "prompt": "Find a desk lamp that looks expensive but costs under $120.",
-      "key": "under $120"
+      "key": "under $120",
+      "scout": "Mid-Century Hunter"
     }
   ],
   "dates": {
@@ -34,5 +38,14 @@
       "theme": "christmas",
       "hook": "\"Stop guessing what to get them\""
     }
-  }
+  },
+  "reply_invite": {
+    "invite": true,
+    "scout": "Sneaker Scout",
+    "key": "under $150",
+    "prompt": "Find me cream low-top retros in a size 10, under $150, in stock at retail.",
+    "hook": "\"cream low-tops, size 10, under $150\""
+  },
+  "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Sneaker Scout\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Sneaker Scout, Streetwear Plug, Card Vault, Bag Check, Watch Desk, Scent Hunter, Mid-Century Hunter, Air-Cooled Garage.",
+  "reply": []
 }

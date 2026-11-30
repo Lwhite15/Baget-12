@@ -14,7 +14,7 @@ on:
       feature:
         description: "Part of the app to show (empty: today's)"
         type: choice
-        options: ["", "ask", "longterm", "friends", "chat", "drops"]
+        options: ["", "ask", "longterm", "friends", "chat", "drops", "reply"]
         default: ""
       index:
         description: "Prompt number to use for the ask/chat reels (empty: today's)"
@@ -74,6 +74,11 @@ jobs:
               ps = json.load(open("scripts/reels/prompts.json")); p = dict(ps[i % len(ps)], index=i % len(ps))
           elif mode == "chat":
               p = dict(F["chat"][i % len(F["chat"])], index=i % len(F["chat"]))
+          elif mode == "reply":
+              # Reply to a follower's comment: the first one in features.json "reply" not marked used (or the one at the
+              # given index); none waiting, the invite episode that asks people to comment what they want hunted.
+              q = [c for c in F.get("reply", []) if not c.get("used")]
+              p = dict(q[i % len(q)] if (q and sys.argv[3].strip()) else (q[0] if q else F["reply_invite"]))
           else:
               p = {}
           p.update(mode=mode, date=day.isoformat())
@@ -137,11 +142,13 @@ jobs:
             TEST=testDemoReel
           else
             export TEST_RUNNER_QA_SHOT_EMAIL="screenshots@example.com" TEST_RUNNER_QA_SHOT_PASSWORD="$SHOT_PW" TEST_RUNNER_QA_FEATURE="$FEATURE"
-            [ "$FEATURE" = chat ] && export TEST_RUNNER_QA_PROMPT="$(jq -r .prompt "$OUT/qa/prompt.json")"
+            if [ "$FEATURE" = chat ] || [ "$FEATURE" = reply ]; then
+              export TEST_RUNNER_QA_FEATURE=chat TEST_RUNNER_QA_PROMPT="$(jq -r .prompt "$OUT/qa/prompt.json")" TEST_RUNNER_QA_SCOUT="$(jq -r '.scout // ""' "$OUT/qa/prompt.json")"
+            fi
             case "$FEATURE" in
               longterm) export TEST_RUNNER_QA_LONGTERM=1; TEST=testLongTermReel ;;
               friends) TEST=testFriendsReel ;;
-              chat) TEST=testChatReel ;;
+              chat|reply) TEST=testChatReel ;;
               drops) TEST=testDropsReel ;;
             esac
           fi

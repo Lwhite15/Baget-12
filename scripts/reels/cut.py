@@ -20,7 +20,7 @@ def font(face, size):
     return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
 
 # 1. Read the top of the screen twice a second (the whole screen for chat, where the typed ask sits above the keyboard).
-subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps={FPS_SCAN},crop=iw:ih*{1.0 if P.get('mode') == 'chat' else 0.42}:0:0,scale=700:-1,format=gray", f"{work}/f%05d.png"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps={FPS_SCAN},crop=iw:ih*{1.0 if P.get('mode') in ('chat', 'reply') else 0.42}:0:0,scale=700:-1,format=gray", f"{work}/f%05d.png"], check=True)
 frames = sorted(glob.glob(f"{work}/f*.png"))
 from concurrent.futures import ThreadPoolExecutor
 def ocr(f):
@@ -121,7 +121,7 @@ elif P.get("mode") == "friends":
         add(card, 3, 1, "Swap Taste Cards", "with your crew")
         add(mine, 2.5, 1, "Yours updates", "as your taste changes")
     hook = "the friends feature"
-elif P.get("mode") == "chat":
+elif P.get("mode") in ("chat", "reply"):
     # Ask a scout for something in plain words; it replies and goes hunting.
     key = (P.get("key") or "under").lower()
     scouts = first(has("your scouts"))
@@ -136,17 +136,30 @@ elif P.get("mode") == "chat":
     if chat is None or typed is None: sys.exit("Couldn't find the chat in the recording.")
     if reply is None: sys.exit("The scout's reply never showed on screen (the app may have closed): no chat reel from this recording.")
     xmas = P.get("theme") == "christmas"
-    add(scouts, 2.5, 1.2, *(("Christmas shopping this year?", "I just text my AI scout") if xmas else
-                            pick([("I just text my AI scout", "like it's my friend"),
-                                  ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
-                                  ("Your scouts work for you.", "Talk to them like a friend")])))
-    add(max(chat, typed - 9), 4, 2.5, "Ask in plain words:", P.get("hook", ""))
-    if reply is not None:
+    if P.get("mode") == "reply":
+        # Reply to a comment: the follower's comment on screen first, then the scout hunting it.
+        invite = P.get("invite") or not P.get("comment")
+        if invite:
+            add(scouts, 2.5, 1.2, "Comment what you want.", "My AI scouts will hunt it")
+            add(max(chat, typed - 9), 4, 2.5, "Episode 1, I'll go first:", P.get("hook", ""))
+        else:
+            add(scouts, 3, 1.2, "COMMENT", f"{P.get('handle', '')}|{P['comment']}")
+            add(max(chat, typed - 9), 4, 2.5, "Sent it straight", f"to my {P.get('scout') or 'scout'}")
+        add(reply - 0.6, 3.5, 1, "It answers in seconds", "then goes hunting")
+        add(finds, 3.5, 1, "Here's what it found", "real stores, real prices")
+        add((finds or reply) + 4.5, 3, 1.2, "Want yours hunted?", "Comment what you're after")
+        hook = "hunting what you comment"
+    else:
+        add(scouts, 2.5, 1.2, *(("Christmas shopping this year?", "I just text my AI scout") if xmas else
+                                pick([("I just text my AI scout", "like it's my friend"),
+                                      ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
+                                      ("Your scouts work for you.", "Talk to them like a friend")])))
+        add(max(chat, typed - 9), 4, 2.5, "Ask in plain words:", P.get("hook", ""))
         add(reply - 0.6, 3.5, 1, "It answers in seconds", "with real gift picks" if xmas else "with real picks")
         add(reply + 4, 3.5, 1.6, *(("then checks price and stock", "so it's here before Christmas") if xmas else
                                    ("then keeps hunting", "while you get on with your day")))
-    add(finds, 3, 1, "Gift ideas land" if xmas else "New finds land", "in your feed")
-    hook = "talking to my AI scouts"
+        add(finds, 3, 1, "Gift ideas land" if xmas else "New finds land", "in your feed")
+        hook = "talking to my AI scouts"
 elif P.get("mode") == "drops":
     # Never miss a drop: the texts (restocks, price drops, new drops), then a find up close with its price check.
     inbox = first(has("mark all read", "background and alerts"))
@@ -215,17 +228,34 @@ def bg():
 bg().save(f"{work}/bg.png")
 m = Image.new("L", (VW, VH), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, VW, VH), 70, fill=255); m.save(f"{work}/mask.png")
 
-def lines_for(d, text, face, size, minsize=50):
-    while size > minsize and d.textlength(text, font=font(face, size)) > W - 120: size -= 2
+def lines_for(d, text, face, size, minsize=50, width=W - 120):
+    while size > minsize and d.textlength(text, font=font(face, size)) > width: size -= 2
     f = font(face, size)
-    if d.textlength(text, font=f) <= W - 120: return [text], f
+    if d.textlength(text, font=f) <= width: return [text], f
     ws, out, cur = text.split(), [], ""
     for w in ws:
-        if d.textlength((cur + " " + w).strip(), font=f) > W - 120: out.append(cur); cur = w
+        if d.textlength((cur + " " + w).strip(), font=f) > width: out.append(cur); cur = w
         else: cur = (cur + " " + w).strip()
     return out + [cur], f
 
+def comment_card(path, handle, text):
+    """An Instagram-style 'Reply to comment' card above the phone: who asked, and what."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f_small, f_body = font("Inter-Bold.otf", 34), font("InterDisplay-ExtraBold.otf", 52)
+    ls, _ = lines_for(d, text, "InterDisplay-ExtraBold.otf", 52, 52, W - 200)
+    ls = ls[:3]
+    box_h = 90 + len(ls) * 62 + 30
+    d.rounded_rectangle((60, 60, W - 60, 60 + box_h), 36, fill=(255, 255, 255, 245))
+    d.ellipse((96, 92, 156, 152), fill=BLUE)
+    d.text((176, 104), f"Reply to {handle}'s comment" if handle else "Reply to a comment", font=f_small, fill=(90, 98, 112))
+    y = 172
+    for l in ls:
+        d.text((96, y), l, font=f_body, fill=NAVY); y += 62
+    im.save(path)
+
 def caption(path, l1, l2):
+    if l1 == "COMMENT":
+        h, _, t = l2.partition("|"); return comment_card(path, h, t)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     y = 120
     for text, col in [(l1, WHITE), (l2, CYAN)]:
@@ -263,10 +293,13 @@ first_line = {
                      "Gift season hack: my AI scouts know my friends' taste better than I do 🎁",
                      "78% taste match with my friend, and Baget already picked her birthday gift 🎁"]),
     "chat": "I just text my AI scouts what I want, in plain words, and they go find it 👀",
+    "reply": ("New series: comment what you're hunting for and my AI scouts will find it. I'll post the best ones. I'll go first 👀"
+              if (P.get("invite") or not P.get("comment")) else
+              f"{P.get('handle') or 'You'} asked for {P.get('comment', '').rstrip('.')}. Here's what my AI scouts found 👀"),
     "drops": pick(["I haven't missed a drop since. My AI scouts text me restocks, price drops and what's coming soon 🔔",
                    "Stopped paying resale. My AI scouts text me the second something restocks at retail 🔔"]),
 }.get(mode, f"I asked my AI personal shopper for {hook}. Here's what it found 👀")
-tags = {"friends": "#friends #giftideas", "chat": "#aiassistant", "drops": "#restock #sneakers #hypebeast",
+tags = {"friends": "#friends #giftideas", "chat": "#aiassistant", "reply": "#sneakers #streetwear #findsforyou", "drops": "#restock #sneakers #hypebeast",
         "longterm": "#sneakers #streetwear #grails"}.get(mode, f"#{tag}")
 # A question at the end: comments are what push a Reel out to new people.
 ask_comments = pick({
@@ -274,6 +307,7 @@ ask_comments = pick({
     "friends": ["Tag the friend you'd swap Taste Cards with 👇", "What's the hardest person on your list to shop for? 👇"],
     "longterm": ["What should my scouts hunt next? 👇", "Would you let AI shop for you? Be honest 👇"],
     "chat": ["What would you ask your scout for? 👇", "Would you let AI shop for you? Be honest 👇"],
+    "reply": ["Comment what you want hunted next. Be specific: size, budget, vibe 👇"],
 }.get(mode, ["What should I ask it for next? 👇"]))
 if P.get("theme") == "christmas":
     first_line = {"friends": "Took the guessing out of Christmas gifts. Why struggle to figure out what someone wants when you can read their Taste Card and get them something they'll actually love? 🎄"}.get(

@@ -493,7 +493,16 @@ final class QAWalkthrough: XCTestCase {
         launchDemoAccount()
         tap("Scouts"); scene("scouts"); Thread.sleep(forTimeInterval: 3.5)
         slowScroll(1, pause: 2); app.swipeDown(); app.swipeDown(); Thread.sleep(forTimeInterval: 1)
-        if tapContaining("Talk to") {
+        // Talk to the scout that fits the ask (QA_SCOUT, e.g. "Sneaker Scout"), scrolling to its card; else the first one.
+        var opened = false
+        if let scout = env["QA_SCOUT"], !scout.isEmpty {
+            for _ in 0..<8 {
+                if tapContaining("Talk to \(scout)", timeout: 2) { opened = true; break }
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.8)
+            }
+        }
+        if !opened { opened = tapContaining("Talk to") }
+        if opened {
             scene("chat"); Thread.sleep(forTimeInterval: 2.5)
             let field = app.textFields.firstMatch.exists ? app.textFields.firstMatch : app.textViews.firstMatch
             if field.waitForExistence(timeout: 4) {
