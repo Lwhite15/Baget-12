@@ -3,7 +3,7 @@
 The Android app mirrors the iPhone app. Every Monday a scheduled task ports the iPhone changes made since the
 commit below, then moves this marker forward.
 
-last-synced-ios-commit: 38cd94df2f81c453fd9935af19bd6cc043a65987
+last-synced-ios-commit: d66725c4d4da1238ae74773b9dcf1aa32db31b04
 
 ## Not ported, on purpose
 
@@ -21,6 +21,13 @@ iOS widgets and the notification extension) are covered by their Android counter
   For You (the version that stayed) are ported.
 - App Store screenshot script dropping the Pro screen (StoreShots): iPhone-only App Store listing plumbing, no app
   behavior change.
+- Demo-account sign-in for Reels, the friend preview using the demo account's real finds, App Store panels/title
+  (StoreShots, FriendPreview, listing scripts): iPhone-only marketing/QA plumbing, no app behavior change.
+- Version 1.1-1.3 bumps and What's New text: App Store versioning. Android's version is set by the Play build.
+- Photos showing before the background cut-out finishes: Android never ran a cut-out; its photos already show the moment
+  they download, so there was nothing to change.
+- Friend invite link: the iPhone invite links to the App Store; Android's links to the Google Play listing instead
+  (only opens for testers until the app leaves closed testing).
 - Settings "Language" row: it opens iOS's per-app language picker; see "Still to do" below.
 
 ## Still to do

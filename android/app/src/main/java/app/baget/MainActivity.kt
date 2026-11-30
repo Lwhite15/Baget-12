@@ -29,6 +29,7 @@ class BagetApplication : Application() {
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 val store = AppStore
+                store.appInForeground = true
                 val gone = (now() - store.state.lastSeen) / 60000.0
                 store.scope.launch {
                     store.cameBack(gone)
@@ -48,6 +49,8 @@ class BagetApplication : Application() {
             }
 
             override fun onStop(owner: LifecycleOwner) {
+                AppStore.appInForeground = false
+                AppStore.backgroundEpoch += 1
                 AppStore.state.lastSeen = now()
                 AppStore.saveNow()
                 Analytics.flush()

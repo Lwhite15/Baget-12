@@ -34,6 +34,15 @@ object TextMatch {
     }
 
     /** Meaningful words of a query, with a trailing plural "s" dropped. */
+    /**
+     * A product's style tag matches a scout's style only if it says at least as much (every word of "bitty pop" in it):
+     * a record's genre "pop" is not a Funko "bitty pop".
+     */
+    fun traitMatch(scoutTrait: String, productTrait: String): Boolean {
+        val need = words(scoutTrait); val have = words(productTrait).toSet()
+        return need.isNotEmpty() && need.all { it in have }
+    }
+
     fun words(q: String): List<String> = norm(q).split(' ', ',')
         .filter { it.length > 1 && it !in stopWords }
         .map { if (it.endsWith("s") && it.length > 2) it.dropLast(1) else it }
@@ -163,7 +172,7 @@ object Matcher {
         if (c != null && a.style.creators.any { TextMatch.loose(it, c) }) {
             pts += 18; why.add("${info.creatorVerb} $c, ${info.creatorNoun} you follow")
         }
-        val shared = a.style.traits.filter { t -> item.traits.any { TextMatch.loose(it, t) } }
+        val shared = a.style.traits.filter { t -> item.traits.any { TextMatch.traitMatch(t, it) } }
         if (shared.isNotEmpty()) {
             pts += shared.size * 9
             val photoTags = a.tasteBoard.flatMap { p -> p.tags.map(TextMatch::norm) }.toSet()
@@ -191,6 +200,8 @@ object Matcher {
         val intelBoost = intel(a).toDouble()
         if (fit == true) why.add("In stock in your size, ${a.size}")
         if (why.isEmpty() || (why.size == 1 && fit == true)) {
+            // A scout with specific taste doesn't get whatever else shares the category (records for a Funko scout).
+            if (a.keywords.count { it.isNotEmpty() } + a.style.makers.size + a.style.traits.size >= 3) return null
             return Match(safeRound(28 + intelBoost * 0.12), listOf("Broad mission match only") + why)
         }
         val s = safeRound(35 + pts * 0.55 + intelBoost * 0.1)
@@ -281,7 +292,7 @@ object FriendVoice {
 
     /** The item's own trait that matches your profile, so the text names something real about it. */
     fun hookFor(a: Agent, item: Item): String {
-        item.traits.firstOrNull { x -> a.style.traits.any { TextMatch.loose(x, it) } }?.let { return it }
+        item.traits.firstOrNull { x -> a.style.traits.any { TextMatch.traitMatch(it, x) } }?.let { return it }
         if (a.style.makers.any { TextMatch.loose(it, item.brand) }) return item.brand
         return item.traits.firstOrNull() ?: item.brand
     }

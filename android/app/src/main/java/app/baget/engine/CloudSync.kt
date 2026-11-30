@@ -458,10 +458,21 @@ fun AppStore.fetchPhotoIfNeeded(photo: TastePhoto) {
 // MARK: Chat
 
 suspend fun AppStore.sendChat(agentID: String, text: String) {
-    val turns = state.chats.getOrPut(agentID) { mutableListOf() }
-    turns.add(ChatTurn(role = "user", text = text))
-    chatBusy = agentID
+    state.chats.getOrPut(agentID) { mutableListOf() }.add(ChatTurn(role = "user", text = text, at = now()))
     save()
+    answerChat(agentID)
+}
+
+/**
+ * Asks the scout to answer the last message. Closing the app right after sending used to cut the request off and show
+ * "You're offline": now, if it gets cut off by leaving the app, the message stays unanswered (no error) and is answered
+ * when you come back.
+ */
+suspend fun AppStore.answerChat(agentID: String) {
+    val turns = state.chats[agentID] ?: return
+    if (chatBusy != null || turns.lastOrNull()?.role != "user") return
+    chatBusy = agentID
+    val epoch = backgroundEpoch
     val history = turns.takeLast(14).map { mapOf("role" to it.role, "content" to it.text) }
     try {
         val r = Backend.function("chat", jobj("agent_id" to agentID, "messages" to history, "lang" to AppLanguage.code)).jsonObject
@@ -470,16 +481,31 @@ suspend fun AppStore.sendChat(agentID: String, text: String) {
             ChatAction(o["type"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null,
                 o["find_id"]?.jsonPrimitive?.contentOrNull, o["title"]?.jsonPrimitive?.contentOrNull)
         } ?: emptyList()
-        state.chats.getOrPut(agentID) { mutableListOf() }.add(ChatTurn(role = "assistant", text = r["reply"]?.jsonPrimitive?.contentOrNull ?: "", actions = actions))
+        state.chats.getOrPut(agentID) { mutableListOf() }.add(ChatTurn(role = "assistant", text = r["reply"]?.jsonPrimitive?.contentOrNull ?: "", actions = actions, at = now()))
         Analytics.track(AnalyticsEvent.CHAT_SENT, mapOf("actions" to actions.size))
         if (actions.isNotEmpty()) pull()
     } catch (e: Exception) {
-        state.chats.getOrPut(agentID) { mutableListOf() }.add(ChatTurn(role = "assistant",
-            text = (e as? BackendError)?.message ?: "I lost the connection there. Send that again?"))
+        val cutOffByClosing = (e as? BackendError)?.isNetwork == true && (backgroundEpoch != epoch || !appInForeground)
+        if (!cutOffByClosing) {
+            state.chats.getOrPut(agentID) { mutableListOf() }.add(ChatTurn(role = "assistant",
+                text = (e as? BackendError)?.message ?: "I lost the connection there. Send that again?", at = now()))
+        }
+    } finally {
+        chatBusy = null
     }
-    chatBusy = null
     state.chats[agentID]?.let { while (it.size > 60) it.removeAt(0) }
     save()
+}
+
+/** Back in the app: answer messages sent in the last half hour that never got a reply. */
+fun AppStore.resumeUnansweredChats() {
+    val waiting = state.chats.filter { (_, turns) ->
+        val last = turns.lastOrNull() ?: return@filter false
+        val at = last.at ?: return@filter false
+        last.role == "user" && now() - at < 30 * 60 * 1000L
+    }.keys.toList()
+    if (waiting.isEmpty()) return
+    scope.launch { for (id in waiting) answerChat(id) }
 }
 
 // MARK: Friends

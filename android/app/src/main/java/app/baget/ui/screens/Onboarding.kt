@@ -63,6 +63,28 @@ fun scoutHunting(a: Agent): String {
     return line.ifEmpty { a.mission.label.lowercase() }
 }
 
+/** Custom interests that sit inside a quiz category; the rest (vinyl, kitchen, cameras...) have no quiz items. */
+private val quizExtraCategory = mapOf(
+    "Home decor" to Category.FURNITURE, "Bags" to Category.ACCESSORIES, "Jewelry" to Category.ACCESSORIES,
+    "Vintage" to Category.APPAREL, "Trading cards" to Category.COLLECTIBLES, "Toys & games" to Category.COLLECTIBLES,
+)
+
+/** Words in "your own words" that point at a quiz category. */
+internal fun quizCategories(text: String): Set<Category> {
+    val t = text.lowercase()
+    val map = listOf(
+        Category.SNEAKERS to listOf("sneaker", "jordan", "dunk", "yeezy", "new balance", "trainer"),
+        Category.APPAREL to listOf("tee", "t-shirt", "hoodie", "denim", "jeans", "jacket", "shirt", "knit", "sweater", "pants", "basics", "streetwear", "coat"),
+        Category.FRAGRANCE to listOf("fragrance", "perfume", "scent", "cologne", "oud", "parfum"),
+        Category.WATCHES to listOf("watch", "seiko", "rolex", "omega", "chronograph"),
+        Category.FURNITURE to listOf("lamp", "chair", "sofa", "table", "rug", "decor", "furniture", "ceramic", "vase", "shelf", "lighting"),
+        Category.ACCESSORIES to listOf("bag", "wallet", "sunglasses", "belt", "jewelry", "ring", "necklace"),
+        Category.COLLECTIBLES to listOf("card", "figure", "lego", "collectible"),
+        Category.CARS to listOf("car", "porsche", "bmw", "truck"),
+    )
+    return map.filter { (_, words) -> words.any { t.contains(it) } }.map { it.first }.toSet()
+}
+
 /** First run: what you're into, your taste, a quick taste check, optional photos, and your squad is built and hunting. */
 @Composable
 fun OnboardingScreen(onDone: () -> Unit) {
@@ -107,8 +129,14 @@ fun OnboardingScreen(onDone: () -> Unit) {
     fun startQuiz() {
         step = 2
         quizLoading = true
+        // Quiz only what they're into: picked categories, custom interests that fit one, and clues in their words.
+        // Before, picking only custom interests (or none) gave a random mix from every category: jeans for a lamp hunter.
+        var cats: Set<Category> = picked.toSet() + extras.mapNotNull { quizExtraCategory[it] }
+        // Their own words only when they picked nothing: "fishing" plus "a rain jacket" must not turn into a clothing quiz.
+        if (picked.isEmpty() && extras.isEmpty()) cats = quizCategories(text)
+        val nothingFits = cats.isEmpty() && (extras.isNotEmpty() || text.isNotBlank())
         store.scope.launch {
-            quiz = store.tasteQuiz(picked.toList(), brands.values.flatten(), department)
+            quiz = if (nothingFits) emptyList() else store.tasteQuiz(cats.toList(), brands.values.flatten(), department)
             quizIndex = 0
             quizLoading = false
             if (quiz.isEmpty()) step = 3     // nothing to rate yet: go straight on

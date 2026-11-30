@@ -32,9 +32,11 @@ import javax.crypto.spec.GCMParameterSpec
 
 /** Errors shown to people. Messages are written for the screen. */
 class BackendError(override val message: String, val status: Int = 0) : Exception(message) {
+    /** The request never reached the server or its answer never came back (no signal, or the app was closed mid-request). */
+    val isNetwork: Boolean get() = status == -1
     companion object {
         val notSignedIn = BackendError("Sign in to use this.")
-        val offline = BackendError("You're offline. Check your connection and try again.")
+        val offline = BackendError("You're offline. Check your connection and try again.", status = -1)
     }
 }
 

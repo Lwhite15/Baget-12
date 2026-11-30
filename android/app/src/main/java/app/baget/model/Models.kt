@@ -437,7 +437,9 @@ data class Profile(var handle: String, var displayName: String)
 data class ChatAction(val type: String, val findID: String? = null, val title: String? = null)
 
 @Serializable
-data class ChatTurn(val id: String = uuid(), val role: String, val text: String, val actions: List<ChatAction> = emptyList())
+data class ChatTurn(val id: String = uuid(), val role: String, val text: String, val actions: List<ChatAction> = emptyList(),
+                    /** When it was sent (older saved chats have none). */
+                    val at: Long? = null)
 
 @Serializable
 data class LogLine(val id: String = uuid(), val date: Long = now(), val text: String)

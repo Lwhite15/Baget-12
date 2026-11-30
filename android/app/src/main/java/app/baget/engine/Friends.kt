@@ -197,9 +197,13 @@ suspend fun AppStore.handleAvailability(handle: String): String? {
 /** What the invite says: who you are on Baget and how to find you. */
 val AppStore.inviteMessage: String get() {
     val h = state.profile?.handle ?: ""
-    return if (h.isEmpty()) "I'm hunting on Baget. Add me so we can compare our taste."
+    val line = if (h.isEmpty()) "I'm hunting on Baget. Add me so we can compare our taste."
     else "I'm hunting on Baget. Add me, @$h, so we can compare our taste."
+    // The download link, so a friend without the app can get it in one tap.
+    return "$line $PLAY_STORE_LINK"
 }
+
+const val PLAY_STORE_LINK = "https://play.google.com/store/apps/details?id=app.baget"
 
 // MARK: Report and block. A block ends the friendship, removes what they sent you, and stops them finding, adding or
 // sending you anything, both ways. Reports go to the Baget team, reviewed within 24 hours.
