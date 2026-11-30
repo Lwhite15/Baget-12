@@ -134,6 +134,11 @@ elif P.get("mode") in ("chat", "reply"):
     reply = first(lambda t: "tell me what you" not in t and "your scouts" not in t and not finds_screen(t) and "done" in t.replace("bone", "done")
                   and not any(w in t for w in home), after=(typed or 0) + 1)
     finds = first(lambda t: "finds" in t and ("best match" in t or "scouts hunting" in t), after=(reply or chat or 0) + 3)
+    # The asked scout's own finds (Finds scrolled to its section), so the payoff matches the ask.
+    if P.get("scout") and finds is not None:
+        sc = P["scout"].lower()
+        own = first(lambda t: sc in t and "% match" in t and "best match" not in t, after=finds + 1)
+        if own is not None: finds = own
     print("timeline", dict(scouts=scouts, chat=chat, typed=typed, reply=reply, finds=finds, duration=duration))
     if chat is None or typed is None: sys.exit("Couldn't find the chat in the recording.")
     if reply is None: sys.exit("The scout's reply never showed on screen (the app may have closed): no chat reel from this recording.")
@@ -149,7 +154,7 @@ elif P.get("mode") in ("chat", "reply"):
             add(max(chat, typed - 9), 4, 2.5, "Sent it straight", f"to my {P.get('scout') or 'scout'}")
         add(reply - 0.6, 3.5, 1, "It answers in seconds", "then goes hunting")
         add(finds, 3.5, 1, "Here's what it found", "real stores, real prices")
-        add((finds or reply) + 4.5, 3, 1.2, "Want yours hunted?", "Comment what you're after")
+        add((finds or reply) + 4.2, 3, 1.2, "Want yours hunted?", "Comment what you're after")
         hook = "hunting what you comment"
     else:
         add(scouts, 2.5, 1.2, *(("Christmas shopping this year?", "I just text my AI scout") if xmas else

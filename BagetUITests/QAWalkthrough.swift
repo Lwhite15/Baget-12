@@ -515,8 +515,32 @@ final class QAWalkthrough: XCTestCase {
             }
             closeSheet(); Thread.sleep(forTimeInterval: 1)
         }
-        tap("Finds"); scene("finds"); Thread.sleep(forTimeInterval: 3.5); slowScroll(1, pause: 2)
+        tap("Finds"); scene("finds"); Thread.sleep(forTimeInterval: 1.5)
+        if let scout = env["QA_SCOUT"], !scout.isEmpty, scrollToScoutFinds(scout) {
+            // Only what this scout found: its section of Finds at the top of the screen.
+            scene("scoutfinds"); Thread.sleep(forTimeInterval: 4)
+            app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 2.5)
+        } else { Thread.sleep(forTimeInterval: 2); slowScroll(1, pause: 2) }
         scene("end"); Thread.sleep(forTimeInterval: 2)
+    }
+
+    /// Scrolls Finds (grouped by scout) until the named scout's section header sits near the top. False if not found.
+    private func scrollToScoutFinds(_ scout: String) -> Bool {
+        let header = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", scout)).firstMatch
+        for _ in 0..<14 {
+            if header.exists && header.isHittable {
+                if header.frame.minY > 260 {
+                    let from = header.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0)).withOffset(CGVector(dx: 0, dy: 200))
+                    from.press(forDuration: 0.1, thenDragTo: to)
+                    Thread.sleep(forTimeInterval: 1.2)
+                }
+                note("finds of \(scout)")
+                return true
+            }
+            app.swipeUp(velocity: .fast); Thread.sleep(forTimeInterval: 0.5)
+        }
+        return false
     }
 
     /// Footage for the Drops reel (QA_FEATURE=drops): what's coming soon, the texts (restocks, price drops, new drops),
