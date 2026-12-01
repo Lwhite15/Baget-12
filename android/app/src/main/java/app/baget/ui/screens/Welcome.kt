@@ -129,13 +129,17 @@ suspend fun signInWithGoogle(activity: Activity): String? {
         AppStore.scope.launch { AppStore.didSignIn(name) }
         null
     } catch (e: GetCredentialCancellationException) {
-        null
+        // Backing out of the sheet is silent. Google also reports its own refusals as a "cancel"
+        // (a setup problem, e.g. "[16] Account reauth failed"): show those, with Google's reason.
+        val why = e.message.orEmpty()
+        if (why.isBlank() || why.contains("cancelled by the user", ignoreCase = true) || why.contains("canceled by the user", ignoreCase = true)) null
+        else "Google sign-in didn't finish ($why). Try again, or continue with email."
     } catch (e: NoCredentialException) {
         "No Google account on this phone. Add one in Settings, or continue with email."
     } catch (e: BackendError) {
         e.message
     } catch (e: Exception) {
-        "Google sign-in didn't finish. Try again."
+        "Google sign-in didn't finish (${e.message ?: e.javaClass.simpleName}). Try again."
     }
 }
 
