@@ -216,7 +216,7 @@ private fun AccountSection() {
         }
         if (confirmDelete) AlertDialog(onDismissRequest = { confirmDelete = false }, containerColor = T.panel,
             title = { Txt("Delete your Baget account?", size = T.body, weight = FontWeight.Bold) },
-            text = { Txt("This can't be undone.", color = T.muted) },
+            text = { Txt("Everything goes for good: your scouts, finds, photos, friends and messages. This can't be undone. Deleting doesn't cancel Baget Pro: cancel it in Google Play → Payments & subscriptions.", color = T.muted) },
             confirmButton = { TextButton(onClick = {
                 confirmDelete = false; deleting = true
                 store.scope.launch {

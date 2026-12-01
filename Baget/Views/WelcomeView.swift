@@ -431,7 +431,7 @@ struct AccountSection: View {
                         deleting = false
                     }
                 }
-            } message: { Text("This can't be undone.") }
+            } message: { Text("Everything goes for good: your scouts, finds, photos, friends and messages. This can't be undone. Deleting doesn't cancel Baget Pro: cancel it in Settings → Apple Account → Subscriptions.") }
         } else if Backend.shared.isConfigured {
             Section {
                 Button("Sign in to start hunting for real") { store.resetToWelcome() }

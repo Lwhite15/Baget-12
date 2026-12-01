@@ -832,3 +832,20 @@ insert into public.listings (fingerprint, title, source, url, image_url, categor
   ('src|store', 'Source Note Test Watch', 'Tissot US (tissotwatches.com)', 'https://tissotwatches.com/x', 'https://img.example/y.jpg', 'watches');
 select t.ok((select source = 'fragrancelord.com' and 'intel' = any(tags) from public.listings where fingerprint = 'src|guide'), 'a research note leaves the store name; a guide page is tagged intel');
 select t.ok((select source = 'Tissot US (tissotwatches.com)' from public.listings where fingerprint = 'src|store'), 'a store name with its site in brackets is kept');
+
+-- Deleting an account removes them from other people's accounts too: notifications they caused and shares sent to them.
+reset role;
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('dddddddd-0000-0000-0000-00000000d001', 'keeper@example.com', '{"full_name":"Keeper"}'),
+  ('dddddddd-0000-0000-0000-00000000d002', 'leaver@example.com', '{"full_name":"Leaver"}'),
+  ('dddddddd-0000-0000-0000-00000000d003', 'third@example.com', '{"full_name":"Third"}') on conflict do nothing;
+insert into public.notes (user_id, friend_id, sender_name, kind, body)
+  values ('dddddddd-0000-0000-0000-00000000d001', 'dddddddd-0000-0000-0000-00000000d002', 'Leaver', 'friend', 'Leaver liked your pick');
+insert into public.shares (from_user, listing_id, to_users, note) values
+  ('dddddddd-0000-0000-0000-00000000d001', (select id from public.listings limit 1), array['dddddddd-0000-0000-0000-00000000d002']::uuid[], 'only to leaver'),
+  ('dddddddd-0000-0000-0000-00000000d001', (select id from public.listings limit 1), array['dddddddd-0000-0000-0000-00000000d002','dddddddd-0000-0000-0000-00000000d003']::uuid[], 'to both');
+delete from auth.users where id = 'dddddddd-0000-0000-0000-00000000d002';
+select t.ok(not exists (select 1 from public.notes where user_id = 'dddddddd-0000-0000-0000-00000000d001' and sender_name = 'Leaver'), 'a deleted person''s notifications leave their friends'' accounts');
+select t.ok(not exists (select 1 from public.shares where note = 'only to leaver'), 'a share sent only to the deleted person is removed');
+select t.ok((select to_users = array['dddddddd-0000-0000-0000-00000000d003']::uuid[] from public.shares where note = 'to both'), 'the deleted person leaves a share''s recipients; the rest keep it');
+select t.ok(not exists (select 1 from public.profiles where id = 'dddddddd-0000-0000-0000-00000000d002'), 'their profile is gone');
