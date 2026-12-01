@@ -76,7 +76,13 @@ struct ProfileView: View {
                 AccountSection()
                 settingsSection
                 Section {} footer: {
-                    Text("Baget \(Self.version)").frame(maxWidth: .infinity)
+                    VStack(spacing: 8) {
+                        // Affiliate disclosure (required by the FTC and affiliate programs).
+                        Text("Baget may earn a commission when you buy through links in the app, at no extra cost to you. As an Amazon Associate, Baget earns from qualifying purchases.")
+                            .multilineTextAlignment(.center)
+                        Text("Baget \(Self.version)")
+                    }
+                    .frame(maxWidth: .infinity)
                 }
             }
             .tint(Theme.cyan)

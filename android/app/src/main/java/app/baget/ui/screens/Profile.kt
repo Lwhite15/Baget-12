@@ -88,6 +88,9 @@ fun ProfileSheet() {
                     RowButton("Friends and privacy", Icons.Filled.PanTool) { page = ProfilePage.PRIVACY }
                     if (store.isAdmin) RowButton("Stats", Icons.Filled.BarChart) { page = ProfilePage.STATS }
                 }
+                // Affiliate disclosure (required by the FTC and affiliate programs).
+                Txt("Baget may earn a commission when you buy through links in the app, at no extra cost to you. As an Amazon Associate, Baget earns from qualifying purchases.",
+                    size = T.caption, color = T.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 Txt("Baget ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) for Android", size = T.caption, color = T.muted,
                     align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
