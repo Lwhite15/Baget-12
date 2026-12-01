@@ -1,0 +1,47 @@
+# Prints the signing fingerprints (SHA-1, SHA-256) of the app exactly as Google Play delivers it to phones, for
+# matching against the Android OAuth clients in Google Cloud. Read-only. Keyless sign-in, like the Play upload.
+name: Play signing fingerprint
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Build number on Play"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    steps:
+      - id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/657519393653/locations/global/workloadIdentityPools/github/providers/baget-repo
+          service_account: baget-play-upload@rising-ethos-515002-f7.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+      - name: Fingerprints
+        env:
+          TOKEN: ${{ steps.gauth.outputs.access_token }}
+          V: ${{ inputs.version }}
+        run: |
+          API=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.baget
+          curl -sf -H "Authorization: Bearer $TOKEN" "$API/generatedApks/$V" > list.json || { echo "::error::Play wouldn't list build $V's APKs"; exit 1; }
+          python3 -c "import json; d=json.load(open('list.json')); print(json.dumps(d)[:600])"
+          ID=$(python3 -c "
+          import json; d=json.load(open('list.json'))
+          for g in d.get('generatedApks', []):
+              u = g.get('generatedUniversalApk') or {}
+              if u.get('downloadId'): print(u['downloadId']); break
+              for s in g.get('generatedSplitApks', []):
+                  if s.get('moduleName') == 'base' and not s.get('splitId'): print(s['downloadId']); break
+              else: continue
+              break")
+          [ -n "$ID" ] || { echo "::error::no downloadable APK for build $V"; exit 1; }
+          curl -sfL -H "Authorization: Bearer $TOKEN" "$API/generatedApks/$V/downloads/$ID:download?alt=media" -o app.apk || { echo "::error::download failed"; exit 1; }
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs app.apk | grep -E "SHA-1|SHA-256" | sed 's/^/::notice::/'
