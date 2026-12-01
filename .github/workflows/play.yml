@@ -26,6 +26,9 @@ on:
       run_id:
         description: "Android workflow run id to ship (empty: newest green run on main)"
         default: ""
+      promote:
+        description: "Instead of uploading: a build number already on Play to put on this track (e.g. 29)"
+        default: ""
 
 permissions:
   contents: read
@@ -36,7 +39,33 @@ jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
+      - name: Sign in to Google for promoting (keyless)
+        if: inputs.promote != ''
+        id: gtoken
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/657519393653/locations/global/workloadIdentityPools/github/providers/baget-repo
+          service_account: baget-play-upload@rising-ethos-515002-f7.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+      - name: Promote a build already on Play
+        if: inputs.promote != ''
+        env:
+          TOKEN: ${{ steps.gtoken.outputs.access_token }}
+          VERSION: ${{ inputs.promote }}
+          TRACK: ${{ inputs.track }}
+          STATUS: ${{ inputs.status }}
+        run: |
+          API=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.baget
+          H="Authorization: Bearer $TOKEN"
+          EDIT=$(curl -sf -X POST -H "$H" "$API/edits" | python3 -c "import sys,json; print(json.load(sys.stdin)['id'])")
+          BODY=$(python3 -c "import json,os; print(json.dumps({'track': os.environ['TRACK'], 'releases': [{'versionCodes': [os.environ['VERSION']], 'status': os.environ['STATUS'], 'name': os.environ['VERSION'] + ' (1.0)'}]}))")
+          curl -sf -X PUT -H "$H" -H "Content-Type: application/json" -d "$BODY" "$API/edits/$EDIT/tracks/$TRACK" > /dev/null || { echo "::error::Play refused the track update."; exit 1; }
+          OUT=$(curl -s -X POST -H "$H" "$API/edits/$EDIT:commit")
+          echo "$OUT" | grep -q '"id"' || { echo "::error::Play refused: $OUT"; exit 1; }
+          echo "::notice::Build $VERSION is on the $TRACK track ($STATUS)."
       - name: Pick the build
+        if: inputs.promote == ''
         id: pick
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,24 +78,28 @@ jobs:
           echo "::notice::Shipping the build from Android run $RUN_ID"
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
+        if: inputs.promote == ''
         with:
           name: baget-android
           path: out
           run-id: ${{ steps.pick.outputs.run_id }}
           github-token: ${{ github.token }}
       - name: Find the bundle
+        if: inputs.promote == ''
         id: aab
         run: |
           AAB=$(ls out/*.aab | head -1)
           [ -n "$AAB" ] || { echo "::error::That run has no .aab."; exit 1; }
           echo "file=$AAB" >> "$GITHUB_OUTPUT"
       - name: Sign in to Google (keyless)
+        if: inputs.promote == ''
         id: gauth
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: projects/657519393653/locations/global/workloadIdentityPools/github/providers/baget-repo
           service_account: baget-play-upload@rising-ethos-515002-f7.iam.gserviceaccount.com
       - uses: r0adkll/upload-google-play@v1.1.3
+        if: inputs.promote == ''
         with:
           serviceAccountJson: ${{ steps.gauth.outputs.credentials_file_path }}
           packageName: app.baget
