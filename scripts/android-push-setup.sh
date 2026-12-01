@@ -26,7 +26,7 @@ api() { curl -s -H "Authorization: Bearer $(gcloud auth print-access-token)" -H 
 gcloud config set project "$P" -q >/dev/null 2>&1
 
 say "1/5 Turning on Firebase, push and Play APIs"
-gcloud services enable firebase.googleapis.com fcm.googleapis.com androidpublisher.googleapis.com iam.googleapis.com -q \
+gcloud services enable firebase.googleapis.com fcm.googleapis.com androidpublisher.googleapis.com iam.googleapis.com orgpolicy.googleapis.com cloudresourcemanager.googleapis.com -q \
   || fail "couldn't turn on the APIs"
 
 say "2/5 Adding Firebase and the Android app"
