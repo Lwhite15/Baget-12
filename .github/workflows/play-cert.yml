@@ -6,8 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Build number on Play"
-        required: true
+        description: "Build number on Play (for fingerprints)"
+        default: ""
+      subscriptions:
+        description: "List Pro subscriptions, base plans and offers instead"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,7 +28,32 @@ jobs:
           service_account: baget-play-upload@rising-ethos-515002-f7.iam.gserviceaccount.com
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+      - name: Subscriptions
+        if: inputs.subscriptions
+        env:
+          TOKEN: ${{ steps.gauth.outputs.access_token }}
+        run: |
+          curl -s -H "Authorization: Bearer $TOKEN" "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.baget/subscriptions" > subs.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('subs.json'))
+          if 'error' in d: print('::error::' + d['error'].get('message', '')[:300]); raise SystemExit(1)
+          for s in d.get('subscriptions', []):
+              for b in s.get('basePlans', []):
+                  us = next((p for p in b.get('regionalConfigs', []) if p.get('regionCode') == 'US'), {})
+                  price = us.get('price', {})
+                  amt = f"{price.get('units','0')}.{int(price.get('nanos',0))//10_000_000:02d} {price.get('currencyCode','')}" if price else 'no US price'
+                  period = (b.get('autoRenewingBasePlanType') or {}).get('billingPeriodDuration', '?')
+                  print(f"::notice::{s['productId']} / {b['basePlanId']}: {b.get('state')} · {period} · US {amt}")
+          PY
+          for sub in baget.pro.monthly baget.pro.yearly; do
+            for bp in monthly yearly; do
+              curl -s -H "Authorization: Bearer $TOKEN" "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.baget/subscriptions/$sub/basePlans/$bp/offers" \
+                | python3 -c "import sys,json; d=json.load(sys.stdin); [print(f'::notice::offer {o[\"productId\"]} / {o[\"basePlanId\"]} / {o[\"offerId\"]}: {o.get(\"state\")} · ' + ' → '.join((p.get('free') and 'free ' or '') + p.get('duration','') for p in o.get('phases',[]))) for o in d.get('subscriptionOffers',[])]" 2>/dev/null
+            done
+          done
       - name: Fingerprints
+        if: inputs.version != ''
         env:
           TOKEN: ${{ steps.gauth.outputs.access_token }}
           V: ${{ inputs.version }}
