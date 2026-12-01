@@ -121,8 +121,8 @@ async function diagnose() {
     out.derBytes = pemToDer(p8).length;
     await signJWT(p8, kid, team, Math.floor(Date.now() / 1000));
     out.signs = true;
-    // Send one real test notification to each registered device and report what Apple said.
-    const devices = await db.select<{ token: string; environment: string }>("device_tokens", "select=token,environment&platform=eq.ios&limit=3");
+    // Send one real test notification to the admins' own iPhones (never to testers) and report what Apple said.
+    const devices = await db.select<{ token: string; environment: string }>("device_tokens", `select=token,environment&platform=eq.ios&user_id=in.(${await adminIDs()})&limit=3`);
     out.tests = [];
     for (const d of devices) {
       const r = await sendPush(d.token, d.environment, { aps: { alert: { title: "Baget", body: "Notifications are on. Your squad will text you here." }, sound: "default" } });
@@ -136,7 +136,7 @@ async function diagnose() {
   out.fcm = fcmConfigured();
   if (fcmConfigured()) {
     try {
-      const phones = await db.select<{ token: string }>("device_tokens", "select=token&platform=eq.android&limit=3");
+      const phones = await db.select<{ token: string }>("device_tokens", `select=token&platform=eq.android&user_id=in.(${await adminIDs()})&limit=3`);
       out.androidTests = [];
       for (const d of phones) {
         const r = await sendFcm(d.token, { title: "Baget", body: "Notifications are on. Your squad will text you here.", noteID: crypto.randomUUID() });
@@ -145,6 +145,12 @@ async function diagnose() {
     } catch (e) { out.fcmError = String((e as Error).message).slice(0, 200); }
   }
   return out;
+}
+
+/** The admins' user ids (comma-separated, for a PostgREST in.() filter): test pushes only ever go to them. */
+async function adminIDs(): Promise<string> {
+  const admins = await db.select<{ user_id: string }>("app_admins", "select=user_id");
+  return admins.map((a) => a.user_id).join(",") || "00000000-0000-0000-0000-000000000000";
 }
 
 export const handler = handle(async (req) => {
