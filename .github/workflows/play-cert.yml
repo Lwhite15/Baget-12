@@ -49,7 +49,7 @@ jobs:
           for sub in baget.pro.monthly baget.pro.yearly; do
             for bp in monthly yearly; do
               curl -s -H "Authorization: Bearer $TOKEN" "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.baget/subscriptions/$sub/basePlans/$bp/offers" \
-                | python3 -c "import sys,json; d=json.load(sys.stdin); [print(f'::notice::offer {o[\"productId\"]} / {o[\"basePlanId\"]} / {o[\"offerId\"]}: {o.get(\"state\")} · ' + ' → '.join((p.get('free') and 'free ' or '') + p.get('duration','') for p in o.get('phases',[]))) for o in d.get('subscriptionOffers',[])]" 2>/dev/null
+                | python3 -c "import sys,json; d=json.load(sys.stdin); [print(f'::notice::offer {o[\"productId\"]} / {o[\"basePlanId\"]} / {o[\"offerId\"]}: {o.get(\"state\")} · ' + ' → '.join((p.get('free') and 'free ' or '') + p.get('duration','') for p in o.get('phases',[]))) for o in d.get('subscriptionOffers',[])]" 2>/dev/null || true
             done
           done
       - name: Fingerprints
