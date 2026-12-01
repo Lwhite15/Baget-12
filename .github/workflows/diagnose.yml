@@ -30,6 +30,11 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       BAGET_CRON_SECRET: ${{ secrets.BAGET_CRON_SECRET }}
     steps:
+      - name: Sign-in providers
+        run: |
+          # Only on/off flags and the public client ID: never the secret.
+          curl -s "https://api.supabase.com/v1/projects/${PROJECT_REF}/config/auth" -H "Authorization: Bearer ${SUPABASE_ACCESS_TOKEN}" \
+            | python3 -c "import sys,json; d=json.load(sys.stdin); print({k: d.get(k) for k in ['external_google_enabled','external_google_client_id','external_google_skip_nonce_check','external_apple_enabled','external_email_enabled']}); print('google secret set:', bool(d.get('external_google_secret')))"
       - name: Push notifications
         run: |
           r=$(curl -sS -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/push" -H "Content-Type: application/json" \
