@@ -55,9 +55,22 @@ if [ -n "$ORG" ]; then
   ME=$(gcloud config get-value account 2>/dev/null)
   gcloud organizations add-iam-policy-binding "$ORG" --member="user:$ME" --role=roles/orgpolicy.policyAdmin --condition=None -q >/dev/null \
     || fail "couldn't give you the Organization Policy Administrator role (are you the org's administrator?)"
+  # A new role can take a couple of minutes to work, so each policy change is retried.
   for c in iam.disableServiceAccountKeyCreation iam.managed.disableServiceAccountKeyCreation; do
     printf 'name: projects/%s/policies/%s\nspec:\n  rules:\n  - enforce: false\n' "$PN" "$c" > "$WORK/policy.yaml"
-    gcloud org-policies set-policy "$WORK/policy.yaml" -q >/dev/null 2>&1 && echo "  $c: off for this project"
+    ok=""
+    for _ in $(seq 1 10); do
+      if gcloud org-policies set-policy "$WORK/policy.yaml" -q > "$WORK/pol.out" 2>&1; then ok=1; break; fi
+      grep -qi "not found\|INVALID_ARGUMENT\|does not exist" "$WORK/pol.out" && break
+      sleep 20
+    done
+    if [ -n "$ok" ]; then echo "  $c: off for this project"
+    elif grep -qi "not found\|INVALID_ARGUMENT\|does not exist" "$WORK/pol.out"; then echo "  $c: not used here (fine)"
+    else cat "$WORK/pol.out"; fail "couldn't turn off $c for this project"; fi
+  done
+  echo "  Now in effect:"
+  for c in iam.disableServiceAccountKeyCreation iam.managed.disableServiceAccountKeyCreation; do
+    gcloud org-policies describe "$c" --project="$P" --effective --format='value(spec.rules)' 2>/dev/null | sed "s/^/    $c: /"
   done
 fi
 
@@ -72,7 +85,10 @@ for i in $(seq 1 12); do
   gcloud iam service-accounts keys create "$WORK/key.json" --iam-account="$SA" -q >/dev/null 2>&1 && break
   sleep 30
 done
-[ -s "$WORK/key.json" ] || fail "Google still blocks the key. Wait 10 minutes and run this again."
+if [ ! -s "$WORK/key.json" ]; then
+  gcloud iam service-accounts keys create "$WORK/key.json" --iam-account="$SA" -q 2>&1 | tail -5
+  fail "Google still blocks the key (message above). Wait 10 minutes and run this again."
+fi
 echo "Key created."
 
 say "5/5 Saving both to GitHub (sign in once when asked)"
