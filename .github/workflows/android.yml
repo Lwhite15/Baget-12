@@ -6,7 +6,7 @@
 #
 # Secrets it uses (all optional; without them the app builds and runs with sample data):
 #   SUPABASE_PROJECT_REF, SUPABASE_ANON_KEY   the same ones the iPhone build uses
-#   GOOGLE_WEB_CLIENT_ID                      turns on "Continue with Google"
+#   GOOGLE_WEB_CLIENT_ID                      optional: overrides the Google web client ID built into app/build.gradle.kts
 #   GOOGLE_SERVICES_JSON                      Firebase config (base64 or raw JSON), turns on push notifications
 #   ANDROID_SIGNING                           the signing key bundle (one line of text), so every build is signed the same way
 name: Android

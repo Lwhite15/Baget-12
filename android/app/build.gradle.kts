@@ -37,7 +37,8 @@ android {
         val url = setting("BAGET_SUPABASE_URL", if (ref.isNotEmpty()) "https://$ref.supabase.co" else "")
         buildConfigField("String", "SUPABASE_URL", quoted(url))
         buildConfigField("String", "SUPABASE_ANON_KEY", quoted(setting("SUPABASE_ANON_KEY")))
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", quoted(setting("GOOGLE_WEB_CLIENT_ID")))
+        // Google's Web client ID for "Continue with Google" (public: it ships inside every app; the secret lives only in Supabase).
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", quoted(setting("GOOGLE_WEB_CLIENT_ID", "657519393653-v94k386du59n4qjf23ibv3klr5tgf8s6.apps.googleusercontent.com")))
         buildConfigField("boolean", "HAS_FIREBASE", hasFirebase.toString())
     }
 
