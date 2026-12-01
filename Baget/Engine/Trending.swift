@@ -67,6 +67,12 @@ private struct TrendingRow: Decodable {
 }
 
 extension AppStore {
+    /// Where an item sits in Trending as shown (1 = first), for its "#n" badge. (The server's rank is a score, not
+    /// a position: mixing categories and merging duplicates reorders the list.)
+    func trendingPlace(_ id: String) -> Int? {
+        trending.filter { Catalog.item($0.id) != nil }.firstIndex { $0.id == id }.map { $0 + 1 }
+    }
+
     /// Loads Trending (signed in: ranked on the server across everyone's scouts; sample: picks from the tour catalog).
     func loadTrending(limit: Int = 40) async {
         guard isCloud else {

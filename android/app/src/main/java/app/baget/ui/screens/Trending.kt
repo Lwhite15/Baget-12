@@ -60,19 +60,19 @@ fun TrendingStrip() {
             Txt("See all", weight = FontWeight.Bold, color = T.cyan, modifier = Modifier.clickable { Router.open(Sheet.Trending) }.padding(4.dp))
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            picks.forEach { t -> Catalog.item(t.id)?.let { TrendingCard(t, it) } }
+            picks.forEachIndexed { i, t -> Catalog.item(t.id)?.let { TrendingCard(t, it, i + 1) } }
         }
     }
 }
 
 @Composable
-private fun TrendingCard(t: TrendingItem, item: Item) {
+private fun TrendingCard(t: TrendingItem, item: Item, place: Int) {
     Column(Modifier.width(156.dp).clip(RoundedCornerShape(14.dp)).clickable { Router.open(Sheet.TrendingDetail(item.id)) },
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box {
             Plate(item, if (item.brand.isBlank()) item.category.info.label else item.brand, height = 120.dp)
             // The rank sits top-right: the plate's brand label is top-left.
-            RankBadge("#${t.rank}", Modifier.align(Alignment.TopEnd).padding(8.dp))
+            RankBadge("#$place", Modifier.align(Alignment.TopEnd).padding(8.dp))
         }
         Txt(item.title, size = T.footnote, weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.heightIn(min = 34.dp))
         Txt(priceAndStore(item), size = T.caption2, color = T.muted, maxLines = 1)
@@ -164,7 +164,8 @@ fun TrendingDetailSheet(itemID: String) {
             verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Box {
                 Plate(item, if (item.brand.isBlank()) item.category.info.label else item.brand, height = 240.dp)
-                if (t != null) RankBadge("#${t.rank} TRENDING", Modifier.align(Alignment.TopEnd).padding(12.dp))
+                val place = store.trending.filter { Catalog.item(it.id) != null }.indexOfFirst { it.id == itemID } + 1
+                if (t != null && place > 0) RankBadge("#$place TRENDING", Modifier.align(Alignment.TopEnd).padding(12.dp))
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Txt(item.title, size = T.title2, weight = FontWeight.Black)

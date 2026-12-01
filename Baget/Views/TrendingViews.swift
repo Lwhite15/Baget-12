@@ -29,8 +29,8 @@ struct TrendingStrip: View {
                 }
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
-                        ForEach(picks) { t in
-                            if let item = Catalog.item(t.id) { card(t, item) }
+                        ForEach(Array(picks.enumerated()), id: \.element.id) { i, t in
+                            if let item = Catalog.item(t.id) { card(t, item, place: i + 1) }
                         }
                     }
                 }
@@ -43,13 +43,13 @@ struct TrendingStrip: View {
         }
     }
 
-    private func card(_ t: TrendingItem, _ item: Item) -> some View {
+    private func card(_ t: TrendingItem, _ item: Item, place: Int) -> some View {
         Button { router.sheet = .trendingItem(item.id) } label: {
             VStack(alignment: .leading, spacing: 6) {
                 // The rank sits top-right: the plate's brand label is top-left.
                 ZStack(alignment: .topTrailing) {
                     Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: 120)
-                    Text("#\(t.rank)").font(.caption2.weight(.heavy)).foregroundStyle(Theme.cyan)
+                    Text("#\(place)").font(.caption2.weight(.heavy)).foregroundStyle(Theme.cyan)
                         .padding(.horizontal, 7).padding(.vertical, 3)
                         .background(Theme.accentInk.opacity(0.85), in: Capsule())
                         .padding(8)
@@ -172,7 +172,7 @@ struct TrendingDetail: View {
                 VStack(alignment: .leading, spacing: 14) {
                     ZStack(alignment: .topTrailing) {
                         Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: 240)
-                        if let t { Text("#\(t.rank) TRENDING").font(.caption.weight(.heavy)).foregroundStyle(Theme.cyan)
+                        if let t, let place = store.trendingPlace(t.id) { Text("#\(place) TRENDING").font(.caption.weight(.heavy)).foregroundStyle(Theme.cyan)
                             .padding(.horizontal, 9).padding(.vertical, 5).background(Theme.accentInk.opacity(0.88), in: Capsule()).padding(12) }
                     }
                     VStack(alignment: .leading, spacing: 4) {
