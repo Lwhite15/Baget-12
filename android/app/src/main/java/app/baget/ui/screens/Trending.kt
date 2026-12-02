@@ -37,8 +37,6 @@ private fun signalColor(s: TrendingItem.Signal): Color = when (s) {
 private fun priceAndStore(item: Item, sep: String = " · ") =
     listOfNotNull(if (item.priceKnown && item.price > 0) item.priceLabel else null, item.source.ifBlank { null }).joinToString(sep)
 
-private const val STRIP_SIZE = 8
-
 /** Today: "Trending on Baget", a short row of what everyone else is saving, between Today's Drop and More for you. */
 @Composable
 fun TrendingStrip() {
@@ -49,34 +47,31 @@ fun TrendingStrip() {
         val at = store.trendingLoadedAt
         if (at == null || at < now() - 1_800_000 || store.trendingFromCloud != store.isCloud) store.loadTrending()
     }
-    val picks = store.trending.filter { Catalog.item(it.id) != null }.take(STRIP_SIZE)
-    if (picks.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Txt("Trending on Baget", size = T.title3, weight = FontWeight.Black)
-                Txt("What everyone else is saving this week", size = T.caption, color = T.muted)
+    // One slim line that opens the full screen: Today stays about your own picks.
+    val picks = store.trending.filter { Catalog.item(it.id) != null }.take(3)
+    val top = picks.firstOrNull() ?: return
+    val item = Catalog.item(top.id) ?: return
+    Row(Modifier.fillMaxWidth().glass(RoundedCornerShape(16.dp)).clickable { Router.open(Sheet.Trending) }
+        .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // A small stack of the top three, so it reads as "a few things" at a glance.
+        Box(Modifier.width((38 + (picks.size - 1).coerceAtLeast(0) * 16).dp).height(38.dp)) {
+            picks.withIndex().reversed().forEach { (i, t) ->
+                Catalog.item(t.id)?.let { it ->
+                    Box(Modifier.offset(x = (i * 16).dp).size(38.dp).clip(RoundedCornerShape(10.dp)).border(1.dp, T.line, RoundedCornerShape(10.dp))) {
+                        Plate(it, "", height = 38.dp)
+                    }
+                }
             }
-            Txt("See all", weight = FontWeight.Bold, color = T.cyan, modifier = Modifier.clickable { Router.open(Sheet.Trending) }.padding(4.dp))
         }
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            picks.forEachIndexed { i, t -> Catalog.item(t.id)?.let { TrendingCard(t, it, i + 1) } }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Icon(Icons.Filled.LocalFireDepartment, null, tint = T.warn, modifier = Modifier.size(14.dp))
+                Txt("Trending in your world", weight = FontWeight.Bold, maxLines = 1)
+            }
+            Txt("${item.title} · ${top.signalText}", size = T.caption, color = T.muted, maxLines = 1)
         }
-    }
-}
-
-@Composable
-private fun TrendingCard(t: TrendingItem, item: Item, place: Int) {
-    Column(Modifier.width(156.dp).clip(RoundedCornerShape(14.dp)).clickable { Router.open(Sheet.TrendingDetail(item.id)) },
-        verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box {
-            Plate(item, if (item.brand.isBlank()) item.category.info.label else item.brand, height = 120.dp)
-            // The rank sits top-right: the plate's brand label is top-left.
-            RankBadge("#$place", Modifier.align(Alignment.TopEnd).padding(8.dp))
-        }
-        Txt(item.title, size = T.footnote, weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.heightIn(min = 34.dp))
-        Txt(priceAndStore(item), size = T.caption2, color = T.muted, maxLines = 1)
-        Txt(t.signalText, size = T.caption2, weight = FontWeight.Bold, color = signalColor(t.signal), maxLines = 1)
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = T.muted, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -98,10 +93,10 @@ fun TrendingSheet() {
     val shown = all.filter { t -> category?.let { Catalog.item(t.id)?.category == it } ?: true }
     val releasing = shown.filter { it.signal == TrendingItem.Signal.RELEASE }
     val hot = shown.filter { it.signal != TrendingItem.Signal.RELEASE }
-    SheetFrame("Trending") {
+    SheetFrame("Trending in your world") {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Txt("What people on Baget are finding and saving this week, beyond your usual picks.", color = T.muted)
+            Txt("What people into the same things as you are going after this week.", color = T.muted)
             if (cats.size > 1) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                     TrendChip(category == null, "All") { category = null }
@@ -110,10 +105,10 @@ fun TrendingSheet() {
             }
             if (all.isEmpty()) {
                 if (store.trendingLoadedAt == null) Box(Modifier.fillMaxWidth().padding(top = 40.dp), contentAlignment = Alignment.Center) { Spinner(24.dp, T.cyan) }
-                else Txt("Nothing trending yet. Check back once Baget's scouts have hunted a little.", color = T.muted)
+                else Txt("Nothing trending in your world this week. Check back soon.", color = T.muted)
             }
             if (hot.isNotEmpty()) {
-                Txt("HOT ON BAGET", size = T.caption, weight = FontWeight.Black, color = T.cyan)
+                Txt("HOT IN YOUR WORLD", size = T.caption, weight = FontWeight.Black, color = T.cyan)
                 hot.forEachIndexed { i, t -> TrendRow(t, i + 1) }
             }
             if (releasing.isNotEmpty()) {

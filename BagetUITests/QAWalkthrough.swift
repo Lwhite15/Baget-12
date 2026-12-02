@@ -205,31 +205,23 @@ final class QAWalkthrough: XCTestCase {
             if tap("Hunting one specific thing?", timeout: 3) { snap("new-scout-specific", wait: 1) } else { note("MISSING specific hunt option") }
             closeSheet()
         } else { note("MISSING Send a new scout") }
-        // Trending: the strip on Today, a card's "why it's trending" screen, Send a scout, and See all.
-        let trendTitle = app.staticTexts["Trending on Baget"]
+        // Trending in your world: one slim line on Today opens the screen; a row opens why it's trending; Send a scout.
+        let door = app.buttons["trending-door"]
         var tries = 0
-        while !(trendTitle.exists && trendTitle.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
-        if trendTitle.exists {
-            let card = app.buttons.matching(identifier: "trending-card").firstMatch
-            // Drag from below the swipe deck (a swipe on the deck would pass a card) until the row is on screen.
-            var drags = 0
-            while card.exists && card.frame.maxY > app.frame.height - 120 && drags < 5 {
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.88)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)))
-                drags += 1
-            }
-            snap("trending-strip", wait: 1.5)
-            if card.waitForExistence(timeout: 3) && card.isHittable {
-                card.tap(); snap("trending-detail", wait: 3)
-                if tap("Send a scout after it", timeout: 3) {
-                    snap("trending-sent", wait: 2)
-                    // No scout fits: it opens a new scout aimed at the item instead.
-                    if app.staticTexts["Trending"].exists == false { note("trending: Send a scout opened the new-scout setup"); closeSheet() }
-                } else { note("MISSING Send a scout after it") }
-                closeSheet()
-            } else { note("MISSING Trending card") }
-            let trendAll = app.buttons.matching(identifier: "See all").firstMatch
-            if trendAll.exists && trendAll.isHittable { trendAll.tap(); snap("trending-all", wait: 3); app.swipeUp(); snap("trending-all-scroll", wait: 1.5); closeSheet() }
-        } else { note("PROBLEM: no Trending on Baget strip on Today") }
+        while !(door.exists && door.isHittable) && tries < 6 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.88)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)))
+            tries += 1
+        }
+        if door.exists && door.isHittable {
+            snap("trending-door", wait: 1.5)
+            door.tap(); snap("trending-all", wait: 3)
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'scouts' OR label CONTAINS[c] 'Selling out' OR label CONTAINS[c] 'Releases' OR label CONTAINS[c] 'Dropped' OR label CONTAINS[c] 'Popular'")).firstMatch
+            if row.waitForExistence(timeout: 3) && row.isHittable {
+                row.tap(); snap("trending-detail", wait: 3)
+                if tap("Send a scout after it", timeout: 3) { snap("trending-sent", wait: 2) } else { note("MISSING Send a scout after it") }
+            } else { note("MISSING Trending row") }
+            closeSheet()
+        } else { note("trending: no door on Today (nothing trending in this account's world)") }
         tap("Today", timeout: 2)
         if tap("See all", timeout: 2) { snap("for-you-all", wait: 3); tap("Done", timeout: 2) }
 

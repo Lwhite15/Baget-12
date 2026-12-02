@@ -8,32 +8,49 @@ private func signalColor(_ s: TrendingItem.Signal) -> Color {
     }
 }
 
-/// Today: "Trending on Baget", a short row of what everyone else is saving, between Today's Drop and More for you.
+/// Today: one slim line, "Trending in your world", that opens the full Trending screen. Today stays about your own
+/// picks; Trending is a door, not another feed. Hidden when nothing in your world is trending.
 struct TrendingStrip: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
-    static let size = 8
 
     var body: some View {
-        let picks = Array(store.trending.filter { Catalog.item($0.id) != nil }.prefix(Self.size))
-        VStack(alignment: .leading, spacing: 10) {
-            if !picks.isEmpty {
-                HStack(alignment: .lastTextBaseline) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("Trending on Baget").font(.title3.weight(.heavy)).foregroundStyle(Theme.ink)
-                        Text("What everyone else is saving this week").font(.caption).foregroundStyle(Theme.muted)
-                    }
-                    Spacer()
-                    Button("See all") { router.sheet = .trending }
-                        .font(.subheadline.weight(.bold)).foregroundStyle(Theme.cyan)
-                }
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 10) {
-                        ForEach(Array(picks.enumerated()), id: \.element.id) { i, t in
-                            if let item = Catalog.item(t.id) { card(t, item, place: i + 1) }
+        let picks = Array(store.trending.filter { Catalog.item($0.id) != nil }.prefix(3))
+        Group {
+            if let top = picks.first, let item = Catalog.item(top.id) {
+                Button { router.sheet = .trending } label: {
+                    HStack(spacing: 12) {
+                        // A small stack of the top three, so it reads as "a few things" at a glance.
+                        ZStack(alignment: .leading) {
+                            ForEach(Array(picks.enumerated().reversed()), id: \.element.id) { i, t in
+                                if let it = Catalog.item(t.id) {
+                                    Plate(item: it, label: "", height: 38).frame(width: 38)
+                                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Theme.line))
+                                        .offset(x: CGFloat(i) * 16)
+                                }
+                            }
                         }
+                        .frame(width: 38 + CGFloat(max(picks.count - 1, 0)) * 16, alignment: .leading)
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: 5) {
+                                Image(systemName: "flame.fill").font(.caption.weight(.bold)).foregroundStyle(Theme.warn)
+                                Text("Trending in your world").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
+                            }
+                            Text("\(item.title) · \(top.signalText)").font(.caption).foregroundStyle(Theme.muted).lineLimit(1)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Theme.muted)
                     }
+                    .padding(.horizontal, 12).padding(.vertical, 10)
+                    .background(Theme.glass, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.line))
                 }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Trending in your world")
+                .accessibilityHint("Shows what people into the same things are going after this week")
+                .accessibilityIdentifier("trending-door")
             }
         }
         // Reloads after signing in (the sample tour's picks must not linger), and every half hour.
@@ -41,31 +58,6 @@ struct TrendingStrip: View {
             let stale = store.trendingLoadedAt.map { $0 < .now.addingTimeInterval(-1800) } ?? true
             if stale || store.trendingFromCloud != store.isCloud { await store.loadTrending() }
         }
-    }
-
-    private func card(_ t: TrendingItem, _ item: Item, place: Int) -> some View {
-        Button { router.sheet = .trendingItem(item.id) } label: {
-            VStack(alignment: .leading, spacing: 6) {
-                // The rank sits top-right: the plate's brand label is top-left.
-                ZStack(alignment: .topTrailing) {
-                    Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: 120)
-                    Text("#\(place)").font(.caption2.weight(.heavy)).foregroundStyle(Theme.cyan)
-                        .padding(.horizontal, 7).padding(.vertical, 3)
-                        .background(Theme.accentInk.opacity(0.85), in: Capsule())
-                        .padding(8)
-                }
-                Text(item.title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
-                    .lineLimit(2).multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 34, alignment: .topLeading)
-                Text([item.priceKnown && item.price > 0 ? item.priceLabel : nil, item.source].compactMap { $0 }.joined(separator: " · "))
-                    .font(.caption2).foregroundStyle(Theme.muted).lineLimit(1)
-                Text(t.signalText).font(.caption2.weight(.bold)).foregroundStyle(signalColor(t.signal)).lineLimit(1)
-            }
-            .frame(width: 156)
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityHint("Shows why it's trending")
-        .accessibilityIdentifier("trending-card")
     }
 }
 
@@ -84,7 +76,7 @@ struct TrendingScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("What people on Baget are finding and saving this week, beyond your usual picks.")
+                    Text("What people into the same things as you are going after this week.")
                         .font(.subheadline).foregroundStyle(Theme.muted)
                     if cats.count > 1 {
                         ScrollView(.horizontal, showsIndicators: false) {
@@ -96,10 +88,10 @@ struct TrendingScreen: View {
                     }
                     if all.isEmpty {
                         if store.trendingLoading || store.trendingLoadedAt == nil { ProgressView().frame(maxWidth: .infinity).padding(.top, 40) }
-                        else { Text("Nothing trending yet. Check back once Baget's scouts have hunted a little.").font(.subheadline).foregroundStyle(Theme.muted) }
+                        else { Text("Nothing trending in your world this week. Check back soon.").font(.subheadline).foregroundStyle(Theme.muted) }
                     }
                     if !hot.isEmpty {
-                        Text("HOT ON BAGET").font(.caption.weight(.heavy)).tracking(1).foregroundStyle(Theme.cyan)
+                        Text("HOT IN YOUR WORLD").font(.caption.weight(.heavy)).tracking(1).foregroundStyle(Theme.cyan)
                         ForEach(Array(hot.enumerated()), id: \.element.id) { i, t in row(t, place: i + 1) }
                     }
                     if !releasing.isEmpty {
@@ -109,7 +101,8 @@ struct TrendingScreen: View {
                 }
                 .padding(16)
             }
-            .navigationTitle("Trending")
+            .navigationTitle("Trending in your world")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .refreshable { await store.loadTrending() }
             .task { if store.trending.isEmpty { await store.loadTrending() } }

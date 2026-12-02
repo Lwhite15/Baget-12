@@ -38,7 +38,7 @@ struct TodayView: View {
                     if !deckIDs.isEmpty {
                         if layout == "grid" { todayGrid } else { TodayDeck(ids: deckIDs, index: $deckIndex) }
                     }
-                    // What everyone else is into: a short row between Today's Drop and your own picks.
+                    // One slim line into Trending in your world (Today stays about your own picks).
                     TrendingStrip()
                     ForYouSection(mode: .today, exclude: deckItemIDs, pullUp: pullUp)
                 }
