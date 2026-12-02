@@ -67,6 +67,16 @@ def checked(d):
     p = price_near(d)
     return (f"Found it for {p}", "in stock, price checked") if p else ("Every find checked:", "in stock, real price")
 
+# The day's spotlight scout (longterm and drops): one outside shoes and cologne, with its section of Finds and one of
+# its finds up close. Its finds list shows "% match" under the scout's name; the find itself says "from <scout>".
+SPOT, THING = (P.get("scout") or "").lower(), P.get("thing") or ""
+def spotlight(after):
+    if not SPOT or after is None: return None, None
+    own = first(lambda t: SPOT in t and "% match" in t, after=after)
+    if own is None: return None, None
+    d = first(lambda t: ("price at" in t or f"from {SPOT}" in t) and not any(w in t for w in NOT_DETAIL), after=own + 1)
+    return own, d
+
 segs = []  # (start, end, speed, line1, line2)
 def add(a, length, speed, l1, l2):
     if a is None: return
@@ -81,16 +91,26 @@ if P.get("mode") == "longterm":
     inbox = first(has("mark all read", "background and alerts"), after=scouts or 0)
     finds = first(lambda t: "finds" in t and ("sort" in t or "saved" in t), after=inbox or scouts or 0)
     detail = first(detail_screen, after=(finds or 0) + 6)
-    print("timeline", dict(today=today, scouts=scouts, inbox=inbox, finds=finds, detail=detail, duration=duration))
+    own, own_detail = spotlight((finds or 0) + 1)
+    if own is not None: detail = own_detail
+    print("timeline", dict(today=today, scouts=scouts, inbox=inbox, finds=finds, own=own, detail=detail, duration=duration))
     if today is None or finds is None: sys.exit("Couldn't find the screens in the recording.")
     days, count = P.get("days"), P.get("finds")
     H1 = pick([("I set this up once.", "It's still finding me grails"),
                ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
                ("Stop refreshing drop pages.", "My AI scouts do it for me")])
-    add(today, 4, 1.2, *H1)
-    add(scouts, 6.5, 1.4, f"{days} days in," if days else "Weeks later,", "every scout still learning your taste")
-    add(inbox, 8, 1.5, "Still texting you", "new finds, restocks, price drops")
-    add(finds, 7, 1.5, f"{count:,} finds and counting" if count else "Hundreds of finds", "most you'd never find yourself")
+    if own is not None:
+        # Spotlight day: less of the app, more of one scout's finds.
+        add(today, 3.5, 1.2, *H1)
+        add(scouts, 4, 1.6, f"{days} days in," if days else "Weeks later,", "a scout for everything I'm into")
+        add(inbox, 5, 1.8, "Still texting you", "new finds, restocks, price drops")
+        add(finds, 3, 1.5, f"{count:,} finds and counting" if count else "Hundreds of finds", "and not just sneakers")
+        add(own - 0.6, 6, 1.2, f"My {P['scout']} today:", THING or "what it found")
+    else:
+        add(today, 4, 1.2, *H1)
+        add(scouts, 6.5, 1.4, f"{days} days in," if days else "Weeks later,", "every scout still learning your taste")
+        add(inbox, 8, 1.5, "Still texting you", "new finds, restocks, price drops")
+        add(finds, 7, 1.5, f"{count:,} finds and counting" if count else "Hundreds of finds", "most you'd never find yourself")
     if detail is None and P.get("detail_at"): detail = float(P["detail_at"]) - 0.6
     # The detail screen often gets only a second or two of the recording: hold it rather than skip it.
     if detail is not None:
@@ -180,15 +200,21 @@ elif P.get("mode") == "drops":
     # The Finds screen after the texts (Coming soon, then All): product photos, so the Reel isn't only text.
     finds_list = lambda t: "finds" in t and any(w in t for w in ("best match", "sort", "saved", "scouts hunting")) and "no drops coming" not in t
     feed = first(finds_list, after=(inbox_end or inbox or 0) + 0.5)
-    print("timeline", dict(inbox=inbox, inbox_end=inbox_end, feed=feed, detail=detail, duration=duration))
+    own, own_detail = spotlight((feed or inbox_end or inbox or 0) + 1)
+    if own is not None: detail = own_detail
+    print("timeline", dict(inbox=inbox, inbox_end=inbox_end, feed=feed, own=own, detail=detail, duration=duration))
     if inbox is None: sys.exit("Couldn't find the texts in the recording.")
     span = max(6, (inbox_end or inbox + 12) - inbox)
     add(inbox, 3.5, max(1.2, span * 0.4 / 3.5), *pick([("This restocked at 6am.", "My phone caught it before I did"),
                                                    ("Stop paying resale.", "My scouts text me restocks at retail"),
-                                                   ("POV: your phone buzzes", "and it's the pair you wanted")]))
-    add(inbox + span * 0.45, 3.5, max(1.2, span * 0.5 / 3.5), "Restocks in your size,", "price drops, new releases")
-    add(feed, 4, 1.2, "Found at retail,", "not resale prices")
-    if feed is not None and detail is None: add(feed + 5.5, 4, 1.4, "Every find checked:", "in stock, real price")
+                                                   ("POV: your phone buzzes", "and it's the one you wanted")]))
+    add(inbox + span * 0.45, 3.5, max(1.2, span * 0.5 / 3.5), "Restocks, price drops,", "new releases")
+    if own is not None:
+        add(feed, 2.5, 1.2, "Found at retail,", "not resale prices")
+        add(own - 0.6, 5, 1.2, f"Today it's {THING}:" if THING else f"My {P['scout']}:", "real stores, real prices")
+    else:
+        add(feed, 4, 1.2, "Found at retail,", "not resale prices")
+    if feed is not None and detail is None and own is None: add(feed + 5.5, 4, 1.4, "Every find checked:", "in stock, real price")
     if detail is not None:
         add(detail, 3.5, 1, *checked(detail))
         add(detail + 4.5, 3.5, 1.2, "and where it's", "cheaper elsewhere")
@@ -308,7 +334,8 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i
 tag = re.sub(r"[^a-z]", "", P.get("pill", "shopping").lower())
 mode = P.get("mode", "ask")
 first_line = {
-    "longterm": (f"{P['days']} days ago" if P.get("days") else "A few weeks ago") + " I set up my AI scouts. They're still finding things for me every day 👀",
+    "longterm": (f"{P['days']} days ago" if P.get("days") else "A few weeks ago") + " I set up my AI scouts. They're still finding things for me every day"
+                + (f", today it's {THING}" if THING else "") + " 👀",
     "friends": pick(["My friends and I swap Taste Cards now. Baget shows how our taste lines up and what to get them for their birthday 🎁",
                      "Gift season hack: my AI scouts know my friends' taste better than I do 🎁",
                      "78% taste match with my friend, and Baget already picked her birthday gift 🎁"]),
@@ -316,14 +343,18 @@ first_line = {
     "reply": ("New series: comment what you're hunting for and my AI scouts will find it. I'll post the best ones. I'll go first 👀"
               if (P.get("invite") or not P.get("comment")) else
               f"{P.get('handle') or 'You'} asked for {P.get('comment', '').rstrip('.')}. Here's what my AI scouts found 👀"),
-    "drops": pick(["I haven't missed a drop since. My AI scouts text me restocks, price drops and what's coming soon 🔔",
-                   "Stopped paying resale. My AI scouts text me the second something restocks at retail 🔔"]),
+    "drops": pick(["I haven't missed a drop since. My AI scouts text me restocks, price drops and what's coming soon"
+                   + (f", even for {THING}" if THING else "") + " 🔔",
+                   "Stopped paying resale. My AI scouts text me the second something restocks at retail"
+                   + (f", from sneakers to {THING}" if THING else "") + " 🔔"]),
 }.get(mode, f"I asked my AI personal shopper for {hook}. Here's what it found 👀")
-tags = {"friends": "#friends #giftideas", "chat": "#aiassistant", "reply": "#sneakers #streetwear #findsforyou", "drops": "#restock #sneakers #hypebeast",
-        "longterm": "#sneakers #streetwear #grails"}.get(mode, f"#{tag}")
+tags = {"friends": "#friends #giftideas", "chat": "#aiassistant", "reply": "#findsforyou", "drops": "#restock #hypebeast",
+        "longterm": "#grails"}.get(mode, f"#{tag}")
+if mode in ("longterm", "drops", "reply") and P.get("tags"): tags = f"{tags} {P['tags']}"
+elif mode in ("longterm", "drops"): tags += " #sneakers #streetwear"
 # A question at the end: comments are what push a Reel out to new people.
 ask_comments = pick({
-    "drops": ["What pair are you still waiting on? 👇", "Retail or resale, what did you pay for your last pair? 👇"],
+    "drops": ["What are you still waiting on to restock? 👇", "Retail or resale, what did you pay for your last grail? 👇"],
     "friends": ["Tag the friend you'd swap Taste Cards with 👇", "What's the hardest person on your list to shop for? 👇"],
     "longterm": ["What should my scouts hunt next? 👇", "Would you let AI shop for you? Be honest 👇"],
     "chat": ["What would you ask your scout for? 👇", "Would you let AI shop for you? Be honest 👇"],

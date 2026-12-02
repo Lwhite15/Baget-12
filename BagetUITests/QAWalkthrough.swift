@@ -463,13 +463,34 @@ final class QAWalkthrough: XCTestCase {
         if tap("Coming soon", timeout: 3) { scene("coming"); Thread.sleep(forTimeInterval: 3.5); slowScroll(2, pause: 2); app.swipeDown(); app.swipeDown(); Thread.sleep(forTimeInterval: 1) }
         if tap("All", timeout: 3) { scene("all"); Thread.sleep(forTimeInterval: 2.5) }
 
-        let card = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).firstMatch
-        if card.waitForExistence(timeout: 4), card.isHittable {
+        if !showScoutFinds(env["QA_SCOUT"] ?? "") {
+            let card = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).firstMatch
+            if card.waitForExistence(timeout: 4), card.isHittable {
+                card.tap(); scene("detail"); Thread.sleep(forTimeInterval: 4.5)
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 3)
+                closeSheet(); Thread.sleep(forTimeInterval: 1)
+            }
+        }
+        scene("end"); Thread.sleep(forTimeInterval: 2)
+    }
+
+    /// The day's spotlight scout (QA_SCOUT, one outside shoes and cologne): its section of Finds near the top, a slow
+    /// look down it, then one of its finds up close. False (nothing shown) when there's no such scout or section.
+    private func showScoutFinds(_ scout: String) -> Bool {
+        guard !scout.isEmpty, scrollToScoutFinds(scout) else { return false }
+        scene("scoutfinds"); Thread.sleep(forTimeInterval: 4)
+        app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 2.5)
+        app.swipeDown(velocity: .slow); Thread.sleep(forTimeInterval: 1.2)
+        // One of this scout's finds: the first card below its section header.
+        let header = app.staticTexts.matching(NSPredicate(format: "label == %@", scout)).firstMatch
+        let top = header.exists ? header.frame.maxY : 0
+        let cards = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).allElementsBoundByIndex
+        if let card = cards.first(where: { $0.isHittable && $0.frame.minY > top }) {
             card.tap(); scene("detail"); Thread.sleep(forTimeInterval: 4.5)
             app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 3)
             closeSheet(); Thread.sleep(forTimeInterval: 1)
         }
-        scene("end"); Thread.sleep(forTimeInterval: 2)
+        return true
     }
 
     // MARK: Feature reels (one part of the app per day, on the long-running demo account)
@@ -594,11 +615,13 @@ final class QAWalkthrough: XCTestCase {
         if tapContaining("Notifications") { scene("inbox"); Thread.sleep(forTimeInterval: 3.5); slowScroll(4, pause: 2); closeSheet(); Thread.sleep(forTimeInterval: 1) }
         // The finds themselves, with photos (the Coming soon list is often empty, so it isn't shown).
         scene("finds"); Thread.sleep(forTimeInterval: 3); slowScroll(2, pause: 2); app.swipeDown(); app.swipeDown(); Thread.sleep(forTimeInterval: 1.5)
-        let card = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).firstMatch
-        if card.waitForExistence(timeout: 4), card.isHittable {
-            card.tap(); scene("detail"); Thread.sleep(forTimeInterval: 4.5)
-            app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 3)
-            closeSheet(); Thread.sleep(forTimeInterval: 1)
+        if !showScoutFinds(ProcessInfo.processInfo.environment["QA_SCOUT"] ?? "") {
+            let card = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).firstMatch
+            if card.waitForExistence(timeout: 4), card.isHittable {
+                card.tap(); scene("detail"); Thread.sleep(forTimeInterval: 4.5)
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 3)
+                closeSheet(); Thread.sleep(forTimeInterval: 1)
+            }
         }
         scene("end"); Thread.sleep(forTimeInterval: 2)
     }

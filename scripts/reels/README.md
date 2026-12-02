@@ -9,6 +9,9 @@ short-form hype content (sneakers, streetwear, drops) and AI-shopping content. `
   hooks so no two days in a row open the same way.
 - **Mostly finds, barely any setup.** The scouts' finds and a find up close are the Reel. Setup (sign-up, typing the
   ask, taste swipes) gets two seconds at most, or nothing.
+- **Something besides shoes and cologne every day.** The long-term and drops Reels each spotlight one scout from
+  `features.json` "spotlight" (furniture, cards, cars, cameras, bags, vinyl, watches, outdoor, streetwear, desk tech),
+  taking turns; the ask prompts and reply invites leave out sneakers and fragrance.
 - **Put the price on screen.** "Found it for $185" lands harder than "great find".
 - **Under 30 seconds**, end card included.
 - **Phone-native look.** The real app screen, real notifications, quick cuts. No stock footage and no voiceover explainers.

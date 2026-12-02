@@ -6,6 +6,59 @@
     "reply",
     "drops"
   ],
+  "spotlight_how": "The long-term and drops Reels each spotlight one scout outside shoes and cologne, taking turns through this list (one per Reel, in order). \"thing\" goes in the captions, \"tags\" in the Instagram hashtags. Scouts must exist on the Reel account (Maya) and be in demo_scouts.",
+  "spotlight": [
+    {
+      "scout": "Card Vault",
+      "thing": "sealed and graded cards",
+      "tags": "#pokemoncards #tradingcards #collectibles"
+    },
+    {
+      "scout": "Mid-Century Hunter",
+      "thing": "mid-century furniture",
+      "tags": "#midcenturymodern #vintagefurniture #interiordesign"
+    },
+    {
+      "scout": "Air-Cooled Garage",
+      "thing": "air-cooled Porsches",
+      "tags": "#porsche #aircooled #911"
+    },
+    {
+      "scout": "Darkroom",
+      "thing": "vintage film cameras",
+      "tags": "#filmcamera #35mm #filmisnotdead"
+    },
+    {
+      "scout": "Bag Check",
+      "thing": "bags",
+      "tags": "#bags #techwear #everydaycarry"
+    },
+    {
+      "scout": "Crate Digger",
+      "thing": "original vinyl pressings",
+      "tags": "#vinyl #vinylcollection #recordcollector"
+    },
+    {
+      "scout": "Watch Desk",
+      "thing": "watches",
+      "tags": "#watches #seiko #watchcollector"
+    },
+    {
+      "scout": "Trail Kit",
+      "thing": "outdoor gear",
+      "tags": "#outdoorgear #arcteryx #camping"
+    },
+    {
+      "scout": "Streetwear Plug",
+      "thing": "streetwear",
+      "tags": "#streetwear #hypebeast #aimeleondore"
+    },
+    {
+      "scout": "Desk Setup",
+      "thing": "desk tech and audio",
+      "tags": "#desksetup #teenageengineering #mechanicalkeyboard"
+    }
+  ],
   "chat": [
     {
       "hook": "\"a gift for my dad, under $150\"",
@@ -14,10 +67,10 @@
       "scout": "Watch Desk"
     },
     {
-      "hook": "\"a cheaper Santal 33\"",
-      "prompt": "Find me something that smells like Le Labo Santal 33 but under $100.",
-      "key": "under $100",
-      "scout": "Scent Hunter"
+      "hook": "\"a film camera that actually works\"",
+      "prompt": "Find me a point-and-shoot film camera that's been tested, with a working flash, under $300.",
+      "key": "under $300",
+      "scout": "Darkroom"
     },
     {
       "hook": "\"an outfit for a wedding\"",
@@ -39,14 +92,37 @@
       "hook": "\"Stop guessing what to get them\""
     }
   },
-  "reply_invite": {
-    "invite": true,
-    "scout": "Sneaker Scout",
-    "key": "under $150",
-    "prompt": "Find me cream low-top retros in a size 10, under $150, in stock at retail.",
-    "hook": "\"cream low-tops, size 10, under $150\""
-  },
-  "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Sneaker Scout\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Sneaker Scout, Streetwear Plug, Card Vault, Bag Check, Watch Desk, Scent Hunter, Mid-Century Hunter, Air-Cooled Garage.",
+  "reply_invite": [
+    {
+      "invite": true,
+      "scout": "Darkroom",
+      "key": "under $400",
+      "prompt": "Find me a tested Olympus Stylus Epic or Contax T2 with a working flash, under $400.",
+      "hook": "\"a tested film camera, under $400\""
+    },
+    {
+      "invite": true,
+      "scout": "Mid-Century Hunter",
+      "key": "under $300",
+      "prompt": "Find me a mid-century ceramic table lamp, warm glaze, original wiring redone, under $300.",
+      "hook": "\"a mid-century lamp, under $300\""
+    },
+    {
+      "invite": true,
+      "scout": "Card Vault",
+      "key": "under $150",
+      "prompt": "Find me a sealed Pokémon 151 booster bundle at retail, under $150.",
+      "hook": "\"sealed Pokémon 151, under $150\""
+    },
+    {
+      "invite": true,
+      "scout": "Crate Digger",
+      "key": "under $80",
+      "prompt": "Find me an original pressing of A Tribe Called Quest Midnight Marauders, under $80.",
+      "hook": "\"an original Tribe pressing, under $80\""
+    }
+  ],
+  "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Sneaker Scout\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Sneaker Scout, Streetwear Plug, Card Vault, Bag Check, Watch Desk, Scent Hunter, Mid-Century Hunter, Air-Cooled Garage, Darkroom, Crate Digger, Desk Setup, Trail Kit.",
   "reply": [],
   "demo_scouts": [
     "Sneaker Scout",
@@ -56,6 +132,10 @@
     "Watch Desk",
     "Scent Hunter",
     "Mid-Century Hunter",
-    "Air-Cooled Garage"
+    "Air-Cooled Garage",
+    "Darkroom",
+    "Crate Digger",
+    "Desk Setup",
+    "Trail Kit"
   ]
 }

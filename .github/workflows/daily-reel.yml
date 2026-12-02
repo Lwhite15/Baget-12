@@ -78,12 +78,19 @@ jobs:
               # Reply to a follower's comment: the first one in features.json "reply" not marked used (or the one at the
               # given index); none waiting, the invite episode that asks people to comment what they want hunted.
               q = [c for c in F.get("reply", []) if not c.get("used")]
-              p = dict(q[i % len(q)] if (q and sys.argv[3].strip()) else (q[0] if q else F["reply_invite"]))
+              inv = F["reply_invite"]
+              inv = inv[i % len(inv)] if isinstance(inv, list) else inv
+              p = dict(q[i % len(q)] if (q and sys.argv[3].strip()) else (q[0] if q else inv))
           else:
               p = {}
+          if mode in ("longterm", "drops") and F.get("spotlight"):
+              # Spotlight one scout outside shoes and cologne, taking turns through the list, one per Reel.
+              spot_modes = [m for m in F["rotation"] if m in ("longterm", "drops")] or [mode]
+              k = (n // len(F["rotation"])) * len(spot_modes) + (spot_modes.index(mode) if mode in spot_modes else 0)
+              p.update(F["spotlight"][k % len(F["spotlight"])])
           p.update(mode=mode, date=day.isoformat())
           json.dump(p, open(sys.argv[1], "w"))
-          print(f"::notice::Today's Reel: {mode} {p.get('prompt', '')}")
+          print(f"::notice::Today's Reel: {mode} {p.get('prompt', '')} {p.get('scout', '')}")
           PY
           echo "FEATURE=$(jq -r .mode "$OUT/qa/prompt.json")" >> "$GITHUB_ENV"
       - name: Use Xcode 27 (iOS 27.1 SDK for iPhone Duo)
@@ -142,9 +149,11 @@ jobs:
             TEST=testDemoReel
           else
             export TEST_RUNNER_QA_SHOT_EMAIL="screenshots@example.com" TEST_RUNNER_QA_SHOT_PASSWORD="$SHOT_PW" TEST_RUNNER_QA_FEATURE="$FEATURE"
+            # The scout to show (the asked one for chat and reply, the day's spotlight for longterm and drops).
+            export TEST_RUNNER_QA_SCOUT="$(jq -r '.scout // ""' "$OUT/qa/prompt.json")" \
+              TEST_RUNNER_QA_ALL_SCOUTS="$(jq -r '.demo_scouts | join(",")' scripts/reels/features.json)"
             if [ "$FEATURE" = chat ] || [ "$FEATURE" = reply ]; then
-              export TEST_RUNNER_QA_FEATURE=chat TEST_RUNNER_QA_PROMPT="$(jq -r .prompt "$OUT/qa/prompt.json")" TEST_RUNNER_QA_SCOUT="$(jq -r '.scout // ""' "$OUT/qa/prompt.json")" \
-                TEST_RUNNER_QA_ALL_SCOUTS="$(jq -r '.demo_scouts | join(",")' scripts/reels/features.json)"
+              export TEST_RUNNER_QA_FEATURE=chat TEST_RUNNER_QA_PROMPT="$(jq -r .prompt "$OUT/qa/prompt.json")"
             fi
             case "$FEATURE" in
               longterm) export TEST_RUNNER_QA_LONGTERM=1; TEST=testLongTermReel ;;
