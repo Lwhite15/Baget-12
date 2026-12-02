@@ -321,7 +321,9 @@ fun PaywallSheet() {
             PrimaryButton(trial?.let { "Start $it free trial" } ?: "Go Pro", Modifier.fillMaxWidth(), enabled = !store.isPro, busy = store.purchasing) {
                 val p = products.firstOrNull { it.productId == selected } ?: products.firstOrNull()
                 if (p == null) { message = "Plans aren't available right now. Try again in a minute."; return@PrimaryButton }
-                store.scope.launch { message = Billing.buy(context as Activity, p) }
+                val activity = context.findActivity()
+                if (activity == null) { message = "Couldn't open Google Play. Try again."; return@PrimaryButton }
+                store.scope.launch { message = Billing.buy(activity, p) }
             }
             if (trial != null && chosen != null) {
                 val price = chosen.subscriptionOfferDetails?.firstOrNull()?.pricingPhases?.pricingPhaseList?.lastOrNull()?.formattedPrice ?: ""

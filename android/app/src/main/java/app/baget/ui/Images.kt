@@ -187,3 +187,11 @@ fun ProductThumb(item: Item, size: Dp = 76.dp) {
 fun BitmapImage(bitmap: Bitmap, modifier: Modifier = Modifier, crop: Boolean = true) {
     Image(remember(bitmap) { bitmap.asImageBitmap() }, null, modifier = modifier, contentScale = if (crop) ContentScale.Crop else ContentScale.Fit)
 }
+
+/** The Activity behind a Compose context. Inside sheets and dialogs the context is a wrapper around it, so a plain
+ *  `context as Activity` crashes (Google Play's purchase sheet and Google sign-in both need the real Activity). */
+tailrec fun android.content.Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
+}

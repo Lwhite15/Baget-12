@@ -77,7 +77,7 @@ fun WelcomeScreen() {
                         error = null
                         scope.launch {
                             working = true
-                            error = signInWithGoogle(context as Activity)
+                            error = context.findActivity()?.let { signInWithGoogle(it) } ?: "Couldn't open Google sign-in. Try again."
                             working = false
                         }
                     }, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
