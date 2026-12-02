@@ -128,7 +128,9 @@ private fun brandInitials(brand: String, n: Int) = brand.split(" ").mapNotNull {
 @Composable
 fun Plate(item: Item, label: String, height: Dp = 120.dp, live: Boolean = false, lead: Boolean = false, modifier: Modifier = Modifier) {
     val photo = rememberProductPhoto(item)
-    val radius = if (lead) 22.dp else 18.dp
+    // A thumbnail (rows, the Trending line): the photo fills the tile, with no brand, store or initials over it.
+    val compact = height < 90.dp
+    val radius = if (compact) 10.dp else if (lead) 22.dp else 18.dp
     val shape = RoundedCornerShape(radius)
     Box(modifier.fillMaxWidth().height(height).clip(shape).then(
         when {
@@ -138,9 +140,9 @@ fun Plate(item: Item, label: String, height: Dp = 120.dp, live: Boolean = false,
         })) {
         AnimatedContent(photo, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "plate") { p ->
             if (p != null) Image(p, item.title, contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize().padding(start = 10.dp, end = 10.dp, top = 50.dp, bottom = 24.dp))
+                modifier = Modifier.fillMaxSize().then(if (compact) Modifier.padding(3.dp) else Modifier.padding(start = 10.dp, end = 10.dp, top = 50.dp, bottom = 24.dp)))
         }
-        Column(Modifier.fillMaxSize().padding(12.dp)) {
+        if (!compact) Column(Modifier.fillMaxSize().padding(12.dp)) {
             BrandTag(label, live = live, onWhite = photo != null)
             Spacer(Modifier.weight(1f))
             if (photo == null) Txt(brandInitials(item.brand, 3), size = if (lead) 84.sp else 40.sp, weight = FontWeight.Black,

@@ -172,7 +172,9 @@ struct Plate: View {
         guard let s = item.imageURL, s.hasPrefix("https://") else { return nil }
         return URL(string: s)
     }
-    private var radius: CGFloat { lead ? 22 : 18 }
+    private var radius: CGFloat { compact ? 10 : (lead ? 22 : 18) }
+    /// A thumbnail (rows, the Trending line): the photo fills the tile, with no brand, store or initials over it.
+    private var compact: Bool { height < 90 }
     /// A photo that couldn't be cut out shows on white, the way stores shoot products.
     private var onWhite: Bool { photo.map { !$0.lifted } ?? false }
 
@@ -185,14 +187,14 @@ struct Plate: View {
                     .interpolation(.high)
                     .scaledToFit()
                     .shadow(color: photo.lifted ? .black.opacity(0.45) : .clear, radius: 14, y: 8)
-                    .padding(.horizontal, photo.lifted ? 18 : 10)
-                    .padding(.top, 50)
-                    .padding(.bottom, 24)
+                    .padding(.horizontal, compact ? 3 : (photo.lifted ? 18 : 10))
+                    .padding(.top, compact ? 3 : 50)
+                    .padding(.bottom, compact ? 3 : 24)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .accessibilityLabel(item.title)
                     .transition(.opacity)
             }
-            VStack(alignment: .leading) {
+            if !compact { VStack(alignment: .leading) {
                 BrandTag(text: label, live: live)
                 Spacer()
                 if photo == nil {
@@ -206,7 +208,7 @@ struct Plate: View {
                     .foregroundStyle(onWhite ? Color.black.opacity(0.5) : (photo != nil ? Theme.muted : (lead ? Theme.accentInk.opacity(0.7) : Theme.muted)))
                     .lineLimit(1)
             }
-            .padding(12)
+            .padding(12) }
         }
         .frame(height: height)
         .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
