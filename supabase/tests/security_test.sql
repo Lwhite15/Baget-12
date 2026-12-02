@@ -821,8 +821,37 @@ select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005
 select t.ok((select count(*) = 1 from public.trending(20) x where x -> 'listing' ->> 'title' ilike 'trend runner 9%'), 'the same product under another title shows once');
 select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' like 'Adult%'), 'never adult');
 select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Passed Pick Watch'), 'never what you passed on');
-select t.ok(exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Release Lamp Small Batch' and x ->> 'release_at' is not null), 'a release this week shows');
-select t.ok(exists (select 1 from public.trending(20, 'furniture') x) and not exists (select 1 from public.trending(20, 'furniture') x where x -> 'listing' ->> 'category' <> 'furniture'), 'filters by category');
+select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Release Lamp Small Batch'), 'nothing outside your world (a lamp for a sneakers and watches person)');
+reset role;
+insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price, drop_at, last_seen_at) values
+  ('tr|rel2', 'Release Runner Night Drop', 'Dropco', 'sneakers', 'https://g.example/1', 'https://img.example/t7.jpg', '{}', 180, now() + interval '3 days', now());
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
+select t.ok(exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Release Runner Night Drop' and x ->> 'release_at' is not null), 'a release this week in your world shows');
+select t.ok(exists (select 1 from public.trending(20, 'sneakers') x) and not exists (select 1 from public.trending(20, 'sneakers') x where x -> 'listing' ->> 'category' <> 'sneakers'), 'filters by category');
+reset role;
+
+-- Trending in your world: a fishing fan sees the trending fishing reel, never the trending sneakers.
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('eeeeeeee-0000-0000-0000-000000000006', 'fisher@example.com', '{"full_name":"Fisher"}'),
+  ('eeeeeeee-0000-0000-0000-000000000007', 'scout2@example.com', '{"full_name":"Second Scout"}') on conflict do nothing;
+insert into public.agents (user_id, name, mission_category, mission_custom, keywords) values
+  ('eeeeeeee-0000-0000-0000-000000000006', 'Tackle Scout', null, 'fishing gear', '{bass,fishing}'),
+  ('eeeeeeee-0000-0000-0000-000000000007', 'Mixed Scout', null, 'anything cool', '{}');
+insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price, last_seen_at) values
+  ('tr|reel', 'Bass Fishing Reel Pro 3000', 'Reelco', 'other', 'https://h.example/1', 'https://img.example/t8.jpg', '{}', 90, now()),
+  ('tr|lamp2', 'Cozy Ceramic Table Lamp', 'Glowco', 'other', 'https://i.example/1', 'https://img.example/t9.jpg', '{}', 60, now());
+insert into public.finds (user_id, agent_id, listing_id, score, why, status)
+  select 'eeeeeeee-0000-0000-0000-000000000005'::uuid, (select id from public.agents where name = 'Trend A' and user_id = 'eeeeeeee-0000-0000-0000-000000000005'), id, 60, '{}'::text[], 'open'
+    from public.listings where fingerprint in ('tr|reel', 'tr|lamp2')
+  union all
+  select 'eeeeeeee-0000-0000-0000-000000000007'::uuid, (select id from public.agents where name = 'Mixed Scout'), id, 60, '{}'::text[], 'open'
+    from public.listings where fingerprint in ('tr|reel', 'tr|lamp2', 'tr|a1');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000006', false);
+select t.ok(exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Bass Fishing Reel Pro 3000'), 'a fishing fan sees trending fishing gear');
+select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' ilike 'trend runner%'), 'a fishing fan never sees trending sneakers');
+select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Cozy Ceramic Table Lamp'), 'a broad category only shows what matches your scouts'' words');
 reset role;
 
 -- Store names lose research notes; review and guide pages are tagged intel (and stay out of Trending).
