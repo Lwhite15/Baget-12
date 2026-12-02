@@ -790,6 +790,9 @@ select t.ok((select 'confirmed' = any(tags) from public.listings where fingerpri
 -- things never show; a release next week shows even if only one scout found it.
 insert into auth.users (id, email, raw_user_meta_data) values ('eeeeeeee-0000-0000-0000-000000000005', 'trend@example.com', '{"full_name":"Trend Person"}') on conflict do nothing;
 insert into public.agents (user_id, name, mission_category) values ('eeeeeeee-0000-0000-0000-000000000005', 'Trend A', 'sneakers'), ('eeeeeeee-0000-0000-0000-000000000005', 'Trend B', 'watches');
+-- Someone else into sneakers, who sees what Trend Person's scouts found (Trending leaves out your own finds).
+insert into auth.users (id, email, raw_user_meta_data) values ('eeeeeeee-0000-0000-0000-000000000008', 'viewer@example.com', '{"full_name":"Viewer"}') on conflict do nothing;
+insert into public.agents (user_id, name, mission_category) values ('eeeeeeee-0000-0000-0000-000000000008', 'Viewer Kicks', 'sneakers');
 insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price, orig_price, last_seen_at) values
   ('tr|a1', 'Trend Runner 9 Silver', 'Trendco', 'sneakers', 'https://a.example/1', 'https://img.example/t1.jpg', '{mesh}', 150, null, now()),
   ('tr|a2', 'Trend Runner 9 Silver', 'Trendco', 'sneakers', 'https://b.example/1', 'https://img.example/t2.jpg', '{mesh}', 155, null, now()),
@@ -807,7 +810,7 @@ insert into public.finds (user_id, agent_id, listing_id, score, why, status)
   select 'eeeeeeee-0000-0000-0000-000000000005', (select id from public.agents where user_id = 'eeeeeeee-0000-0000-0000-000000000005' order by created_at limit 1), id, 50, '{}', 'passed'
     from public.listings where fingerprint = 'tr|passed';
 set role authenticated;
-select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000008', false);
 select t.ok((select (x ->> 'scouts')::int >= 2 and (x ->> 'stores')::int = 2 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Trend Runner 9 Silver'), 'a product several scouts found trends, counted once across stores');
 select t.ok((select count(*) = 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Trend Runner 9 Silver'), 'one card per product');
 reset role;
@@ -817,10 +820,12 @@ insert into public.finds (user_id, agent_id, listing_id, score, why, status)
   select 'eeeeeeee-0000-0000-0000-000000000005'::uuid, (select id from public.agents where name = 'Trend A' and user_id = 'eeeeeeee-0000-0000-0000-000000000005'), id, 60, '{}'::text[], 'open'
     from public.listings where fingerprint = 'tr|a3';
 set role authenticated;
-select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000008', false);
 select t.ok((select count(*) = 1 from public.trending(20) x where x -> 'listing' ->> 'title' ilike 'trend runner 9%'), 'the same product under another title shows once');
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
 select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' like 'Adult%'), 'never adult');
 select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Passed Pick Watch'), 'never what you passed on');
+select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' ilike 'trend runner%'), 'not what your own scouts already found (Today shows it)');
 select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Release Lamp Small Batch'), 'nothing outside your world (a lamp for a sneakers and watches person)');
 reset role;
 insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price, drop_at, last_seen_at) values
@@ -878,3 +883,12 @@ select t.ok(not exists (select 1 from public.notes where user_id = 'dddddddd-000
 select t.ok(not exists (select 1 from public.shares where note = 'only to leaver'), 'a share sent only to the deleted person is removed');
 select t.ok((select to_users = array['dddddddd-0000-0000-0000-00000000d003']::uuid[] from public.shares where note = 'to both'), 'the deleted person leaves a share''s recipients; the rest keep it');
 select t.ok(not exists (select 1 from public.profiles where id = 'dddddddd-0000-0000-0000-00000000d002'), 'their profile is gone');
+
+-- Telling products apart by their own name, not the brand: different scents from one house differ; size variants match.
+reset role;
+select t.ok(public.words_overlap(public.model_words('Farmacia SS. Annunziata 1561 MALENUVOLE extrait de parfum', 'Farmacia SS. Annunziata', true),
+                                 public.model_words('Farmacia SS. Annunziata URBEX extrait de parfum', 'Farmacia SS. Annunziata', false)) < 0.75,
+            'two scents from one house are different products');
+select t.ok(public.words_overlap(public.model_words('Farmacia SS. Annunziata 1561 OUD E ROSA NERA eau de parfum (100ml)', 'Farmacia SS. Annunziata', true),
+                                 public.model_words('Farmacia SS. Annunziata 1561 OUD E ROSA NERA eau de parfum', 'Farmacia SS. Annunziata', false)) >= 0.75,
+            'the same scent in another size is the same product');
