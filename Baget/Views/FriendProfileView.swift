@@ -826,11 +826,12 @@ struct BirthdayCard: View {
 /// Launched with -BagetFriendPreview (QA walkthrough): the friend profile and Taste Card with sample data.
 enum FriendPreview {
     static var enabled: Bool { ProcessInfo.processInfo.arguments.contains("-BagetFriendPreview") }
-    static let friend = Friend(id: "preview", name: "Hetty", handle: "@hetty", hunts: [.fragrance, .cars], likes: [], isSample: false, replies: [])
-    /// Real fragrance finds with photos from the signed-in demo account, so the preview shows product pictures (Reels
-    /// need them), not initials. Empty before the account's finds load; the sample rows are used then.
+    static let friend = Friend(id: "preview", name: "Hetty", handle: "@hetty", hunts: [.collectibles, .apparel], likes: [], isSample: false, replies: [])
+    /// Real card finds with photos from the signed-in demo account, so the preview shows product pictures (Reels need
+    /// them), not initials. Empty before the account's finds load; the sample rows are used then. Built around what's
+    /// popular right now (Pokémon, sports cards, streetwear), not niche taste.
     @MainActor static var photos: [Item] {
-        Catalog.cloud.values.filter { $0.category == .fragrance && ($0.imageURL ?? "").hasPrefix("http") && $0.price > 0 }
+        Catalog.cloud.values.filter { $0.category == .collectibles && ($0.imageURL ?? "").hasPrefix("http") && $0.price > 0 }
             .sorted { $0.id < $1.id }
     }
     @MainActor static func listing(_ id: String, _ title: String, _ brand: String, _ price: Double, _ source: String) -> ListingRow {
@@ -838,33 +839,34 @@ enum FriendPreview {
         if !real.isEmpty {
             let slot = ["g1", "g2", "t1", "x1", "x2", "x3"].firstIndex(of: id) ?? 0
             let it = real[slot % real.count]
-            return ListingRow(id: it.id, title: it.title, brand: it.brand, category: "fragrance", sku: "", price: it.price, market: nil, source: it.source,
+            return ListingRow(id: it.id, title: it.title, brand: it.brand, category: "collectibles", sku: "", price: it.price, market: nil, source: it.source,
                               url: it.url ?? "https://example.com/\(id)", imageUrl: it.imageURL, dropAt: nil, soldOut: false, creator: nil, traits: [], tags: [],
                               sizesInStock: nil, firstSeenAt: nil, offers: nil, lowPrice: nil, lowStore: nil, about: it.about, brandAbout: it.brandAbout)
         }
-        return ListingRow(id: id, title: title, brand: brand, category: "fragrance", sku: "", price: price, market: nil, source: source, url: "https://example.com/\(id)",
+        return ListingRow(id: id, title: title, brand: brand, category: "collectibles", sku: "", price: price, market: nil, source: source, url: "https://example.com/\(id)",
                    imageUrl: nil, dropAt: nil, soldOut: false, creator: nil, traits: [], tags: [], sizesInStock: nil, firstSeenAt: nil, offers: nil,
                    lowPrice: nil, lowStore: nil, about: nil, brandAbout: nil)
     }
-    static var card: TasteCard { TasteCard(archetype: "The Fresh Minimalist", signature: ["Le Labo", "Frédéric Malle"], notes: ["vetiver", "lime", "sandalwood"],
-                                           hunts: ["Fragrance", "Cars"], grail: "Vetiver Extraordinaire", palette: ["#d9e8c4", "#9fb88a", "#e9dcc3", "#6f5a43", "#f4f1ea"], number: 42) }
+    static var card: TasteCard { TasteCard(archetype: "The Pull Chaser", signature: ["Pokémon", "Topps"], notes: ["sealed", "graded", "rookies"],
+                                           hunts: ["Collectibles", "Apparel"], grail: "30th Celebration Ultra-Premium Collection",
+                                           palette: ["#f2c94c", "#e2574c", "#2d6cdf", "#1b1f2a", "#f4f1ea"], number: 42) }
     @MainActor static var profile: FriendProfile {
         var p = FriendProfile(friendId: "preview", handle: "hetty", name: "Hetty", since: Calendar.current.date(byAdding: .day, value: -8, to: .now), shares: true, theyShare: true)
         p.match = 78
-        p.dna = [.init(label: "Woody", who: "both", strength: 0.9), .init(label: "Niche", who: "both", strength: 0.75),
-                 .init(label: "Citrus", who: "them", strength: 0.82), .init(label: "Le Labo", who: "them", strength: 0.7), .init(label: "Oud", who: "you", strength: 0.9)]
-        p.bothLove = ["Extrait", "Le Labo", "Sandalwood", "Vetiver", "Long lasting"]
-        p.theirWorld = ["Vetiver Extraordinaire", "Limette 37", "Frédéric Malle", "BMW X5 PHEV"]
-        p.hunts = ["fragrance", "cars"]
-        p.grails = [.init(listing: listing("g1", "Vetiver Extraordinaire", "Frédéric Malle", 310, "Twisted Lily"), tag: "watching"),
-                    .init(listing: listing("g2", "Limette 37", "Le Labo", 335, "Le Labo"), tag: "liked")]
-        p.twins = [listing("t1", "Cologne Indélébile", "Frédéric Malle", 285, "Frédéric Malle")]
-        p.gifts = [listing("x1", "Santal 26 Candle", "Le Labo", 92, "Le Labo"), listing("x2", "Vetiver Discovery Set", "Maison Crivelli", 48, "Luckyscent"),
-                   listing("x3", "Hinoki Body Wash", "Aesop", 45, "Aesop")]
+        p.dna = [.init(label: "Pokémon", who: "both", strength: 0.9), .init(label: "Sealed", who: "both", strength: 0.75),
+                 .init(label: "Rookie cards", who: "them", strength: 0.82), .init(label: "Topps Chrome", who: "them", strength: 0.7), .init(label: "Streetwear", who: "you", strength: 0.9)]
+        p.bothLove = ["Pokémon", "Sealed product", "PSA 10", "Retail price", "Supreme"]
+        p.theirWorld = ["30th Celebration ETB", "Cooper Flagg rookies", "Topps Chrome", "Messi Inter Miami jersey"]
+        p.hunts = ["collectibles", "apparel"]
+        p.grails = [.init(listing: listing("g1", "30th Celebration Elite Trainer Box", "Pokémon", 50, "Target"), tag: "watching"),
+                    .init(listing: listing("g2", "Cooper Flagg Topps Chrome Rookie PSA 10", "Topps", 290, "eBay"), tag: "liked")]
+        p.twins = [listing("t1", "Ascended Heroes Elite Trainer Box", "Pokémon", 50, "Pokémon Center")]
+        p.gifts = [listing("x1", "Mega Evolution Booster Bundle", "Pokémon", 27, "Best Buy"), listing("x2", "9-Pocket Card Binder", "Vault X", 30, "Amazon"),
+                   listing("x3", "Topps Chrome Basketball Value Box", "Topps", 30, "Target")]
         p.birthday = "11-12"
         p.card = card
-        p.myCard = TasteCard(archetype: "The Oud Collector", signature: ["Amouage", "Roja"], notes: ["oud", "amber", "leather"], hunts: ["Fragrance"],
-                             grail: "Amouage Interlude Man", palette: ["#3a2418", "#8c5a2b", "#c9a46a", "#1d1a17", "#e8dcc4"], number: 1)
+        p.myCard = TasteCard(archetype: "The Streetwear Head", signature: ["Supreme", "Carhartt WIP"], notes: ["box logo", "heavyweight", "workwear"], hunts: ["Apparel"],
+                             grail: "Supreme x MM6 Box Logo Zip Hoodie", palette: ["#c8102e", "#1d1a17", "#8c7a5b", "#e8dcc4", "#f4f1ea"], number: 1)
         return p
     }
 }

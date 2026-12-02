@@ -6,57 +6,57 @@
     "reply",
     "drops"
   ],
-  "spotlight_how": "The long-term and drops Reels each spotlight one scout outside shoes and cologne, taking turns through this list (one per Reel, in order). \"thing\" goes in the captions, \"tags\" in the Instagram hashtags. Scouts must exist on the Reel account (Maya) and be in demo_scouts.",
+  "spotlight_how": "The long-term and drops Reels each spotlight one scout built around what's popular right now (not shoes or cologne), taking turns through this list, one per Reel. \"thing\" goes in the captions, \"tags\" in the Instagram hashtags. Scouts must exist on the Reel account (Maya) and be in demo_scouts.",
   "spotlight": [
-    {
-      "scout": "Card Vault",
-      "thing": "sealed and graded cards",
-      "tags": "#pokemoncards #tradingcards #collectibles"
-    },
-    {
-      "scout": "Mid-Century Hunter",
-      "thing": "mid-century furniture",
-      "tags": "#midcenturymodern #vintagefurniture #interiordesign"
-    },
-    {
-      "scout": "Air-Cooled Garage",
-      "thing": "air-cooled Porsches",
-      "tags": "#porsche #aircooled #911"
-    },
-    {
-      "scout": "Darkroom",
-      "thing": "vintage film cameras",
-      "tags": "#filmcamera #35mm #filmisnotdead"
-    },
     {
       "scout": "Bag Check",
       "thing": "bags",
-      "tags": "#bags #techwear #everydaycarry"
-    },
-    {
-      "scout": "Crate Digger",
-      "thing": "original vinyl pressings",
-      "tags": "#vinyl #vinylcollection #recordcollector"
-    },
-    {
-      "scout": "Watch Desk",
-      "thing": "watches",
-      "tags": "#watches #seiko #watchcollector"
-    },
-    {
-      "scout": "Trail Kit",
-      "thing": "outdoor gear",
-      "tags": "#outdoorgear #arcteryx #camping"
+      "tags": "#bags #arcteryx #everydaycarry"
     },
     {
       "scout": "Streetwear Plug",
-      "thing": "streetwear",
-      "tags": "#streetwear #hypebeast #aimeleondore"
+      "thing": "Supreme and Carhartt WIP",
+      "tags": "#streetwear #supreme #carharttwip"
     },
     {
-      "scout": "Desk Setup",
-      "thing": "desk tech and audio",
-      "tags": "#desksetup #teenageengineering #mechanicalkeyboard"
+      "scout": "Console Watch",
+      "thing": "PS5 Pro and Switch 2",
+      "tags": "#ps5pro #gta6 #nintendoswitch2"
+    },
+    {
+      "scout": "Card Vault",
+      "thing": "Pokémon cards",
+      "tags": "#pokemoncards #pokemontcg #pokemon30th"
+    },
+    {
+      "scout": "Rookie Room",
+      "thing": "sports cards",
+      "tags": "#sportscards #cooperflagg #toppschrome"
+    },
+    {
+      "scout": "Kit Room",
+      "thing": "jerseys",
+      "tags": "#soccerjersey #messi #footballshirts"
+    },
+    {
+      "scout": "Tech Drop",
+      "thing": "AirPods and the season's tech",
+      "tags": "#airpodspro #techdeals #giftideas"
+    },
+    {
+      "scout": "Toy Run",
+      "thing": "the toys everyone's sold out of",
+      "tags": "#needoh #jellycat #lego"
+    },
+    {
+      "scout": "Studio Fit",
+      "thing": "Alo and Lululemon",
+      "tags": "#aloyoga #lululemon #activewear"
+    },
+    {
+      "scout": "Watch Desk",
+      "thing": "G-Shocks and Seikos",
+      "tags": "#gshock #seiko #watches"
     }
   ],
   "chat": [
@@ -67,10 +67,10 @@
       "scout": "Watch Desk"
     },
     {
-      "hook": "\"a film camera that actually works\"",
-      "prompt": "Find me a point-and-shoot film camera that's been tested, with a working flash, under $300.",
-      "key": "under $300",
-      "scout": "Darkroom"
+      "hook": "\"a PS5 Pro before it sells out\"",
+      "prompt": "Find me a PS5 Pro at retail price. I want it before GTA VI sells them out again.",
+      "key": "retail price",
+      "scout": "Console Watch"
     },
     {
       "hook": "\"an outfit for a wedding\"",
@@ -79,10 +79,10 @@
       "scout": "Streetwear Plug"
     },
     {
-      "hook": "\"a desk lamp that looks expensive\"",
-      "prompt": "Find a desk lamp that looks expensive but costs under $120.",
-      "key": "under $120",
-      "scout": "Mid-Century Hunter"
+      "hook": "\"Pokémon at retail, not resale\"",
+      "prompt": "Find me Pokémon 30th Celebration boxes at retail price. Not resale.",
+      "key": "retail price",
+      "scout": "Card Vault"
     }
   ],
   "dates": {
@@ -95,34 +95,34 @@
   "reply_invite": [
     {
       "invite": true,
-      "scout": "Darkroom",
-      "key": "under $400",
-      "prompt": "Find me a tested Olympus Stylus Epic or Contax T2 with a working flash, under $400.",
-      "hook": "\"a tested film camera, under $400\""
+      "scout": "Console Watch",
+      "key": "retail price",
+      "prompt": "Find me a PS5 Pro in stock at retail price before GTA VI sells it out again.",
+      "hook": "\"a PS5 Pro at retail\""
     },
     {
       "invite": true,
-      "scout": "Mid-Century Hunter",
-      "key": "under $300",
-      "prompt": "Find me a mid-century ceramic table lamp, warm glaze, original wiring redone, under $300.",
-      "hook": "\"a mid-century lamp, under $300\""
+      "scout": "Kit Room",
+      "key": "size M",
+      "prompt": "Find me an authentic Messi Inter Miami jersey in size M.",
+      "hook": "\"an authentic Messi jersey, size M\""
     },
     {
       "invite": true,
       "scout": "Card Vault",
-      "key": "under $150",
-      "prompt": "Find me a sealed Pokémon 151 booster bundle at retail, under $150.",
-      "hook": "\"sealed Pokémon 151, under $150\""
+      "key": "retail price",
+      "prompt": "Find me a Pokémon 30th Celebration Elite Trainer Box at retail price, not resale.",
+      "hook": "\"a 30th Celebration ETB at retail\""
     },
     {
       "invite": true,
-      "scout": "Crate Digger",
-      "key": "under $80",
-      "prompt": "Find me an original pressing of A Tribe Called Quest Midnight Marauders, under $80.",
-      "hook": "\"an original Tribe pressing, under $80\""
+      "scout": "Rookie Room",
+      "key": "under $300",
+      "prompt": "Find me a Cooper Flagg Topps Chrome rookie in PSA 10, under $300.",
+      "hook": "\"a Cooper Flagg PSA 10, under $300\""
     }
   ],
-  "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Sneaker Scout\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Sneaker Scout, Streetwear Plug, Card Vault, Bag Check, Watch Desk, Scent Hunter, Mid-Century Hunter, Air-Cooled Garage, Darkroom, Crate Digger, Desk Setup, Trail Kit.",
+  "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Sneaker Scout\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Sneaker Scout, Streetwear Plug, Card Vault, Bag Check, Watch Desk, Scent Hunter, Rookie Room, Console Watch, Tech Drop, Kit Room, Studio Fit, Toy Run.",
   "reply": [],
   "demo_scouts": [
     "Sneaker Scout",
@@ -131,11 +131,11 @@
     "Bag Check",
     "Watch Desk",
     "Scent Hunter",
-    "Mid-Century Hunter",
-    "Air-Cooled Garage",
-    "Darkroom",
-    "Crate Digger",
-    "Desk Setup",
-    "Trail Kit"
+    "Rookie Room",
+    "Console Watch",
+    "Tech Drop",
+    "Kit Room",
+    "Studio Fit",
+    "Toy Run"
   ]
 }
