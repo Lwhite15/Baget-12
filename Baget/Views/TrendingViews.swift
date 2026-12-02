@@ -16,7 +16,8 @@ struct TrendingStrip: View {
 
     var body: some View {
         let picks = Array(store.trending.filter { Catalog.item($0.id) != nil }.prefix(3))
-        Group {
+        // A VStack (not a Group) so it exists even while empty: otherwise its .task never runs and Trending never loads.
+        VStack(spacing: 0) {
             if let top = picks.first, let item = Catalog.item(top.id) {
                 Button { router.sheet = .trending } label: {
                     HStack(spacing: 12) {
