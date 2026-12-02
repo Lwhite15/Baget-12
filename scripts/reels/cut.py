@@ -43,6 +43,11 @@ def last(pred, after=0.0):
         if T(i) >= after and pred(t): hit = T(i)
     return hit
 has = lambda *ws: (lambda t: any(w in t for w in ws))
+# A find up close (the detail sheet). Its top doesn't always say "% match": it may only show the price line and which
+# scout found it ("price at store - stockx - from grail scout"), so accept those too, but never the Finds list itself.
+NOT_DETAIL = ("finds", "sort", "saved", "scout hunting", "scouts hunting", "mark all", "good m", "good a", "good e")
+detail_screen = lambda t: (("match" in t or "price at" in t or re.search(r"from [a-z' -]{0,30}scout\b", t) is not None)
+                           and not any(w in t for w in NOT_DETAIL))
 
 # What wins in short-form hype/AI-shopping content (see scripts/reels/README.md): a hook in the first two seconds
 # (a notification, a price, a counter-take), the price big on screen, under 30 seconds, and a caption that asks for a
@@ -75,7 +80,7 @@ if P.get("mode") == "longterm":
     scouts = first(has("your scouts"), after=today or 0)
     inbox = first(has("mark all read", "background and alerts"), after=scouts or 0)
     finds = first(lambda t: "finds" in t and ("sort" in t or "saved" in t), after=inbox or scouts or 0)
-    detail = first(lambda t: "match" in t and not any(w in t for w in ("finds", "sort", "saved", "scout hunting", "good m", "good a", "good e")), after=(finds or 0) + 6)
+    detail = first(detail_screen, after=(finds or 0) + 6)
     print("timeline", dict(today=today, scouts=scouts, inbox=inbox, finds=finds, detail=detail, duration=duration))
     if today is None or finds is None: sys.exit("Couldn't find the screens in the recording.")
     days, count = P.get("days"), P.get("finds")
@@ -171,7 +176,7 @@ elif P.get("mode") == "drops":
     # Never miss a drop: the texts (restocks, price drops, new drops), then a find up close with its price check.
     inbox = first(has("mark all read", "background and alerts"))
     inbox_end = last(has("mark all read", "background and alerts"), after=inbox or 0)
-    detail = first(lambda t: "match" in t and not any(w in t for w in ("finds", "sort", "saved", "mark all", "scouts hunting")), after=(inbox_end or 0) + 1)
+    detail = first(detail_screen, after=(inbox_end or 0) + 1)
     # The Finds screen after the texts (Coming soon, then All): product photos, so the Reel isn't only text.
     finds_list = lambda t: "finds" in t and any(w in t for w in ("best match", "sort", "saved", "scouts hunting")) and "no drops coming" not in t
     feed = first(finds_list, after=(inbox_end or inbox or 0) + 0.5)
@@ -198,27 +203,35 @@ else:
     quiz_end = last(has("quick taste check"), after=quiz or 0)
     found = first(has("first finds are in", "finds are in"), after=quiz or 0)
     finds = first(lambda t: "finds" in t and ("sort" in t or "saved" in t or "hunting" in t), after=found or 0)
-    detail = first(lambda t: "match" in t and not any(w in t for w in ("finds", "sort", "saved", "scout hunting")), after=finds or 0)
+    detail = first(detail_screen, after=(finds or 0) + 4)
+    # The list of finds runs until the first find opens (the sheet shows blank for a moment first).
+    finds_end = last(lambda t: "finds" in t and ("sort" in t or "saved" in t or "hunting" in t), after=finds or 0)
+    if detail is not None and finds_end is not None: finds_end = min(finds_end, detail)
+    detail_end = last(detail_screen, after=detail) if detail is not None else None
     chat = first(has("ask me to", "tell me what you're into, or"), after=detail or finds or 0)
-    print("timeline", dict(welcome=welcome, ask=ask, typing=typing, taste=taste, quiz=quiz, quiz_end=quiz_end, found=found, finds=finds, detail=detail, chat=chat, duration=duration))
+    print("timeline", dict(welcome=welcome, ask=ask, typing=typing, taste=taste, quiz=quiz, quiz_end=quiz_end, found=found, finds=finds,
+                           finds_end=finds_end, detail=detail, detail_end=detail_end, chat=chat, duration=duration))
     if found is None or finds is None:
         sys.exit("The hunt never showed finds: no reel today.")
 
-    # Open on the payoff (real finds for this ask), then a quick run through how it got there.
+    # Mostly finds (Larry, Dec 2026: "more videos of the finds, not just setup"). Open on the real finds for this ask,
+    # one quick flash of the ask being typed, then the scouts' finds scrolling and a find up close with its price.
+    # Sign-up, the taste swipes and the hunting screen are left out.
     hook = P.get("hook", "")
     add(finds + 1.0, 3, 1, pick(["I asked AI for", "POV: you ask AI for", "I asked Baget for"]), hook)
     if typing is not None:
         end = taste if taste and taste > typing else typing + 10
-        add(typing - 1, 3, max(1.6, (end - typing) / 3), "Say it in", "your own words")
-    else:
-        add(ask, 2.5, 1.5, "Tell it what", "you're into")
-    if quiz is not None:
-        span = max(4, (quiz_end or quiz + 20) - quiz)
-        add(quiz, 3, max(2, span / 3), "A few quick swipes", "teach it your taste")
-    add(found, 2.5, 1.5, "Minutes later:", "your scouts are hunting")
-    add(finds + 4.0, 4, 1.2, "Real stores, real prices,", "picked for you")
-    add(detail, 4.5, 1.3, *checked(detail))
-    add(chat, 6, 2, "Ask for more", "and it digs deeper")
+        add(typing - 1, 2, max(2.5, (end - typing) / 2), "Said it in my own words.", "That's the whole setup")
+    # The finds list scrolling: everything after the opening shot, sped up a little.
+    list_span = max(6.0, (finds_end or finds + 20) - (finds + 4.0))
+    list_len = 9 if detail is not None else 13
+    add(finds + 4.0, list_len, max(1.2, min(2.2, list_span / list_len)), "Real stores, real prices,", "picked for my taste")
+    if detail is not None:
+        add(detail, 4.5, 1.2, *checked(detail))
+        # Further down the sheet: why the scout picked it, and where to buy it.
+        span = (detail_end or detail + 10) - detail
+        if span > 9: add(detail + 5.5, 4, max(1.2, min(2.5, (span - 5.5) / 4)), "Why my scout picked it,", "and where to buy it")
+    add(chat, 4, 2, "Ask for more", "and it digs deeper")
 
 # Under 30 seconds with the end card: keep the opening and drop the tail.
 keep, total = [], 0.0

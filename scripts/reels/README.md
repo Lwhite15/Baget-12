@@ -7,6 +7,8 @@ short-form hype content (sneakers, streetwear, drops) and AI-shopping content. `
 
 - **Hook in the first 2 seconds.** Open with a notification, a price or a counter-take, never a slow intro. Rotate the
   hooks so no two days in a row open the same way.
+- **Mostly finds, barely any setup.** The scouts' finds and a find up close are the Reel. Setup (sign-up, typing the
+  ask, taste swipes) gets two seconds at most, or nothing.
 - **Put the price on screen.** "Found it for $185" lands harder than "great find".
 - **Under 30 seconds**, end card included.
 - **Phone-native look.** The real app screen, real notifications, quick cuts. No stock footage and no voiceover explainers.
