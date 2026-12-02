@@ -1,0 +1,311 @@
+Optional(Attributes: Application, 0x10695ea80, pid: 9137, label: 'Baget'
+Element subtree:
+ →Application, 0x10695ea80, pid: 9137, label: 'Baget'
+    Window (Main), 0x10695d400, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10695d2c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10695d680, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10695e1c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10695e300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10695e580, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10695e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10695e940, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10695e800, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10695d540, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10695cc80, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10695f980, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10695fc00, {{0.0, 0.0}, {402.0, 874.0}}, value: 11
+                            NavigationBar, 0x10695fac0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'SwiftUI.PlatformAlert'
+                              Other, 0x10695fe80, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x10695ee40, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x10695f200, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x10695f700, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x10695f5c0, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x10695c000, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x10695c140, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x10695c3c0, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x10695c500, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x10695c280, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x10695d900, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x10695da40, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x10695db80, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x10695dcc0, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x10695de00, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10695df40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10695e080, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10697d2c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x10697f200, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10697ca00, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10697f480, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x10697d540, {{0.0, 586.0}, {402.0, 155.0}}
+                                      Other, 0x10697e800, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10697f5c0, {{0.0, 586.0}, {402.0, 155.0}}
+                                      Other, 0x10697ef80, {{0.0, 116.0}, {402.0, 1449.0}}
+                                        Other, 0x10697df40, {{16.0, 120.0}, {370.0, 1216.7}}
+                                          StaticText, 0x10697e6c0, {{16.0, 120.0}, {75.7, 36.0}}, label: 'Finds'
+                                          Button, 0x10697c280, {{298.0, 127.0}, {40.0, 40.0}}, identifier: 'arrow.clockwise', label: 'Hunt now'
+                                          Button, 0x10697d7c0, {{346.0, 127.0}, {40.0, 40.0}}, label: 'More'
+                                            Button, 0x10697d040, {{346.0, 127.0}, {40.0, 40.0}}
+                                              Image, 0x10697fac0, {{358.0, 145.0}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                                          StaticText, 0x10697c3c0, {{16.0, 158.0}, {154.7, 15.7}}, label: '10 new · 2 scouts hunting'
+                                          ScrollView, 0x10697f700, {{16.0, 187.7}, {370.0, 29.7}}
+                                            Other, 0x10697db80, {{16.0, 187.7}, {313.7, 29.7}}
+                                              Button, 0x10697d400, {{16.0, 187.7}, {76.0, 29.7}}, label: 'New · 10'
+                                              Button, 0x10697e300, {{98.0, 187.7}, {76.7, 29.7}}, label: '♥ Saved'
+                                              Button, 0x10697dcc0, {{180.7, 187.7}, {104.7, 29.7}}, label: 'Coming soon'
+                                              Button, 0x10697da40, {{291.3, 187.7}, {38.3, 29.7}}, label: 'All', Selected
+                                          Button, 0x10697ebc0, {{16.0, 238.7}, {121.7, 15.3}}, label: 'Sort:, Best match'
+                                            Button, 0x10697cdc0, {{16.0, 238.7}, {121.7, 15.3}}
+                                              StaticText, 0x10697cb40, {{16.0, 238.5}, {29.3, 15.7}}, label: 'Sort:'
+                                              StaticText, 0x10697fd40, {{49.3, 238.5}, {71.7, 15.7}}, label: 'Best match'
+                                              Image, 0x10697cc80, {{126.3, 243.3}, {10.0, 6.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Button, 0x10697ed00, {{314.0, 231.3}, {36.0, 30.0}}, identifier: 'list.bullet', label: 'List', Selected
+                                          Button, 0x10697f840, {{362.0, 240.3}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x10697fe80, {{50.3, 284.3}, {233.0, 33.7}}, label: 'Tap the heart (or swipe right) to teach your scout'
+                                          Image, 0x10697c000, {{29.3, 295.7}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                          Button, 0x10697c140, {{362.7, 296.3}, {10.0, 10.0}}, identifier: 'xmark', label: 'Dismiss tip'
+                                          Button, 0x10697e940, {{16.0, 347.0}, {370.0, 35.7}}, label: 'Sneaker Scout, 9 finds, 9 new'
+                                            StaticText, 0x10697f0c0, {{16.0, 350.0}, {30.0, 30.0}}, label: '👟'
+                                            StaticText, 0x10697f980, {{56.0, 347.0}, {115.3, 20.3}}, label: 'Sneaker Scout'
+                                            StaticText, 0x10697e580, {{319.3, 358.2}, {33.7, 13.3}}, label: '9 new'
+                                            StaticText, 0x10697fc00, {{56.0, 368.3}, {52.0, 14.3}}, label: 'Sneakers'
+                                            Image, 0x10697de00, {{372.7, 361.3}, {11.7, 7.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Other, 0x10697d680, {{16.0, 390.7}, {370.0, 98.0}}
+                                            Image, 0x10697cf00, {{26.0, 406.7}, {66.0, 66.0}}
+                                            StaticText, 0x10697c780, {{103.0, 403.3}, {140.3, 38.0}}, label: 'New Balance 9060 "GREY" U90608DB'
+                                            Button, 0x10697d900, {{340.0, 400.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x10697f340, {{103.0, 444.3}, {171.3, 14.3}}, label: 'New Balance UK · 82% match'
+                                            Button, 0x10697ea80, {{340.0, 442.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x1102ded00, {{103.0, 461.7}, {216.0, 14.3}}, label: 'A full grey 9060 is exactly the clean, neutral pair that fits your grey and retro taste.'
+                                          Other, 0x1102dcb40, {{16.0, 496.7}, {370.0, 98.0}}
+                                            Image, 0x1102de580, {{26.0, 512.7}, {66.0, 66.0}}
+                                            StaticText, 0x1102ddf40, {{103.0, 509.3}, {139.0, 38.0}}, label: 'New Balance 9060 Shadow Grey'
+                                            Button, 0x1102de940, {{340.0, 506.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x1102dcf00, {{103.0, 550.3}, {136.7, 14.3}}, label: 'Geturbrick · 77% match'
+                                            Button, 0x1102dee40, {{340.0, 548.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x1102df5c0, {{103.0, 567.7}, {223.3, 14.3}}, label: 'Grey, suede and mesh in quiet neutral tones is right in your 9060 and grey lane.'
+                                          Other, 0x1102dd900, {{16.0, 602.7}, {370.0, 98.0}}
+                                            Image, 0x1102de440, {{26.0, 618.7}, {66.0, 66.0}}
+                                            Button, 0x1102dd400, {{340.0, 612.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x1102dde00, {{103.0, 625.3}, {139.3, 18.0}}, label: 'Adistar Control 2 W'
+                                            StaticText, 0x1102de1c0, {{103.0, 646.3}, {162.0, 14.3}}, label: 'Overkill · ≈ $81 · 76% match'
+                                            Button, 0x1102de6c0, {{340.0, 654.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x1102de300, {{103.0, 663.7}, {165.7, 14.3}}, label: 'From adidas, a brand you like'
+                                          Other, 0x1102df340, {{16.0, 708.7}, {370.0, 98.0}}
+                                            Image, 0x1102dcdc0, {{26.0, 724.7}, {66.0, 66.0}}
+                                            Button, 0x1102debc0, {{340.0, 718.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x1102de800, {{103.0, 731.3}, {64.0, 18.0}}, label: 'U74041J'
+                                            StaticText, 0x1102df980, {{103.0, 752.3}, {169.3, 14.3}}, label: 'Overkill · ≈ $109 · 76% match'
+                                            Button, 0x1102df200, {{340.0, 760.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x1102dea80, {{103.0, 769.7}, {201.7, 14.3}}, label: 'From New Balance, a brand you like'
+                                          Other, 0x1102df0c0, {{16.0, 814.7}, {370.0, 98.0}}
+                                            Image, 0x1102de080, {{26.0, 830.7}, {66.0, 66.0}}
+                                            Button, 0x106974280, {{340.0, 824.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x106975400, {{103.0, 837.3}, {77.7, 18.0}}, label: 'U190662U'
+                                            StaticText, 0x106974b40, {{103.0, 858.3}, {169.7, 14.3}}, label: 'Overkill · ≈ $146 · 76% match'
+                                            Button, 0x106975e00, {{340.0, 866.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106974500, {{103.0, 875.7}, {201.7, 14.3}}, label: 'From New Balance, a brand you like'
+                                          Other, 0x1069757c0, {{16.0, 920.7}, {370.0, 98.0}}
+                                            Image, 0x106975040, {{26.0, 936.7}, {66.0, 66.0}}
+                                            Button, 0x106975900, {{340.0, 930.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x106975180, {{103.0, 943.3}, {72.0, 18.0}}, label: 'U19065IC'
+                                            StaticText, 0x106975680, {{103.0, 964.3}, {169.7, 14.3}}, label: 'Overkill · ≈ $146 · 76% match'
+                                            Button, 0x106975cc0, {{340.0, 972.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106974dc0, {{103.0, 981.7}, {201.7, 14.3}}, label: 'From New Balance, a brand you like'
+                                          Other, 0x106974a00, {{16.0, 1026.7}, {370.0, 98.0}}
+                                            Image, 0x106976440, {{26.0, 1042.7}, {66.0, 66.0}}
+                                            StaticText, 0x106975a40, {{103.0, 1039.3}, {139.0, 38.0}}, label: '9060 New Balance 9060, U906016Y'
+                                            Button, 0x106976080, {{340.0, 1036.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x1069748c0, {{103.0, 1080.3}, {151.7, 14.3}}, label: 'New Balance · 68% match'
+                                            Button, 0x1069752c0, {{340.0, 1078.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106974000, {{103.0, 1097.7}, {221.3, 14.3}}, label: 'That Cortado with Dockside colorway leans into the earth tones you love, straight from New Balance.'
+                                          Other, 0x106975b80, {{16.0, 1132.7}, {370.0, 98.0}}
+                                            Other, 0x106974780, {{23.0, 1145.7}, {11.0, 11.0}}, label: 'New to you'
+                                            Image, 0x1069761c0, {{26.0, 1148.7}, {66.0, 66.0}}
+                                            Button, 0x106974c80, {{340.0, 1142.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x106974640, {{103.0, 1155.3}, {180.3, 18.0}}, label: 'XT-WHISPER BASECAMP'
+                                            StaticText, 0x106974140, {{103.0, 1176.3}, {147.7, 14.3}}, label: 'Salomon UK · 68% match'
+                                            Button, 0x1069743c0, {{340.0, 1184.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106976300, {{103.0, 1193.7}, {226.0, 14.3}}, label: 'A desert tan XT-Whisper is the earth-tone, trail-heritage pick you'd want for your Salomon collection.'
+                                          Other, 0x106975f40, {{16.0, 1238.7}, {370.0, 98.0}}
+                                            Image, 0x106975540, {{26.0, 1254.7}, {66.0, 66.0}}
+                                            Button, 0x106974f00, {{340.0, 1248.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x105840780, {{103.0, 1261.3}, {80.7, 18.0}}, label: 'Grid Jazz 9'
+                                            StaticText, 0x105842580, {{103.0, 1282.3}, {171.7, 14.3}}, label: 'Overkill · ≈ $220 · 65% match'
+                                            Button, 0x105842440, {{340.0, 1290.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x105843340, {{103.0, 1299.7}, {219.0, 14.3}}, label: 'Shares your running & retro, running, retro, low top details'
+                            Toolbar, 0x105842bc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x105843200, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x105843480, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x105840dc0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x105842f80, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x1058435c0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x105840c80, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x105841180, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x1058403c0, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x1058421c0, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today'
+                              Image, 0x105841cc0, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x105843980, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 11 items, Selected
+                              Image, 0x1058412c0, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x105841400, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x105841b80, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x105841040, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x105842940, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x105841900, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x105842800, {{109.7, 795.0}, {98.0, 54.0}}
+                            Other, 0x105843840, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x105842a80, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x105841e00, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x105842080, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x105840f00, {{109.7, 795.0}, {98.0, 54.0}}
+                                    Other, 0x105842e40, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x105842300, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x105841a40, {{109.7, 795.0}, {98.0, 54.0}}
+                    Other, 0x105843ac0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x105842d00, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x105840640, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x105843c00, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x105843d40, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x105843700, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x105843e80, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x105841f40, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x1058430c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102a83c00, {{0.0, 0.0}, {402.0, 546.0}}
+        Other, 0x102a83840, {{0.0, 0.0}, {402.0, 874.0}}
+        Alert, 0x102a83700, {{41.0, 175.0}, {320.0, 258.0}}, label: 'What size should Sneaker Scout look for?'
+          Other, 0x102a83340, {{41.0, 175.0}, {320.0, 258.0}}
+            Other, 0x102a83ac0, {{41.0, 175.0}, {320.0, 258.0}}
+              Other, 0x102a812c0, {{41.0, 175.0}, {320.0, 258.0}}
+              Other, 0x102a81400, {{41.0, 175.0}, {320.0, 258.0}}
+                ScrollView, 0x102a83980, {{41.0, 175.0}, {320.0, 178.0}}
+                  Other, 0x110afd2c0, {{41.0, 175.0}, {320.0, 178.0}}
+                    StaticText, 0x110afc500, {{71.0, 197.0}, {260.0, 42.3}}, label: 'What size should Sneaker Scout look for?'
+                    StaticText, 0x110afc140, {{71.0, 246.7}, {260.0, 38.0}}, label: 'It'll only bring you things that come in your size. You can change it any time.'
+                    Other, 0x110afcb40, {{41.0, 301.0}, {320.0, 52.0}}
+                      Other, 0x110afca00, {{41.0, 301.0}, {320.0, 52.0}}
+                        CollectionView, 0x110afdcc0, {{41.0, 301.0}, {320.0, 52.0}}
+                          Cell, 0x110afcdc0, {{41.0, 301.0}, {320.0, 48.0}}
+                            Other, 0x110afea80, {{41.0, 301.0}, {320.0, 48.0}}
+                              Other, 0x110afc780, {{56.0, 301.0}, {290.0, 48.0}}
+                                Other, 0x110afc8c0, {{56.0, 301.0}, {290.0, 48.0}}
+                                  Other, 0x110afc280, {{56.0, 301.0}, {290.0, 48.0}}
+                                    Other, 0x110afd040, {{56.0, 301.0}, {290.0, 48.0}}
+                                    TextField, 0x110afda40, {{71.0, 308.0}, {260.0, 35.0}}, placeholderValue: 'e.g. M, 32x30, 10.5', Keyboard Focused, Focused
+                          Other, 0x110afd7c0, {{328.0, 301.0}, {30.0, 52.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x110afde00, {{355.0, 262.0}, {3.0, 36.0}}
+                          Other, 0x110afc000, {{41.0, 324.0}, {320.0, 26.0}}, label: 'Horizontal scroll bar, 2 pages', value: 50%
+                            Other, 0x110afcf00, {{2.0, 347.0}, {36.0, 3.0}}
+                          Other, 0x110afcc80, {{328.0, 301.0}, {30.0, 52.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x110afd680, {{355.0, 262.0}, {3.0, 36.0}}
+                          Other, 0x110afd900, {{41.0, 324.0}, {320.0, 26.0}}, label: 'Horizontal scroll bar, 2 pages', value: 50%
+                            Other, 0x110afd540, {{2.0, 347.0}, {36.0, 3.0}}
+                  Other, 0x110afc3c0, {{41.0, 351.0}, {320.0, 2.0}}
+                  Other, 0x110afdb80, {{328.0, 175.0}, {30.0, 178.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                    Other, 0x110afe940, {{355.0, 136.0}, {3.0, 36.0}}
+                  Other, 0x110afd400, {{41.0, 320.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x110afc640, {{2.0, 347.0}, {36.0, 3.0}}
+                  Other, 0x110afd180, {{328.0, 175.0}, {30.0, 178.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                    Other, 0x1102d3200, {{355.0, 136.0}, {3.0, 36.0}}
+                  Other, 0x1102d3e80, {{41.0, 320.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x1102d2d00, {{2.0, 347.0}, {36.0, 3.0}}
+                ScrollView, 0x1102d3c00, {{41.0, 353.0}, {320.0, 80.0}}
+                  Other, 0x1102d3700, {{41.0, 353.0}, {320.0, 80.0}}
+                    Other, 0x1102d3980, {{57.0, 369.0}, {288.0, 48.0}}
+                      Button, 0x1102d0c80, {{57.0, 369.0}, {140.0, 48.0}}, label: 'Skip'
+                      Button, 0x1102d0780, {{205.0, 369.0}, {140.0, 48.0}}, label: 'Save'
+                  Other, 0x1102d2bc0, {{328.0, 353.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x1102d3ac0, {{355.0, 443.0}, {3.0, 7.0}}
+                  Other, 0x1102d0640, {{41.0, 400.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x1102d0000, {{131.0, 427.0}, {7.0, 3.0}}
+                  Other, 0x1102d0f00, {{328.0, 353.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x1102d0280, {{355.0, 443.0}, {3.0, 7.0}}
+                  Other, 0x1102d2a80, {{41.0, 400.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x1102d3d40, {{131.0, 427.0}, {7.0, 3.0}}
+          Other, 0x1102d2e40, {{41.0, 175.0}, {320.0, 258.0}}
+            Other, 0x1102d0dc0, {{41.0, 175.0}, {320.0, 258.0}}
+              Other, 0x1102d0a00, {{41.0, 175.0}, {320.0, 258.0}}
+                Other, 0x1102d3340, {{41.0, 175.0}, {320.0, 258.0}}
+                  Other, 0x1106e1a40, {{41.0, 175.0}, {320.0, 258.0}}
+                    Other, 0x1106e3340, {{41.0, 175.0}, {402.0, 874.0}}
+                Other, 0x1106e2080, {{41.0, 175.0}, {320.0, 258.0}}
+                  Other, 0x1106e2940, {{41.0, 175.0}, {402.0, 874.0}}
+        Other, 0x1106e17c0, {{0.0, 546.0}, {402.0, 328.0}}
+    Window, 0x1106e0500, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1106e1400, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1106e1900, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1106e2300, {{0.0, 546.0}, {402.0, 328.0}}
+          Other, 0x1106e21c0, {{0.0, 546.0}, {402.0, 328.0}}, identifier: 'inputView'
+    Window, 0x1106e3840, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1106e1f40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106956300, {{0.0, 546.0}, {402.0, 328.0}}
+          Other, 0x106956440, {{0.0, 546.0}, {402.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x106956800, {{0.0, 546.0}, {402.0, 44.0}}
+              Other, 0x106956940, {{0.0, 546.0}, {402.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x106956bc0, {{0.0, -54.0}, {402.0, 1244.0}}
+                  ScrollView, 0x106956d00, {{0.0, 546.0}, {402.0, 44.0}}
+                Other, 0x106956e40, {{0.0, 546.0}, {402.0, 44.0}}
+                  Other, 0x106956f80, {{0.0, 546.0}, {402.0, 44.0}}
+                    Other, 0x1069570c0, {{0.0, 546.0}, {402.0, 44.0}}, label: 'Typing Predictions'
+                      Other, 0x106957200, {{0.0, 546.0}, {402.0, 44.0}}
+                        Other, 0x106957340, {{0.0, 546.0}, {402.0, 44.0}}
+                          Button, 0x106957480, {{0.0, 546.0}, {134.0, 44.0}}, label: 'I'
+                          Button, 0x1069575c0, {{134.0, 546.0}, {134.0, 44.0}}, label: 'The'
+                          Button, 0x106957700, {{268.0, 546.0}, {134.0, 44.0}}, label: 'I'm'
+          Other, 0x106957d40, {{0.0, 546.0}, {402.0, 329.0}}
+            Other, 0x106957e80, {{0.0, 546.0}, {402.0, 329.0}}
+              Other, 0x106957840, {{0.0, 546.0}, {402.0, 329.0}}
+          Other, 0x106957980, {{0.0, 590.0}, {402.0, 226.0}}
+            Keyboard, 0x106957ac0, {{0.0, 590.0}, {402.0, 226.0}}
+              Other, 0x106957c00, {{0.0, 590.0}, {402.0, 226.0}}
+                Other, 0x106956a80, {{0.0, 590.0}, {402.0, 226.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x1069566c0, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x106956580, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1102d4000, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1102d4140, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1102d4280, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1102d43c0, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1102d4500, {{4.7, 597.0}, {39.3, 54.0}}, label: 'Q'
+                  Key, 0x1102d4640, {{44.0, 597.0}, {39.7, 54.0}}, label: 'W'
+                  Key, 0x1102d4780, {{83.7, 597.0}, {39.3, 54.0}}, label: 'E'
+                  Key, 0x1102d48c0, {{123.0, 597.0}, {39.7, 54.0}}, label: 'R'
+                  Key, 0x1102d4a00, {{162.7, 597.0}, {39.3, 54.0}}, label: 'T'
+                  Key, 0x1102d4b40, {{202.0, 597.0}, {39.7, 54.0}}, label: 'Y'
+                  Key, 0x1102d4c80, {{241.7, 597.0}, {39.3, 54.0}}, label: 'U'
+                  Key, 0x1102d4dc0, {{281.0, 597.0}, {39.7, 54.0}}, label: 'I'
+                  Key, 0x1102d4f00, {{320.7, 597.0}, {39.3, 54.0}}, label: 'O'
+                  Key, 0x1102d5040, {{360.0, 597.0}, {39.7, 54.0}}, label: 'P'
+                  Key, 0x1102d5180, {{24.3, 651.0}, {39.3, 54.0}}, label: 'A'
+                  Key, 0x1102d52c0, {{63.7, 651.0}, {39.7, 54.0}}, label: 'S'
+                  Key, 0x1102d5400, {{103.3, 651.0}, {39.3, 54.0}}, label: 'D'
+                  Key, 0x1102d5540, {{142.7, 651.0}, {39.7, 54.0}}, label: 'F'
+                  Key, 0x1102d5680, {{182.3, 651.0}, {39.3, 54.0}}, label: 'G'
+                  Key, 0x1102d57c0, {{221.7, 651.0}, {39.7, 54.0}}, label: 'H'
+                  Key, 0x1102d5900, {{261.3, 651.0}, {39.3, 54.0}}, label: 'J'
+                  Key, 0x1102d5a40, {{300.7, 651.0}, {39.7, 54.0}}, label: 'K'
+                  Key, 0x1102d5b80, {{340.3, 651.0}, {39.3, 54.0}}, label: 'L'
+                  Button, 0x1102d5cc0, {{4.7, 705.0}, {51.3, 54.0}}, identifier: 'shift', label: 'shift', Selected
+                  Key, 0x1102d5e00, {{63.7, 705.0}, {39.7, 54.0}}, label: 'Z'
+                  Key, 0x1102d5f40, {{103.3, 705.0}, {39.3, 54.0}}, label: 'X'
+                  Key, 0x1102d6080, {{142.7, 705.0}, {39.7, 54.0}}, label: 'C'
+                  Key, 0x1102d61c0, {{182.3, 705.0}, {39.3, 54.0}}, label: 'V'
+                  Key, 0x1102d6300, {{221.7, 705.0}, {39.7, 54.0}}, label: 'B'
+                  Key, 0x1102d6440, {{261.3, 705.0}, {39.3, 54.0}}, label: 'N'
+                  Key, 0x1102d6580, {{300.7, 705.0}, {39.7, 54.0}}, label: 'M'
+                  Key, 0x1102d66c0, {{348.0, 705.0}, {51.7, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x1102d6800, {{4.7, 759.0}, {98.7, 54.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x1102d6940, {{103.3, 759.0}, {197.3, 54.0}}, identifier: 'space', label: 'space'
+                  Button, 0x1102d6a80, {{300.7, 759.0}, {99.0, 54.0}}, identifier: 'Return', label: 'return'
+          Other, 0x1102d6bc0, {{0.0, 590.0}, {402.0, 284.0}}
+            Button, 0x1102d6d00, {{8.5, 805.7}, {68.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x1102d6e40, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x1102d6f80, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1102d70c0, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x1102d7200, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1102d7340, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10695ea80, pid: 9137, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1102d7480, pid: 9137, label: 'Baget'
+  }
+)

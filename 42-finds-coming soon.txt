@@ -1,0 +1,108 @@
+Optional(Attributes: Application, 0x1106e1040, pid: 9137, label: 'Baget'
+Element subtree:
+ →Application, 0x1106e1040, pid: 9137, label: 'Baget'
+    Window (Main), 0x1106e0280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1106e2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1106e3e80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1106e08c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1106e1a40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1106e2d00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1106e3d40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1106e3340, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1106e1f40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1106e17c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1106e1900, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1106e0500, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1106e21c0, {{0.0, 0.0}, {402.0, 874.0}}, value: 12
+                            NavigationBar, 0x1106e3700, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x1106e3ac0, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x1106e3980, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x1106e1540, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x1106e35c0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x1106e2300, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x1106e1400, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x1106e2e40, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x1106e0c80, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x1106e3840, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x1106e3480, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x102a81400, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x102a83700, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x102a83840, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x102a83340, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x102a83980, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x106975900, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x106975680, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x106975e00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x1069752c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1069761c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106974640, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106974c80, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x106974780, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x106974b40, {{0.0, 116.0}, {402.0, 298.0}}
+                                        Other, 0x106975400, {{16.0, 120.0}, {370.0, 241.3}}
+                                          StaticText, 0x106974a00, {{16.0, 120.0}, {75.7, 36.0}}, label: 'Finds'
+                                          Button, 0x1069743c0, {{298.0, 127.0}, {40.0, 40.0}}, identifier: 'arrow.clockwise', label: 'Hunt now'
+                                          Button, 0x106974f00, {{346.0, 127.0}, {40.0, 40.0}}, label: 'More'
+                                            Button, 0x106975f40, {{346.0, 127.0}, {40.0, 40.0}}
+                                              Image, 0x106976300, {{358.0, 145.0}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                                          StaticText, 0x106974280, {{16.0, 158.0}, {152.3, 15.7}}, label: '11 new · 2 scouts hunting'
+                                          ScrollView, 0x106974000, {{16.0, 187.7}, {370.0, 29.7}}
+                                            Other, 0x1069748c0, {{16.0, 187.7}, {311.3, 29.7}}
+                                              Button, 0x106976080, {{16.0, 187.7}, {73.7, 29.7}}, label: 'New · 11'
+                                              Button, 0x106975540, {{95.7, 187.7}, {76.7, 29.7}}, label: '♥ Saved'
+                                              Button, 0x106974dc0, {{178.3, 187.7}, {104.7, 29.7}}, label: 'Coming soon', Selected
+                                              Button, 0x106975b80, {{289.0, 187.7}, {38.3, 29.7}}, label: 'All'
+                                          Button, 0x106974140, {{16.0, 238.7}, {121.7, 15.3}}, label: 'Sort:, Best match'
+                                            Button, 0x1069757c0, {{16.0, 238.7}, {121.7, 15.3}}
+                                              StaticText, 0x106975a40, {{16.0, 238.5}, {29.3, 15.7}}, label: 'Sort:'
+                                              StaticText, 0x106976440, {{49.3, 238.5}, {71.7, 15.7}}, label: 'Best match'
+                                              Image, 0x106974500, {{126.3, 243.3}, {10.0, 6.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Button, 0x106975180, {{314.0, 231.3}, {36.0, 30.0}}, identifier: 'list.bullet', label: 'List', Selected
+                                          Button, 0x106975cc0, {{362.0, 240.3}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x106975040, {{48.5, 303.3}, {305.0, 58.0}}, label: 'No drops coming up yet. When your scouts spot a release with a date, it lands here, and you can set a reminder for it.'
+                            Toolbar, 0x1102dcdc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x1102de1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1102dee40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1102de6c0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1102dd900, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x10697fd40, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10697c000, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10697d7c0, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x10697e580, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x10697cdc0, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today'
+                              Image, 0x10697ea80, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x10697c280, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 12 items, Selected
+                              Image, 0x10697fac0, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x10697cf00, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x10697d900, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x10697de00, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x10697d040, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x10697f480, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x10697fe80, {{109.7, 795.0}, {98.0, 54.0}}
+                            Other, 0x10697cc80, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x10697e940, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x10697f980, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x10697f840, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x10697c780, {{109.7, 795.0}, {98.0, 54.0}}
+                                    Other, 0x10697c140, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x10697d680, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x10697fc00, {{109.7, 795.0}, {98.0, 54.0}}
+                    Other, 0x10697c3c0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x10697cb40, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x10697d2c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10697df40, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10697f340, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x10697f0c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x10697ed00, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x10697f700, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x10697ca00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10697e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10697ef80, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1106e1040, pid: 9137, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x10697e300, pid: 9137, label: 'Baget'
+  }
+)

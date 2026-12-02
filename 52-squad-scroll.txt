@@ -1,0 +1,216 @@
+Optional(Attributes: Application, 0x10697d540, pid: 9137, label: 'Baget'
+Element subtree:
+ →Application, 0x10697d540, pid: 9137, label: 'Baget'
+    Window (Main), 0x10697ca00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10697f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10697c280, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10697e800, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10697e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10697c3c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10697d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10697fac0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10697d040, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10697da40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10697dcc0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10697d400, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10697e300, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10697fd40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x10697cb40, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x10697db80, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x10697f700, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x10697cc80, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x10697cdc0, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x10697ebc0, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x10697ed00, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x10697f840, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x10697fe80, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x10697f0c0, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x10697c000, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x10697c140, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x10697f980, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x10697de00, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x10697e580, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10697fc00, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10697e940, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10697cf00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x10697c780, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10697d900, {{0.0, -549.0}, {402.0, 1642.3}}
+                                        StaticText, 0x10697f340, {{16.0, -549.0}, {111.0, 24.0}}, label: 'Your scouts'
+                                        Button, 0x10697ea80, {{16.0, -511.0}, {370.0, 70.0}}, label: 'New scout'
+                                          Image, 0x10697d680, {{42.3, -484.7}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                          StaticText, 0x10697df40, {{84.0, -486.2}, {84.3, 20.3}}, label: 'New scout'
+                                          Image, 0x10697ef80, {{362.7, -483.3}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x10697f200, {{16.0, -427.0}, {181.0, 38.0}}, label: 'What Baget knows'
+                                          Image, 0x10697d2c0, {{31.3, -415.0}, {12.0, 14.3}}, identifier: 'brain.head.profile', label: 'Head Profile Showing The Brain'
+                                          StaticText, 0x1102d2e40, {{49.7, -417.0}, {133.3, 18.0}}, label: 'What Baget knows'
+                                        Button, 0x1102d0dc0, {{205.0, -427.0}, {181.0, 38.0}}, label: 'Detailed hunt setup'
+                                          Image, 0x1102d0a00, {{217.0, -413.3}, {12.3, 10.7}}, identifier: 'slider.horizontal.3', label: 'Edit'
+                                          StaticText, 0x1102d2a80, {{235.5, -417.0}, {140.0, 18.0}}, label: 'Detailed hunt setup'
+                                        Button, 0x1102d3340, {{32.0, -359.0}, {46.0, 46.0}}, label: 'Change Sneaker Scout's icon'
+                                          StaticText, 0x1102d3c00, {{32.0, -359.0}, {46.0, 46.0}}, label: '👟'
+                                        StaticText, 0x1102d0f00, {{90.0, -359.0}, {84.7, 49.0}}, label: 'Sneaker Scout'
+                                        Button, 0x1102d0000, {{263.0, -359.0}, {34.0, 34.0}}, label: 'Change or delete Sneaker Scout'
+                                          Button, 0x1102d0280, {{263.0, -359.0}, {34.0, 34.0}}
+                                            Image, 0x1102d0640, {{263.0, -359.0}, {34.0, 34.0}}, identifier: 'ellipsis', label: 'More'
+                                        Switch, 0x1102d2bc0, {{309.0, -359.0}, {61.0, 28.0}}, label: 'Turn Sneaker Scout off', value: 1
+                                          Switch, 0x1102d3ac0, {{309.0, -359.0}, {63.0, 28.0}}, value: 1
+                                        StaticText, 0x1102d3d40, {{353.7, -329.0}, {16.3, 11.0}}, label: 'ON'
+                                        StaticText, 0x1102d3980, {{96.0, -305.0}, {52.7, 11.0}}, label: 'INTEREST'
+                                        StaticText, 0x1102d0780, {{160.7, -306.7}, {68.7, 14.3}}, label: 'Sneakers · 11 finds'
+                                        StaticText, 0x1102d0c80, {{41.0, -275.0}, {62.3, 14.3}}, label: 'xt-whisper'
+                                        StaticText, 0x1102d3e80, {{127.3, -275.0}, {31.3, 14.3}}, label: '9060'
+                                        StaticText, 0x1102d2d00, {{182.7, -275.0}, {23.7, 14.3}}, label: '993'
+                                        StaticText, 0x1102d3200, {{230.3, -275.0}, {81.7, 14.3}}, label: 'gazelle indoor'
+                                        StaticText, 0x1102d3700, {{41.0, -246.7}, {69.7, 14.3}}, label: 'made in usa'
+                                        StaticText, 0x110afd400, {{134.7, -246.7}, {64.0, 14.3}}, label: 'trail runner'
+                                        StaticText, 0x110afc640, {{222.7, -246.7}, {53.3, 14.3}}, label: 'dad shoe'
+                                        StaticText, 0x110afdb80, {{41.0, -218.3}, {91.0, 14.3}}, label: 'terrace sneaker'
+                                        StaticText, 0x110afe940, {{41.0, -184.0}, {87.7, 14.3}}, label: 'running & retro'
+                                        StaticText, 0x110afc3c0, {{152.7, -184.0}, {44.3, 14.3}}, label: 'running'
+                                        StaticText, 0x110afd2c0, {{221.0, -184.0}, {28.3, 14.3}}, label: 'retro'
+                                        StaticText, 0x110afcb40, {{273.3, -184.0}, {35.3, 14.3}}, label: 'suede'
+                                        StaticText, 0x110afd180, {{41.0, -155.7}, {31.7, 14.3}}, label: 'mesh'
+                                        StaticText, 0x110afdcc0, {{96.7, -155.7}, {66.3, 14.3}}, label: 'earth tones'
+                                        StaticText, 0x110afd900, {{187.0, -155.7}, {26.0, 14.3}}, label: 'grey'
+                                        StaticText, 0x110afd540, {{237.0, -155.7}, {42.3, 14.3}}, label: 'low top'
+                                        StaticText, 0x110afcc80, {{41.0, -127.3}, {60.0, 14.3}}, label: 'cushioned'
+                                        StaticText, 0x110afd680, {{125.0, -127.3}, {50.3, 14.3}}, label: 'Salomon'
+                                        StaticText, 0x110afc000, {{199.3, -127.3}, {75.0, 14.3}}, label: 'New Balance'
+                                        StaticText, 0x110afca00, {{298.3, -127.3}, {49.0, 14.3}}, label: 'salomon'
+                                        StaticText, 0x110afd7c0, {{41.0, -99.0}, {72.7, 14.3}}, label: 'new balance'
+                                        StaticText, 0x110afcdc0, {{137.7, -99.0}, {38.3, 14.3}}, label: 'adidas'
+                                        StaticText, 0x110afde00, {{44.0, -56.7}, {97.0, 14.3}}, label: 'TASTE BOARD'
+                                        Button, 0x110afcf00, {{266.0, -56.7}, {92.0, 14.3}}, label: 'Add a photo'
+                                          StaticText, 0x110afc780, {{266.0, -56.7}, {92.0, 14.3}}, label: 'Add a photo'
+                                          Image, 0x110afea80, {{267.3, -54.7}, {10.0, 10.0}}, identifier: 'plus', label: 'Add'
+                                        StaticText, 0x110afc280, {{44.0, -32.3}, {312.3, 51.7}}, label: 'Show me photos of things you love, like a fit, a shelf, a car or a room. I'll pick up the style and hunt for more of it.'
+                                        Button, 0x110afd040, {{32.0, 43.3}, {338.0, 43.3}}, label: 'Talk to Sneaker Scout'
+                                          StaticText, 0x110afda40, {{106.7, 55.3}, {190.7, 19.0}}, label: 'Talk to Sneaker Scout'
+                                          Image, 0x110afc8c0, {{106.7, 55.7}, {23.7, 18.7}}, identifier: 'bubble.left.and.text.bubble.right.fill', label: 'Left Speech Bubble And Right Text Bubble, Filled'
+                                        StaticText, 0x110afc140, {{42.0, 108.7}, {318.0, 33.7}}, label: 'Needs your size. I won't flag anything until I know it, so you only see things that fit.'
+                                        StaticText, 0x110afc500, {{32.0, 164.3}, {58.7, 11.0}}, label: 'SHOE SIZE'
+                                        StaticText, 0x102a83700, {{205.0, 164.3}, {154.0, 11.0}}, label: 'WHEN IT FINDS SOMETHING'
+                                        StaticText, 0x102a83980, {{32.0, 177.3}, {13.3, 18.0}}, label: 'M'
+                                        StaticText, 0x102a812c0, {{205.0, 177.3}, {83.3, 18.0}}, label: 'Asks to buy'
+                                        StaticText, 0x102a83c00, {{32.0, 207.3}, {161.0, 14.3}}, label: 'Taste profile 100% complete'
+                                        StaticText, 0x102a83340, {{32.0, 245.7}, {338.0, 33.7}}, label: 'Nothing learned yet. Buy, watch or pass on finds and I'll pick up your taste.'
+                                        Button, 0x102a81400, {{32.0, 291.3}, {107.3, 36.0}}, label: 'Hype friend'
+                                          Button, 0x102a83ac0, {{32.0, 291.3}, {107.3, 36.0}}
+                                            StaticText, 0x102a83840, {{37.0, 301.7}, {98.3, 15.7}}, label: 'Hype friend'
+                                            Image, 0x1058412c0, {{37.0, 302.3}, {15.3, 13.0}}, identifier: 'message.fill', label: 'Message'
+                                        Button, 0x1058421c0, {{147.3, 291.7}, {107.3, 35.7}}, label: 'Asks to buy'
+                                          Button, 0x105843980, {{147.3, 291.7}, {107.3, 35.7}}
+                                            Image, 0x105842e40, {{152.7, 303.0}, {15.0, 13.0}}, identifier: 'cart.fill', label: 'Shopping Cart'
+                                            StaticText, 0x105842a80, {{152.7, 301.5}, {98.2, 15.7}}, label: 'Asks to buy'
+                                        Button, 0x105841900, {{262.7, 291.3}, {107.3, 36.0}}, label: 'Texts'
+                                          Button, 0x105841400, {{262.7, 291.3}, {107.3, 36.0}}
+                                            Image, 0x105841b80, {{289.0, 302.3}, {12.7, 13.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                            StaticText, 0x1058403c0, {{289.0, 301.6}, {56.0, 15.7}}, label: 'Texts'
+                                        Button, 0x105841040, {{122.7, 342.3}, {157.8, 16.2}}, label: 'Delete Sneaker Scout'
+                                          StaticText, 0x105842940, {{122.7, 342.3}, {157.8, 16.2}}, label: 'Delete Sneaker Scout'
+                                          Image, 0x1058430c0, {{122.7, 342.3}, {13.0, 14.7}}, identifier: 'trash', label: 'Trash'
+                                        Button, 0x1058435c0, {{32.0, 404.3}, {46.0, 46.0}}, label: 'Change Vinyl Digger's icon'
+                                          StaticText, 0x105840c80, {{32.0, 404.3}, {46.0, 46.0}}, label: '💿'
+                                        StaticText, 0x105843840, {{90.0, 404.5}, {119.0, 24.0}}, label: 'Vinyl Digger'
+                                        Button, 0x105840f00, {{263.0, 404.3}, {34.0, 34.0}}, label: 'Change or delete Vinyl Digger'
+                                          Button, 0x105841e00, {{263.0, 404.3}, {34.0, 34.0}}
+                                            Image, 0x105842300, {{263.0, 404.3}, {34.0, 34.0}}, identifier: 'ellipsis', label: 'More'
+                                        Switch, 0x105843c00, {{309.0, 404.3}, {61.0, 28.0}}, label: 'Turn Vinyl Digger off', value: 1
+                                          Switch, 0x105843700, {{309.0, 404.3}, {63.0, 28.0}}, value: 1
+                                        StaticText, 0x105841f40, {{96.0, 433.5}, {52.7, 11.0}}, label: 'INTEREST'
+                                        StaticText, 0x105841a40, {{160.7, 431.8}, {68.3, 14.3}}, label: 'vinyl records and music · 1 find'
+                                        StaticText, 0x105843d40, {{353.7, 434.5}, {16.3, 11.0}}, label: 'ON'
+                                        StaticText, 0x105842080, {{41.0, 466.5}, {74.7, 14.3}}, label: 'vinyl records'
+                                        StaticText, 0x105840640, {{139.7, 466.5}, {83.0, 14.3}}, label: 'first pressings'
+                                        StaticText, 0x105842580, {{246.7, 466.5}, {48.3, 14.3}}, label: 'reissues'
+                                        StaticText, 0x105840780, {{41.0, 494.8}, {83.3, 14.3}}, label: 'record players'
+                                        StaticText, 0x105842f80, {{148.3, 494.8}, {59.7, 14.3}}, label: 'turntables'
+                                        StaticText, 0x105842800, {{232.0, 494.8}, {48.7, 14.3}}, label: 'box sets'
+                                        StaticText, 0x105840dc0, {{41.0, 529.2}, {89.0, 14.3}}, label: 'limited editions'
+                                        StaticText, 0x105841180, {{154.0, 529.2}, {74.0, 14.3}}, label: 'colored vinyl'
+                                        StaticText, 0x105842bc0, {{252.0, 529.2}, {102.7, 14.3}}, label: 'original pressings'
+                                        StaticText, 0x105842440, {{41.0, 557.5}, {87.0, 14.3}}, label: 'good condition'
+                                        StaticText, 0x105843340, {{44.0, 599.8}, {97.0, 14.3}}, label: 'TASTE BOARD'
+                                        Button, 0x105843200, {{266.0, 599.7}, {92.0, 14.3}}, label: 'Add a photo'
+                                          StaticText, 0x105843e80, {{266.0, 599.7}, {92.0, 14.3}}, label: 'Add a photo'
+                                          Image, 0x105843ac0, {{267.3, 601.7}, {10.0, 10.0}}, identifier: 'plus', label: 'Add'
+                                        StaticText, 0x105842d00, {{44.0, 624.2}, {312.3, 51.7}}, label: 'Show me photos of things you love, like a fit, a shelf, a car or a room. I'll pick up the style and hunt for more of it.'
+                                        Button, 0x105843480, {{32.0, 699.7}, {338.0, 43.3}}, label: 'Talk to Vinyl Digger'
+                                          Image, 0x105841cc0, {{115.3, 712.0}, {23.7, 18.7}}, identifier: 'bubble.left.and.text.bubble.right.fill', label: 'Left Speech Bubble And Right Text Bubble, Filled'
+                                          StaticText, 0x1102ded00, {{115.3, 711.8}, {173.5, 18.9}}, label: 'Talk to Vinyl Digger'
+                                        StaticText, 0x1102de580, {{32.0, 755.2}, {47.7, 11.0}}, label: 'MISSION'
+                                        StaticText, 0x1102ddf40, {{32.0, 768.2}, {95.7, 38.0}}, label: 'vinyl records and music'
+                                        StaticText, 0x1102dcf00, {{205.0, 765.2}, {154.0, 11.0}}, label: 'WHEN IT FINDS SOMETHING'
+                                        StaticText, 0x1102de940, {{205.0, 778.2}, {83.3, 18.0}}, label: 'Asks to buy'
+                                        StaticText, 0x1102dcb40, {{32.0, 818.2}, {155.7, 14.3}}, label: 'Taste profile 90% complete'
+                                        StaticText, 0x1102df5c0, {{32.0, 856.5}, {338.0, 33.7}}, label: 'Nothing learned yet. Buy, watch or pass on finds and I'll pick up your taste.'
+                                        Button, 0x1102dee40, {{32.0, 902.0}, {107.3, 36.3}}, label: 'Chill friend'
+                                          Button, 0x1102de440, {{32.0, 902.0}, {107.3, 36.3}}
+                                            Image, 0x1102dde00, {{39.7, 913.0}, {15.3, 13.0}}, identifier: 'message.fill', label: 'Message'
+                                            StaticText, 0x1102dd400, {{39.7, 912.6}, {93.2, 15.7}}, label: 'Chill friend'
+                                        Button, 0x1102de300, {{147.3, 902.3}, {107.3, 35.7}}, label: 'Asks to buy'
+                                          Button, 0x1102de1c0, {{147.3, 902.3}, {107.3, 35.7}}
+                                            Image, 0x1102de6c0, {{152.7, 914.0}, {15.0, 13.0}}, identifier: 'cart.fill', label: 'Shopping Cart'
+                                            StaticText, 0x1102de800, {{152.7, 912.4}, {98.2, 15.7}}, label: 'Asks to buy'
+                                        Button, 0x1102debc0, {{262.7, 902.3}, {107.3, 35.7}}, label: 'Texts'
+                                          Button, 0x1102dd900, {{262.7, 902.3}, {107.3, 35.7}}
+                                            Image, 0x1102dcdc0, {{289.0, 913.3}, {12.7, 13.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                            StaticText, 0x1102df340, {{289.0, 912.4}, {56.0, 15.7}}, label: 'Texts'
+                                        Button, 0x1102dea80, {{130.0, 953.3}, {143.2, 16.0}}, label: 'Delete Vinyl Digger'
+                                          StaticText, 0x1102df980, {{130.0, 953.3}, {143.2, 16.0}}, label: 'Delete Vinyl Digger'
+                                          Image, 0x1102df200, {{130.0, 953.3}, {13.0, 14.7}}, identifier: 'trash', label: 'Trash'
+                                        StaticText, 0x1102de080, {{32.0, 1015.3}, {118.3, 14.3}}, label: 'SCOUT ACTIVITY'
+                                        StaticText, 0x1102df0c0, {{32.0, 1039.7}, {21.7, 13.3}}, label: 'now'
+                                        StaticText, 0x106975400, {{106.0, 1037.7}, {201.3, 15.7}}, label: 'Sneaker Scout will stick to size M'
+                                      Other, 0x106974280, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106974b40, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106975e00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x106974500, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106975040, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106975900, {{0.0, 741.0}, {402.0, 133.0}}
+                            Toolbar, 0x106975180, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106975680, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1069757c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106975cc0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x106974dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x106976440, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x1069748c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106975a40, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x106976080, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x1069752c0, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today'
+                              Image, 0x106974000, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x106974a00, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 11 items
+                              Image, 0x106974780, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x1069761c0, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts', Selected
+                              Image, 0x106974c80, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x106974640, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x106974140, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x1069743c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106976300, {{194.3, 795.0}, {98.0, 54.0}}
+                            Other, 0x106975b80, {{194.3, 795.0}, {98.0, 54.0}}
+                              Other, 0x106975540, {{194.3, 795.0}, {98.0, 54.0}}
+                              Other, 0x106974f00, {{194.3, 795.0}, {98.0, 54.0}}
+                                Other, 0x106975f40, {{194.3, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1106e1400, {{194.3, 795.0}, {98.0, 54.0}}
+                                    Other, 0x1106e0500, {{194.3, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1106e3840, {{194.3, 795.0}, {98.0, 54.0}}
+                                Other, 0x1106e1f40, {{194.3, 795.0}, {98.0, 54.0}}
+                    Other, 0x1106e2080, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1106e17c0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1106e21c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1106e1900, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1106e2940, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x1106e1a40, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1106e2300, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1106e3340, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1106e3480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1106e3ac0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1106e2e40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10697d540, pid: 9137, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1106e3700, pid: 9137, label: 'Baget'
+  }
+)

@@ -1,0 +1,224 @@
+Optional(Attributes: Application, 0x10697de00, pid: 9137, label: 'Baget'
+Element subtree:
+ →Application, 0x10697de00, pid: 9137, label: 'Baget'
+    Window (Main), 0x10697d900, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10697db80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10697d040, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10697e940, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10697d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10697fe80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10697cc80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10697c000, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10697fd40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10697f980, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10697fac0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10697cf00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10697c280, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10697f480, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x10697ea80, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x10697d540, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x10697f840, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x10697e300, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x10697e580, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x10697cdc0, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x10697ebc0, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x106974780, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x1069743c0, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x106975cc0, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x106975f40, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x106974b40, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x106974a00, {{349.3, 66.0}, {29.3, 36.0}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x106974c80, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x106974000, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x106974280, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x106974140, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x106975a40, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x1069757c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x106975900, {{0.0, -315.7}, {402.0, 31354.0}}
+                                        Other, 0x106975040, {{16.0, -311.7}, {370.0, 31326.0}}
+                                          StaticText, 0x106975400, {{16.0, -311.7}, {288.3, 33.7}}, label: 'Good morning, Claude'
+                                          Button, 0x106976440, {{314.0, -291.3}, {36.0, 30.0}}, identifier: 'rectangle.portrait', label: 'Swipe cards', Selected
+                                          StaticText, 0x106975b80, {{16.0, -275.0}, {270.0, 15.7}}, label: '2 scouts hunting for you · Wednesday, Dec 2'
+                                          Button, 0x106974500, {{362.0, -282.3}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          Button, 0x106974f00, {{16.0, -239.3}, {370.0, 70.0}}, label: 'New scout'
+                                            Image, 0x106974dc0, {{42.3, -213.0}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x106976080, {{84.0, -214.5}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x1069748c0, {{362.7, -211.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x106975e00, {{16.0, -149.3}, {370.0, 424.0}}, label: 'Limited Edition Fritz Hansen Collaboration Direct Drive Turntable with Bluetooth, Technics, Technics US, 60% match, 1 of 1, from Vinyl Digger, Limited Edition Fritz Hansen Collaboration Direct Drive Turntable with Bluetooth, $1,199 · Technics US, You like limited editions with a design story, and this is a 300-unit turntable in deep burgundy that sits somewhere between hi-fi gear and furniture.'
+                                            StaticText, 0x106975540, {{28.0, -137.3}, {70.7, 20.3}}, label: 'Technics'
+                                            StaticText, 0x106976300, {{295.0, -134.3}, {72.0, 14.3}}, label: '60% match'
+                                            Image, 0x106975680, {{26.0, -85.3}, {350.0, 198.0}}, label: 'Limited Edition Fritz Hansen Collaboration Direct Drive Turntable with Bluetooth'
+                                            StaticText, 0x106975180, {{28.0, 126.7}, {59.7, 12.0}}, label: 'Technics US'
+                                            StaticText, 0x106974640, {{30.0, 162.7}, {32.3, 13.3}}, label: '1 of 1'
+                                            StaticText, 0x1069761c0, {{276.7, 162.7}, {95.3, 13.3}}, label: 'from Vinyl Digger'
+                                            StaticText, 0x1069752c0, {{30.0, 180.0}, {337.3, 42.3}}, label: 'Limited Edition Fritz Hansen Collaboration Direct Drive Turntable with Bluetooth'
+                                            StaticText, 0x102a81400, {{30.0, 226.3}, {142.0, 18.0}}, label: '$1,199 · Technics US'
+                                            Image, 0x102a83ac0, {{31.3, 250.0}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                            StaticText, 0x102a83c00, {{31.3, 248.3}, {337.7, 14.3}}, label: 'You like limited editions with a design story, and this is a 300-unit turntable in deep burgundy that sits somewhere between hi-fi gear and furniture.'
+                                          Button, 0x102a812c0, {{87.3, 290.7}, {52.0, 52.0}}, identifier: 'xmark', label: 'Pass'
+                                          Button, 0x102a83700, {{155.3, 286.7}, {60.0, 60.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x102a83840, {{231.3, 290.7}, {83.7, 52.0}}, label: 'Buy'
+                                            Image, 0x102a835c0, {{249.0, 311.0}, {11.7, 11.7}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                            StaticText, 0x102a82f80, {{249.0, 307.7}, {49.8, 18.0}}, label: 'Buy'
+                                          StaticText, 0x102a83980, {{70.0, 358.7}, {262.0, 14.3}}, label: 'Swipe right to like, left to pass. Tap for details.'
+                                          Button, 0x102a83340, {{16.0, 393.0}, {370.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            Image, 0x105841040, {{31.0, 411.7}, {32.0, 20.7}}, label: 'Air Jordan 4 Retro OG "Bred" (GS) Sneakers Black / Fire Red / Cement Grey'
+                                            Image, 0x105842080, {{63.0, 406.0}, {32.0, 32.0}}, label: 'Curtis Fuller – Volume 3 (Tone Poet Vinyl Series)'
+                                            Image, 0x105842580, {{47.0, 414.7}, {32.0, 14.7}}, label: 'Nike SB Air Force 1 SB (Navy/Black)'
+                                            Image, 0x1058412c0, {{111.0, 407.3}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x105842bc0, {{127.3, 404.8}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            Image, 0x105843840, {{366.7, 416.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x105841e00, {{110.0, 424.8}, {229.7, 14.3}}, label: 'Air Jordan 4 Retro OG "Bred" (GS) Sneakers Black / Fire Red / Cement Grey · Spotted by 4 scouts'
+                                          StaticText, 0x1058403c0, {{16.0, 471.0}, {122.3, 24.0}}, label: 'More for you'
+                                          StaticText, 0x105841180, {{16.0, 507.0}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x105842940, {{16.0, 533.3}, {370.0, 29.7}}
+                                            Other, 0x105841f40, {{16.0, 533.3}, {313.7, 29.7}}
+                                              Button, 0x105840640, {{16.0, 533.3}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x105843e80, {{61.3, 533.3}, {98.7, 29.7}}, label: 'Accessories'
+                                              Button, 0x105843700, {{167.0, 533.3}, {75.3, 29.7}}, label: 'Clothing'
+                                              Button, 0x105840780, {{249.3, 533.3}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x105843d40, {{16.0, 575.0}, {370.0, 1240.0}}
+                                            Button, 0x105840f00, {{16.0, 575.0}, {179.0, 150.0}}, label: 'New Balance 9060 Men's, New Balance, U9060493 · Foot Locker'
+                                              StaticText, 0x105842a80, {{28.0, 587.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x105842f80, {{26.0, 625.0}, {159.0, 76.0}}, label: 'New Balance 9060 Men's'
+                                              StaticText, 0x1058430c0, {{28.0, 701.0}, {118.3, 12.0}}, label: 'U9060493 · Foot Locker'
+                                            Button, 0x105840c80, {{207.0, 575.0}, {179.0, 150.0}}, label: 'U190671F, New Balance, Overkill'
+                                              StaticText, 0x105842440, {{219.0, 587.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x105841cc0, {{229.0, 625.0}, {135.0, 76.0}}, label: 'U190671F'
+                                              StaticText, 0x105842e40, {{219.0, 701.0}, {36.7, 12.0}}, label: 'Overkill'
+                                            StaticText, 0x105843200, {{16.0, 731.0}, {161.0, 15.7}}, label: 'New Balance 9060 Men's'
+                                            StaticText, 0x1058435c0, {{207.0, 731.0}, {63.3, 15.7}}, label: 'U190671F'
+                                            StaticText, 0x105842d00, {{16.0, 771.0}, {62.0, 13.3}}, label: 'Foot Locker'
+                                            StaticText, 0x105843ac0, {{207.0, 771.0}, {85.3, 13.3}}, label: '≈ $150 · Overkill'
+                                            StaticText, 0x105842800, {{16.0, 790.3}, {179.0, 26.3}}, label: 'A retro running-style sneaker with a mesh upper and pigskin suede overlays. The dual-density sculpted midsole uses ABZORB cushioning for all-day comfort.'
+                                            StaticText, 0x105841a40, {{207.0, 790.3}, {178.7, 26.3}}, label: 'Men's low-top sneakers in gray with a synthetic upper. They have a simple retro running look for everyday wear.'
+                                            Image, 0x105843980, {{17.0, 825.3}, {10.7, 8.0}}, identifier: 'tray.full', label: 'Inbox Full'
+                                            StaticText, 0x105840dc0, {{32.7, 822.7}, {93.3, 13.3}}, label: 'From your scouts'
+                                            Image, 0x105843c00, {{207.7, 824.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x105841400, {{222.3, 822.7}, {109.7, 13.3}}, label: 'Like your U190662U'
+                                            Button, 0x1058421c0, {{16.0, 842.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x105843340, {{109.7, 842.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x105843480, {{207.0, 842.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x105842300, {{300.7, 842.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x105841b80, {{16.0, 888.0}, {179.0, 150.0}}, label: 'New Balance Made in USA 993 - Shadow Blue/Cortado, New Balance, Sneaker Politics'
+                                              StaticText, 0x105841900, {{28.0, 900.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x110afcb40, {{39.0, 938.0}, {133.3, 76.0}}, label: 'New Balance Made in USA 993 - Shadow Blue/Cortado'
+                                              StaticText, 0x110afc780, {{28.0, 1014.0}, {77.0, 12.0}}, label: 'Sneaker Politics'
+                                            Button, 0x110afd2c0, {{207.0, 888.0}, {179.0, 150.0}}, label: 'Nike Air Bakin High SP - Varsity Royal/White, Nike, Sneaker Politics'
+                                              StaticText, 0x110afde00, {{219.0, 900.0}, {35.3, 20.3}}, label: 'Nike'
+                                              Image, 0x110afcdc0, {{237.0, 938.0}, {119.0, 76.0}}, label: 'Nike Air Bakin High SP - Varsity Royal/White'
+                                              StaticText, 0x110afd040, {{219.0, 1014.0}, {77.0, 12.0}}, label: 'Sneaker Politics'
+                                            StaticText, 0x110afca00, {{16.0, 1044.0}, {175.7, 33.7}}, label: 'New Balance Made in USA 993 - Shadow Blue/Cortado'
+                                            StaticText, 0x110afc8c0, {{207.0, 1044.0}, {154.0, 33.7}}, label: 'Nike Air Bakin High SP - Varsity Royal/White'
+                                            StaticText, 0x110afcf00, {{16.0, 1084.0}, {121.0, 13.3}}, label: '$200 · Sneaker Politics'
+                                            StaticText, 0x110afc280, {{207.0, 1084.0}, {118.7, 13.3}}, label: '$170 · Sneaker Politics'
+                                            StaticText, 0x110afd540, {{16.0, 1103.3}, {173.3, 26.3}}, label: 'A classic running-style sneaker made in the USA, in a muted shadow blue with a second tone. It's a simple, everyday shoe with a retro look.'
+                                            StaticText, 0x110afea80, {{207.0, 1103.3}, {177.0, 26.3}}, label: 'A high-top sneaker in royal blue and white, with a retro basketball look. It's a special edition from Nike's Air Bakin line.'
+                                            Image, 0x110afc000, {{16.7, 1137.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x110afd180, {{31.3, 1135.7}, {82.0, 13.3}}, label: 'Matches "993"'
+                                            Image, 0x110afcc80, {{208.0, 1137.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x110afd900, {{221.7, 1135.7}, {93.7, 13.3}}, label: 'New to you · Nike'
+                                            Button, 0x110afd680, {{16.0, 1155.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110afd7c0, {{109.7, 1155.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110afc500, {{207.0, 1155.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110afdb80, {{300.7, 1155.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110afda40, {{16.0, 1201.0}, {179.0, 150.0}}, label: 'New Balance 9060 "GREY" U90608DB, New Balance, U90608DB · New Balance UK'
+                                              StaticText, 0x110afc640, {{28.0, 1213.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x110afc140, {{26.0, 1251.3}, {159.0, 75.3}}, label: 'New Balance 9060 "GREY" U90608DB'
+                                              StaticText, 0x110afd400, {{28.0, 1327.0}, {142.0, 12.0}}, label: 'U90608DB · New Balance UK'
+                                            Button, 0x110afdcc0, {{207.0, 1201.0}, {179.0, 150.0}}, label: 'P-6000, Nike, Overkill'
+                                              StaticText, 0x110afe940, {{219.0, 1213.0}, {35.3, 20.3}}, label: 'Nike'
+                                              Image, 0x110afc3c0, {{230.3, 1251.0}, {132.3, 76.0}}, label: 'P-6000'
+                                              StaticText, 0x1102d3ac0, {{219.0, 1327.0}, {36.7, 12.0}}, label: 'Overkill'
+                                            StaticText, 0x1102d0780, {{16.0, 1357.0}, {123.7, 33.7}}, label: 'New Balance 9060 "GREY" U90608DB'
+                                            StaticText, 0x1102d2e40, {{207.0, 1357.0}, {49.0, 15.7}}, label: 'P-6000'
+                                            StaticText, 0x1102d3980, {{16.0, 1397.0}, {86.7, 13.3}}, label: 'New Balance UK'
+                                            StaticText, 0x1102d3c00, {{207.0, 1397.0}, {83.7, 13.3}}, label: '≈ $110 · Overkill'
+                                            StaticText, 0x1102d2d00, {{16.0, 1416.3}, {176.3, 26.3}}, label: 'A grey New Balance 9060 listed in the U90608DB style code. Droplist showed it in stock at Foot Locker, New Balance and BSTN, with about 15 sizes available at New Balance.'
+                                            StaticText, 0x1102d3200, {{207.0, 1416.3}, {178.3, 26.3}}, label: 'A gray low-top sneaker from Nike with a retro running-shoe look.'
+                                            Image, 0x1102d0a00, {{17.0, 1451.3}, {10.7, 8.0}}, identifier: 'tray.full', label: 'Inbox Full'
+                                            StaticText, 0x1102d2bc0, {{32.7, 1448.7}, {93.3, 13.3}}, label: 'From your scouts'
+                                            Image, 0x1102d3340, {{207.7, 1450.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1102d0000, {{222.3, 1448.7}, {109.7, 13.3}}, label: 'Like your U190662U'
+                                            Button, 0x1102d3d40, {{16.0, 1468.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1102d0c80, {{109.7, 1468.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1102d3700, {{207.0, 1468.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1102d0dc0, {{300.7, 1468.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1102d0640, {{16.0, 1514.0}, {179.0, 150.0}}, label: 'New Balance Made in USA 993 - Morel/Timberwolf, New Balance, Sneaker Politics'
+                                              StaticText, 0x1102d0280, {{28.0, 1526.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x1102d3e80, {{35.7, 1564.0}, {139.7, 76.0}}, label: 'New Balance Made in USA 993 - Morel/Timberwolf'
+                                              StaticText, 0x1102d0f00, {{28.0, 1640.0}, {77.0, 12.0}}, label: 'Sneaker Politics'
+                                            Button, 0x1102d2a80, {{207.0, 1514.0}, {179.0, 150.0}}, label: 'Ugg Toddler Classic Ultra Mini - Black, Ugg, Kith UK'
+                                              StaticText, 0x1106e2800, {{219.0, 1526.0}, {33.0, 20.3}}, label: 'Ugg'
+                                              Image, 0x1106e1180, {{258.7, 1564.0}, {76.0, 76.0}}, label: 'Ugg Toddler Classic Ultra Mini - Black'
+                                              StaticText, 0x1106e1a40, {{219.0, 1640.0}, {36.3, 12.0}}, label: 'Kith UK'
+                                            StaticText, 0x1106e2940, {{16.0, 1670.0}, {168.7, 33.7}}, label: 'New Balance Made in USA 993 - Morel/Timberwolf'
+                                            StaticText, 0x1106e2a80, {{207.0, 1670.0}, {163.7, 33.7}}, label: 'Ugg Toddler Classic Ultra Mini - Black'
+                                            StaticText, 0x1106e1e00, {{16.0, 1710.0}, {121.0, 13.3}}, label: '$200 · Sneaker Politics'
+                                            StaticText, 0x1106e2080, {{207.0, 1710.0}, {70.0, 13.3}}, label: '$55 · Kith UK'
+                                            StaticText, 0x1106e2580, {{16.0, 1729.3}, {177.7, 26.3}}, label: 'A classic running-style shoe made in the USA, in muted brown and gray shades. It's a comfortable everyday sneaker.'
+                                            StaticText, 0x1106e0280, {{207.0, 1729.3}, {176.3, 26.3}}, label: 'A short black boot sized for toddlers, with a soft, cozy lining. It is an easy pull-on style for cold weather.'
+                                            Image, 0x1106e1680, {{16.7, 1763.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1106e3d40, {{31.3, 1761.7}, {82.0, 13.3}}, label: 'Matches "993"'
+                                            Image, 0x1106e21c0, {{208.0, 1763.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x1106e3200, {{221.7, 1761.7}, {92.0, 13.3}}, label: 'New to you · Ugg'
+                                            Button, 0x1106e1f40, {{16.0, 1781.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1106e2f80, {{109.7, 1781.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1106e17c0, {{207.0, 1781.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1106e3340, {{300.7, 1781.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x1106e0000, {{16.0, 30942.0}, {370.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x1106e1b80, {{117.7, 30958.0}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x1106e2bc0, {{138.2, 30956.0}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x1106e0f00, {{127.5, 31000.0}, {147.0, 14.3}}, label: 'That's everything for now.'
+                                      Other, 0x1106e12c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1106e0b40, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x1106e0140, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x1106e3c00, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x1106e3e80, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x1106e08c0, {{0.0, 741.0}, {402.0, 133.0}}
+                            Toolbar, 0x1106e26c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x1106e0640, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1106e1540, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1106e3980, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1106e0c80, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x1106e35c0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x1106e1900, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1106e03c0, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x1106e2300, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x1106e1cc0, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                              Image, 0x1106e1040, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x1106e30c0, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 12 items
+                              Image, 0x1106e2e40, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x1106e2d00, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x1106e1400, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x1106e3480, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x1106e3840, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x1106e2440, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x1106e0500, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x1106e3ac0, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x1106e3700, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x1102ddf40, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x1102dcb40, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1102dde00, {{25.0, 795.0}, {98.0, 54.0}}
+                                    Other, 0x1102de300, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1102de440, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x1102de580, {{25.0, 795.0}, {98.0, 54.0}}
+                    Other, 0x1102de1c0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1102de940, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1102de080, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1102dea80, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1102debc0, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x1102df5c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1102de800, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1102ded00, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1102df200, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1102df0c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1102dee40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10697de00, pid: 9137, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1102def80, pid: 9137, label: 'Baget'
+  }
+)
