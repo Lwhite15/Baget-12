@@ -93,6 +93,9 @@ object Billing : PurchasesUpdatedListener {
         private set
     private var client: BillingClient? = null
     private var pending: CompletableDeferred<String?>? = null
+    /** The Pro plan this Google account is subscribed to (from the last sync), for linking straight to it in Play. */
+    var ownedProduct: String? = null
+        private set
 
     private suspend fun connected(): BillingClient? {
         val c = client ?: BillingClient.newBuilder(AppStore.context)
@@ -209,6 +212,7 @@ object Billing : PurchasesUpdatedListener {
         if (!AppStore.isCloud) return
         val c = connected() ?: return
         val r = c.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build())
+        ownedProduct = r.purchasesList.flatMap { it.products }.firstOrNull { it in PRO_PRODUCT_IDS }
         for (p in r.purchasesList) if (p.products.any { it in PRO_PRODUCT_IDS }) handle(p)
     }
 

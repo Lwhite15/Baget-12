@@ -202,7 +202,7 @@ struct PlanSettingsRows: View {
             }
             .disabled(store.isPro && store.plan?.plan == "comp")
             if store.isPro && store.plan?.plan != "comp" {
-                Button { managing = true } label: { Label("Manage subscription", systemImage: "creditcard") }
+                Button { managing = true } label: { Label("Manage or cancel subscription", systemImage: "creditcard") }
                     .manageSubscriptionsSheet(isPresented: $managing)
             }
             if !store.isPro {

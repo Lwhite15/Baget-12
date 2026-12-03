@@ -246,8 +246,10 @@ private fun PlanRows() {
     if (!store.isCloud) return
     RowButton(if (store.isPro) "Baget Pro" else "Go Pro: hunt around the clock", Icons.Filled.Bolt, trailing = if (store.isPro) "Active" else null,
         enabled = !(store.isPro && store.plan?.plan == "comp")) { Router.open(Sheet.Pro) }
-    if (store.isPro && store.plan?.plan != "comp") RowButton("Manage subscription", Icons.Filled.CreditCard) {
-        open(context, "https://play.google.com/store/account/subscriptions?package=${context.packageName}")
+    if (store.isPro && store.plan?.plan != "comp") RowButton("Manage or cancel subscription", Icons.Filled.CreditCard) {
+        // Straight to their Baget plan in Play when we know which one; otherwise Play's subscriptions list.
+        val sku = Billing.ownedProduct?.let { "sku=$it&" } ?: ""
+        open(context, "https://play.google.com/store/account/subscriptions?${sku}package=${context.packageName}")
     }
     if (!store.isPro) {
         val start = store.plan?.huntStart ?: store.state.settings.huntStart ?: 9
