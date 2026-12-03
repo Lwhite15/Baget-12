@@ -571,6 +571,8 @@ final class QAWalkthrough: XCTestCase {
             // Only what this scout found: its section of Finds at the top of the screen.
             scene("scoutfinds"); Thread.sleep(forTimeInterval: 4)
             app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 2.5)
+            // On down its section: what it has found over the weeks, not just today.
+            scene("seasoned"); slowScroll(3, pause: 2)
         } else { Thread.sleep(forTimeInterval: 2); slowScroll(1, pause: 2) }
         scene("end"); Thread.sleep(forTimeInterval: 2)
     }

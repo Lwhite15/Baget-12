@@ -193,6 +193,8 @@ elif P.get("mode") in ("chat", "reply"):
         add(reply + 4, 3.5, 1.6, *(L[3] or (("then checks price and stock", "so it's here before Christmas") if xmas else
                                    ("then keeps hunting", "while you get on with your day"))))
         add(finds, 3, 1, *(L[4] or ("Gift ideas land" if xmas else "New finds land", "in your feed")))
+        # A sixth pair: scrolling on down the scout's finds, into what it has found over the weeks.
+        if len(L) > 5 and L[5] and finds is not None: add(finds + 3.6, 6, 1.4, *L[5])
         hook = "talking to my AI scouts"
 elif P.get("mode") == "drops":
     # Never miss a drop: the texts (restocks, price drops, new drops), then a find up close with its price check.

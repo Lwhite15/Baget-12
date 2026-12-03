@@ -117,13 +117,13 @@
     },
     {
       "hook": "\"my taste, once\"",
-      "prompt": "Here's my taste: heavyweight hoodies in earth tones, boxy fit, Carhartt WIP and Stüssy vibes, size L, under $150. Go hunt so I don't have to.",
-      "key": "under $150",
-      "scout": "Streetwear Plug",
+      "prompt": "Here's my taste: steel field and dive watches, under 40mm, Seiko and G-Shock vibes, under $400. Go hunt so I don't have to.",
+      "key": "under $400",
+      "scout": "Watch Desk",
       "lines": [
         [
           "I don't have time to check",
-          "50,000 sites for one hoodie"
+          "50,000 sites for one watch"
         ],
         [
           "So I told my scout my taste.",
@@ -138,13 +138,17 @@
           "so I don't have to"
         ],
         [
-          "Everything it finds fits my taste",
-          "real stores, real prices"
+          "Fresh finds today,",
+          "picked for my taste"
+        ],
+        [
+          "Plus everything it's found",
+          "for weeks, still in stock"
         ]
       ],
-      "caption": "I don't have time to check 50,000 sites for one hoodie. So I told my AI scout my taste once, and now it does the hunting for me 👀",
+      "caption": "I don't have time to check 50,000 sites for one watch. So I told my AI scout my taste once, and now it does the hunting for me, every day 👀",
       "ask_comments": "What would you send your scout to hunt? 👇",
-      "tags": "#streetwear #carharttwip #stussy #hoodie"
+      "tags": "#watches #seiko #gshock #watchcollector"
     }
   ],
   "dates": {
