@@ -182,15 +182,17 @@ elif P.get("mode") in ("chat", "reply"):
         add((finds or reply) + 4.2, 3, 1.2, "Want yours hunted?", "Comment what you're after")
         hook = "hunting what you comment"
     else:
-        add(scouts, 2.5, 1.2, *(("Christmas shopping this year?", "I just text my AI scout") if xmas else
+        # A chat entry can bring its own five caption pairs ("lines": opener, ask, reply, still hunting, finds).
+        L = P.get("lines") or [None] * 5
+        add(scouts, 2.5, 1.2, *(L[0] or (("Christmas shopping this year?", "I just text my AI scout") if xmas else
                                 pick([("I just text my AI scout", "like it's my friend"),
                                       ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
-                                      ("Your scouts work for you.", "Talk to them like a friend")])))
-        add(max(chat, typed - 9), 4, 2.5, "Ask in plain words:", P.get("hook", ""))
-        add(reply - 0.6, 3.5, 1, "It answers in seconds", "with real gift picks" if xmas else "with real picks")
-        add(reply + 4, 3.5, 1.6, *(("then checks price and stock", "so it's here before Christmas") if xmas else
-                                   ("then keeps hunting", "while you get on with your day")))
-        add(finds, 3, 1, "Gift ideas land" if xmas else "New finds land", "in your feed")
+                                      ("Your scouts work for you.", "Talk to them like a friend")]))))
+        add(max(chat, typed - 9), 4, 2.5, *(L[1] or ("Ask in plain words:", P.get("hook", ""))))
+        add(reply - 0.6, 3.5, 1, *(L[2] or ("It answers in seconds", "with real gift picks" if xmas else "with real picks")))
+        add(reply + 4, 3.5, 1.6, *(L[3] or (("then checks price and stock", "so it's here before Christmas") if xmas else
+                                   ("then keeps hunting", "while you get on with your day"))))
+        add(finds, 3, 1, *(L[4] or ("Gift ideas land" if xmas else "New finds land", "in your feed")))
         hook = "talking to my AI scouts"
 elif P.get("mode") == "drops":
     # Never miss a drop: the texts (restocks, price drops, new drops), then a find up close with its price check.
@@ -350,7 +352,7 @@ first_line = {
 }.get(mode, f"I asked my AI personal shopper for {hook}. Here's what it found 👀")
 tags = {"friends": "#friends #giftideas", "chat": "#aiassistant", "reply": "#findsforyou", "drops": "#restock #hypebeast",
         "longterm": "#grails"}.get(mode, f"#{tag}")
-if mode in ("longterm", "drops", "reply") and P.get("tags"): tags = f"{tags} {P['tags']}"
+if mode in ("longterm", "drops", "reply", "chat") and P.get("tags"): tags = f"{tags} {P['tags']}"
 elif mode in ("longterm", "drops"): tags += " #sneakers #streetwear"
 # A question at the end: comments are what push a Reel out to new people.
 ask_comments = pick({
@@ -365,6 +367,8 @@ if P.get("theme") == "christmas":
         mode, "Did my Christmas shopping by texting my AI scouts. They find the gift, check it'll arrive in time, and I just say yes 🎄")
     tags = "#christmasgifts #giftideas #christmas"
     ask_comments = {"friends": "Who's the hardest person on your list to shop for? Tag them 👇"}.get(mode, "Who's the hardest person on your Christmas list? 👇")
+if P.get("caption"): first_line = P["caption"]
+if P.get("ask_comments"): ask_comments = P["ask_comments"]
 open(out_txt, "w").write(
     f"{first_line}\n\n"
     f"Baget sends your own AI scouts across the web, checks the price and stock, and texts you when they find something worth it. You decide what to buy.\n\n"

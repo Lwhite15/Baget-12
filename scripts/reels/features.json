@@ -83,6 +83,37 @@
       "prompt": "Find me Pokémon 30th Celebration boxes at retail price. Not resale.",
       "key": "retail price",
       "scout": "Card Vault"
+    },
+    {
+      "hook": "\"I don't know what I want\"",
+      "prompt": "I don't know what scent I want. Something warm and cozy for winter nights, not too sweet, under $150. Surprise me.",
+      "key": "surprise me",
+      "scout": "Scent Hunter",
+      "lines": [
+        [
+          "Don't know what scent you want?",
+          "Neither did I."
+        ],
+        [
+          "So I just told my scout",
+          "the vibe, not a name"
+        ],
+        [
+          "It came back in seconds",
+          "with scents I'd never heard of"
+        ],
+        [
+          "Then kept digging",
+          "while I got on with my day"
+        ],
+        [
+          "My new signature scent?",
+          "It's in here somewhere"
+        ]
+      ],
+      "caption": "I had no idea what fragrance I wanted. So I gave my AI scout a vibe, not a name, and it came back with scents I'd never have found on my own 👀",
+      "ask_comments": "Describe your perfect scent in 3 words. My scout will find it 👇",
+      "tags": "#fragrance #perfumetok #fragrancecollection #signaturescent"
     }
   ],
   "dates": {
