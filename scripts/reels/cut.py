@@ -20,7 +20,7 @@ def font(face, size):
     return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
 
 # 1. Read the top of the screen twice a second (the whole screen for chat, where the typed ask sits above the keyboard).
-subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps={FPS_SCAN},crop=iw:ih*{1.0 if P.get('mode') in ('chat', 'reply') else 0.42}:0:0,scale=700:-1,format=gray", f"{work}/f%05d.png"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps={FPS_SCAN},crop=iw:ih*{1.0 if P.get('mode') in ('chat', 'reply', 'photo') else 0.42}:0:0,scale=700:-1,format=gray", f"{work}/f%05d.png"], check=True)
 frames = sorted(glob.glob(f"{work}/f*.png"))
 from concurrent.futures import ThreadPoolExecutor
 def ocr(f):
@@ -196,6 +196,22 @@ elif P.get("mode") in ("chat", "reply"):
         # A sixth pair: scrolling on down the scout's finds, into what it has found over the weeks.
         if len(L) > 5 and L[5] and finds is not None: add(finds + 3.6, 6, 1.4, *L[5])
         hook = "talking to my AI scouts"
+elif P.get("mode") == "photo":
+    # Taste Photo: one photo of something you love, the scout reads the style, then what it found to match.
+    sheet = first(has("teach with a photo"))
+    reading = first(has("what i picked up", "tap to drop"), after=sheet or 0)
+    reading_end = last(has("what i picked up", "tap to drop", "teach with a photo"), after=reading or 0)
+    own, detail = spotlight((reading_end or reading or 0) + 1)
+    print("timeline", dict(sheet=sheet, reading=reading, reading_end=reading_end, own=own, detail=detail, duration=duration))
+    if sheet is None or reading is None: sys.exit("The scout never read the photo on screen: no photo reel from this recording.")
+    add(sheet, 3, 1, *pick([("I showed my AI scout", "one photo of my fit"), ("No idea what to search for?", "Show your scout a photo"),
+                            ("POV: you send AI a pic", "of the vibe you want")]))
+    add(reading - 0.6, 4.5, 1, "It reads the style in seconds:", "colors, cuts, materials, the vibe")
+    span = max(4.0, (reading_end or reading + 8) - reading)
+    if span > 7: add(reading + 4.5, 3, max(1, min(2, (span - 4.5) / 3)), "Keep what's right,", "and it learns your taste")
+    if own is not None: add(own - 0.6, 6, 1.2, "Then it goes shopping:", "things I'd never have known to search for")
+    if detail is not None: add(detail, 4.5, 1.2, *checked(detail))
+    hook = "teaching my scout with a photo"
 elif P.get("mode") == "drops":
     # Never miss a drop: the texts (restocks, price drops, new drops), then a find up close with its price check.
     inbox = first(has("mark all read", "background and alerts"))
@@ -344,6 +360,7 @@ first_line = {
                      "Gift season hack: my AI scouts know my friends' taste better than I do 🎁",
                      "78% taste match with my friend, and Baget already picked her birthday gift 🎁"]),
     "chat": "I just text my AI scouts what I want, in plain words, and they go find it 👀",
+    "photo": "Didn't know what to search for, so I showed my AI scout one photo of my fit. It read my style and came back with pieces I'd never have found on my own 👀",
     "reply": ("New series: comment what you're hunting for and my AI scouts will find it. I'll post the best ones. I'll go first 👀"
               if (P.get("invite") or not P.get("comment")) else
               f"{P.get('handle') or 'You'} asked for {P.get('comment', '').rstrip('.')}. Here's what my AI scouts found 👀"),
@@ -352,9 +369,9 @@ first_line = {
                    "Stopped paying resale. My AI scouts text me the second something restocks at retail"
                    + (f", from sneakers to {THING}" if THING else "") + " 🔔"]),
 }.get(mode, f"I asked my AI personal shopper for {hook}. Here's what it found 👀")
-tags = {"friends": "#friends #giftideas", "chat": "#aiassistant", "reply": "#findsforyou", "drops": "#restock #hypebeast",
+tags = {"photo": "#aistylist", "friends": "#friends #giftideas", "chat": "#aiassistant", "reply": "#findsforyou", "drops": "#restock #hypebeast",
         "longterm": "#grails"}.get(mode, f"#{tag}")
-if mode in ("longterm", "drops", "reply", "chat") and P.get("tags"): tags = f"{tags} {P['tags']}"
+if mode in ("longterm", "drops", "reply", "chat", "photo") and P.get("tags"): tags = f"{tags} {P['tags']}"
 elif mode in ("longterm", "drops"): tags += " #sneakers #streetwear"
 # A question at the end: comments are what push a Reel out to new people.
 ask_comments = pick({
@@ -362,6 +379,7 @@ ask_comments = pick({
     "friends": ["Tag the friend you'd swap Taste Cards with 👇", "What's the hardest person on your list to shop for? 👇"],
     "longterm": ["What should my scouts hunt next? 👇", "Would you let AI shop for you? Be honest 👇"],
     "chat": ["What would you ask your scout for? 👇", "Would you let AI shop for you? Be honest 👇"],
+    "photo": ["What photo would you show your scout? 👇", "Drop a fit you'd want more of 👇"],
     "reply": ["Comment what you want hunted next. Be specific: size, budget, vibe 👇"],
 }.get(mode, ["What should I ask it for next? 👇"]))
 if P.get("theme") == "christmas":

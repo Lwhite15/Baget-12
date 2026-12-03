@@ -203,5 +203,13 @@
     "Kit Room",
     "Studio Fit",
     "Toy Run"
+  ],
+  "photo": [
+    {
+      "scout": "Streetwear Plug",
+      "thing": "pieces that match my fit",
+      "tags": "#fitcheck #styleinspo #workwear #earthtones",
+      "image_url": "https://cms-toolkit-artifacts.artlist.io/content/-t-e-x-t_-t-o_-i-m-a-g-e-v1/media__2/image-8e095557-3058-4cb2-bc5f-89648371dc11.png?Expires=2111663452&Key-Pair-Id=K2ZDLYDZI2R1DF&Signature=m945fb-HMFx8qYSdejawOw~lyzO1IM06tKHoOpGHq-wZ17TFb0LbF2jxr7JtW99cK~k1X4tDvv61IdwqNUtnX2Adk7l58gaKP7cLL~P~JUsCGe4p3Fl8lDu0~BDkV3d6yMbOjc9clqdleMGjQ3uPLGg-lwfgx5Qd3E721HmSmGh2NOBh7cFuqcYOdM0YpeujNCZVgv6~hQPXMaE4-~mXBydRi0FzwTbtZJ5CPR9jJBcCGrm6kcpJLYlT93Gr8MZyaXG4JleRRrbsxOvWPopTiihFdklLZve2WEa7yIbinQapkZMj6V2A3sdiNK58~0H2HQSUWbPvkpONBo1-55V34g__"
+    }
   ]
 }

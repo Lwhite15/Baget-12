@@ -14,7 +14,7 @@ on:
       feature:
         description: "Part of the app to show (empty: today's)"
         type: choice
-        options: ["", "ask", "longterm", "friends", "chat", "drops", "reply"]
+        options: ["", "ask", "longterm", "friends", "chat", "drops", "reply", "photo"]
         default: ""
       index:
         description: "Prompt number to use for the ask/chat reels (empty: today's)"
@@ -74,6 +74,9 @@ jobs:
               ps = json.load(open("scripts/reels/prompts.json")); p = dict(ps[i % len(ps)], index=i % len(ps))
           elif mode == "chat":
               p = dict(F["chat"][i % len(F["chat"])], index=i % len(F["chat"]))
+          elif mode == "photo":
+              # Taste Photo: show a scout one photo of something you love; it reads the style and hunts for more.
+              p = dict(F["photo"][i % len(F["photo"])], index=i % len(F["photo"]))
           elif mode == "reply":
               # Reply to a follower's comment: the first one in features.json "reply" not marked used (or the one at the
               # given index); none waiting, the invite episode that asks people to comment what they want hunted.
@@ -160,6 +163,9 @@ jobs:
               friends) TEST=testFriendsReel ;;
               chat|reply) TEST=testChatReel ;;
               drops) TEST=testDropsReel ;;
+              photo)
+                curl -sSfL -m 120 -o "$RUNNER_TEMP/demo-photo.png" "$(jq -r .image_url "$OUT/qa/prompt.json")"
+                export TEST_RUNNER_QA_PHOTO="$RUNNER_TEMP/demo-photo.png"; TEST=testPhotoReel ;;
             esac
           fi
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/qa/demo.mp4" > "$OUT/rec.log" 2>&1 &

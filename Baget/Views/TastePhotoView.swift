@@ -102,6 +102,14 @@ struct TastePhotoView: View {
                 guard let item else { return }
                 Task { await load(item) }
             }
+            #if DEBUG
+            .task {
+                // Reel footage (-BagetDemoPhoto): read the workflow's photo as if it had been picked from the library.
+                guard DemoPhoto.enabled, image == nil, let ui = DemoPhoto.image else { return }
+                try? await Task.sleep(for: .seconds(2.5))
+                await analyze(ui)
+            }
+            #endif
         }
     }
 
@@ -141,6 +149,10 @@ struct TastePhotoView: View {
 
     private func teach() {
         guard let image, let a = store.agent(agentID) else { return }
+        #if DEBUG
+        // Reel footage: show the moment without filling the demo scout's taste board.
+        if DemoPhoto.enabled { router.say(String(localized: "\(a.name) learned from your photo")); dismiss(); return }
+        #endif
         let makers = (reading?.makers ?? []).filter { kept.contains($0) }
         let creators = (reading?.creators ?? []).filter { kept.contains($0) }
         let tags = allTags.filter { kept.contains($0) && !makers.contains($0) && !creators.contains($0) }
@@ -149,6 +161,18 @@ struct TastePhotoView: View {
         dismiss()
     }
 }
+
+#if DEBUG
+/// Launched with -BagetDemoPhoto (the "photo" Daily reel): the Teach with a photo sheet reads the image at
+/// BAGET_DEMO_PHOTO (a file the workflow downloads) instead of waiting for the photo picker, and Teach keeps nothing.
+enum DemoPhoto {
+    static var enabled: Bool { ProcessInfo.processInfo.arguments.contains("-BagetDemoPhoto") }
+    static var image: UIImage? {
+        guard let path = ProcessInfo.processInfo.environment["BAGET_DEMO_PHOTO"], !path.isEmpty else { return nil }
+        return UIImage(contentsOfFile: path)
+    }
+}
+#endif
 
 /// Lets one button switch between the two button styles.
 struct AnyButtonStyle: ButtonStyle {

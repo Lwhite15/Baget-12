@@ -627,4 +627,39 @@ final class QAWalkthrough: XCTestCase {
         }
         scene("end"); Thread.sleep(forTimeInterval: 2)
     }
+
+    /// Footage for the Taste Photo reel (QA_FEATURE=photo): show a scout one photo of something you love (QA_PHOTO, read by
+    /// the app's -BagetDemoPhoto hook in place of the photo picker), watch it read the style, then that scout's finds.
+    func testPhotoReel() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["QA_FEATURE"] == "photo" else { throw XCTSkip("no QA_FEATURE=photo") }
+        let scout = env["QA_SCOUT"] ?? ""
+        app.launchEnvironment["BAGET_DEMO_PHOTO"] = env["QA_PHOTO"] ?? ""
+        launchDemoAccount(extra: ["-BagetDemoPhoto"])
+        tap("Scouts"); scene("scouts"); Thread.sleep(forTimeInterval: 2)
+        // The scout's card: scroll until its Talk button shows, then its taste board's "Add a photo" just above it.
+        var opened = false
+        for _ in 0..<12 {
+            let talk = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Talk to \(scout)")).firstMatch
+            if !scout.isEmpty, talk.exists, talk.isHittable {
+                let adds = app.buttons.matching(NSPredicate(format: "label == 'Add a photo'")).allElementsBoundByIndex
+                if let add = adds.filter({ $0.isHittable && $0.frame.maxY < talk.frame.minY }).max(by: { $0.frame.minY < $1.frame.minY }) {
+                    add.tap(); note("tap Add a photo on \(scout)"); opened = true; break
+                }
+            }
+            app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.7)
+        }
+        if !opened { opened = tap("Add a photo", timeout: 4) }
+        guard opened else { scene("end"); return }
+        scene("sheet")
+        let picked = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "WHAT I PICKED UP")).firstMatch
+        note(picked.waitForExistence(timeout: 90) ? "reading in" : "no reading in 90s")
+        scene("reading"); Thread.sleep(forTimeInterval: 5)
+        app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 3)
+        if !tapContaining("Teach", timeout: 4) { closeSheet() }
+        scene("taught"); Thread.sleep(forTimeInterval: 2)
+        tap("Finds"); Thread.sleep(forTimeInterval: 2)
+        if !showScoutFinds(scout) { scene("finds"); slowScroll(2, pause: 2) }
+        scene("end"); Thread.sleep(forTimeInterval: 2)
+    }
 }
