@@ -114,6 +114,37 @@
       "caption": "I had no idea what fragrance I wanted. So I gave my AI scout a vibe, not a name, and it came back with scents I'd never have found on my own 👀",
       "ask_comments": "Describe your perfect scent in 3 words. My scout will find it 👇",
       "tags": "#fragrance #perfumetok #fragrancecollection #signaturescent"
+    },
+    {
+      "hook": "\"my taste, once\"",
+      "prompt": "Here's my taste: heavyweight hoodies in earth tones, boxy fit, Carhartt WIP and Stüssy vibes, size L, under $150. Go hunt so I don't have to.",
+      "key": "under $150",
+      "scout": "Streetwear Plug",
+      "lines": [
+        [
+          "I don't have time to check",
+          "50,000 sites for one hoodie"
+        ],
+        [
+          "So I told my scout my taste.",
+          "Once."
+        ],
+        [
+          "It gets it",
+          "and goes hunting"
+        ],
+        [
+          "It checks the sites",
+          "so I don't have to"
+        ],
+        [
+          "Everything it finds fits my taste",
+          "real stores, real prices"
+        ]
+      ],
+      "caption": "I don't have time to check 50,000 sites for one hoodie. So I told my AI scout my taste once, and now it does the hunting for me 👀",
+      "ask_comments": "What would you send your scout to hunt? 👇",
+      "tags": "#streetwear #carharttwip #stussy #hoodie"
     }
   ],
   "dates": {
