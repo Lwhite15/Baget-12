@@ -7,8 +7,12 @@ name: Daily reel
 on:
   schedule:
     - cron: "7 6 * * *"
-    # Backup start in case GitHub drops or badly delays the first one; skipped if today's Reel is already there.
-    - cron: "7 8 * * *"
+    # Backup starts in case GitHub drops or badly delays the first one (it skipped both on 2026-12-04); each one is
+    # skipped if today's Reel is already there.
+    - cron: "37 7 * * *"
+    - cron: "7 9 * * *"
+    - cron: "37 10 * * *"
+    - cron: "7 12 * * *"
   workflow_dispatch:
     inputs:
       feature:
@@ -25,8 +29,12 @@ on:
       day:
         description: "Make the Reel planned for this date (YYYY-MM-DD, e.g. to preview a dated one from features.json \"dates\"); use with a name"
         default: ""
+      attempt:
+        description: "Automatic retry number (set by the workflow itself when a daily Reel fails; leave empty)"
+        default: ""
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: daily-reel
   cancel-in-progress: false
@@ -39,7 +47,7 @@ jobs:
       - id: g
         run: |
           D=$(date -u +%F)
-          if [ "${{ github.event_name }}" = schedule ] && git ls-remote --exit-code https://github.com/${{ github.repository }} reels >/dev/null \
+          if { [ "${{ github.event_name }}" = schedule ] || [ -n "${{ inputs.attempt }}" ]; } && git ls-remote --exit-code https://github.com/${{ github.repository }} reels >/dev/null \
              && curl -fsI "https://raw.githubusercontent.com/${{ github.repository }}/reels/reels/$D.mp4" >/dev/null; then
             echo "::notice::Today's Reel is already there; nothing to do."; echo "go=false" >> "$GITHUB_OUTPUT"
           else echo "go=true" >> "$GITHUB_OUTPUT"; fi
@@ -216,3 +224,17 @@ jobs:
           # Keep two weeks.
           ls reels/*.mp4 | sort | head -n -14 | while read f; do git rm -q "$f" "${f%.mp4}.txt" 2>/dev/null || rm -f "$f"; done
           git add reels && git commit -qm "Reel $(ls out/*.mp4 | xargs -n1 basename)" && git push -q origin HEAD:reels
+  # A daily Reel that fails (the simulator drops back to the home screen, a screen never shows up for the cutter, ...)
+  # starts itself again, up to 3 more times, so there's a Reel every day. Test Reels (with a name or day) never retry.
+  retry:
+    needs: [gate, record, cut]
+    if: failure() && needs.gate.outputs.go == 'true' && !inputs.name && !inputs.day && (inputs.attempt || '0') < 3
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(( ${{ inputs.attempt || '0' }} + 1 ))
+          echo "::notice::Today's Reel failed; starting retry $n of 3."
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/daily-reel.yml/dispatches" -f ref=main \
+            -f "inputs[attempt]=$n" -f "inputs[feature]=${{ inputs.feature }}" -f "inputs[index]=${{ inputs.index }}"
