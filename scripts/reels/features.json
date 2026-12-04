@@ -1,63 +1,10 @@
 {
   "rotation": [
-    "longterm",
+    "scout",
     "friends",
-    "ask",
-    "reply",
-    "drops"
-  ],
-  "spotlight_how": "The long-term and drops Reels each spotlight one scout built around what's popular right now (not shoes or cologne), taking turns through this list, one per Reel. \"thing\" goes in the captions, \"tags\" in the Instagram hashtags. Scouts must exist on the Reel account (Maya) and be in demo_scouts.",
-  "spotlight": [
-    {
-      "scout": "Bag Check",
-      "thing": "bags",
-      "tags": "#bags #arcteryx #everydaycarry"
-    },
-    {
-      "scout": "Streetwear Plug",
-      "thing": "Supreme and Carhartt WIP",
-      "tags": "#streetwear #supreme #carharttwip"
-    },
-    {
-      "scout": "Console Watch",
-      "thing": "PS5 Pro and Switch 2",
-      "tags": "#ps5pro #gta6 #nintendoswitch2"
-    },
-    {
-      "scout": "Card Vault",
-      "thing": "Pokémon cards",
-      "tags": "#pokemoncards #pokemontcg #pokemon30th"
-    },
-    {
-      "scout": "Rookie Room",
-      "thing": "sports cards",
-      "tags": "#sportscards #cooperflagg #toppschrome"
-    },
-    {
-      "scout": "Kit Room",
-      "thing": "jerseys",
-      "tags": "#soccerjersey #messi #footballshirts"
-    },
-    {
-      "scout": "Tech Drop",
-      "thing": "AirPods and the season's tech",
-      "tags": "#airpodspro #techdeals #giftideas"
-    },
-    {
-      "scout": "Toy Run",
-      "thing": "the toys everyone's sold out of",
-      "tags": "#needoh #jellycat #lego"
-    },
-    {
-      "scout": "Studio Fit",
-      "thing": "Alo and Lululemon",
-      "tags": "#aloyoga #lululemon #activewear"
-    },
-    {
-      "scout": "Watch Desk",
-      "thing": "G-Shocks and Seikos",
-      "tags": "#gshock #seiko #watches"
-    }
+    "scout",
+    "chat",
+    "reply"
   ],
   "chat": [
     {
@@ -65,24 +12,6 @@
       "prompt": "Find a gift for my dad. He loves coffee and old watches. Under $150.",
       "key": "under $150",
       "scout": "Watch Desk"
-    },
-    {
-      "hook": "\"a PS5 Pro before it sells out\"",
-      "prompt": "Find me a PS5 Pro at retail price. I want it before GTA VI sells them out again.",
-      "key": "retail price",
-      "scout": "Console Watch"
-    },
-    {
-      "hook": "\"an outfit for a wedding\"",
-      "prompt": "I need an outfit for a fall wedding. Smart but not stiff, under $400 total.",
-      "key": "$400 total",
-      "scout": "Streetwear Plug"
-    },
-    {
-      "hook": "\"Pokémon at retail, not resale\"",
-      "prompt": "Find me Pokémon 30th Celebration boxes at retail price. Not resale.",
-      "key": "retail price",
-      "scout": "Card Vault"
     },
     {
       "hook": "\"I don't know what I want\"",
@@ -156,43 +85,52 @@
       "mode": "friends",
       "theme": "christmas",
       "hook": "\"Stop guessing what to get them\""
+    },
+    "2026-12-05": {
+      "mode": "scout",
+      "scout_index": 2
+    },
+    "2026-12-06": {
+      "mode": "friends"
+    },
+    "2026-12-07": {
+      "mode": "scout",
+      "scout_index": 3
     }
   },
   "reply_invite": [
     {
       "invite": true,
-      "scout": "Console Watch",
-      "key": "retail price",
-      "prompt": "Find me a PS5 Pro in stock at retail price before GTA VI sells it out again.",
-      "hook": "\"a PS5 Pro at retail\""
+      "scout": "Scent Hunter",
+      "key": "not too sweet",
+      "prompt": "Find me a cozy winter scent for date night. Warm, not too sweet, under $150.",
+      "hook": "\"a date-night scent, not too sweet\""
     },
     {
       "invite": true,
-      "scout": "Kit Room",
-      "key": "size M",
-      "prompt": "Find me an authentic Messi Inter Miami jersey in size M.",
-      "hook": "\"an authentic Messi jersey, size M\""
+      "scout": "Furniture Scout",
+      "key": "small apartment",
+      "prompt": "Find me a vintage side table that works in a small apartment. Walnut or travertine, under $400.",
+      "hook": "\"a vintage side table for a small apartment\""
     },
     {
       "invite": true,
-      "scout": "Card Vault",
-      "key": "retail price",
-      "prompt": "Find me a Pokémon 30th Celebration Elite Trainer Box at retail price, not resale.",
-      "hook": "\"a 30th Celebration ETB at retail\""
-    },
-    {
-      "invite": true,
-      "scout": "Rookie Room",
+      "scout": "Watch Desk",
       "key": "under $300",
-      "prompt": "Find me a Cooper Flagg Topps Chrome rookie in PSA 10, under $300.",
-      "hook": "\"a Cooper Flagg PSA 10, under $300\""
+      "prompt": "Find me a first nice watch for my brother. Clean dial, steel, under $300.",
+      "hook": "\"a first nice watch, under $300\""
+    },
+    {
+      "invite": true,
+      "scout": "Bag Check",
+      "key": "laptop",
+      "prompt": "Find me a work bag that fits a laptop and doesn't look like a laptop bag. Under $250.",
+      "hook": "\"a work bag that doesn't look like one\""
     }
   ],
-  "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Sneaker Scout\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Sneaker Scout, Streetwear Plug, Card Vault, Bag Check, Watch Desk, Scent Hunter, Rookie Room, Console Watch, Tech Drop, Kit Room, Studio Fit, Toy Run.",
+  "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Scent Hunter\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Card Vault, Bag Check, Watch Desk, Scent Hunter, Furniture Scout, Rookie Room, Console Watch, Tech Drop, Kit Room, Studio Fit, Toy Run.",
   "reply": [],
   "demo_scouts": [
-    "Sneaker Scout",
-    "Streetwear Plug",
     "Card Vault",
     "Bag Check",
     "Watch Desk",
@@ -202,6 +140,132 @@
     "Tech Drop",
     "Kit Room",
     "Studio Fit",
-    "Toy Run"
+    "Toy Run",
+    "Furniture Scout"
+  ],
+  "scout_how": "The scout Reels follow one of Maya's scouts that has been hunting for a long time: the scout, its finds, and one find up close. Each takes turns through \"scouts\" (one per scout day). \"pick\" lists words to look for in the find to open (the first card that matches, else the scout's top find). \"lines\" are the captions, one pair per screen, in order: the scout card, its finds, scrolling its finds, the find up close, the find's photo and why it was picked. Every caption must describe what is on screen at that moment. No restocks, drops, resale, retail or sneakers: Baget is an AI personal shopper.",
+  "scouts": [
+    {
+      "scout": "Watch Desk",
+      "pick": [],
+      "lines": [
+        [
+          "I told my scout my taste in watches.",
+          "Once."
+        ],
+        [
+          "It's been hunting ever since",
+          "while I live my life"
+        ],
+        [
+          "Field watches, divers,",
+          "picked for my wrist"
+        ],
+        [
+          "It explains every pick,",
+          "so I decide"
+        ],
+        [
+          "Found by my AI scout.",
+          "I just said yes"
+        ]
+      ],
+      "caption": "I told my AI scout my taste in watches once. It's been hunting ever since and explains every pick, so all I do is decide 👀",
+      "ask_comments": "What's on your wrist right now? 👇",
+      "tags": "#watches #watchcollector #seiko #fieldwatch"
+    },
+    {
+      "scout": "Bag Check",
+      "pick": [],
+      "lines": [
+        [
+          "My AI scout knows",
+          "exactly what bag I carry"
+        ],
+        [
+          "It hunts while I'm busy",
+          "and learns my taste"
+        ],
+        [
+          "Bags I didn't know existed,",
+          "picked for me"
+        ],
+        [
+          "It tells me why",
+          "this one is my style"
+        ],
+        [
+          "My personal shopper",
+          "lives in my phone"
+        ]
+      ],
+      "caption": "My AI scout learned my taste in bags and keeps finding ones I didn't know existed. It tells me why each one fits, and I decide 👀",
+      "ask_comments": "What's your everyday bag? 👇",
+      "tags": "#bags #everydaycarry #styleinspo"
+    },
+    {
+      "scout": "Scent Hunter",
+      "pick": [
+        "eau de parfum",
+        "parfum",
+        "edp"
+      ],
+      "lines": [
+        [
+          "I never knew what cologne to wear.",
+          "So I gave my AI scout my taste"
+        ],
+        [
+          "It's been hunting for weeks,",
+          "learning what I like"
+        ],
+        [
+          "Scents I'd never heard of,",
+          "picked for me"
+        ],
+        [
+          "It tells me why",
+          "this one fits my taste"
+        ],
+        [
+          "New signature scent.",
+          "Now I know what to wear"
+        ]
+      ],
+      "caption": "I never knew what cologne to wear. My AI scout has been hunting for weeks, learning my taste, and now it puts me on scents I'd never have found on my own 👀",
+      "ask_comments": "Describe your perfect scent in 3 words. My scout will find it 👇",
+      "tags": "#fragrance #cologne #fragrancecollection #signaturescent #fragrancetok"
+    },
+    {
+      "scout": "Furniture Scout",
+      "pick": [
+        "table"
+      ],
+      "lines": [
+        [
+          "My furniture scout",
+          "has been hunting for months"
+        ],
+        [
+          "Vintage, mid-century,",
+          "one of a kind"
+        ],
+        [
+          "Pieces I'd never find",
+          "scrolling on my own"
+        ],
+        [
+          "Then it found this table.",
+          "And told me why it fits"
+        ],
+        [
+          "Didn't know I needed it",
+          "until my scout found it"
+        ]
+      ],
+      "caption": "My furniture scout has been hunting for months. Then it found this table, and I didn't know I needed it until I saw it 👀",
+      "ask_comments": "What piece would you send your scout to find? 👇",
+      "tags": "#midcenturymodern #vintagefurniture #interiordesign #homedecor #furniturefinds"
+    }
   ]
 }

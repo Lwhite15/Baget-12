@@ -506,6 +506,56 @@ final class QAWalkthrough: XCTestCase {
         Thread.sleep(forTimeInterval: 3)
     }
 
+    /// Footage for the scout Reel (QA_FEATURE=scout): one scout that has been hunting for a long time (QA_SCOUT). Its card
+    /// on Scouts, its section of Finds and a slow look down it, then one find up close (the first whose title has a word
+    /// from QA_PICK, else its top find) and the find's photo and why it was picked.
+    func testScoutReel() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["QA_FEATURE"] == "scout", let scout = env["QA_SCOUT"], !scout.isEmpty else { throw XCTSkip("no QA_FEATURE=scout") }
+        let picks = (env["QA_PICK"] ?? "").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        launchDemoAccount()
+        tap("Scouts"); Thread.sleep(forTimeInterval: 1.5)
+        // Its card near the top of Scouts.
+        let name = app.staticTexts.matching(NSPredicate(format: "label == %@", scout)).firstMatch
+        for _ in 0..<10 where !(name.exists && name.isHittable && name.frame.minY > 120) {
+            app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.6)
+        }
+        if name.exists && name.isHittable && name.frame.minY > 320 {
+            name.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0)).withOffset(CGVector(dx: 0, dy: 260)))
+            Thread.sleep(forTimeInterval: 1.2)
+        }
+        scene("scout"); Thread.sleep(forTimeInterval: 4)
+
+        tap("Finds"); Thread.sleep(forTimeInterval: 2)
+        guard scrollToScoutFinds(scout) else { note("no finds section for \(scout)"); scene("end"); return }
+        scene("scoutfinds"); Thread.sleep(forTimeInterval: 4)
+        app.swipeUp(velocity: .slow); scene("scroll"); Thread.sleep(forTimeInterval: 3)
+
+        // The find to open: below this scout's header (if it is still on screen), matching a QA_PICK word if any does.
+        let header = app.staticTexts.matching(NSPredicate(format: "label == %@", scout)).firstMatch
+        let top = header.exists && header.isHittable ? header.frame.maxY : 100
+        var card: XCUIElement?
+        for _ in 0..<4 where card == nil && !picks.isEmpty {
+            for w in picks {
+                let hits = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", w)).allElementsBoundByIndex
+                if let c = hits.first(where: { $0.isHittable && $0.frame.minY > top && $0.frame.maxY < self.app.frame.height - 120 }) { card = c; break }
+            }
+            if card == nil { app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 1.5) }
+        }
+        if card == nil {
+            card = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).allElementsBoundByIndex
+                .first(where: { $0.isHittable && $0.frame.minY > top })
+        }
+        if let card {
+            note("open \(card.label)")
+            card.tap(); scene("detail"); Thread.sleep(forTimeInterval: 5)
+            app.swipeUp(velocity: .slow); scene("photo"); Thread.sleep(forTimeInterval: 4)
+            closeSheet(); Thread.sleep(forTimeInterval: 1)
+        }
+        scene("end"); Thread.sleep(forTimeInterval: 2)
+    }
+
     /// Footage for the Friends reel (QA_FEATURE=friends): a friend's profile with sample data (taste match, shared taste
     /// DNA, their grails, twin finds, gift radar for their birthday), then swapping Taste Cards.
     func testFriendsReel() throws {

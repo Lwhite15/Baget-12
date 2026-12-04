@@ -1,6 +1,6 @@
-# Daily Reel: each day shows a different part of Baget (scripts/reels/features.json, rotating by day): a brand-new
-# customer's first hunt (asks rotate through scripts/reels/prompts.json), what weeks of scouts hunting produces, the
-# friends feature, chatting with a scout, or drops and restocks. The recording is cut into a captioned 1080x1920 Reel on
+# Daily Reel: each day shows a different part of Baget as an AI personal shopper (scripts/reels/features.json, rotating
+# by day): one long-hunting scout and the find it turned up, the friends feature and Taste Cards, chatting with a scout,
+# or hunting what a follower commented. Never restocks, drops or sneakers (Larry, Dec 2026). The recording is cut into a captioned 1080x1920 Reel on
 # the "reels" branch (reels/YYYY-MM-DD.mp4 plus a suggested Instagram caption). GitHub often starts scheduled runs hours
 # late, so it is scheduled at 1am Eastern to be ready by morning.
 name: Daily reel
@@ -18,7 +18,7 @@ on:
       feature:
         description: "Part of the app to show (empty: today's)"
         type: choice
-        options: ["", "ask", "longterm", "friends", "chat", "drops", "reply"]
+        options: ["", "scout", "friends", "chat", "reply", "longterm", "ask"]
         default: ""
       index:
         description: "Prompt number to use for the ask/chat reels (empty: today's)"
@@ -70,15 +70,23 @@ jobs:
           day = datetime.date.fromisoformat(sys.argv[4].strip()) if sys.argv[4].strip() else datetime.datetime.utcnow().date()
           n = day.toordinal()
           dated = F.get("dates", {}).get(day.isoformat())
+          def scout_story(k):
+              # One of the long-hunting scouts (features.json "scouts"), taking turns.
+              S = F["scouts"]; return dict(S[k % len(S)], index=k % len(S))
           if dated and not sys.argv[2].strip() and not sys.argv[3].strip():
               # A Reel planned for this date (holidays and the like) replaces the rotation.
               p = dict(dated, date=day.isoformat())
+              if p["mode"] == "scout": p = {**scout_story(int(p.get("scout_index", 0))), **p}
               json.dump(p, open(sys.argv[1], "w"))
-              print(f"::notice::Today's Reel (planned for {day}): {p['mode']} {p.get('prompt', '')}")
+              print(f"::notice::Today's Reel (planned for {day}): {p['mode']} {p.get('prompt', '')} {p.get('scout', '')}")
               sys.exit(0)
           mode = sys.argv[2].strip() or F["rotation"][n % len(F["rotation"])]
           i = int(sys.argv[3]) if sys.argv[3].strip() else n // len(F["rotation"])
-          if mode == "ask":
+          if mode == "scout":
+              per = max(1, F["rotation"].count("scout"))
+              pos = [k for k, m in enumerate(F["rotation"]) if m == "scout"].index(n % len(F["rotation"])) if not sys.argv[2].strip() and not sys.argv[3].strip() else 0
+              p = scout_story(int(sys.argv[3]) if sys.argv[3].strip() else (n // len(F["rotation"])) * per + pos)
+          elif mode == "ask":
               ps = json.load(open("scripts/reels/prompts.json")); p = dict(ps[i % len(ps)], index=i % len(ps))
           elif mode == "chat":
               p = dict(F["chat"][i % len(F["chat"])], index=i % len(F["chat"]))
@@ -157,7 +165,9 @@ jobs:
             TEST=testDemoReel
           else
             export TEST_RUNNER_QA_SHOT_EMAIL="screenshots@example.com" TEST_RUNNER_QA_SHOT_PASSWORD="$SHOT_PW" TEST_RUNNER_QA_FEATURE="$FEATURE"
-            # The scout to show (the asked one for chat and reply, the day's spotlight for longterm and drops).
+            # The scout to show (the asked one for chat and reply, the day's scout for scout and longterm), and for scout
+            # Reels the words to look for in the find to open.
+            export TEST_RUNNER_QA_PICK="$(jq -r '(.pick // []) | join(",")' "$OUT/qa/prompt.json")"
             export TEST_RUNNER_QA_SCOUT="$(jq -r '.scout // ""' "$OUT/qa/prompt.json")" \
               TEST_RUNNER_QA_ALL_SCOUTS="$(jq -r '.demo_scouts | join(",")' scripts/reels/features.json)"
             if [ "$FEATURE" = chat ] || [ "$FEATURE" = reply ]; then
@@ -167,7 +177,7 @@ jobs:
               longterm) export TEST_RUNNER_QA_LONGTERM=1; TEST=testLongTermReel ;;
               friends) TEST=testFriendsReel ;;
               chat|reply) TEST=testChatReel ;;
-              drops) TEST=testDropsReel ;;
+              scout) TEST=testScoutReel ;;
             esac
           fi
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/qa/demo.mp4" > "$OUT/rec.log" 2>&1 &

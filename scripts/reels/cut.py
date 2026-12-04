@@ -44,7 +44,7 @@ def last(pred, after=0.0):
     return hit
 has = lambda *ws: (lambda t: any(w in t for w in ws))
 # A find up close (the detail sheet). Its top doesn't always say "% match": it may only show the price line and which
-# scout found it ("price at store - stockx - from grail scout"), so accept those too, but never the Finds list itself.
+# scout found it ("price at store - ebay - from watch desk"), so accept those too, but never the Finds list itself.
 NOT_DETAIL = ("finds", "sort", "saved", "scout hunting", "scouts hunting", "mark all", "good m", "good a", "good e")
 detail_screen = lambda t: (("match" in t or "price at" in t or re.search(r"from [a-z' -]{0,30}scout\b", t) is not None)
                            and not any(w in t for w in NOT_DETAIL))
@@ -64,10 +64,11 @@ def price_near(t0, span=8.0):
             if m and 0 < int(m.group(1).replace(",", "")) < 200000: return "$" + m.group(1)
     return None
 def checked(d):
-    p = price_near(d)
-    return (f"Found it for {p}", "in stock, price checked") if p else ("Every find checked:", "in stock, real price")
+    # The find up close opens on its name and why the scout picked it (the price sits lower, often another store's), so
+    # that is what the caption says.
+    return ("Why my scout picked it", "and where to buy it")
 
-# The day's spotlight scout (longterm and drops): one outside shoes and cologne, with its section of Finds and one of
+# The day's spotlight scout (longterm): with its section of Finds and one of
 # its finds up close. Its finds list shows "% match" under the scout's name; the find itself says "from <scout>".
 SPOT, THING = (P.get("scout") or "").lower(), P.get("thing") or ""
 def spotlight(after):
@@ -78,11 +79,18 @@ def spotlight(after):
     return own, d
 
 segs = []  # (start, end, speed, line1, line2)
+# Where the screen changes (each mode lists the moments it found). A caption describes one screen, so its clip stops
+# before the next screen starts: the words never sit over something else (Larry, Dec 2026: "the captions don't match up
+# with the pictures").
+cuts = []
+HOME = ("fitness", "reminders", "utilities", "contacts")   # the simulator's home screen: the app went away
+home_at = first(lambda t: sum(w in t for w in HOME) >= 2)
 def add(a, length, speed, l1, l2):
     if a is None: return
+    nxt = min([c for c in cuts + ([home_at] if home_at is not None else []) if c is not None and c > a + 0.3] + [duration])
     a += 0.6  # skip the transition into the screen
-    b = min(a + length * speed, duration)
-    if b - a > 1: segs.append((a, b, speed, l1, l2))
+    b = min(a + length * speed, nxt - 0.2)
+    if b - a > 1.2: segs.append((a, b, speed, l1, l2))
 
 if P.get("mode") == "longterm":
     # The long-running demo account: weeks of hunting, shown in order.
@@ -96,20 +104,21 @@ if P.get("mode") == "longterm":
     print("timeline", dict(today=today, scouts=scouts, inbox=inbox, finds=finds, own=own, detail=detail, duration=duration))
     if today is None or finds is None: sys.exit("Couldn't find the screens in the recording.")
     days, count = P.get("days"), P.get("finds")
-    H1 = pick([("I set this up once.", "It's still finding me grails"),
+    H1 = pick([("I set this up once.", "It's still finding me things I love"),
                ("Everyone's scared to let AI shop.", "Mine finds. I decide."),
-               ("Stop refreshing drop pages.", "My AI scouts do it for me")])
+               ("My personal shopper", "lives in my phone")])
+    cuts += [today, scouts, inbox, finds, own, detail]
     if own is not None:
         # Spotlight day: less of the app, more of one scout's finds.
         add(today, 3.5, 1.2, *H1)
         add(scouts, 4, 1.6, f"{days} days in," if days else "Weeks later,", "a scout for everything I'm into")
-        add(inbox, 5, 1.8, "Still texting you", "new finds, restocks, price drops")
-        add(finds, 3, 1.5, f"{count:,} finds and counting" if count else "Hundreds of finds", "and not just sneakers")
+        add(inbox, 5, 1.8, "Still texting me", "new finds picked for my taste")
+        add(finds, 3, 1.5, f"{count:,} finds and counting" if count else "Hundreds of finds", "most I'd never find myself")
         add(own - 0.6, 6, 1.2, f"My {P['scout']} today:", THING or "what it found")
     else:
         add(today, 4, 1.2, *H1)
         add(scouts, 6.5, 1.4, f"{days} days in," if days else "Weeks later,", "every scout still learning your taste")
-        add(inbox, 8, 1.5, "Still texting you", "new finds, restocks, price drops")
+        add(inbox, 8, 1.5, "Still texting me", "new finds picked for my taste")
         add(finds, 7, 1.5, f"{count:,} finds and counting" if count else "Hundreds of finds", "most you'd never find yourself")
     if detail is None and P.get("detail_at"): detail = float(P["detail_at"]) - 0.6
     # The detail screen often gets only a second or two of the recording: hold it rather than skip it.
@@ -123,16 +132,17 @@ elif P.get("mode") == "friends":
     both = first(has("you both love", "both love"), after=(profile or 0) + 1)
     grails = first(has("grails"), after=(both or profile) + 1)
     gift = first(has("gift radar", "picked for hetty"), after=(grails or both or profile) + 3)
-    card = first(has("taste card", "streetwear head", "oud collector", "cards swap"), after=(gift or grails or profile) + 1)
-    mine = first(has("streetwear head", "oud collector"), after=card or 0)
+    card = first(has("taste card", "cozy curator", "quiet collector", "cards swap"), after=(gift or grails or profile) + 1)
+    mine = first(has("quiet collector"), after=(card or 0) + 1)
     friends = first(lambda t: "friends" in t and "taste dna" not in t, after=(mine or card or profile or 0) + 2)
     print("timeline", dict(profile=profile, both=both, grails=grails, gift=gift, card=card, mine=mine, friends=friends, duration=duration))
+    cuts += [profile, both, grails, gift, card, mine, friends]
     if profile is None: sys.exit("Couldn't find the friend profile in the recording.")
     if P.get("theme") == "christmas":
         # Christmas: take the guessing out of gift giving. Read their Taste Card, get them something they actually want.
         add(profile, 3.5, 1, "Stop guessing what to get them.", "Read their Taste Card")
         add(both, 3, 1.2, "See what they're into", "and where it's not your taste")
-        add(grails, 3, 1.2, "Their grails,", "the stuff they actually want")
+        add(grails, 3, 1.2, "What they really want,", "the stuff on their list")
         add(gift, 3.5, 1.2, "Gift ideas picked", "from their taste, not a guess")
         add(card, 3, 1, "Swap Taste Cards", "before you Christmas shop")
         add(mine, 2.5, 1, "Send them yours", "so they get it right too")
@@ -141,7 +151,7 @@ elif P.get("mode") == "friends":
                                     ("Gift season hack:", "AI that knows your friends' taste"),
                                     ("We're a 78% taste match.", "Here's what Baget says to get her")]))
         add(both, 3, 1.2, "The taste you share", "and where you differ")
-        add(grails, 3, 1.2, "Their grails,", "and finds you both love")
+        add(grails, 3, 1.2, "What they really want,", "and finds you both love")
         add(gift, 3.5, 1.2, "Birthday coming up?", "Gift ideas that fit their taste")
         add(card, 3, 1, "Swap Taste Cards", "with your crew")
         add(mine, 2.5, 1, "Yours updates", "as your taste changes")
@@ -153,7 +163,7 @@ elif P.get("mode") in ("chat", "reply"):
     chat = first(has("tell me what you've", "hey, i'm"), after=scouts or 0)
     typed = first(has(key), after=chat or 0)          # the ask, fully typed
     # The reply pushes the scout's greeting off the top of the chat.
-    home = ("fitness", "reminders", "utilities", "contacts")   # the simulator's home screen: the app went away
+    home = HOME
     # (The reply itself may mention finds, so only the Finds screen is ruled out, not the word.)
     finds_screen = lambda t: "finds" in t and ("best match" in t or "scouts hunting" in t or "sort:" in t)
     reply = first(lambda t: "tell me what you" not in t and "your scouts" not in t and not finds_screen(t) and "done" in t.replace("bone", "done")
@@ -165,6 +175,7 @@ elif P.get("mode") in ("chat", "reply"):
         own = first(lambda t: sc in t and "% match" in t, after=finds + 1)
         if own is not None: finds = own
     print("timeline", dict(scouts=scouts, chat=chat, typed=typed, reply=reply, finds=finds, duration=duration))
+    cuts += [scouts, chat, finds]
     if chat is None or typed is None: sys.exit("Couldn't find the chat in the recording.")
     if reply is None: sys.exit("The scout's reply never showed on screen (the app may have closed): no chat reel from this recording.")
     xmas = P.get("theme") == "christmas"
@@ -196,33 +207,34 @@ elif P.get("mode") in ("chat", "reply"):
         # A sixth pair: scrolling on down the scout's finds, into what it has found over the weeks.
         if len(L) > 5 and L[5] and finds is not None: add(finds + 3.6, 6, 1.4, *L[5])
         hook = "talking to my AI scouts"
-elif P.get("mode") == "drops":
-    # Never miss a drop: the texts (restocks, price drops, new drops), then a find up close with its price check.
-    inbox = first(has("mark all read", "background and alerts"))
-    inbox_end = last(has("mark all read", "background and alerts"), after=inbox or 0)
-    detail = first(detail_screen, after=(inbox_end or 0) + 1)
-    # The Finds screen after the texts (Coming soon, then All): product photos, so the Reel isn't only text.
-    finds_list = lambda t: "finds" in t and any(w in t for w in ("best match", "sort", "saved", "scouts hunting")) and "no drops coming" not in t
-    feed = first(finds_list, after=(inbox_end or inbox or 0) + 0.5)
-    own, own_detail = spotlight((feed or inbox_end or inbox or 0) + 1)
-    if own is not None: detail = own_detail
-    print("timeline", dict(inbox=inbox, inbox_end=inbox_end, feed=feed, own=own, detail=detail, duration=duration))
-    if inbox is None: sys.exit("Couldn't find the texts in the recording.")
-    span = max(6, (inbox_end or inbox + 12) - inbox)
-    add(inbox, 3.5, max(1.2, span * 0.4 / 3.5), *pick([("This restocked at 6am.", "My phone caught it before I did"),
-                                                   ("Stop paying resale.", "My scouts text me restocks at retail"),
-                                                   ("POV: your phone buzzes", "and it's the one you wanted")]))
-    add(inbox + span * 0.45, 3.5, max(1.2, span * 0.5 / 3.5), "Restocks, price drops,", "new releases")
-    if own is not None:
-        add(feed, 2.5, 1.2, "Found at retail,", "not resale prices")
-        add(own - 0.6, 5, 1.2, f"Today it's {THING}:" if THING else f"My {P['scout']}:", "real stores, real prices")
-    else:
-        add(feed, 4, 1.2, "Found at retail,", "not resale prices")
-    if feed is not None and detail is None and own is None: add(feed + 5.5, 4, 1.4, "Every find checked:", "in stock, real price")
+elif P.get("mode") == "scout":
+    # One scout that has been hunting for a long time: its card, its finds, one find up close and that find's photo.
+    # Every caption pair (features.json "scouts" "lines") belongs to one of those screens, in order.
+    sc = (P.get("scout") or "").lower()
+    tab = first(has("your scouts"))
+    card = first(lambda t: sc in t, after=tab or 0)
+    own = first(lambda t: sc in t and "% match" in t, after=(card or tab or 0) + 1)
+    detail = first(detail_screen, after=(own or 0) + 2) if own is not None else None
+    # Swiping up on the find: its photo fills the sheet (the name moves down), the "why" line is still there.
+    detail_top = detail
+    photo = None
     if detail is not None:
-        add(detail, 3.5, 1, *checked(detail))
-        add(detail + 4.5, 3.5, 1.2, "and where it's", "cheaper elsewhere")
-    hook = "never missing a drop"
+        dt = texts[int(detail * FPS_SCAN)][:60]
+        photo = first(lambda t: t[:60] != dt and not any(w in t for w in HOME), after=detail + 3)
+        dend = last(detail_screen, after=detail)
+        if photo is None or (dend is not None and photo > dend + 2): photo = None
+    print("timeline", dict(tab=tab, card=card, own=own, detail=detail, photo=photo, home=home_at, duration=duration))
+    if own is None: sys.exit(f"Couldn't find {P.get('scout')}'s finds in the recording.")
+    cuts += [tab, card, own, detail, photo]
+    L = P.get("lines") or [("My AI scout", "has been hunting for weeks")] * 5
+    add(card if card is not None else tab, 3, 1, *L[0])
+    add(own - 0.6, 3.5, 1, *L[1])
+    # On down its finds (the slow scroll), until the find opens.
+    add(own + 3.6, 4, 1.3, *L[2])
+    if detail is not None:
+        add(detail, 4, 1, *L[3])
+        add(photo if photo is not None else detail + 4.4, 4, 1, *L[4])
+    hook = P.get("scout", "")
 else:
     words = [w for w in re.findall(r"[a-z]{5,}", P["prompt"].lower())][:4]
     welcome = first(has("never miss what", "continue with apple"))
@@ -347,18 +359,13 @@ first_line = {
     "reply": ("New series: comment what you're hunting for and my AI scouts will find it. I'll post the best ones. I'll go first 👀"
               if (P.get("invite") or not P.get("comment")) else
               f"{P.get('handle') or 'You'} asked for {P.get('comment', '').rstrip('.')}. Here's what my AI scouts found 👀"),
-    "drops": pick(["I haven't missed a drop since. My AI scouts text me restocks, price drops and what's coming soon"
-                   + (f", even for {THING}" if THING else "") + " 🔔",
-                   "Stopped paying resale. My AI scouts text me the second something restocks at retail"
-                   + (f", from sneakers to {THING}" if THING else "") + " 🔔"]),
 }.get(mode, f"I asked my AI personal shopper for {hook}. Here's what it found 👀")
-tags = {"friends": "#friends #giftideas", "chat": "#aiassistant", "reply": "#findsforyou", "drops": "#restock #hypebeast",
-        "longterm": "#grails"}.get(mode, f"#{tag}")
-if mode in ("longterm", "drops", "reply", "chat") and P.get("tags"): tags = f"{tags} {P['tags']}"
-elif mode in ("longterm", "drops"): tags += " #sneakers #streetwear"
+tags = {"friends": "#friends #giftideas #tastecard", "chat": "#aiassistant", "reply": "#findsforyou", "scout": "#aiscout",
+        "longterm": "#aiscout"}.get(mode, f"#{tag}")
+if P.get("tags"): tags = f"{tags} {P['tags']}"
 # A question at the end: comments are what push a Reel out to new people.
 ask_comments = pick({
-    "drops": ["What are you still waiting on to restock? 👇", "Retail or resale, what did you pay for your last grail? 👇"],
+    "scout": ["What would you send your scout to find? 👇"],
     "friends": ["Tag the friend you'd swap Taste Cards with 👇", "What's the hardest person on your list to shop for? 👇"],
     "longterm": ["What should my scouts hunt next? 👇", "Would you let AI shop for you? Be honest 👇"],
     "chat": ["What would you ask your scout for? 👇", "Would you let AI shop for you? Be honest 👇"],
@@ -375,5 +382,5 @@ open(out_txt, "w").write(
     f"{first_line}\n\n"
     f"Baget sends your own AI scouts across the web, checks the price and stock, and texts you when they find something worth it. You decide what to buy.\n\n"
     f"{ask_comments}\n\n"
-    f"Free on the App Store (US).\n\n#baget #aishopping #personalshopper {tags} #shoppingfinds #founditonbaget\n")
+    f"Free on the App Store (US).\n\n#baget #aishopping #personalshopper #aipersonalshopper {tags} #founditonbaget\n")
 print("segments", [(round(a, 1), round(b, 1), sp, l1) for a, b, sp, l1, _ in segs])
