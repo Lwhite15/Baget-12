@@ -36,8 +36,9 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  # Daily Reels run one at a time; named test Reels each get their own lane so they can record side by side.
-  group: daily-reel-${{ inputs.name || 'daily' }}
+  # One at a time, test Reels included: every run sets a fresh password on the shared demo account, so two at once
+  # lock each other out.
+  group: daily-reel
   cancel-in-progress: false
 jobs:
   gate:
