@@ -22,6 +22,8 @@ jobs:
       - name: Put it on the demo branch
         run: |
           cd demo && ls -la
+          # GitHub refuses files over 100 MB: split big recordings (join with cat demo.mp4.part-* > demo.mp4).
+          for f in $(find . -type f -size +95M); do split -b 90m "$f" "$f.part-" && rm "$f"; done
           git init -q && git checkout -q -b demo && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Demo reel ${{ inputs.run_id }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:demo
