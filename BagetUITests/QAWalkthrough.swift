@@ -575,10 +575,47 @@ final class QAWalkthrough: XCTestCase {
             }
             scene("card"); Thread.sleep(forTimeInterval: 5)
         }
+        // Chats ("Scout|ask||Scout|ask"): ask the scout, read its answer from the top, then its section of Finds.
+        let chats = (env["QA_CHATS"] ?? "").components(separatedBy: "||").map { $0.split(separator: "|", maxSplits: 1).map(String.init) }.filter { $0.count == 2 }
+        for (k, c) in chats.enumerated() {
+            app.terminate(); launchDemoAccount()
+            tap("Scouts"); Thread.sleep(forTimeInterval: 2)
+            var opened = false
+            for _ in 0..<24 {
+                if tapContaining("Talk to \(c[0])", timeout: 1) { opened = true; break }
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.8)
+            }
+            guard opened else { note("no chat with \(c[0])"); continue }
+            scene("chat\(k)"); Thread.sleep(forTimeInterval: 2.5)
+            let field = app.textFields.firstMatch.exists ? app.textFields.firstMatch : app.textViews.firstMatch
+            guard field.waitForExistence(timeout: 4) else { closeSheet(); continue }
+            field.tap(); Thread.sleep(forTimeInterval: 0.6)
+            typeSlowly(field, c[1]); Thread.sleep(forTimeInterval: 1)
+            let long = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "(?s).{61,}"))
+            let before = long.count
+            tap("Send", timeout: 3); scene("send\(k)")
+            let deadline = Date().addingTimeInterval(120)
+            var answered = false
+            while Date() < deadline && !answered { Thread.sleep(forTimeInterval: 1); answered = long.count >= before + 2 }
+            scene(answered ? "answer\(k)" : "noanswer\(k)"); Thread.sleep(forTimeInterval: 3)
+            let list = app.scrollViews.firstMatch
+            if list.exists {
+                list.swipeDown(velocity: .slow); scene("readtop\(k)"); Thread.sleep(forTimeInterval: 6)
+                list.swipeUp(velocity: .slow); scene("readmore\(k)"); Thread.sleep(forTimeInterval: 5)
+            }
+            closeSheet(); Thread.sleep(forTimeInterval: 1)
+            tap("Finds"); Thread.sleep(forTimeInterval: 2)
+            if scrollToScoutFinds(c[0]) {
+                scene("finds\(k)"); Thread.sleep(forTimeInterval: 4)
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 3)
+            }
+        }
         let items = (env["QA_ITEMS"] ?? "").split(separator: ";").map { $0.split(separator: "|").map(String.init) }.filter { $0.count == 2 }
         for (k, it) in items.enumerated() {
-            if k > 0 || env["QA_SCOUT"] != nil { app.terminate(); launchDemoAccount() }
+            app.terminate(); launchDemoAccount()
             tap("Finds"); Thread.sleep(forTimeInterval: 2)
+            // Every find, not just the new ones.
+            tap("All", timeout: 3); Thread.sleep(forTimeInterval: 1.5)
             guard scrollToScoutFinds(it[0]) else { note("no section for \(it[0])"); continue }
             var card: XCUIElement?
             for _ in 0..<30 {
