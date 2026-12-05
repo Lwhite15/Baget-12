@@ -650,8 +650,14 @@ final class QAWalkthrough: XCTestCase {
                     answered = long.count >= before + 2
                 }
                 note(answered ? "reply in" : "no reply in 2 minutes")
-                Thread.sleep(forTimeInterval: 8)
-                slowScroll(1, pause: 3)
+                Thread.sleep(forTimeInterval: 3)
+                // The chat jumps to the end of a long answer: scroll back up so its start is on screen and readable,
+                // then read on down.
+                let list = app.scrollViews.firstMatch
+                if list.exists {
+                    list.swipeDown(velocity: .slow); scene("readtop"); Thread.sleep(forTimeInterval: 5)
+                    list.swipeUp(velocity: .slow); scene("readmore"); Thread.sleep(forTimeInterval: 5)
+                } else { Thread.sleep(forTimeInterval: 5); slowScroll(1, pause: 3) }
             }
             closeSheet(); Thread.sleep(forTimeInterval: 1)
         }
