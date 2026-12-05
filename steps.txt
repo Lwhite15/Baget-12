@@ -1,0 +1,71 @@
+[00] tap Scouts
+[00] SCENE card 1796455979.79
+[00] tap Scouts
+[00] tap ~Talk to Watch Desk
+[00] SCENE chat0 1796456064.43
+[00] tap Send
+[00] SCENE send0 1796456249.22
+[00] SCENE answer0 1796456263.56
+[00] SCENE readtop0 1796456268.35
+[00] SCENE readmore0 1796456275.96
+[00] close via Done
+[00] tap Finds
+[00] finds of Watch Desk
+[00] SCENE finds0 1796456348.76
+[00] tap Scouts
+[00] MISSING ~Talk to Bag Check
+[00] MISSING ~Talk to Bag Check
+[00] MISSING ~Talk to Bag Check
+[00] MISSING ~Talk to Bag Check
+[00] tap ~Talk to Bag Check
+[00] SCENE chat1 1796456422.43
+[00] tap Send
+[00] SCENE send1 1796456526.24
+[00] SCENE answer1 1796456542.91
+[00] SCENE readtop1 1796456548.37
+[00] SCENE readmore1 1796456556.11
+[00] close via Done
+[00] tap Finds
+[00] finds of Bag Check
+[00] SCENE finds1 1796456621.46
+[00] tap Finds
+[00] tap All
+[00] finds of Watch Desk
+[00] open Jomashop · $249 · 98% match
+[00] SCENE item0 1796456693.43
+[00] item0 text: BM8180-03E · Jomashop | Citizen Strap Eco-Drive 180 Day-Date Men's Watch BM8180-03E | $249 · Jomashop · from Watch Desk | You've been hunting field watches and Citizen's Promaster line, and this is a black-dial Citizen field watch that never needs a battery.
+[00] SCENE photo0 1796456702.05
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Watch Desk
+[00] open eBay · 97% match
+[00] SCENE item1 1796456768.96
+[00] item1 text: SRPG35K1 · eBay | SEIKO 5 SPORTS SRPG35K1 Beige Mens Watch Automatic Black Dial New | Price at store · eBay · from Watch Desk | Automatic, black dial, steel and a field-watch look, all under 40mm, which is the Seiko 5 Sports style you already like.
+[00] SCENE photo1 1796456777.61
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Watch Desk
+[00] open eBay · 86% match
+[00] SCENE item2 1796456832.02
+[00] item2 text: Rolex Datejust 16220 - 36mm Steel Black Dial Automatic Watch (2001) | Price at store · eBay · from Watch Desk | You've been looking at Rolex Datejusts, and this is a pre-owned 36mm steel one with a black dial, which fits both your pre-owned and steel taste. | A pre-owned 36mm Rolex Datejust in stainless steel with a black dial and automatic movement. The listing describes it as in excellent pre-owned condition with light signs of wear.
+[00] SCENE photo2 1796456840.21
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Watch Desk
+[00] open Chrono24 · $13,995 · 79% match
+[00] SCENE item3 1796456890.59
+[00] item3 text: 126234 · Chrono24 | Rolex Datejust 36 Black Dial 2026 - New Style Box Reference 126234 | $13,995 · Chrono24 · from Watch Desk | Maya, a steel Datejust with a black dial is the Rolex you have been circling, and this one is on the newer 36mm case you have been looking at.
+[00] SCENE photo3 1796456898.54
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Watch Desk
+[00] open eBay · 97% match
+[00] SCENE item4 1796456958.38
+[00] item4 text: SRPG35K1 · eBay | SEIKO 5 SPORTS SRPG35K1 Beige Mens Watch Automatic Black Dial New | Price at store · eBay · from Watch Desk | Automatic, black dial, steel and a field-watch look, all under 40mm, which is the Seiko 5 Sports style you already like.
+[00] SCENE photo4 1796456966.28
+[00] close via swipe
+[00] SCENE end 1796456973.57
