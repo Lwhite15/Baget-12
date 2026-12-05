@@ -6,3 +6,4 @@
 | 2026-12-05 | Countdown | Scent Hunter + Furniture Scout finds | 5 things my AI scouts found that I didn't know existed |
 | 2026-12-05 | Roast my taste | Scent Hunter | "Your whole personality is Santal 33" |
 | 2026-12-05 | Day 1 vs. now | Scent Hunter | Day 1: citrus, woody, Le Labo. Day 10: not into fresh, likes pink pepper |
+| 2026-12-05 | Dream vs. budget | Watch Desk, Rolex Datejust vs. $249 Citizen | "My AI scout says I want a Datejust's look on a G-Shock's budget" |

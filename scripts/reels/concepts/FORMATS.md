@@ -40,6 +40,9 @@ prices or times).
   then the find it named.
 - **The gift that isn't a guess**: a gift chat (dad, someone who has everything) and the scout's pick up close.
 - **Same vibe for less**: two finds with the same notes or look at very different prices, side by side in sequence.
+- **Dream vs. budget**: open on the scout's own call-out line (a roast or chat that names the dream piece vs. the budget),
+  then the dream find up close with its price (plus "Cheaper elsewhere" if the sheet shows it), then the in-budget find,
+  its "Watch Desk:" style verdict, and what the chat said to buy instead. Every price as shown on screen.
 - **POV texting my scout**: the chat as a story, quick cuts of the ask, the answer, the find.
 
 New formats are welcome. Write them down here when one works.
