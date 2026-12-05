@@ -1,0 +1,72 @@
+[00] tap Scouts
+[00] SCENE card 1796442455.97
+[00] tap Scouts
+[00] MISSING ~Talk to Scent Hunter
+[00] MISSING ~Talk to Scent Hunter
+[00] tap ~Talk to Scent Hunter
+[00] SCENE chat0 1796442508.63
+[00] tap Send
+[00] SCENE send0 1796442593.42
+[00] SCENE answer0 1796442609.63
+[00] SCENE readtop0 1796442613.92
+[00] SCENE readmore0 1796442621.62
+[00] close via Done
+[00] tap Finds
+[00] finds of Scent Hunter
+[00] SCENE finds0 1796442658.75
+[00] tap Scouts
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] tap ~Talk to Furniture Scout
+[00] SCENE chat1 1796442867.59
+[00] tap Send
+[00] SCENE send1 1796442954.14
+[00] SCENE answer1 1796442967.63
+[00] SCENE readtop1 1796442973.01
+[00] SCENE readmore1 1796442979.96
+[00] close via Done
+[00] tap Finds
+[00] finds of Furniture Scout
+[00] SCENE finds1 1796443073.93
+[00] tap Finds
+[00] tap All
+[00] finds of Scent Hunter
+[00] not found: Body Lotion
+[00] tap Finds
+[00] tap All
+[00] finds of Bag Check
+[00] not found: Onibegie
+[00] tap Finds
+[00] tap All
+[00] finds of Scent Hunter
+[00] not found: Santal Chai
+[00] tap Finds
+[00] tap All
+[00] finds of Furniture Scout
+[00] open Noguchi Coffee Table
+[00] SCENE item3 1796443375.34
+[00] SCENE photo3 1796443381.63
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Furniture Scout
+[00] open George Nakashima Studio Black Walnut Side Table
+[00] SCENE item4 1796443450.81
+[00] SCENE photo4 1796443456.55
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Scent Hunter
+[00] not found: Dimlight
+[00] SCENE end 1796443530.64
