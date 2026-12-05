@@ -50,8 +50,9 @@ jobs:
         run: |
           D=$(date -u +%F)
           if { [ "${{ github.event_name }}" = schedule ] || [ -n "${{ inputs.attempt }}" ]; } && git ls-remote --exit-code https://github.com/${{ github.repository }} reels >/dev/null \
-             && curl -fsI "https://raw.githubusercontent.com/${{ github.repository }}/reels/reels/$D.mp4" >/dev/null; then
-            echo "::notice::Today's Reel is already there; nothing to do."; echo "go=false" >> "$GITHUB_OUTPUT"
+             && { curl -fsI "https://raw.githubusercontent.com/${{ github.repository }}/reels/reels/$D.mp4" >/dev/null \
+                  || curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/footage/prompt.json" 2>/dev/null | grep -q "\"date\": \"$D\""; }; then
+            echo "::notice::Today's Reel or footage is already there; nothing to do."; echo "go=false" >> "$GITHUB_OUTPUT"
           else echo "go=true" >> "$GITHUB_OUTPUT"; fi
   record:
     needs: gate
@@ -89,7 +90,10 @@ jobs:
               pos = [k for k, m in enumerate(F["rotation"]) if m == "scout"].index(n % len(F["rotation"])) if not sys.argv[2].strip() and not sys.argv[3].strip() else 0
               p = scout_story(int(sys.argv[3]) if sys.argv[3].strip() else (n // len(F["rotation"])) * per + pos)
           elif mode == "concepts":
-              p = {"scout": F["concepts"]["card"], "items": F["concepts"]["items"], "chats": F["concepts"].get("chats", [])}
+              # The day's footage plan (features.json "concept_days", taking turns); "index" picks one, else the date does.
+              D = F["concept_days"]; k = int(sys.argv[3]) if sys.argv[3].strip() else n
+              c = D[k % len(D)]
+              p = {"scout": c["card"], "items": c["items"], "chats": c.get("chats", []), "plan": k % len(D)}
           elif mode == "ask":
               ps = json.load(open("scripts/reels/prompts.json")); p = dict(ps[i % len(ps)], index=i % len(ps))
           elif mode == "chat":
@@ -222,16 +226,30 @@ jobs:
         with:
           name: demo
           path: raw
+      - name: Footage for a hand-cut Reel
+        run: |
+          # Concepts runs only record: the raw footage goes on the "footage" branch (big files split under 100 MB) and
+          # Claude cuts the day's Reel from it at delivery time.
+          if [ "$(jq -r .mode raw/prompt.json)" != concepts ]; then exit 0; fi
+          echo "SKIP_CUT=1" >> "$GITHUB_ENV"
+          mkdir foot && cp raw/* foot/ && cd foot
+          for f in $(find . -type f -size +95M); do split -b 90m "$f" "$f.part-" && rm "$f"; done
+          git init -q && git checkout -q -b footage && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Footage $(jq -r .date prompt.json) (plan $(jq -r .plan prompt.json))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:footage
       - name: Tools
+        if: env.SKIP_CUT != '1'
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg tesseract-ocr fonts-inter >/dev/null
           pip install -q pillow
       - name: Cut the Reel
+        if: env.SKIP_CUT != '1'
         run: |
           D=$(jq -r .date raw/prompt.json)${{ inputs.name && format('-{0}', inputs.name) || '' }}
           mkdir -p out && python3 scripts/reels/cut.py raw/demo.mp4 raw/prompt.json "out/$D.mp4" "out/$D.txt"
           echo "::notice::Reel $D: $(jq -r '.mode + " " + (.hook // "")' raw/prompt.json) ($(ffprobe -v error -show_entries format=duration -of csv=p=0 out/$D.mp4)s)"
       - name: Put it on the reels branch
+        if: env.SKIP_CUT != '1'
         run: |
           git config user.name "Baget reels"; git config user.email "reels@users.noreply.github.com"
           if git fetch -q origin reels 2>/dev/null; then git checkout -q -B reels origin/reels; else git checkout -q --orphan reels && git rm -rfq . ; fi

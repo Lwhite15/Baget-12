@@ -618,14 +618,34 @@ final class QAWalkthrough: XCTestCase {
             tap("All", timeout: 3); Thread.sleep(forTimeInterval: 1.5)
             guard scrollToScoutFinds(it[0]) else { note("no section for \(it[0])"); continue }
             var card: XCUIElement?
-            for _ in 0..<30 {
+            if it[1].hasPrefix("#"), let pos = Int(it[1].dropFirst()) {
+                // The scout's k-th find: the k-th card below its section header (scrolling on for the later ones).
+                let header = app.staticTexts.matching(NSPredicate(format: "label == %@", it[0])).firstMatch
+                let top = header.exists && header.isHittable ? header.frame.maxY : 140
+                let bottom = app.frame.height - 140
+                var cards = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).allElementsBoundByIndex
+                    .filter { $0.isHittable && $0.frame.minY > top && $0.frame.maxY < bottom }.sorted { $0.frame.minY < $1.frame.minY }
+                var k = pos - 1
+                if k >= cards.count {
+                    k -= max(0, cards.count - 1)
+                    app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 1.5)
+                    cards = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).allElementsBoundByIndex
+                        .filter { $0.isHittable && $0.frame.minY > 140 && $0.frame.maxY < bottom }.sorted { $0.frame.minY < $1.frame.minY }
+                }
+                if !cards.isEmpty { card = cards[min(k, cards.count - 1)] }
+            }
+            for _ in 0..<30 where card == nil {
                 let hits = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", it[1])).allElementsBoundByIndex
                 if let c = hits.first(where: { $0.isHittable && $0.frame.minY > 140 && $0.frame.maxY < self.app.frame.height - 140 }) { card = c; break }
                 app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.7)
             }
             guard let card else { note("not found: \(it[1])"); continue }
             note("open \(card.label)")
-            card.tap(); scene("item\(k)"); Thread.sleep(forTimeInterval: 4.5)
+            card.tap(); scene("item\(k)"); Thread.sleep(forTimeInterval: 1.5)
+            // What the find is (for the captions): its title and price line as the sheet shows them.
+            let lines = app.staticTexts.allElementsBoundByIndex.prefix(12).map(\.label).filter { $0.contains("$") || $0.count > 12 }.prefix(4)
+            note("item\(k) text: " + lines.joined(separator: " | "))
+            Thread.sleep(forTimeInterval: 3)
             app.swipeUp(velocity: .slow); scene("photo\(k)"); Thread.sleep(forTimeInterval: 4.5)
             closeSheet(); Thread.sleep(forTimeInterval: 1)
         }
