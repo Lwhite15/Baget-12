@@ -151,17 +151,6 @@
       "mode": "friends",
       "theme": "christmas",
       "hook": "\"Stop guessing what to get them\""
-    },
-    "2026-12-05": {
-      "mode": "scout",
-      "scout_index": 2
-    },
-    "2026-12-06": {
-      "mode": "friends"
-    },
-    "2026-12-07": {
-      "mode": "scout",
-      "scout_index": 3
     }
   },
   "reply_invite": [
