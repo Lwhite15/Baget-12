@@ -624,8 +624,8 @@ final class QAWalkthrough: XCTestCase {
         // Talk to the scout that fits the ask (QA_SCOUT, e.g. "Sneaker Scout"), scrolling to its card; else the first one.
         var opened = false
         if let scout = env["QA_SCOUT"], !scout.isEmpty {
-            for _ in 0..<8 {
-                if tapContaining("Talk to \(scout)", timeout: 2) { opened = true; break }
+            for _ in 0..<24 {
+                if tapContaining("Talk to \(scout)", timeout: 1) { opened = true; break }
                 app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.8)
             }
         }
