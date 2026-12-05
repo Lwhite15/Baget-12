@@ -1,4 +1,6 @@
-"""Small Reel toolkit: phone clips with captions, title cards, split screens, end card. 1080x1920, 30fps."""
+"""Reel toolkit for the hand-cut concept Reels: phone clips and close-ups with captions, title cards, end card.
+1080x1920, 30fps. Times are seconds on the recording's own timeline (as scan.py prints them). Needs ffmpeg, tesseract,
+Pillow and the Inter font."""
 import os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -8,7 +10,9 @@ WORK = tempfile.mkdtemp()
 _n = [0]
 
 def font(face, size):
-    return ImageFont.truetype("/usr/share/fonts/opentype/inter/" + face, size)
+    for d in ["/usr/share/fonts/opentype/inter/", "/usr/share/fonts/truetype/inter/"]:
+        if os.path.exists(d + face): return ImageFont.truetype(d + face, size)
+    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
 
 def tmp(ext):
     _n[0] += 1; return f"{WORK}/t{_n[0]}.{ext}"
@@ -103,7 +107,7 @@ def ocr_scan(src, fps=2, crop=1.0):
 
 ZW, ZX, ZY = 1000, 40, 470
 ZY_CUR = 470
-def zoom_clip(src, a, b, y0, h, l1, l2, extra=None, speed=1.0, src_w=1206, hl=None):
+def zoom_clip(src, a, b, y0, h, l1, l2, extra=None, speed=1.0, src_w=1206, hl=None, blur=None):
     """A close-up of part of the screen (rows y0..y0+h of the full-res recording) in a rounded panel, captioned.
     hl: (y0, y1) rows to outline in cyan (a card being pointed at)."""
     global ZY_CUR
@@ -118,8 +122,13 @@ def zoom_clip(src, a, b, y0, h, l1, l2, extra=None, speed=1.0, src_w=1206, hl=No
     bgp = tmp("png"); bg().save(bgp)
     m = Image.new("L", (ZW, zh), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, ZW, zh), 44, fill=255); mp = tmp("png"); m.save(mp)
     out = tmp("mp4"); dur = (b - a) / speed
+    # blur: (y1, y2) rows of the recording to hide (a price before the reveal).
+    bl = ""
+    if blur:
+        by, bh = int(blur[0] - y0), int(blur[1] - blur[0])
+        bl = f",split[c1][c2];[c2]crop={src_w}:{bh}:0:{by},boxblur=luma_radius=30:luma_power=3:chroma_radius=15:chroma_power=3[bb];[c1][bb]overlay=0:{by}"
     ff("-i", src, "-loop", "1", "-i", bgp, "-loop", "1", "-i", mp, "-loop", "1", "-i", cap, "-filter_complex",
-       f"[0:v]fps=30,trim=start={a:.2f}:end={b:.2f},setpts=(PTS-STARTPTS)/{speed},crop={src_w}:{h}:0:{y0},scale={ZW}:{zh},format=rgba[v];[2:v]format=gray[m];[v][m]alphamerge[vr];"
+       f"[0:v]fps=30,trim=start={a:.2f}:end={b:.2f},setpts=(PTS-STARTPTS)/{speed},crop={src_w}:{h}:0:{y0}{bl},scale={ZW}:{zh},format=rgba[v];[2:v]format=gray[m];[v][m]alphamerge[vr];"
        f"[1:v][vr]overlay={ZX}:{zy}:shortest=1[o1];[o1][3:v]overlay=0:0,format=yuv420p[o]",
        "-map", "[o]", "-t", f"{dur:.2f}", "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-an", out)
     return out

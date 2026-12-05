@@ -1,0 +1,8 @@
+# Concept Reels made
+
+| Date | Format | Subject | Hook |
+|---|---|---|---|
+| 2026-12-05 | Me vs. my AI | Furniture Scout, coffee table | I spent an hour shopping for a coffee table. My AI scout: 13 seconds. |
+| 2026-12-05 | Countdown | Scent Hunter + Furniture Scout finds | 5 things my AI scouts found that I didn't know existed |
+| 2026-12-05 | Roast my taste | Scent Hunter | "Your whole personality is Santal 33" |
+| 2026-12-05 | Day 1 vs. now | Scent Hunter | Day 1: citrus, woody, Le Labo. Day 10: not into fresh, likes pink pepper |

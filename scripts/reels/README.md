@@ -20,7 +20,12 @@ wanted. Reels show that. **Never restocks, drops, resale vs. retail, or sneaker 
 - **Phone-native look.** The real app screen, quick cuts. No stock footage and no voiceover explainers.
 - **Ask a question at the end of the caption.** Comments are what get a Reel shown to new people.
 
-## The episodes (features.json "rotation")
+## Daily: hand-cut concept Reels
+
+Since Dec 5 2026 every day is a new concept (Me vs. my AI, countdown, roast, Day 1 vs. now, guess the price, ...)
+cut by Claude from the day's footage: see `concepts/FORMATS.md`. The episodes below are the older automatic cuts.
+
+## The episodes (automatic cuts)
 
 1. **scout**: one scout that has been hunting for a long time, its finds, and the one it turned up
    (features.json "scouts": cologne you'd never have found, the rare table you didn't know you needed, ...).
