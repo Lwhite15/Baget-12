@@ -337,5 +337,17 @@
       "ask_comments": "What piece would you send your scout to find? 👇",
       "tags": "#midcenturymodern #vintagefurniture #interiordesign #homedecor #furniturefinds"
     }
-  ]
+  ],
+  "concepts": {
+    "how": "Raw footage for one-off Reels cut by hand (feature=concepts with a name): one scout's card, then each find in \"items\" (scout|word in its title) up close.",
+    "card": "Scent Hunter",
+    "items": [
+      "Scent Hunter|Body Lotion",
+      "Bag Check|Onibegie",
+      "Scent Hunter|Santal Chai",
+      "Furniture Scout|Noguchi Coffee",
+      "Furniture Scout|Studio Black Walnut",
+      "Scent Hunter|Dimlight"
+    ]
+  }
 }

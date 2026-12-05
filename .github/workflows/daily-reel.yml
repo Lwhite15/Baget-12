@@ -18,7 +18,7 @@ on:
       feature:
         description: "Part of the app to show (empty: today's)"
         type: choice
-        options: ["", "scout", "friends", "chat", "reply", "longterm", "ask"]
+        options: ["", "scout", "friends", "chat", "reply", "longterm", "ask", "concepts"]
         default: ""
       index:
         description: "Prompt number to use for the ask/chat reels (empty: today's)"
@@ -86,6 +86,8 @@ jobs:
               per = max(1, F["rotation"].count("scout"))
               pos = [k for k, m in enumerate(F["rotation"]) if m == "scout"].index(n % len(F["rotation"])) if not sys.argv[2].strip() and not sys.argv[3].strip() else 0
               p = scout_story(int(sys.argv[3]) if sys.argv[3].strip() else (n // len(F["rotation"])) * per + pos)
+          elif mode == "concepts":
+              p = {"scout": F["concepts"]["card"], "items": F["concepts"]["items"]}
           elif mode == "ask":
               ps = json.load(open("scripts/reels/prompts.json")); p = dict(ps[i % len(ps)], index=i % len(ps))
           elif mode == "chat":
@@ -178,6 +180,7 @@ jobs:
               friends) TEST=testFriendsReel ;;
               chat|reply) TEST=testChatReel ;;
               scout) TEST=testScoutReel ;;
+              concepts) export TEST_RUNNER_QA_ITEMS="$(jq -r '.items | join(";")' "$OUT/qa/prompt.json")"; TEST=testConceptsReel ;;
             esac
           fi
           xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/qa/demo.mp4" > "$OUT/rec.log" 2>&1 &

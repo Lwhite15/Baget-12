@@ -556,6 +556,45 @@ final class QAWalkthrough: XCTestCase {
         scene("end"); Thread.sleep(forTimeInterval: 2)
     }
 
+    /// Raw footage for one-off Reels (QA_FEATURE=concepts): QA_SCOUT's card on Scouts, then each find in QA_ITEMS
+    /// ("Scout|word;..."), up close and then its photo. The app restarts before each find so Finds starts fresh.
+    func testConceptsReel() throws {
+        let env = ProcessInfo.processInfo.environment
+        guard env["QA_FEATURE"] == "concepts" else { throw XCTSkip("no QA_FEATURE=concepts") }
+        launchDemoAccount()
+        if let scout = env["QA_SCOUT"], !scout.isEmpty {
+            tap("Scouts"); Thread.sleep(forTimeInterval: 1.5)
+            let name = app.staticTexts.matching(NSPredicate(format: "label == %@", scout)).firstMatch
+            for _ in 0..<10 where !(name.exists && name.isHittable && name.frame.minY > 120) {
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.6)
+            }
+            if name.exists && name.isHittable && name.frame.minY > 320 {
+                name.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0)).withOffset(CGVector(dx: 0, dy: 260)))
+                Thread.sleep(forTimeInterval: 1.2)
+            }
+            scene("card"); Thread.sleep(forTimeInterval: 5)
+        }
+        let items = (env["QA_ITEMS"] ?? "").split(separator: ";").map { $0.split(separator: "|").map(String.init) }.filter { $0.count == 2 }
+        for (k, it) in items.enumerated() {
+            if k > 0 || env["QA_SCOUT"] != nil { app.terminate(); launchDemoAccount() }
+            tap("Finds"); Thread.sleep(forTimeInterval: 2)
+            guard scrollToScoutFinds(it[0]) else { note("no section for \(it[0])"); continue }
+            var card: XCUIElement?
+            for _ in 0..<30 {
+                let hits = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", it[1])).allElementsBoundByIndex
+                if let c = hits.first(where: { $0.isHittable && $0.frame.minY > 140 && $0.frame.maxY < self.app.frame.height - 140 }) { card = c; break }
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.7)
+            }
+            guard let card else { note("not found: \(it[1])"); continue }
+            note("open \(card.label)")
+            card.tap(); scene("item\(k)"); Thread.sleep(forTimeInterval: 4.5)
+            app.swipeUp(velocity: .slow); scene("photo\(k)"); Thread.sleep(forTimeInterval: 4.5)
+            closeSheet(); Thread.sleep(forTimeInterval: 1)
+        }
+        scene("end"); Thread.sleep(forTimeInterval: 2)
+    }
+
     /// Footage for the Friends reel (QA_FEATURE=friends): a friend's profile with sample data (taste match, shared taste
     /// DNA, their grails, twin finds, gift radar for their birthday), then swapping Taste Cards.
     func testFriendsReel() throws {
