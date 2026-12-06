@@ -1,0 +1,82 @@
+[00] tap Scouts
+[00] SCENE card 1796561653.01
+[00] tap Scouts
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] MISSING ~Talk to Furniture Scout
+[00] tap ~Talk to Furniture Scout
+[00] SCENE chat0 1796561803.54
+[00] tap Send
+[00] SCENE send0 1796561902.65
+[00] SCENE answer0 1796561917.21
+[00] SCENE readtop0 1796561921.57
+[00] SCENE readmore0 1796561928.65
+[00] close via Done
+[00] tap Finds
+[00] finds of Furniture Scout
+[00] SCENE finds0 1796561956.04
+[00] tap Scouts
+[00] MISSING ~Talk to Scent Hunter
+[00] MISSING ~Talk to Scent Hunter
+[00] tap ~Talk to Scent Hunter
+[00] SCENE chat1 1796562004.03
+[00] tap Send
+[00] SCENE send1 1796562052.48
+[00] SCENE answer1 1796562069.85
+[00] SCENE readtop1 1796562074.54
+[00] SCENE readmore1 1796562081.63
+[00] close via Done
+[00] tap Finds
+[00] finds of Scent Hunter
+[00] SCENE finds1 1796562115.88
+[00] tap Finds
+[00] tap All
+[00] finds of Scent Hunter
+[00] open Osswald NYC · $295 · 73% match
+[00] SCENE item0 1796562171.57
+[00] item0 text: $295 · Osswald NYC · from Scent Hunter | You love cardamom and warm spice, and this is a cozy, smoky take on it from a house you may not have tried yet. | ABOUT WIDIAN, A perfume line from AJ Arabia, a Dubai-based fragrance company. Known for rich, Middle Eastern-style scents with oud and amber. Fairly affordable, usually under about $100 a bottle. | A warm, spiced scent built around a coffee ceremony: cardamom, cinnamon and smoky incense. It smells cozy and dry, like a room where something is being brewed. Good for winter evenings.
+[00] SCENE photo0 1796562179.66
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Scent Hunter
+[00] open Osswald NYC · $295 · 73% match
+[00] SCENE item1 1796562245.84
+[00] item1 text: $295 · Osswald NYC · from Scent Hunter | You love cardamom and warm spice, and this is a cozy, smoky take on it from a house you may not have tried yet. | ABOUT WIDIAN, A perfume line from AJ Arabia, a Dubai-based fragrance company. Known for rich, Middle Eastern-style scents with oud and amber. Fairly affordable, usually under about $100 a bottle. | A warm, spiced scent built around a coffee ceremony: cardamom, cinnamon and smoky incense. It smells cozy and dry, like a room where something is being brewed. Good for winter evenings.
+[00] SCENE photo1 1796562254.26
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Scent Hunter
+[00] open Saks Fifth Avenue · 68% match
+[00] SCENE item2 1796562311.60
+[00] item2 text: Saks Fifth Avenue | Le Labo Santal 33 Perfuming Conditioner | Price at store · Saks Fifth Avenue · from Scent Hunter | A way to wear your Le Labo sandalwood and cardamom in your hair, without adding another bottle to your shelf.
+[00] SCENE photo2 1796562320.35
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Scent Hunter
+[00] open Le Labo · $67 · 63% match
+[00] SCENE item3 1796562383.17
+[00] item3 text: Santal 33 Perfuming Shower Gel | $67 · Le Labo · from Scent Hunter | If you love Santal 33 on your skin, the shower gel carries the same warm woods into your routine every day. | ABOUT LE LABO, A New York perfume house founded in 2006, known for unisex scents like Santal 33, often blended fresh at the shop. Pricey, around $200+ a bottle.
+[00] SCENE photo3 1796562390.80
+[00] close via swipe
+[00] tap Finds
+[00] tap All
+[00] finds of Scent Hunter
+[00] open Le Labo · $67 · 63% match
+[00] SCENE item4 1796562439.56
+[00] item4 text: Santal 33 Perfuming Shower Gel | $67 · Le Labo · from Scent Hunter | If you love Santal 33 on your skin, the shower gel carries the same warm woods into your routine every day. | ABOUT LE LABO, A New York perfume house founded in 2006, known for unisex scents like Santal 33, often blended fresh at the shop. Pricey, around $200+ a bottle.
+[00] SCENE photo4 1796562447.10
+[00] close via swipe
+[00] SCENE end 1796562454.63
