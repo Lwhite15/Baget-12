@@ -45,4 +45,9 @@ prices or times).
   its "Watch Desk:" style verdict, and what the chat said to buy instead. Every price as shown on screen.
 - **POV texting my scout**: the chat as a story, quick cuts of the ask, the answer, the find.
 
+- **My AI wouldn't let me settle**: a budget chat where the scout answers honestly (the real thing costs more, the cheap
+  one is only "-style"). Hook card "$500 / I gave my AI a budget. It told me the truth.", the ask up close, the answer in
+  three highlighted close-ups (the reality check, the knockoff it passed on, its best line quoted), then the real finds
+  with their prices as shown. End on a question ("Worth saving up for?").
+
 New formats are welcome. Write them down here when one works.
