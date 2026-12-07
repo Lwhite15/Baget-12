@@ -59,6 +59,7 @@ struct RootView: View {
                 case .newScout: NewScoutSheet()
                 case .forYou: ForYouScreen()
                 case .trending: TrendingScreen()
+                case .notifyAsk(let fid): NotifyAskSheet(findID: fid)
                 case .trendingItem(let id): NavigationStack { TrendingDetail(itemID: id) }
                 case .ask(let fid):
                     if let f = store.state.finds.first(where: { $0.id == fid }) {
@@ -87,6 +88,9 @@ struct RootView: View {
             store.syncProblem = nil
             router.say(problem)
         }
+        // After a like: offer texts about it. If a sheet (the swipe deck, say) is open, it waits until that closes.
+        .onChange(of: store.askPush) { _, _ in showPushAsk() }
+        .onChange(of: router.sheet) { _, s in if s == nil { showPushAsk() } }
         // After a win: Apple's rating prompt, a moment later so it doesn't land mid-swipe.
         .onChange(of: store.askForReview) { _, ask in
             guard ask else { return }
@@ -263,6 +267,17 @@ struct RootView: View {
                 .overlay(Capsule().strokeBorder(Theme.line))
                 .padding(.bottom, 64)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
+    }
+
+    /// Shows the texts offer for the find just liked, a beat after the like so its "Saved" note shows first.
+    private func showPushAsk() {
+        guard let id = store.askPush, router.sheet == nil else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(900))
+            guard store.askPush == id, router.sheet == nil else { return }
+            store.askPush = nil
+            router.sheet = .notifyAsk(id)
         }
     }
 

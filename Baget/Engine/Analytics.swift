@@ -36,6 +36,8 @@ enum AnalyticsEvent: String {
     case findPassed = "find_passed"
     case findLiked = "find_liked"
     case reviewAsked = "review_asked"
+    case pushAskShown = "push_ask_shown"
+    case pushAskAnswered = "push_ask_answered"
     case reminderSet = "reminder_set"
     case howToDone = "how_to_done"
     case findUnliked = "find_unliked"

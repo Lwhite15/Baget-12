@@ -49,6 +49,8 @@ final class AppStore {
     var trendingFromCloud = false
     /// Set after a "win" (see ReviewAsk); RootView then shows Apple's rating prompt and clears it.
     var askForReview = false
+    /// A find just liked: RootView offers texts about it (see PushAsk).
+    var askPush: String?
     @ObservationIgnored private var saveGeneration = 0
     /// Sample-mode "not for me" picks (signed in, the server remembers them).
     var forYouDismissed: Set<String> = []
@@ -568,6 +570,15 @@ final class AppStore {
         Analytics.track(.findLiked, ["category": item.category.rawValue, "score": state.finds[fi].score, "watching": watchIt])
         save()
         noteWin()
+        notePushAsk(findID)
+    }
+
+    /// After a like, a better-timed chance to turn on texts (the first like, then once more at the 5th).
+    func notePushAsk(_ findID: String) {
+        guard isCloud, !state.agents.isEmpty, !StoreShots.enabled, !StoreShots.demoSignedIn, !SmokeTest.enabled else { return }
+        Task { @MainActor in
+            if PushAsk.like(pushOn: await pushAllowed) { askPush = findID }
+        }
     }
 
     /// A win (liked a find, bought something): at the right milestones, ask for an App Store rating. Only for signed-in

@@ -110,10 +110,12 @@ enum ActiveSheet: Identifiable, Hashable {
     case feedback
     case newScout, forYou
     case trending, trendingItem(String)
+    case notifyAsk(String)
 
     var id: String {
         switch self {
         case .inbox: return "inbox"
+        case .notifyAsk(let f): return "notify-\(f)"
         case .deploy: return "deploy"
         case .customizeBar: return "customize"
         case .profile: return "profile"

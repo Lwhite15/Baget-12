@@ -616,11 +616,12 @@ extension AppStore {
 
     // MARK: Push registration
 
-    /// At launch: register if notifications were already allowed, or for accounts set up before setup asked about them.
+    /// At launch and sign-in: register if notifications are already allowed. Never pops Apple's prompt by itself.
     func registerForPushIfAsked() async {
         let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
         // Never ask cold: not before signing in (the sample scouts has agents too), and not before setup is done.
-        if status == .notDetermined && (Backend.shared.userID == nil || !UserDefaults.standard.bool(forKey: "baget.onboarded")) { return }
+        // Apple asks only once, so it's saved for a moment it's wanted: the setup screen's button or the ask after a like.
+        if status == .notDetermined { return }
         await registerForPush()
     }
 

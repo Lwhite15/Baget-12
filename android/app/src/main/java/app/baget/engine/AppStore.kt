@@ -96,6 +96,8 @@ object AppStore {
     var trendingFromCloud = false
     /** Set after a "win" (see noteWin); RootScreen then shows Google Play's rating prompt and clears it. */
     var askForReview by mutableStateOf(false)
+    /** A find just liked: Root offers texts about it (see PushAsk). */
+    var askPush by mutableStateOf<String?>(null)
     /** Free or Pro, and (Free) whether the scouts are in their hunting window. Null until loaded or when not signed in. */
     var plan by mutableStateOf<PlanInfo?>(null)
     var purchasing by mutableStateOf(false)
@@ -602,6 +604,13 @@ object AppStore {
         Analytics.track(AnalyticsEvent.FIND_LIKED, mapOf("category" to item.category.raw, "score" to f.score, "watching" to watchIt))
         save()
         noteWin()
+        notePushAsk(findID)
+    }
+
+    /** After a like, a better-timed chance to turn on texts (the first like, then once more at the 5th). */
+    fun notePushAsk(findID: String) {
+        if (!isCloud || state.agents.isEmpty()) return
+        if (PushAsk.like(context, Notifier.allowed(context))) askPush = findID
     }
 
     /** A win (liked a find, bought something): at the 3rd, 15th and 50th, at most every 60 days, ask for a Play rating.

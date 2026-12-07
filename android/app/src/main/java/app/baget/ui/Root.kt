@@ -46,6 +46,16 @@ fun RootScreen() {
         if (store.isCloud && s.notes.none { it.id == id }) store.pull()
         openNote(id)
     }
+    // After a like: offer texts about it. If a sheet (the swipe deck, say) is open, it waits until that closes.
+    var pushAskFor by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(store.askPush, router.sheets.size) {
+        val id = store.askPush ?: return@LaunchedEffect
+        if (router.sheets.isNotEmpty()) return@LaunchedEffect
+        kotlinx.coroutines.delay(900)
+        if (store.askPush != id || router.sheets.isNotEmpty()) return@LaunchedEffect
+        store.askPush = null
+        pushAskFor = id
+    }
     // After a win: Google Play's rating prompt, a moment later so it doesn't land mid-swipe.
     val reviewContext = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(store.askForReview) {
@@ -87,6 +97,7 @@ fun RootScreen() {
         }
         // Sheets, newest on top. Back closes the top one.
         for (sheet in router.sheets.toList()) key(sheet) { SheetDialog(sheet) }
+        pushAskFor?.let { id -> NotifyAskDialog(id) { pushAskFor = null } }
 
         Banner(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 8.dp))
         Toast(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 92.dp))
