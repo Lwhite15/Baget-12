@@ -892,3 +892,23 @@ select t.ok(public.words_overlap(public.model_words('Farmacia SS. Annunziata 156
 select t.ok(public.words_overlap(public.model_words('Farmacia SS. Annunziata 1561 OUD E ROSA NERA eau de parfum (100ml)', 'Farmacia SS. Annunziata', true),
                                  public.model_words('Farmacia SS. Annunziata 1561 OUD E ROSA NERA eau de parfum', 'Farmacia SS. Annunziata', false)) >= 0.75,
             'the same scent in another size is the same product');
+
+-- Analytics batches from the app (skip duplicates) are accepted, and the app's role still can't read any events.
+reset role;
+set role anon;
+insert into public.events (id, install_id, session_id, name, occurred_at, app_version, props)
+values ('aaaaaaaa-0000-0000-0000-0000000000e1', gen_random_uuid(), gen_random_uuid(), 'app_opened', now(), '1.4', '{"platform":"ios"}')
+on conflict (id) do nothing;
+insert into public.events (id, install_id, session_id, name, occurred_at, app_version, props)
+values ('aaaaaaaa-0000-0000-0000-0000000000e1', gen_random_uuid(), gen_random_uuid(), 'app_opened', now(), '1.4', '{"platform":"ios"}')
+on conflict (id) do nothing;
+reset role;
+set role anon;
+do $$ begin
+  perform name from public.events limit 1;
+  raise exception 'anon read event names';
+exception when insufficient_privilege then null;
+end $$;
+reset role;
+select t.ok(true, 'the app''s role can''t read analytics events (only their random ids)');
+select t.ok((select count(*) = 1 from public.events where id = 'aaaaaaaa-0000-0000-0000-0000000000e1'), 'an analytics batch with skip-duplicates is accepted once');
