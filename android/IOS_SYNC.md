@@ -3,7 +3,7 @@
 The Android app mirrors the iPhone app. Every Monday a scheduled task ports the iPhone changes made since the
 commit below, then moves this marker forward.
 
-last-synced-ios-commit: d66725c4d4da1238ae74773b9dcf1aa32db31b04
+last-synced-ios-commit: cc205d7ea420431f44efdd399b2c3caa05a39a31
 
 ## Not ported, on purpose
 
@@ -23,11 +23,16 @@ iOS widgets and the notification extension) are covered by their Android counter
   behavior change.
 - Demo-account sign-in for Reels, the friend preview using the demo account's real finds, App Store panels/title
   (StoreShots, FriendPreview, listing scripts): iPhone-only marketing/QA plumbing, no app behavior change.
-- Version 1.1-1.3 bumps and What's New text: App Store versioning. Android's version is set by the Play build.
+- Version 1.1-1.4 bumps and What's New text: App Store versioning. Android's version is set by the Play build.
 - Photos showing before the background cut-out finishes: Android never ran a cut-out; its photos already show the moment
   they download, so there was nothing to change.
 - Friend invite link: the iPhone invite links to the App Store; Android's links to the Google Play listing instead
   (only opens for testers until the app leaves closed testing).
+- Friend preview sample data for Reels (fragrance/home instead of Pokémon/streetwear): iPhone-only Reels/QA plumbing,
+  no app behavior change.
+- Setup's notification-setting check moved off the path to 'Your scouts are hunting': on iPhone that check could stall;
+  Android's check is instant, so setup already moves straight on.
+- Trending line loading while empty: an iPhone SwiftUI fix; Android's strip already loads before it has anything to show.
 - Settings "Language" row: it opens iOS's per-app language picker; see "Still to do" below.
 
 ## Still to do
