@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import app.baget.engine.*
+import app.baget.model.*
 import app.baget.ui.*
 import kotlinx.coroutines.launch
 
