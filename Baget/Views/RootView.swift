@@ -1,6 +1,8 @@
+import StoreKit
 import SwiftUI
 
 struct RootView: View {
+    @Environment(\.requestReview) private var requestReview
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
     @Environment(\.scenePhase) private var scenePhase
@@ -84,6 +86,17 @@ struct RootView: View {
             guard let problem else { return }
             store.syncProblem = nil
             router.say(problem)
+        }
+        // After a win: Apple's rating prompt, a moment later so it doesn't land mid-swipe.
+        .onChange(of: store.askForReview) { _, ask in
+            guard ask else { return }
+            store.askForReview = false
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(1200))
+                guard router.sheet == nil else { return }
+                requestReview()
+                Analytics.track(.reviewAsked)
+            }
         }
         // Back from a store after tapping Buy: did you buy it? A yes is logged and teaches the agent.
         .onChange(of: scenePhase) { _, phase in

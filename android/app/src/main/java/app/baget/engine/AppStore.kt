@@ -94,6 +94,8 @@ object AppStore {
     var trendingLoadedAt by mutableStateOf<Long?>(null)
     /** Whether `trending` came from the server (false: the sample tour's picks, from before signing in). */
     var trendingFromCloud = false
+    /** Set after a "win" (see noteWin); RootScreen then shows Google Play's rating prompt and clears it. */
+    var askForReview by mutableStateOf(false)
     /** Free or Pro, and (Free) whether the scouts are in their hunting window. Null until loaded or when not signed in. */
     var plan by mutableStateOf<PlanInfo?>(null)
     var purchasing by mutableStateOf(false)
@@ -542,6 +544,7 @@ object AppStore {
         }
         learn(a.id, item, 2)
         save()
+        noteWin()
     }
 
     fun reminder(item: Item): ReleaseReminder? = state.reminders[item.id]?.takeIf { it.remindAt > now() - 60_000 }
@@ -598,6 +601,21 @@ object AppStore {
         learn(f.agentID, item, 2)
         Analytics.track(AnalyticsEvent.FIND_LIKED, mapOf("category" to item.category.raw, "score" to f.score, "watching" to watchIt))
         save()
+        noteWin()
+    }
+
+    /** A win (liked a find, bought something): at the 3rd, 15th and 50th, at most every 60 days, ask for a Play rating.
+     *  Only for signed-in people with scouts, never during setup. Google may still skip showing it. */
+    fun noteWin() {
+        if (!isCloud || state.agents.isEmpty()) return
+        val prefs = context.getSharedPreferences("baget.review", 0)
+        val wins = prefs.getInt("wins", 0) + 1
+        prefs.edit().putInt("wins", wins).apply()
+        if (wins !in setOf(3, 15, 50)) return
+        val last = prefs.getLong("askedAt", 0)
+        if (now() - last < 60L * 86_400_000) return
+        prefs.edit().putLong("askedAt", now()).apply()
+        askForReview = true
     }
 
     fun unlike(findID: String) {

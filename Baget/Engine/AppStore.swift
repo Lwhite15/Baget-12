@@ -47,6 +47,8 @@ final class AppStore {
     var trendingLoadedAt: Date?
     /// Whether `trending` came from the server (false: the sample tour's picks, from before signing in).
     var trendingFromCloud = false
+    /// Set after a "win" (see ReviewAsk); RootView then shows Apple's rating prompt and clears it.
+    var askForReview = false
     @ObservationIgnored private var saveGeneration = 0
     /// Sample-mode "not for me" picks (signed in, the server remembers them).
     var forYouDismissed: Set<String> = []
@@ -509,6 +511,7 @@ final class AppStore {
         }
         learn(a.id, from: item, delta: 2)
         save()
+        noteWin()
     }
 
     // MARK: Release reminders
@@ -564,6 +567,14 @@ final class AppStore {
         learn(state.finds[fi].agentID, from: item, delta: 2)
         Analytics.track(.findLiked, ["category": item.category.rawValue, "score": state.finds[fi].score, "watching": watchIt])
         save()
+        noteWin()
+    }
+
+    /// A win (liked a find, bought something): at the right milestones, ask for an App Store rating. Only for signed-in
+    /// people with scouts (never during setup or the screenshot/QA runs).
+    func noteWin() {
+        guard isCloud, !state.agents.isEmpty, !StoreShots.enabled, !SmokeTest.enabled else { return }
+        if ReviewAsk.win() { askForReview = true }
     }
 
     func unlike(_ findID: String) {

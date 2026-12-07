@@ -46,6 +46,19 @@ fun RootScreen() {
         if (store.isCloud && s.notes.none { it.id == id }) store.pull()
         openNote(id)
     }
+    // After a win: Google Play's rating prompt, a moment later so it doesn't land mid-swipe.
+    val reviewContext = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(store.askForReview) {
+        if (!store.askForReview) return@LaunchedEffect
+        store.askForReview = false
+        kotlinx.coroutines.delay(1200)
+        val activity = reviewContext.findActivity() ?: return@LaunchedEffect
+        runCatching {
+            val manager = com.google.android.play.core.review.ReviewManagerFactory.create(activity)
+            manager.requestReviewFlow().addOnSuccessListener { info -> manager.launchReviewFlow(activity, info) }
+        }
+        Analytics.track(AnalyticsEvent.REVIEW_ASKED)
+    }
     LaunchedEffect(store.syncProblem) {
         val p = store.syncProblem ?: return@LaunchedEffect
         store.syncProblem = null
