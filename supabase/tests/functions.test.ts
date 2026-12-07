@@ -1044,6 +1044,11 @@ await test("personal texts: the agent writes them, with your name and taste; tem
   assert.ok(!dated[2].tags.includes("confirmed"), "no date, no label");
   assert.equal(sweep.cleanText(42), "");
   assert.equal(daily.digestText("Larry", 9, 3), "Morning Larry! Your drop is in: 9 picks from 3 scouts.");
+  // First mornings: what the scouts did overnight.
+  assert.equal(daily.digestText("Larry", 9, 3, undefined, { found: 42 }), "Morning Larry! Your 3 scouts hunted overnight and found 42 things for you. Here are the best 9.");
+  assert.equal(daily.digestText("", 5, 1, undefined, { found: 12 }), "Morning! Your scout hunted overnight and found 12 things for you. Here are the best 5.");
+  // Not more found than picked: the usual message.
+  assert.equal(daily.digestText("Larry", 9, 3, undefined, { found: 9 }), "Morning Larry! Your drop is in: 9 picks from 3 scouts.");
   assert.equal(daily.digestText("", 1, 1, { kind: "restock", title: "Seiko SPB143" }), "Morning! Your drop is in: 1 pick for you. Plus the Seiko SPB143 you're watching is back in stock.");
   reset([[/rest\/v1\/finds/, () => ok([{ listing: { title: "Travis Scott x Air Jordan 1 Low OG Reverse Mocha Sail Ridgerock", price: 1500, source: "StockX", image_url: "https://proj.supabase.co/storage/v1/object/public/product-photos/x.jpg" } }])]]);
   assert.equal(await push.findSubtitle("f1"), "Travis Scott x Air Jordan 1 Low OG Reverse… · $1,500 · StockX");

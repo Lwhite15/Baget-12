@@ -143,8 +143,14 @@ interface Payoff { kind: string; find: { listing: { title: string } | null } | n
 const short = (t: string) => t.length > 38 ? t.slice(0, 37).trimEnd() + "…" : t;
 
 /** "Morning Larry! Your drop is in: 9 picks from 3 scouts. Plus the Goldwin Terry Zip Hoodie you're watching dropped in price." */
-export function digestText(name: string, picks: number, scouts: number, payoff?: { kind: string; title: string }): string {
+export function digestText(name: string, picks: number, scouts: number, payoff?: { kind: string; title: string },
+                           firstDays?: { found: number }): string {
   const hi = name ? `Morning ${name}!` : "Morning!";
+  // Someone's first mornings: say what the scouts did while they were away, not just that a drop exists.
+  if (firstDays && firstDays.found > picks) {
+    const who = scouts === 1 ? "Your scout" : `Your ${scouts} scouts`;
+    return `${hi} ${who} hunted overnight and found ${firstDays.found} things for you. Here are the best ${picks}.`.slice(0, 480);
+  }
   const lead = picks === 1 ? "Your drop is in: 1 pick for you." :
     `Your drop is in: ${picks} picks from ${scouts === 1 ? "your scout" : `${scouts} scouts`}.`;
   const extra = !payoff ? "" : payoff.kind === "restock"
@@ -156,8 +162,8 @@ export function digestText(name: string, picks: number, scouts: number, payoff?:
 /** At each person's drop time (9 AM local unless they changed it): make today's drop and send one text about it,
  *  leading with a payoff from yesterday when there is one. */
 export async function morningDigest(now = new Date()): Promise<number> {
-  const people = await db.select<{ id: string; tz: string; last_digest_on: string | null; display_name?: string; settings?: { dropHour?: number } | null }>(
-    "profiles", "select=id,tz,last_digest_on,display_name,settings&limit=1000");
+  const people = await db.select<{ id: string; tz: string; last_digest_on: string | null; display_name?: string; settings?: { dropHour?: number } | null; created_at?: string }>(
+    "profiles", "select=id,tz,last_digest_on,display_name,settings,created_at&limit=1000");
   let sent = 0;
   for (const p of people) {
     const { date, hour } = localNow(p.tz || "America/New_York", now);
@@ -173,9 +179,15 @@ export async function morningDigest(now = new Date()): Promise<number> {
       `select=kind,find:finds(listing:listings(title))&user_id=eq.${p.id}&kind=in.(drop,restock)&created_at=gt.${since}&order=created_at.desc&limit=1`).catch(() => []);
     const payoff = pay?.find?.listing?.title ? { kind: pay.kind, title: pay.find.listing.title } : undefined;
     const scouts = new Set(picks.map((x) => x.agent?.name ?? "")).size;
+    // In their first three days: how many things the scouts found in the last day (the overnight hunt).
+    let firstDays: { found: number } | undefined;
+    if (p.created_at && now.getTime() - Date.parse(p.created_at) < 3 * 86400_000 && !payoff) {
+      const recent = await db.select<{ id: string }>("finds", `select=id&user_id=eq.${p.id}&created_at=gt.${since}&limit=500`).catch(() => []);
+      firstDays = { found: recent.length };
+    }
     await db.insert("notes", {
       user_id: p.id, agent_id: null, sender_name: "Today's Drop", kind: "digest", find_id: picks[0].id,
-      body: digestText(firstName(p.display_name), picks.length, scouts, payoff),
+      body: digestText(firstName(p.display_name), picks.length, scouts, payoff, firstDays),
     }, false);
     sent++;
   }
