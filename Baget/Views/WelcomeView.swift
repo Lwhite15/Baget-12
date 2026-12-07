@@ -114,9 +114,6 @@ struct WelcomeView: View {
                 }
             }
             if let error { Text(error).font(.footnote).foregroundStyle(Theme.hot).multilineTextAlignment(.center) }
-            Button("Take a look first") { store.exploreSamples() }
-                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
-                .padding(.top, 4)
             Text(Self.legal)
                 .font(.caption).foregroundStyle(Theme.muted).tint(Theme.accent)
                 .multilineTextAlignment(.center)

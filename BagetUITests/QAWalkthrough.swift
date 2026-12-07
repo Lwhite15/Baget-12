@@ -289,12 +289,15 @@ final class QAWalkthrough: XCTestCase {
     func testLanguageTour() throws {
         let env = ProcessInfo.processInfo.environment
         guard let lang = env["QA_LANG"], !lang.isEmpty else { throw XCTSkip("no QA_LANG") }
+        // The welcome screen first, then the sample tour (opened by a test-only launch flag: the app has no
+        // "Take a look first" button any more).
         app.launchArguments += ["-AppleLanguages", "(\(lang))", "-AppleLocale", "\(lang)_US"]
         app.launch()
         snap("\(lang)-welcome", wait: 3)
         app.swipeUp(); snap("\(lang)-welcome-scrolled", wait: 1)
-        // "Take a look first" is the last button on the welcome screen.
-        if let look = app.buttons.allElementsBoundByIndex.filter({ $0.isHittable }).last { look.tap(); note("tap sample tour") }
+        app.terminate()
+        app.launchArguments += ["-BagetSampleTour"]
+        app.launch()
         Thread.sleep(forTimeInterval: 3)
         let tabs = app.tabBars.buttons
         for i in 0..<max(tabs.count, 1) {

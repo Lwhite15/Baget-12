@@ -43,6 +43,8 @@ struct BagetApp: App {
                 .task {
                     #if DEBUG
                     if SmokeTest.enabled { await SmokeTest.run(store: store, router: router); return }
+                    // QA's language check walks the sample tour; people always sign in now ("Take a look first" is gone).
+                    if ProcessInfo.processInfo.arguments.contains("-BagetSampleTour") && !store.isCloud { store.exploreSamples() }
                     if StoreShots.enabled { await StoreShots.run(store: store, router: router); return }
                     if StoreShots.demoSignedIn { await StoreShots.signInForDemo(store: store); return }
                     if PaywallView.screenshotMode { router.sheet = .pro; return }

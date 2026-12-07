@@ -96,7 +96,6 @@ fun WelcomeScreen() {
         }
         error?.let { Spacer(Modifier.height(10.dp)); Txt(it, size = T.footnote, color = T.hot, align = TextAlign.Center) }
         Spacer(Modifier.height(12.dp))
-        TextButton(onClick = { AppStore.exploreSamples() }) { Txt("Take a look first", weight = FontWeight.SemiBold, color = T.accent) }
         Row(horizontalArrangement = Arrangement.Center) {
             Txt("By continuing, you agree to the ", size = T.caption, color = T.muted)
         }
