@@ -573,9 +573,18 @@ final class AppStore {
         notePushAsk(findID)
     }
 
+    /// Screenshot, demo and smoke-test runs (debug builds only): no rating or notification prompts in those.
+    static var testRun: Bool {
+        #if DEBUG
+        StoreShots.enabled || StoreShots.demoSignedIn || SmokeTest.enabled
+        #else
+        false
+        #endif
+    }
+
     /// After a like, a better-timed chance to turn on texts (the first like, then once more at the 5th).
     func notePushAsk(_ findID: String) {
-        guard isCloud, !state.agents.isEmpty, !StoreShots.enabled, !StoreShots.demoSignedIn, !SmokeTest.enabled else { return }
+        guard isCloud, !state.agents.isEmpty, !Self.testRun else { return }
         Task { @MainActor in
             if PushAsk.like(pushOn: await pushAllowed) { askPush = findID }
         }
@@ -584,7 +593,7 @@ final class AppStore {
     /// A win (liked a find, bought something): at the right milestones, ask for an App Store rating. Only for signed-in
     /// people with scouts (never during setup or the screenshot/QA runs).
     func noteWin() {
-        guard isCloud, !state.agents.isEmpty, !StoreShots.enabled, !SmokeTest.enabled else { return }
+        guard isCloud, !state.agents.isEmpty, !Self.testRun else { return }
         if ReviewAsk.win() { askForReview = true }
     }
 
