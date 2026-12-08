@@ -110,16 +110,19 @@ final class QAWalkthrough: XCTestCase {
         Thread.sleep(forTimeInterval: 3)
         snap("after-submit", wait: 0)
         let signed = Date()
-        _ = app.staticTexts["What are you into?"].waitForExistence(timeout: 25)
+        _ = app.staticTexts["What should your scouts hunt?"].waitForExistence(timeout: 25)
         timed("sign-up to setup", signed)
         snap("setup-1-interests")
 
-        // 1. Interests: one built-in category, one custom interest, plus my own words.
-        // `last`: Today's For You chips ("Sneakers") sit behind the setup screen; the setup's own pill comes later in the tree.
-        tap("Sneakers", last: true); tap("Vinyl & music", last: true)
+        // 1. Interests: two big tiles (one built-in category, one custom interest), then "More" and my own words.
+        // `last`: Today's For You chips ("Sneakers") sit behind the setup screen; the setup's own tile comes later in the tree.
+        tap("Sneakers", last: true); tap("Trading cards", last: true)
         snap("setup-1-picked", wait: 0.5)
         tap("Watches", last: true)   // over the free limit: should be blocked
         snap("setup-1-third-pick", wait: 0.5)
+        tap("+ More interests, or describe your own", timeout: 3)
+        snap("setup-1-more", wait: 0.8)
+        app.swipeUp(velocity: .slow)
         if tap("Describe your taste in your own words", timeout: 4) {
             snap("setup-1-editor", wait: 1)
             let editor = app.textViews.firstMatch
@@ -129,7 +132,8 @@ final class QAWalkthrough: XCTestCase {
         }
         snap("setup-1-typed", wait: 0.5)
         if app.keyboards.count > 0 { app.swipeDown() }
-        tap("Next")
+        // The full path: tune taste before building (the quick path is "Start hunting").
+        tap("Tune my taste first")
         snap("setup-2-vibe")
         // Pick a couple of whatever pills are on screen.
         for l in ["New Balance", "Salomon", "Size 10.5", "Running & retro", "Up to $250"] { _ = tap(l, timeout: 1) }
@@ -367,11 +371,13 @@ final class QAWalkthrough: XCTestCase {
             b.tap(); Thread.sleep(forTimeInterval: 1)
             if app.buttons.matching(NSPredicate(format: "label == 'Sign in'")).count > 1 { b.tap() }
         }
-        _ = app.staticTexts["What are you into?"].waitForExistence(timeout: 25)
+        _ = app.staticTexts["What should your scouts hunt?"].waitForExistence(timeout: 25)
 
         scene("ask"); Thread.sleep(forTimeInterval: 1.5)
-        tap(pill, timeout: 3, last: true); Thread.sleep(forTimeInterval: 0.8)
-        // The words box sits below the category pills: bring it on screen first.
+        // The big tiles first; anything else (and the words box) is under "More interests".
+        if !tap(pill, timeout: 3, last: true) { tap("+ More interests, or describe your own", timeout: 3); Thread.sleep(forTimeInterval: 0.8); tap(pill, timeout: 3, last: true) }
+        Thread.sleep(forTimeInterval: 0.8)
+        _ = tap("+ More interests, or describe your own", timeout: 2)
         app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.8)
         if tap("Describe your taste in your own words", timeout: 4) {
             let editor = app.textViews.firstMatch
@@ -385,7 +391,7 @@ final class QAWalkthrough: XCTestCase {
         }
         if app.keyboards.count > 0 { app.swipeDown() }
         Thread.sleep(forTimeInterval: 1)
-        tap("Next")
+        tap("Tune my taste first")
         scene("vibe"); Thread.sleep(forTimeInterval: 2)
         Thread.sleep(forTimeInterval: 1)
         if !tap("Next", timeout: 2) { tap("Skip") }

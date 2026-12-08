@@ -35,6 +35,7 @@ struct TodayView: View {
                     // New scout sits above today's finds (the full confirmation right after sending one).
                     if router.scoutSent != nil { NewScoutCard() } else { NewScoutCard(compact: true) }
                     if store.isCloud && !store.state.agents.isEmpty && store.state.finds.isEmpty { firstHuntCard }
+                    if store.isCloud { SizeNudgeCard() }
                     if !deckIDs.isEmpty {
                         if layout == "grid" { todayGrid } else { TodayDeck(ids: deckIDs, index: $deckIndex) }
                     }
@@ -481,6 +482,45 @@ struct PullUpAtBottom: ViewModifier {
             }
         } else {
             content   // iOS 17: more picks still load on their own as you reach the bottom
+        }
+    }
+}
+
+/// Setup can now start hunting without sizes, so Today asks once per scout: "Help Sneaker Scout learn your size".
+/// Taps open the same size question as "Not my size". Hidden once the size is set or they close it.
+struct SizeNudgeCard: View {
+    @Environment(AppStore.self) private var store
+    @Environment(Router.self) private var router
+    @AppStorage("baget.sizeNudge.closed") private var closed = ""
+
+    private var agent: Agent? {
+        let shut = Set(closed.split(separator: ",").map(String.init))
+        return store.state.agents.first { $0.mission.info.sizeRequired && $0.size.trimmingCharacters(in: .whitespaces).isEmpty && !shut.contains($0.id) }
+    }
+
+    var body: some View {
+        if let a = agent {
+            HStack(spacing: 12) {
+                Image(systemName: a.mission.info.symbol).font(.body.weight(.semibold)).foregroundStyle(Theme.accent)
+                    .frame(width: 36, height: 36).background(Theme.glass, in: RoundedRectangle(cornerRadius: 10))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Help \(a.name) learn your size").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
+                    Text("So it only brings things that come in your size.").font(.caption).foregroundStyle(Theme.muted)
+                }
+                Spacer(minLength: 4)
+                Button("Add") { router.askSize = a.id }
+                    .font(.footnote.weight(.bold)).foregroundStyle(Theme.accentInk)
+                    .padding(.horizontal, 14).padding(.vertical, 7).background(Theme.gradient, in: Capsule())
+                    .buttonStyle(.plain)
+                Button { closed = (closed.isEmpty ? "" : closed + ",") + a.id } label: {
+                    Image(systemName: "xmark").font(.caption.weight(.bold)).foregroundStyle(Theme.muted).padding(6)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Close")
+            }
+            .padding(12)
+            .background(Theme.glass, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.line))
         }
     }
 }

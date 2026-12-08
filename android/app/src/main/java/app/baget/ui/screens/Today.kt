@@ -120,6 +120,7 @@ fun TodayScreen() {
             // New scout sits above today's finds (the full confirmation right after sending one).
             NewScoutCard(compact = Router.scoutSent == null)
             if (store.isCloud && s.agents.isNotEmpty() && s.finds.isEmpty()) FirstHuntCard()
+            if (store.isCloud) SizeNudgeCard()
             if (deckIDs.isNotEmpty()) {
                 if (layout == "grid") TodayGrid(deckIDs) else TodayDeck(deckIDs, deckIndex) { deckIndex = it }
             }
@@ -483,5 +484,31 @@ fun PlanStatusPill() {
                 Txt("Go 24/7", size = T.caption, weight = FontWeight.Bold, color = T.accentInk)
             }
         }
+    }
+}
+
+/** Setup can now start hunting without sizes, so Today asks once per scout: "Help Sneaker Scout learn your size".
+ *  Taps open the same size question as "Not my size". Hidden once the size is set or they close it. */
+@Composable
+private fun SizeNudgeCard() {
+    val store = AppStore
+    val s = store.observe()
+    val prefs = remember { store.context.getSharedPreferences("baget.ui", 0) }
+    var closed by remember { mutableStateOf(prefs.getStringSet("sizeNudgeClosed", emptySet()) ?: emptySet()) }
+    val a = s.agents.firstOrNull { it.mission.info.sizeRequired && it.size.isBlank() && it.id !in closed } ?: return
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(T.glass.copy(alpha = 0.12f))
+        .border(1.dp, T.line, RoundedCornerShape(16.dp)).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Txt("Help ${a.name} learn your size", weight = FontWeight.Bold)
+            Txt("So it only brings things that come in your size.", size = T.caption, color = T.muted)
+        }
+        Box(Modifier.clip(CircleShape).background(T.gradient).clickable { Router.askSize = a.id }.padding(horizontal = 14.dp, vertical = 7.dp)) {
+            Txt("Add", size = T.footnote, weight = FontWeight.Bold, color = T.accentInk)
+        }
+        Icon(Icons.Filled.Close, "Close", tint = T.muted, modifier = Modifier.size(28.dp).clip(CircleShape).clickable {
+            closed = closed + a.id
+            prefs.edit().putStringSet("sizeNudgeClosed", closed).apply()
+        }.padding(6.dp))
     }
 }

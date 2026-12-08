@@ -116,14 +116,15 @@ struct OnboardingView: View {
     @State private var watching = false
     @State private var showPro = false
 
-    private let steps = 5
-
     var body: some View {
         ZStack {
             LitBackground()
             VStack(alignment: .leading, spacing: 18) {
-                HStack {
-                    ForEach(0..<steps, id: \.self) { i in Capsule().fill(i <= step ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.glass)).frame(height: 4) }
+                // The first screen and the end need no progress bar; the optional tuning steps (1 to 3) show 3.
+                if (1...3).contains(step) {
+                    HStack {
+                        ForEach(1...3, id: \.self) { i in Capsule().fill(i <= step ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.glass)).frame(height: 4) }
+                    }
                 }
                 switch step {
                 case 0: interests
@@ -168,71 +169,149 @@ struct OnboardingView: View {
     private var pickedCount: Int { picked.count + extras.count }
     private var full: Bool { pickedCount >= store.scoutLimit }
 
+    /// The big tiles on the first screen: what people's scouts cover most. Everything else is under "More interests".
+    private static let tiles: [(symbol: String, category: Category?, extra: String?)] = [
+        ("shoe.fill", .sneakers, nil), ("tshirt.fill", .apparel, nil), ("drop.fill", .fragrance, nil), ("watch.analog", .watches, nil),
+        ("rectangle.portrait.on.rectangle.portrait.fill", nil, String(localized: "Trading cards")),
+        ("tent.fill", nil, String(localized: "Camping & outdoor")),
+        ("laptopcomputer", nil, String(localized: "Tech & gadgets")), ("sofa.fill", .furniture, nil),
+    ]
+    @State private var showAll = false
+
+    private func isOn(_ c: Category?, _ x: String?) -> Bool { c.map { picked.contains($0) } ?? x.map { extras.contains($0) } ?? false }
+    private func toggle(_ c: Category?, _ x: String?) {
+        if let c { if picked.contains(c) { picked.remove(c) } else if !full { picked.insert(c) } }
+        if let x { if extras.contains(x) { extras.remove(x) } else if !full { extras.insert(x) } }
+    }
+    private var ownWords: Bool { !text.trimmingCharacters(in: .whitespaces).isEmpty }
+
     private var interests: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("What are you into?").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
-            Text(store.scoutLimit >= 5 ? String(localized: "Pick a few. Each becomes a scout that hunts that whole world for you, for weeks, and learns your taste.")
-                                       : String(localized: "Pick up to \(store.scoutLimit). Each becomes a scout that hunts that whole world for you, for weeks, and learns your taste."))
+            Text("What should your scouts hunt?").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(store.scoutLimit >= 5 ? String(localized: "Tap a few. Each becomes a scout that hunts all day and learns what you like.")
+                                       : String(localized: "Tap 1 or 2. Each becomes a scout that hunts all day and learns what you like."))
                 .font(.subheadline).foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(Self.groups, id: \.title) { g in
-                        VStack(alignment: .leading, spacing: 7) {
-                            Text(g.title).font(.caption.weight(.heavy)).tracking(1.1).foregroundStyle(Theme.muted)
-                            FlowRow {
-                                ForEach(g.categories) { c in
-                                    Button {
-                                        if picked.contains(c) { picked.remove(c) }
-                                        else if !full { picked.insert(c) }
-                                    } label: { Pill(text: c.info.label, selected: picked.contains(c)) }
-                                        .opacity(!picked.contains(c) && full ? 0.4 : 1)
-                                        .buttonStyle(.plain)
-                                        .accessibilityAddTraits(picked.contains(c) ? .isSelected : [])
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                        ForEach(Self.tiles.indices, id: \.self) { i in
+                            let t = Self.tiles[i], on = isOn(t.category, t.extra)
+                            Button { toggle(t.category, t.extra) } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: t.symbol).font(.body.weight(.semibold))
+                                        .foregroundStyle(on ? Theme.accentInk : Theme.accent)
+                                        .frame(width: 34, height: 34)
+                                        .background(on ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.glass), in: RoundedRectangle(cornerRadius: 10))
+                                    Text(t.category?.info.label ?? t.extra ?? "").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
+                                        .lineLimit(2).minimumScaleFactor(0.85).multilineTextAlignment(.leading)
+                                    Spacer(minLength: 0)
                                 }
-                                ForEach(g.extras, id: \.self) { i in
-                                    Button {
-                                        if extras.contains(i) { extras.remove(i) }
-                                        else if !full { extras.insert(i) }
-                                    } label: { Pill(text: i, selected: extras.contains(i)) }
-                                        .opacity(!extras.contains(i) && full ? 0.4 : 1)
-                                        .buttonStyle(.plain)
-                                        .accessibilityAddTraits(extras.contains(i) ? .isSelected : [])
+                                .padding(.horizontal, 12).frame(height: 66)
+                                .background(on ? Theme.accent.opacity(0.16) : Theme.glass, in: RoundedRectangle(cornerRadius: 16))
+                                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(on ? Theme.accent : Theme.line, lineWidth: on ? 1.5 : 1))
+                                .overlay(alignment: .topTrailing) {
+                                    if on { Image(systemName: "checkmark.circle.fill").font(.footnote).foregroundStyle(Theme.green).padding(6) }
                                 }
                             }
+                            .buttonStyle(.plain)
+                            .opacity(!on && full ? 0.4 : 1)
+                            .accessibilityLabel(t.category?.info.label ?? t.extra ?? "")
+                            .accessibilityAddTraits(on ? .isSelected : [])
                         }
                     }
                     if full && store.isCloud && !store.isPro {
                         Text("Free includes 2 scouts. You can go Pro any time for up to 5, hunting around the clock.")
                             .font(.caption).foregroundStyle(Theme.muted)
                     }
-                    VStack(alignment: .leading, spacing: 10) {
-                        DetailsMatterCard()
-                        // Opens a full-height editor, so what you write stays readable while you type.
-                        Button { editingWords = true } label: {
-                            HStack(alignment: .top, spacing: 10) {
-                                Text(text.isEmpty ? String(localized: "Describe your taste in your own words") : text)
-                                    .font(.body).foregroundStyle(text.isEmpty ? Theme.muted : Theme.ink)
-                                    .multilineTextAlignment(.leading).lineLimit(6)
-                                    .frame(maxWidth: .infinity, minHeight: 66, alignment: .topLeading)
-                                Image(systemName: text.isEmpty ? "square.and.pencil" : "pencil").foregroundStyle(Theme.accent)
-                            }
-                            .padding(12)
-                            .background(Theme.bg.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
-                            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.line))
+                    if showAll { allInterests } else {
+                        Button { withAnimation(.snappy) { showAll = true } } label: {
+                            Text("+ More interests, or describe your own").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
+                                .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(text.isEmpty ? String(localized: "Describe your taste in your own words") : String(localized: "Your description: \(text)"))
-                        ChangeAnyTimeNote()
+                        .accessibilityIdentifier("moreInterests")
                     }
-                    .padding(.top, 4)
                 }
             }
             .scrollDismissesKeyboard(.interactively)
-            Button("Next") { if picked.isEmpty { startQuiz() } else { withAnimation { step = 1 } } }
+            if working {
+                HStack { Spacer(); ProgressView().tint(Theme.cyan); Text("Building your scouts…").foregroundStyle(Theme.muted); Spacer() }
+                    .frame(height: 50)
+            } else {
+                Button {
+                    Analytics.track(.setupFastStart, ["picked": pickedCount, "ownWords": ownWords])
+                    build()
+                } label: {
+                    Text(pickedCount == 0 && !ownWords ? String(localized: "Pick at least one")
+                         : pickedCount == 0 ? String(localized: "Start hunting")
+                         : pickedCount == 1 ? String(localized: "Start hunting · 1 scout")
+                         : String(localized: "Start hunting · \(pickedCount) scouts"))
+                }
                 .buttonStyle(PrimaryButton())
-                .disabled(pickedCount == 0 && text.trimmingCharacters(in: .whitespaces).isEmpty)
-            Button("Skip setup") { finish() }.font(.footnote).foregroundStyle(Theme.muted).frame(maxWidth: .infinity)
+                .disabled(pickedCount == 0 && !ownWords)
+                .accessibilityIdentifier("startHunting")
+                if pickedCount > 0 || ownWords {
+                    Button { if picked.isEmpty { startQuiz() } else { withAnimation { step = 1 } } } label: {
+                        (Text("Tune my taste first").foregroundStyle(Theme.accent).fontWeight(.semibold)
+                         + Text(" (brands, sizes, about 1 min)").foregroundStyle(Theme.muted))
+                            .font(.footnote).frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(String(localized: "Tune my taste first"))
+                    .accessibilityIdentifier("tuneTaste")
+                } else {
+                    Text("You can add more or change them any time.").font(.footnote).foregroundStyle(Theme.muted).frame(maxWidth: .infinity)
+                }
+            }
+        }
+    }
+
+    /// Everything else, as pills (the big tiles stay above), plus the own-words box.
+    private var allInterests: some View {
+        let tileCats = Set(Self.tiles.compactMap(\.category)), tileExtras = Set(Self.tiles.compactMap(\.extra))
+        return VStack(alignment: .leading, spacing: 14) {
+            ForEach(Self.groups, id: \.title) { g in
+                let cats = g.categories.filter { !tileCats.contains($0) }, xs = g.extras.filter { !tileExtras.contains($0) }
+                if !cats.isEmpty || !xs.isEmpty {
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text(g.title).font(.caption.weight(.heavy)).tracking(1.1).foregroundStyle(Theme.muted)
+                        FlowRow {
+                            ForEach(cats) { c in
+                                Button { toggle(c, nil) } label: { Pill(text: c.info.label, selected: picked.contains(c)) }
+                                    .opacity(!picked.contains(c) && full ? 0.4 : 1).buttonStyle(.plain)
+                                    .accessibilityAddTraits(picked.contains(c) ? .isSelected : [])
+                            }
+                            ForEach(xs, id: \.self) { i in
+                                Button { toggle(nil, i) } label: { Pill(text: i, selected: extras.contains(i)) }
+                                    .opacity(!extras.contains(i) && full ? 0.4 : 1).buttonStyle(.plain)
+                                    .accessibilityAddTraits(extras.contains(i) ? .isSelected : [])
+                            }
+                        }
+                    }
+                }
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                DetailsMatterCard()
+                // Opens a full-height editor, so what you write stays readable while you type.
+                Button { editingWords = true } label: {
+                    HStack(alignment: .top, spacing: 10) {
+                        Text(text.isEmpty ? String(localized: "Describe your taste in your own words") : text)
+                            .font(.body).foregroundStyle(text.isEmpty ? Theme.muted : Theme.ink)
+                            .multilineTextAlignment(.leading).lineLimit(6)
+                            .frame(maxWidth: .infinity, minHeight: 66, alignment: .topLeading)
+                        Image(systemName: text.isEmpty ? "square.and.pencil" : "pencil").foregroundStyle(Theme.accent)
+                    }
+                    .padding(12)
+                    .background(Theme.bg.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.line))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(text.isEmpty ? String(localized: "Describe your taste in your own words") : String(localized: "Your description: \(text)"))
+                ChangeAnyTimeNote()
+            }
+            .padding(.top, 4)
         }
     }
 
