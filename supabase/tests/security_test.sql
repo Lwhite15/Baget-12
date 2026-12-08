@@ -933,3 +933,6 @@ select t.err($$select public.weekly_found(7, 10)$$, 'the app''s public role can'
 reset role;
 select t.ok(jsonb_typeof(public.weekly_found(7, 10) -> 'categories') = 'array', 'the weekly list has categories');
 select t.ok(not (public.weekly_found(31, 30)::text ~* '(suppressor|ammo|glock)'), 'the weekly list leaves out weapons');
+select t.ok(not exists (select 1 from jsonb_array_elements(public.weekly_found(31, 30) -> 'categories') c,
+                        lateral (select lower(i ->> 'brand') b, count(*) n from jsonb_array_elements(c -> 'items') i group by 1) x
+                  where x.b <> '' and x.n > 2), 'the weekly list shows at most 2 products per brand in a category');
