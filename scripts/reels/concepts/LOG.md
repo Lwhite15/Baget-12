@@ -9,3 +9,4 @@
 | 2026-12-05 | Dream vs. budget | Watch Desk, Rolex Datejust vs. $249 Citizen | "My AI scout says I want a Datejust's look on a G-Shock's budget" |
 | 2026-12-06 | Dating profile | Furniture Scout, home decor taste + vintage walnut Noguchi table | "My AI wrote my taste as a dating profile" |
 | 2026-12-07 | My AI wouldn't let me settle (new) | Furniture Scout, $500 design-magazine piece → real Knoll Saarinen $1,250 + Vitra Noguchi from $2,796 | "I gave my AI a budget. It told me the truth." |
+| 2026-12-08 | The gift that isn't a guess | Watch Desk, dad who wore one watch 30 years → Seiko 5 SRPJ81 $315 (+ $139 G-Shock plan B) | "My dad has worn the same watch for 30 years." |
