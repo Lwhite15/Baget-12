@@ -912,3 +912,17 @@ end $$;
 reset role;
 select t.ok(true, 'the app''s role can''t read analytics events (only their random ids)');
 select t.ok((select count(*) = 1 from public.events where id = 'aaaaaaaa-0000-0000-0000-0000000000e1'), 'an analytics batch with skip-duplicates is accepted once');
+
+-- The hashed same-product check gives the same answer as same_words.
+select t.ok((select bool_and(public.same_hashes(public.word_hashes(public.product_words(a)), public.digit_hashes(public.product_words(a)),
+                                                public.word_hashes(public.product_words(b)), public.digit_hashes(public.product_words(b)))
+                             = public.same_words(public.product_words(a), public.product_words(b)))
+               from (values ('Nike Air Max 90 Black White', 'Nike Air Max 95 Black White'),
+                            ('Nike Air Max 90 Black White', 'NIKE Air Max 90 - Black/White'),
+                            ('Byredo Bal d''Afrique Eau de Parfum 50ml', 'Bal d''Afrique Eau De Parfum'),
+                            ('Seiko Prospex Alpinist SPB121', 'Seiko Prospex Alpinist SPB121 Automatic Watch'),
+                            ('Seiko 5 Sports SRPD55', 'Seiko 5 Sports SRPD51'),
+                            ('Jordan 4 Retro Bred', 'Air Jordan 4 Retro OG Bred'),
+                            ('', 'Anything'), ('Le Labo Santal 33', 'Le Labo Another 13')) p(a, b)),
+       'the hashed same-product check agrees with same_words');
+select t.ok((select title_h = public.word_hashes(public.product_words(title)) from public.listings limit 1), 'listings keep their hashed product words');
