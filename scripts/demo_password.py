@@ -25,7 +25,7 @@ print(f"::add-mask::{service}"); print(f"::add-mask::{anon}")
 
 r = requests.post(f"{BASE}/rest/v1/rpc/set_demo_password", timeout=30,
                   headers={"apikey": service, "Authorization": f"Bearer {service}", "Content-Type": "application/json"},
-                  data=json.dumps({"p_hash": hashed}))
+                  data=json.dumps({"p_hash": hashed, "p_email": EMAIL}))
 if r.status_code != 200 or r.json() is not True:
     sys.exit(f"::error::Couldn't set the demo password (HTTP {r.status_code})")
 print("::notice::OK   Demo account has a new password")
