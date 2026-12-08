@@ -68,7 +68,7 @@ step("Copyright and manual release", version_attrs)
 vloc = [x for x in call("GET", f"/appStoreVersions/{vid}/appStoreVersionLocalizations")["data"] if x["attributes"]["locale"] == "en-US"][0]
 def version_loc():
     call("PATCH", f"/appStoreVersionLocalizations/{vloc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": vloc["id"], "attributes": {
-        "description": DESC, "keywords": L["keywords"], "supportUrl": L["supportUrl"], "promotionalText": L["promotionalText"],
+        "description": DESC, "keywords": L["keywords"], "supportUrl": L["supportUrl"], **({"marketingUrl": L["marketingUrl"]} if L.get("marketingUrl") else {}), "promotionalText": L["promotionalText"],
         **({"whatsNew": L["whatsNew"]} if L.get("whatsNew") and want and want != "1.0" else {})}}})
 step("Description, keywords, support link, promotional text, what's new", version_loc)
 
