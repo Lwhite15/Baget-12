@@ -55,17 +55,25 @@ extension View {
 }
 
 struct PrimaryButton: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.subheadline.weight(.bold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.85)
-            .foregroundStyle(Theme.accentInk)
-            .padding(.horizontal, 10).padding(.vertical, 11)
-            .frame(maxWidth: .infinity)
-            .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
-            .shadow(color: Theme.cyan.opacity(0.35), radius: 10, y: 4)
-            .opacity(configuration.isPressed ? 0.85 : 1)
+    func makeBody(configuration: Configuration) -> some View { Body(configuration: configuration) }
+
+    /// A view, so it can read whether the button is disabled: then it turns grey (like Android), not still bright.
+    private struct Body: View {
+        let configuration: ButtonStyleConfiguration
+        @Environment(\.isEnabled) private var enabled
+        var body: some View {
+            configuration.label
+                .font(.subheadline.weight(.bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .foregroundStyle(enabled ? Theme.accentInk : Theme.muted)
+                .padding(.horizontal, 10).padding(.vertical, 11)
+                .frame(maxWidth: .infinity)
+                .background(enabled ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.muted.opacity(0.22)),
+                            in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                .shadow(color: Theme.cyan.opacity(enabled ? 0.35 : 0), radius: 10, y: 4)
+                .opacity(configuration.isPressed ? 0.85 : 1)
+        }
     }
 }
 
