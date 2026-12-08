@@ -90142,6 +90142,286 @@
           }
         }
       }
+    },
+    "Your AI personal shopper.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu personal shopper con IA."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang AI personal shopper mo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre personal shopper IA."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका AI पर्सनल शॉपर।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal shopper AI-mu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたのAIパーソナルショッパー。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나만의 AI 퍼스널 쇼퍼."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผู้ช่วยช้อปปิ้ง AI ส่วนตัวของคุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trợ lý mua sắm AI của riêng bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 AI 私人购物顾问。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 AI 私人購物顧問。"
+          }
+        }
+      }
+    },
+    "Baget gives you personal scouts that learn your taste and bring you things you'll love, including ones you didn't know to look for.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget te da scouts personales que aprenden tus gustos y te traen cosas que te encantarán, incluso algunas que no sabías que buscabas."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binibigyan ka ng Baget ng mga personal na scout na natututo sa panlasa mo at nagdadala ng mga bagay na magugustuhan mo, kasama ang hindi mo alam na hinahanap mo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget vous donne des scouts personnels qui apprennent vos goûts et vous apportent ce que vous allez aimer, y compris ce que vous ne pensiez pas chercher."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget आपको पर्सनल स्काउट देता है जो आपकी पसंद सीखते हैं और ऐसी चीज़ें लाते हैं जो आपको पसंद आएँगी, वे भी जिन्हें खोजने का आपने सोचा नहीं था।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget memberimu scout pribadi yang mempelajari seleramu dan membawakan barang yang akan kamu suka, termasuk yang tak terpikir untuk kamu cari."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagetのスカウトがあなたの好みを学び、気に入るものを届けます。探そうと思っていなかったものまで。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget의 개인 스카우트가 취향을 배우고 마음에 들 만한 것을 찾아 드려요. 찾을 생각도 못 했던 것까지요."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget ให้สเกาต์ส่วนตัวที่เรียนรู้รสนิยมของคุณ และนำของที่คุณจะชอบมาให้ รวมถึงของที่คุณไม่เคยคิดจะหา"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget cho bạn những scout riêng học gu của bạn và mang đến những món bạn sẽ thích, kể cả những món bạn chưa từng nghĩ sẽ tìm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget 为你配备私人侦察员，学习你的品味，为你带来会喜欢的东西，包括你没想到要找的。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget 為你配備私人偵察員，學習你的品味，為你帶來會喜歡的東西，包括你沒想到要找的。"
+          }
+        }
+      }
+    },
+    "They show you something new": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te muestran algo nuevo"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "May bago silang ipinapakita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils vous font découvrir du nouveau"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वे आपको कुछ नया दिखाते हैं"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mereka menunjukkan hal baru"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい発見を届けます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새로운 것을 보여 줘요"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พวกเขาพาคุณไปเจอสิ่งใหม่"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Họ cho bạn thấy điều mới"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它们带你发现新东西"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它們帶你發現新東西"
+          }
+        }
+      }
+    },
+    "Brands and pieces you'd never have searched for, picked for your taste, with why each one fits.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcas y piezas que nunca habrías buscado, elegidas para tu gusto, con el porqué de cada una."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga brand at piraso na hindi mo sana hinanap, pinili para sa panlasa mo, kasama kung bakit bagay ang bawat isa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des marques et des pièces que vous n'auriez jamais cherchées, choisies pour vos goûts, avec la raison de chaque choix."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐसे ब्रांड और चीज़ें जिन्हें आप कभी नहीं खोजते, आपकी पसंद के लिए चुनी गईं, हर एक के साथ कि वह क्यों जँचती है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merek dan barang yang tak pernah kamu cari, dipilih sesuai seleramu, lengkap dengan alasannya."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分では探さなかったブランドやアイテムを、あなたの好みに合わせて。それぞれ合う理由つきで。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "직접 찾아보지 않았을 브랜드와 아이템을 취향에 맞춰 골라 드려요. 왜 어울리는지도 함께요."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แบรนด์และไอเท็มที่คุณไม่เคยคิดจะค้นหา คัดมาตามรสนิยมของคุณ พร้อมเหตุผลว่าทำไมถึงเหมาะ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Những thương hiệu và món đồ bạn chưa từng tìm, chọn theo gu của bạn, kèm lý do vì sao hợp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你从没搜过的品牌和单品，按你的品味挑选，并说明每件为什么适合你。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你從沒搜過的品牌和單品，按你的品味挑選，並說明每件為什麼適合你。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

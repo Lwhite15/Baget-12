@@ -56,16 +56,16 @@ fun WelcomeScreen() {
         Spacer(Modifier.height(14.dp))
         BagetWordmark(48.sp)
         Spacer(Modifier.height(10.dp))
-        Txt("Never miss what you'd love.", size = T.title2, weight = FontWeight.Bold, align = TextAlign.Center)
+        Txt("Your AI personal shopper.", size = T.title2, weight = FontWeight.Bold, align = TextAlign.Center)
         Spacer(Modifier.height(10.dp))
-        Txt("Baget gives you personal scouts that learn your taste, hunt the web and tell you when they find something worth buying.",
+        Txt("Baget gives you personal scouts that learn your taste and bring you things you'll love, including ones you didn't know to look for.",
             size = T.body, color = T.muted, align = TextAlign.Center)
         Spacer(Modifier.height(28.dp))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Feature(Icons.Filled.TravelExplore, "Whatever you're into, they find it",
                 "Rare vinyl, a vintage chair, the perfect gift or your next car. Name it, and your scouts search stores, resale sites and small shops for you.")
             Feature(Icons.Filled.FavoriteBorder, "They learn your taste", "Every like and pass makes their next picks sharper.")
-            Feature(Icons.Filled.NotificationsActive, "They tell you first", "A heads-up when something you'd love drops, restocks or goes on sale.")
+            Feature(Icons.Filled.AutoAwesome, "They show you something new", "Brands and pieces you'd never have searched for, picked for your taste, with why each one fits.")
         }
         Spacer(Modifier.height(28.dp))
         if (working) {

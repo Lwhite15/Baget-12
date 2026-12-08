@@ -43,10 +43,10 @@ struct WelcomeView: View {
                 Text(".").gradientText()
             }
             .font(.system(size: 48, weight: .heavy)).tracking(-1.5)
-            Text("Never miss what you'd love.")
+            Text("Your AI personal shopper.")
                 .font(.title2.weight(.bold)).foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
-            Text("Baget gives you personal scouts that learn your taste, hunt the web and tell you when they find something worth buying.")
+            Text("Baget gives you personal scouts that learn your taste and bring you things you'll love, including ones you didn't know to look for.")
                 .font(.body).foregroundStyle(Theme.muted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -60,8 +60,8 @@ struct WelcomeView: View {
                     String(localized: "Rare vinyl, a vintage chair, the perfect gift or your next car. Name it, and your scouts search stores, resale sites and small shops for you."))
             feature("heart.text.square", String(localized: "They learn your taste"),
                     String(localized: "Every like and pass makes their next picks sharper."))
-            feature("bell.badge", String(localized: "They tell you first"),
-                    String(localized: "A heads-up when something you'd love drops, restocks or goes on sale."))
+            feature("sparkles", String(localized: "They show you something new"),
+                    String(localized: "Brands and pieces you'd never have searched for, picked for your taste, with why each one fits."))
         }
     }
 
