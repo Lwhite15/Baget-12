@@ -926,3 +926,10 @@ select t.ok((select bool_and(public.same_hashes(public.word_hashes(public.produc
                             ('', 'Anything'), ('Le Labo Santal 33', 'Le Labo Another 13')) p(a, b)),
        'the hashed same-product check agrees with same_words');
 select t.ok((select title_h = public.word_hashes(public.product_words(title)) from public.listings limit 1), 'listings keep their hashed product words');
+
+-- The website's weekly list is server-only and never includes weapons or adult items.
+set role anon;
+select t.err($$select public.weekly_found(7, 10)$$, 'the app''s public role can''t read the weekly list directly');
+reset role;
+select t.ok(jsonb_typeof(public.weekly_found(7, 10) -> 'categories') = 'array', 'the weekly list has categories');
+select t.ok(not (public.weekly_found(31, 30)::text ~* '(suppressor|ammo|glock)'), 'the weekly list leaves out weapons');

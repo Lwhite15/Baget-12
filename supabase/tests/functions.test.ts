@@ -1998,3 +1998,12 @@ await test("taste cards are short, flattering and safe to show", async () => {
   assert.equal(sw.cleanCard({ archetype: "" }), null);
 });
 
+
+await test("the website's found feed clamps its inputs and only answers GET", async () => {
+  const fd = await import("../functions/found/handler.ts");
+  assert.equal(fd.clamp(500, 1, 30, 10), 30);
+  assert.equal(fd.clamp(Number("x"), 1, 31, 7), 7);
+  assert.equal(fd.clamp(0, 1, 31, 7), 1);
+  const r = await fd.handler(new Request("https://proj.supabase.co/functions/v1/found", { method: "POST" }));
+  assert.equal(r.status, 405);
+});
