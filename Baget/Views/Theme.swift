@@ -317,8 +317,11 @@ struct BrandTag: View {
                 .padding(.horizontal, 9).padding(.vertical, 4)
                 .background(Capsule().fill(Theme.hot))
         } else {
+            // Dark glass behind it: plain white text vanished on white product photos.
             t.foregroundStyle(.white)
-                .shadow(color: .black.opacity(0.55), radius: 6, y: 1)
+                .padding(.horizontal, 9).padding(.vertical, 4)
+                .background(Capsule().fill(Color.black.opacity(0.45)))
+                .background(.ultraThinMaterial, in: Capsule())
         }
     }
 }

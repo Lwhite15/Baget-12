@@ -72,6 +72,14 @@ export function loose(a: string, b: string): boolean {
 /** A product's style tag matches a style the scout looks for only if it says at least as much: every word of the scout's
  *  ("bitty pop") must be in the product's ("bitty pop 4-pack"). The old two-way substring check let a record's
  *  genre "pop" count as the scout's "bitty pop". */
+/** A real style word ("kool grey", "true retro"), not a store's internal tag ("filter-gender_men", "dev-season-aw26",
+ *  "brand_nike jordan"). Store tags leaked into scouts' taste and into reasons like "Shares your brand_new balance details". */
+export function realTrait(t: string): boolean {
+  const s = t.trim();
+  return s.length >= 2 && s.length <= 30 && !/[_:=|]/.test(s) && !/^\d+$/.test(s)
+    && !/^(dev|filter|seg|alttext|attribute|category|department|color|colour|brand|collection|drop|tag|type|size|gender|style|sku|season|swatch|[a-z])-/i.test(s);
+}
+
 export function traitMatch(scoutTrait: string, productTrait: string): boolean {
   const need = words(scoutTrait), have = new Set(words(productTrait));
   return need.length > 0 && need.every((w) => have.has(w));
@@ -244,7 +252,7 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
   if (hits.length) { pts += hits.length * 12; why.push(`Matches your keywords: ${hits.slice(0, 3).join(", ")}`); }
   if (a.makers.some((m) => loose(m, l.brand))) { pts += 20; why.push(`From ${l.brand}, a ${inf.makerNoun} you like`); }
   if (l.creator && a.creators.some((c) => loose(c, l.creator!))) { pts += 18; why.push(`${inf.creatorVerb} ${l.creator}, ${inf.creatorNoun} you follow`); }
-  const shared = a.traits.filter((t) => l.traits.some((x) => traitMatch(t, x)));
+  const shared = a.traits.filter(realTrait).filter((t) => l.traits.some((x) => realTrait(x) && traitMatch(t, x)));
   if (shared.length) {
     pts += shared.length * 9;
     const photo = new Set(photoTags.map(norm));

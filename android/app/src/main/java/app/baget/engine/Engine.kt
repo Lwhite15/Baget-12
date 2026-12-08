@@ -38,6 +38,13 @@ object TextMatch {
      * A product's style tag matches a scout's style only if it says at least as much (every word of "bitty pop" in it):
      * a record's genre "pop" is not a Funko "bitty pop".
      */
+    /** A real style word ("kool grey"), not a store's internal tag ("filter-gender_men", "brand_nike jordan"). */
+    private val storeTagPrefix = Regex("^(dev|filter|seg|alttext|attribute|category|department|color|colour|brand|collection|drop|tag|type|size|gender|style|sku|season|swatch|[a-z])-", RegexOption.IGNORE_CASE)
+    fun realTrait(t: String): Boolean {
+        val s = t.trim()
+        return s.length in 2..30 && s.none { it in "_:=|" } && !s.all { it.isDigit() } && !storeTagPrefix.containsMatchIn(s)
+    }
+
     fun traitMatch(scoutTrait: String, productTrait: String): Boolean {
         val need = words(scoutTrait); val have = words(productTrait).toSet()
         return need.isNotEmpty() && need.all { it in have }
@@ -172,7 +179,7 @@ object Matcher {
         if (c != null && a.style.creators.any { TextMatch.loose(it, c) }) {
             pts += 18; why.add("${info.creatorVerb} $c, ${info.creatorNoun} you follow")
         }
-        val shared = a.style.traits.filter { t -> item.traits.any { TextMatch.traitMatch(t, it) } }
+        val shared = a.style.traits.filter { TextMatch.realTrait(it) }.filter { t -> item.traits.any { TextMatch.realTrait(it) && TextMatch.traitMatch(t, it) } }
         if (shared.isNotEmpty()) {
             pts += shared.size * 9
             val photoTags = a.tasteBoard.flatMap { p -> p.tags.map(TextMatch::norm) }.toSet()

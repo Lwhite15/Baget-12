@@ -183,11 +183,14 @@ struct RootView: View {
         NavigationStack {
             ZStack {
                 LitBackground()
-                content
+                // Baget is a portrait iPhone app, so a window wider than tall is the Duo's inner display on its side.
+                // iOS still calls that compact width (like any phone in landscape), which switched off the Duo layouts
+                // (fold-aware rows, 4-column grids, card sizes). The content is told it's wide; the bars aren't.
+                content.environment(\.horizontalSizeClass, wide ? .regular : nil)
             }
             // No large-title band: each screen has its own heading, so content starts right under the bar.
             .navigationBarTitleDisplayMode(.inline)
-            .modifier(BrandBar(duo: duo, avatar: avatarButton, brand: brandMark, bell: bellButton))
+            .modifier(BrandBar(duo: duo || wide, avatar: avatarButton, brand: brandMark, bell: bellButton))
         }
     }
 

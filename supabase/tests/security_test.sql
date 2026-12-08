@@ -936,3 +936,10 @@ select t.ok(not (public.weekly_found(31, 30)::text ~* '(suppressor|ammo|glock)')
 select t.ok(not exists (select 1 from jsonb_array_elements(public.weekly_found(31, 30) -> 'categories') c,
                         lateral (select lower(i ->> 'brand') b, count(*) n from jsonb_array_elements(c -> 'items') i group by 1) x
                   where x.b <> '' and x.n > 2), 'the weekly list shows at most 2 products per brand in a category');
+
+-- Store tags and numeric store ids never become taste or brands.
+select t.ok(public.clean_traits(array['kool grey', 'filter-gender_men', 'dev-season-aw26', 'brand_nike jordan', 'true retro', 'seg-b', '2718', 'Kool Grey'])
+            = array['kool grey', 'true retro'], 'store tags are dropped from details, real style words kept');
+insert into public.listings (fingerprint, title, brand, category, url, price, traits)
+  values ('numbrand|1', 'New Balance 550 Leather Sneaker', '2718', 'sneakers', 'https://example.com/nb550', 110, array['white', 'filter-gender_men']);
+select t.ok((select brand = '' and traits = array['white'] from public.listings where fingerprint = 'numbrand|1'), 'a numeric store id is not a brand, and store tags are cleaned on save');

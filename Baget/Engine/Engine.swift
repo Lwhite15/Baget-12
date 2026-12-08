@@ -28,6 +28,15 @@ enum TextMatch {
 
     /// A product's style tag matches a scout's style only if it says at least as much (every word of "bitty pop" in it):
     /// a record's genre "pop" is not a Funko "bitty pop".
+    /// A real style word ("kool grey", "true retro"), not a store's internal tag ("filter-gender_men", "brand_nike jordan").
+    static func realTrait(_ t: String) -> Bool {
+        let s = t.trimmingCharacters(in: .whitespaces)
+        guard (2...30).contains(s.count), s.rangeOfCharacter(from: CharacterSet(charactersIn: "_:=|")) == nil,
+              !s.allSatisfy(\.isNumber) else { return false }
+        return s.range(of: #"^(dev|filter|seg|alttext|attribute|category|department|color|colour|brand|collection|drop|tag|type|size|gender|style|sku|season|swatch|[a-z])-"#,
+                       options: [.regularExpression, .caseInsensitive]) == nil
+    }
+
     static func traitMatch(_ scoutTrait: String, _ productTrait: String) -> Bool {
         let need = words(scoutTrait), have = Set(words(productTrait))
         return !need.isEmpty && need.allSatisfy { have.contains($0) }
@@ -183,7 +192,7 @@ enum Matcher {
         if let c = item.creator, a.style.creators.contains(where: { TextMatch.loose($0, c) }) {
             pts += 18; why.append(String(localized: "\(info.creatorVerb) \(c), \(info.creatorNoun) you follow"))
         }
-        let shared = a.style.traits.filter { t in item.traits.contains { TextMatch.traitMatch(t, $0) } }
+        let shared = a.style.traits.filter(TextMatch.realTrait).filter { t in item.traits.contains { TextMatch.realTrait($0) && TextMatch.traitMatch(t, $0) } }
         if !shared.isEmpty {
             pts += Double(shared.count * 9)
             let photoTags = Set(a.tasteBoard.flatMap { $0.tags.map(TextMatch.norm) })

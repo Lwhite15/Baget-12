@@ -23,9 +23,32 @@ struct TodayDeck: View {
 
     var body: some View {
         if let (f, item) = find(index) {
-            let layout = wide ? AnyLayout(HStackLayout(alignment: .center, spacing: 28)) : AnyLayout(VStackLayout(spacing: 12))
             VStack(spacing: 12) {
-              layout {
+              if wide {
+                // The Duo's inner display on its side: the card left of the fold, why it fits and the buttons right of it.
+                FoldRow(spacing: 28) {
+                    deckCard(f, item).frame(maxWidth: 480)
+                } trailing: {
+                    sidePanel(f, item).frame(maxWidth: 420, alignment: .leading)
+                }
+              } else {
+                deckCard(f, item).duoCardWidth(520)
+                FoldRow(spacing: 16) {
+                    passButton(f, item)
+                } trailing: {
+                    likeButton(f, item)
+                    buyButton(f, item)
+                }
+              }
+                Text("Swipe right to like, left to pass. Tap for details.").font(.caption).foregroundStyle(Theme.muted)
+            }
+        } else {
+            done
+        }
+    }
+
+    /// The card with the next one peeking behind it, swipeable.
+    private func deckCard(_ f: Find, _ item: Item) -> some View {
                 ZStack {
                     if let (nf, ni) = find(index + 1) {
                         card(nf, ni).scaleEffect(0.95).offset(y: 12).opacity(0.55).allowsHitTesting(false).accessibilityHidden(true)
@@ -56,22 +79,25 @@ struct TodayDeck: View {
                         .accessibilityAction(named: "Pass") { act(.pass, f, item) }
                         .accessibilityAction(named: "Buy") { act(.buy, f, item) }
                 }
-                .duoCardWidth(wide ? 460 : 520)
-                if wide {
-                    VStack(spacing: 16) { passButton(f, item); likeButton(f, item); buyButton(f, item) }
-                } else {
-                    FoldRow(spacing: 16) {
-                        passButton(f, item)
-                    } trailing: {
-                        likeButton(f, item)
-                        buyButton(f, item)
+    }
+
+    /// Right of the fold on a wide display: every reason it fits, who found it, and the buttons.
+    private func sidePanel(_ f: Find, _ item: Item) -> some View {
+        let reasons = f.why.filter { !$0.isEmpty }.prefix(4)
+        return VStack(alignment: .leading, spacing: 18) {
+            if !reasons.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Why it's for you").font(.headline).foregroundStyle(Theme.ink)
+                    ForEach(Array(reasons.enumerated()), id: \.offset) { _, r in
+                        Label(r, systemImage: "heart.fill").font(.subheadline).foregroundStyle(Theme.green.opacity(0.95))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-              }
-                Text("Swipe right to like, left to pass. Tap for details.").font(.caption).foregroundStyle(Theme.muted)
             }
-        } else {
-            done
+            if let a = store.agent(f.agentID) {
+                Text("Found by \(a.name)").font(.footnote).foregroundStyle(Theme.muted)
+            }
+            HStack(spacing: 16) { passButton(f, item); likeButton(f, item); buyButton(f, item) }
         }
     }
 
