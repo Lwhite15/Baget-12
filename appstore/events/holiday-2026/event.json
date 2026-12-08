@@ -1,0 +1,17 @@
+{
+  "referenceName": "Holiday Gift Hunt 2026",
+  "badge": "SPECIAL_EVENT",
+  "purpose": "ATTRACT_NEW_USERS",
+  "priority": "HIGH",
+  "purchaseRequirement": "NO_COST_ASSOCIATED",
+  "territories": ["USA"],
+  "publishStart": "2026-12-11T05:00:00Z",
+  "eventStart": "2026-12-11T05:00:00Z",
+  "eventEnd": "2026-12-26T04:59:00Z",
+  "locale": "en-US",
+  "name": "Holiday Gift Hunt",
+  "shortDescription": "AI scouts find gifts that fit everyone on your list",
+  "longDescription": "Tell Baget who you're shopping for and what they love. A gift scout hunts stores everywhere for picks they'll adore.",
+  "eventCard": "event-card.png",
+  "detailsPage": "details.png"
+}
