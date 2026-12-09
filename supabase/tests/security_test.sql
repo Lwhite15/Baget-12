@@ -410,7 +410,17 @@ select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001
 select t.ok(exists (select 1 from public.for_you(24) x where x ->> 'kind' = 'similar' and x -> 'listing' ->> 'title' = 'Seedco Trail Suede' and x ->> 'reason' like 'Like your Seed Runner%'), 'comparable to a scout find: same brand, shared details, similar price');
 select t.ok(exists (select 1 from public.for_you(24) x where x ->> 'kind' = 'yours' and x -> 'listing' ->> 'title' = 'Seed Runner Suede'), 'and the find itself is there');
 select t.ok((select x ->> 'kind' = 'yours' from public.for_you(24) x limit 1), 'their scouts'' finds lead');
+-- "Like your …" stops once its row is full, and still shows the same product from two stores once.
 reset role;
+insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price, source)
+  values ('fy|twin2', 'Seedco Trail Suede', 'Seedco', 'sneakers', 'https://other.example/p/2', 'https://img.example/s3.jpg', '{suede}', 158, 'Other');
+insert into public.listing_seen (user_id, listing_id) select 'aaaaaaaa-0000-0000-0000-000000000001', id from public.listings where fingerprint = 'fy|twin2';
+set role authenticated;
+select t.ok((select count(*) from public.for_you(24) x where x ->> 'kind' = 'similar' and x -> 'listing' ->> 'title' = 'Seedco Trail Suede') = 1, 'one "Like your" card for the same product from two stores');
+select t.ok((select count(*) from public.for_you(4) x where x ->> 'kind' = 'similar') between 1 and 3, '"Like your" keeps its row short (a quarter of the feed + 2) and still fills it');
+reset role;
+delete from public.listing_seen where listing_id = (select id from public.listings where fingerprint = 'fy|twin2');
+delete from public.listings where fingerprint = 'fy|twin2';
 insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price)
   values ('fy|jacket', 'Suede Trucker Jacket', 'Newhouse', 'apparel', 'https://nh.example/p/1', 'https://img.example/j1.jpg', '{suede}', 300),
          ('fy|perfume', 'Mystery Oud', 'Scenthouse', 'fragrance', 'https://sh.example/p/1', 'https://img.example/p1.jpg', '{suede}', 200);
