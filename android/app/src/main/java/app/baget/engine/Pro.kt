@@ -148,6 +148,9 @@ object Billing : PurchasesUpdatedListener {
     }
 
     /** Buys Pro. Returns what to tell the person, or null when there's nothing to say. */
+    private var lastTrial = false
+    private var lastProduct = ""
+
     suspend fun buy(activity: Activity, product: ProductDetails): String? {
         val store = AppStore
         val uid = Backend.userID
@@ -155,6 +158,9 @@ object Billing : PurchasesUpdatedListener {
         val c = connected() ?: return "Google Play isn't available right now. Try again in a minute."
         val offer = (trialOffer(product) ?: product.subscriptionOfferDetails?.firstOrNull())?.offerToken ?: return "That plan isn't available right now."
         store.purchasing = true
+        lastTrial = trialOffer(product) != null
+        lastProduct = product.productId
+        Analytics.track(AnalyticsEvent.PRO_PURCHASE_STARTED, mapOf("pro" to product.productId, "trial" to lastTrial))
         try {
             val flow = BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(listOf(BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -178,10 +184,13 @@ object Billing : PurchasesUpdatedListener {
                     var m: String? = null
                     for (p in purchases ?: emptyList()) m = handle(p) ?: m
                     AppStore.loadPlan()
-                    Analytics.track(AnalyticsEvent.PURCHASE_CONFIRMED, mapOf("pro" to (purchases?.firstOrNull()?.products?.firstOrNull() ?: "")))
+                    Analytics.track(AnalyticsEvent.PURCHASE_CONFIRMED, mapOf("pro" to (purchases?.firstOrNull()?.products?.firstOrNull() ?: ""), "trial" to lastTrial))
                     m
                 }
-                BillingClient.BillingResponseCode.USER_CANCELED -> null
+                BillingClient.BillingResponseCode.USER_CANCELED -> {
+                    Analytics.track(AnalyticsEvent.PRO_PURCHASE_CANCELLED, mapOf("pro" to lastProduct, "trial" to lastTrial))
+                    null
+                }
                 BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> { sync(); "You already have Pro. Restored it." }
                 else -> "The purchase didn't go through. ${result.debugMessage}"
             }

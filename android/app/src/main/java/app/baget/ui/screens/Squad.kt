@@ -126,7 +126,7 @@ private fun AgentCard(agent: Agent) {
         val resting = store.isCloud && !store.isPro && store.plan != null && !agent.isOff &&
             s.agents.filter { !it.isOff }.indexOfFirst { it.id == agent.id }.let { it >= 0 && it >= store.scoutLimit }
         if (resting) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(T.warn.copy(alpha = 0.10f))
-            .clickable { Router.open(Sheet.Pro) }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            .clickable { Router.showPro("resting_scouts") }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Hotel, null, tint = T.warn, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(8.dp))
             Column {
                 Txt("Resting on Free, which includes ${store.scoutLimit} scouts.", size = T.footnote)

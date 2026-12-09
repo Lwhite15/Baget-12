@@ -86,7 +86,7 @@ fun DeploySheet(prefill: Mission?) {
         if (a.name.isEmpty()) a.name = previewName
         if (store.squadFull) {
             error = store.scoutLimitMessage
-            if (!store.isPro && store.isCloud) Router.open(Sheet.Pro)
+            if (!store.isPro && store.isCloud) Router.showPro("scout_limit")
             return
         }
         // The icon: a photo is kept on the phone now and uploaded once the agent exists.

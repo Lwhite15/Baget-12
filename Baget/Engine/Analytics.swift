@@ -29,6 +29,11 @@ enum AnalyticsEvent: String {
     case findWatched = "find_watched"
     case huntStarted = "hunt_started"
     case linkOpened = "link_opened"
+    /// Pro: the paywall opened (from where), a purchase started, was cancelled, or the paywall closed without one.
+    case paywallShown = "paywall_shown"
+    case paywallClosed = "paywall_closed"
+    case proPurchaseStarted = "pro_purchase_started"
+    case proPurchaseCancelled = "pro_purchase_cancelled"
     case onboardingDone = "onboarding_done"
     case swipe = "swipe"
     case askAbout = "ask_about"

@@ -127,7 +127,7 @@ struct AgentCard: View {
                 }
             }
             if resting {
-                Button { router.sheet = .pro } label: {
+                Button { router.showPro(from: "resting_scouts") } label: {
                     HStack(spacing: 8) {
                         Image(systemName: "bed.double.fill").foregroundStyle(Theme.warn)
                         Text("Resting on Free, which includes \(store.scoutLimit) scouts. ").foregroundStyle(Theme.ink)

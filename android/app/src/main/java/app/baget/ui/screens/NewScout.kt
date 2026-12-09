@@ -146,6 +146,8 @@ fun NewScoutSheet() {
     fun send() {
         val t = text.trim()
         if (t.length < 2 || working) return
+        // Already at Free's scout limit: this is the moment Pro means something, so show it.
+        if (store.isCloud && !store.isPro && store.squadFull) { focus.clearFocus(); Router.showPro("new_scout_limit"); return }
         focus.clearFocus()
         working = true
         store.scope.launch {

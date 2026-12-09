@@ -473,7 +473,7 @@ fun PlanStatusPill() {
         val left = if (m >= 60) "${m / 60}h ${m % 60}m" else "${m}m"
         if (p.huntingNow) "Hunting now · $left left today" else "Scouts resting · back at ${PlanInfo.hourLabel(p.huntStart)}"
     }
-    Row(Modifier.clip(CircleShape).background(T.glass).border(1.dp, T.line, CircleShape).clickable { if (!p.pro) Router.open(Sheet.Pro) }
+    Row(Modifier.clip(CircleShape).background(T.glass).border(1.dp, T.line, CircleShape).clickable { if (!p.pro) Router.showPro("plan_pill") }
         .padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(if (p.huntingNow) T.green else T.muted))
         Spacer(Modifier.width(6.dp))

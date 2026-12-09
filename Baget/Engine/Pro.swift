@@ -87,6 +87,8 @@ extension AppStore {
         defer { purchasing = false }
         var options: Set<Product.PurchaseOption> = []
         if let token = UUID(uuidString: uid) { options.insert(.appAccountToken(token)) }
+        let trial = proTrialEligible && product.subscription?.introductoryOffer?.paymentMode == .freeTrial
+        Analytics.track(.proPurchaseStarted, ["pro": product.id, "trial": trial])
         do {
             switch try await product.purchase(options: options) {
             case .success(let result):
@@ -94,9 +96,11 @@ extension AppStore {
                 let msg = await sendToServer(result.jwsRepresentation)
                 await tx.finish()
                 await loadPlan()
-                Analytics.track(.purchaseConfirmed, ["pro": product.id])
+                Analytics.track(.purchaseConfirmed, ["pro": product.id, "trial": trial])
                 return msg
-            case .userCancelled: return nil
+            case .userCancelled:
+                Analytics.track(.proPurchaseCancelled, ["pro": product.id, "trial": trial])
+                return nil
             case .pending: return String(localized: "Your purchase is waiting for approval.")
             @unknown default: return nil
             }

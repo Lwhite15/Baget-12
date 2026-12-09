@@ -79,6 +79,7 @@ struct TasteView: View {
 /// First run: what you're into, optionally three photos of things you love, and your scouts is built and hunting.
 struct OnboardingView: View {
     @Environment(AppStore.self) private var store
+    @Environment(Router.self) private var router
     @Environment(\.dismiss) private var dismiss
     @AppStorage("baget.onboarded") private var onboarded = false
     @State private var step = 0
@@ -670,7 +671,7 @@ struct OnboardingView: View {
 
     /// End of setup: the free trial, for people who can still take it.
     private func trialCard(_ t: String) -> some View {
-        Button { showPro = true } label: {
+        Button { router.paywallFrom = "setup"; showPro = true } label: {
             HStack(spacing: 12) {
                 Image(systemName: "bolt.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.accentInk)
                     .frame(width: 34, height: 34).background(Theme.gradient, in: Circle())

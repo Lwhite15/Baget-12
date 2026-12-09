@@ -422,7 +422,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                         val trial = Billing.proTrial
                         if (made > 0 && store.isCloud && !store.isPro && trial != null)
                             Row(Modifier.fillMaxWidth().glass(RoundedCornerShape(14.dp), T.accent.copy(alpha = 0.10f), T.accent.copy(alpha = 0.4f))
-                                .clickable { Router.open(Sheet.Pro) }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                .clickable { Router.showPro("setup") }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.size(34.dp).clip(CircleShape).background(T.gradient), contentAlignment = Alignment.Center) {
                                     Icon(Icons.Filled.Bolt, null, tint = T.accentInk, modifier = Modifier.size(18.dp))
                                 }

@@ -250,6 +250,12 @@ struct NewScoutSheet: View {
     private func send() {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard t.count >= 2, !working else { return }
+        // Already at Free's scout limit: this is the moment Pro means something, so show it.
+        if store.isCloud && !store.isPro && store.squadFull {
+            focused = false
+            router.showPro(from: "new_scout_limit")
+            return
+        }
         focused = false
         working = true
         Task { @MainActor in

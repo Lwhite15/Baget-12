@@ -194,7 +194,7 @@ struct DeployAgentView: View {
         if a.name.isEmpty { a.name = String("\(a.mission.label.capitalizedFirst) Hunter".prefix(40)) }
         if store.squadFull {
             error = store.scoutLimitMessage
-            if !store.isPro && store.isCloud { router.sheet = .pro }
+            if !store.isPro && store.isCloud { router.showPro(from: "scout_limit") }
             return
         }
         // The icon: a photo is kept on the phone now and uploaded once the agent exists.

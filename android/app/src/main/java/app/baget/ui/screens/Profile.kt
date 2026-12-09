@@ -245,7 +245,7 @@ private fun PlanRows() {
     val context = LocalContext.current
     if (!store.isCloud) return
     RowButton(if (store.isPro) "Baget Pro" else "Go Pro: hunt around the clock", Icons.Filled.Bolt, trailing = if (store.isPro) "Active" else null,
-        enabled = !(store.isPro && store.plan?.plan == "comp")) { Router.open(Sheet.Pro) }
+        enabled = !(store.isPro && store.plan?.plan == "comp")) { Router.showPro("settings") }
     if (store.isPro && store.plan?.plan != "comp") RowButton("Manage or cancel subscription", Icons.Filled.CreditCard) {
         // Straight to their Baget plan in Play when we know which one; otherwise Play's subscriptions list.
         val sku = Billing.ownedProduct?.let { "sku=$it&" } ?: ""
@@ -268,6 +268,13 @@ fun PaywallSheet() {
     var selected by remember { mutableStateOf("baget.pro.yearly") }
     var message by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { Billing.loadProducts() }
+    DisposableEffect(Unit) {
+        Analytics.track(AnalyticsEvent.PAYWALL_SHOWN, mapOf("from" to Router.paywallFrom))
+        onDispose {
+            if (!store.isPro) Analytics.track(AnalyticsEvent.PAYWALL_CLOSED, mapOf("from" to Router.paywallFrom))
+            Router.paywallFrom = "other"
+        }
+    }
     LaunchedEffect(store.isPro) { if (store.isPro) { Router.say("You're Pro. Your scouts hunt around the clock now."); Router.close() } }
 
     data class Option(val id: String, val title: String, val price: String, val note: String?)

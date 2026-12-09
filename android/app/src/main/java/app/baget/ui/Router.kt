@@ -67,6 +67,10 @@ object Router {
     var askSize by mutableStateOf<String?>(null)
     /** Words to start "Send a new scout" with (from a link like baget://gift). */
     var newScoutPrefill by mutableStateOf<String?>(null)
+    /** Where the Pro screen was opened from (for "paywall_shown"). */
+    var paywallFrom = "other"
+    /** Opens the Pro screen, noting where from. */
+    fun showPro(from: String) { paywallFrom = from; open(Sheet.Pro) }
     /** A link that arrived before you were signed in and set up; it opens once you are. */
     var pendingLink by mutableStateOf<android.net.Uri?>(null)
 

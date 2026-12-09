@@ -163,6 +163,14 @@ final class Router {
     var newScoutPrefill: String?
     /// A link that arrived before you were signed in and set up; it opens once you are.
     var pendingLink: URL?
+    /// Where the Pro screen was opened from (for "paywall_shown").
+    var paywallFrom = "other"
+
+    /// Opens the Pro screen, noting where from.
+    @MainActor func showPro(from: String) {
+        paywallFrom = from
+        sheet = .pro
+    }
 
     /// What a link asks for: a new scout to start (with its first words), or a tab. Handles baget:// links and
     /// shopbaget.com pages (passed in by the website's "Open" banner). Nil for links Baget doesn't know.

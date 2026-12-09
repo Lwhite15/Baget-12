@@ -38,6 +38,11 @@ struct PaywallView: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { dismiss() }.labelStyle(DuoBarLabel()) } }
         }
         .task { await store.loadProProducts() }
+        .onAppear { Analytics.track(.paywallShown, ["from": router.paywallFrom, "trial": store.proTrialEligible]) }
+        .onDisappear {
+            if !store.isPro { Analytics.track(.paywallClosed, ["from": router.paywallFrom]) }
+            router.paywallFrom = "other"
+        }
         .onChange(of: store.isPro) { _, pro in if pro { router.say(String(localized: "You're Pro. Your scouts hunt around the clock now.")); dismiss() } }
     }
 
@@ -160,7 +165,7 @@ struct PlanStatusPill: View {
 
     var body: some View {
         if store.isCloud, let p = store.plan {
-            Button { if !p.pro { router.sheet = .pro } } label: {
+            Button { if !p.pro { router.showPro(from: "plan_pill") } } label: {
                 HStack(spacing: 6) {
                     Circle().fill(p.huntingNow ? Theme.green : Theme.muted).frame(width: 7, height: 7)
                     Text(text(p)).font(.caption.weight(.semibold)).foregroundStyle(Theme.ink)
@@ -193,7 +198,7 @@ struct PlanSettingsRows: View {
 
     var body: some View {
         if store.isCloud {
-            Button { router.sheet = .pro } label: {
+            Button { router.showPro(from: "settings") } label: {
                 HStack {
                     Label(store.isPro ? String(localized: "Baget Pro") : String(localized: "Go Pro: hunt around the clock"), systemImage: "bolt.fill")
                     Spacer()
