@@ -1,7 +1,7 @@
 {
-  "subtitle": "Finds drops, restocks & deals",
-  "promotionalText": "Holiday hunting is on: your AI scouts are finding gifts, restocks and deals right now.",
-  "keywords": "stylist,curator,gift,wishlist,taste,style,fashion,perfume,fragrance,sneaker,watch,vintage,decor",
+  "subtitle": "Scouts that learn your taste",
+  "promotionalText": "Holiday hunting is on: tell Baget who you're shopping for and your AI scouts find gifts they'll love.",
+  "keywords": "stylist,curator,gift,wishlist,finder,style,fashion,perfume,fragrance,sneaker,watch,vintage,decor",
   "supportUrl": "https://shopbaget.com/support/",
   "marketingUrl": "https://shopbaget.com/",
   "privacyPolicyUrl": "https://shopbaget.com/privacy/",
@@ -12,7 +12,7 @@
   "build": "291",
   "reviewNotes": "Sign in: tap 'Continue with email', then 'Sign in', and use the demo account below. The account has three scouts with real finds. Baget Pro is an auto-renewing subscription (monthly or yearly) on the Pro screen, reachable from Settings > Go Pro.",
   "demoAccountName": "appreview@example.com",
-  "version": "1.6",
-  "whatsNew": "What's new in 1.6\n• A faster start: pick what you're into and your scouts start hunting right away.\n• Your scouts ask for your size when they need it, so they only bring things that fit.\n• Made for iPhone Duo: a cleaner layout when it's open, with each find and why it's for you side by side.\n• Clearer picks: tidier reasons and brand names on every find.",
+  "version": "1.6.1",
+  "whatsNew": "What's new in 1.6.1\n• A clearer welcome: Baget is your AI personal shopper that learns your taste and brings you things you'll love, including ones you didn't know to look for.\n• Upfront about AI: your scouts run on AI from Anthropic and Google, and they never get your email.\n• Privacy policy and support now live at shopbaget.com.",
   "name": "Baget: AI Personal Shopper"
 }

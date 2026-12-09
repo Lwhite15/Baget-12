@@ -31,7 +31,8 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = setting("BAGET_BUILD_NUMBER", "1").toInt()
-        versionName = setting("BAGET_VERSION", "1.0")
+        // Same version number as the iPhone app (MARKETING_VERSION in project.yml).
+        versionName = setting("BAGET_VERSION", Regex("MARKETING_VERSION: \"([0-9.]+)\"").find(rootProject.file("../project.yml").takeIf { it.exists() }?.readText() ?: "")?.groupValues?.get(1) ?: "1.0")
 
         val ref = setting("SUPABASE_PROJECT_REF")
         val url = setting("BAGET_SUPABASE_URL", if (ref.isNotEmpty()) "https://$ref.supabase.co" else "")
