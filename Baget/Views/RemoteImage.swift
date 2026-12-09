@@ -5,10 +5,13 @@ import CoreImage
 import CryptoKit
 
 /// A product photo ready to show. `lifted` means the product was cut out of its background
-/// (transparent around it), so it sits on the app's own tile; otherwise it's the photo as-is.
+/// (transparent around it), so it sits on the app's own dark tile; otherwise it's the photo as-is,
+/// shown as a rounded picture on that same tile. `dark` marks a dark product (black bottle, dark shoe),
+/// which gets a brighter spotlight so it doesn't disappear.
 struct ProductPhoto {
     let image: UIImage
     let lifted: Bool
+    var dark = false
 }
 
 extension Notification.Name {
@@ -79,12 +82,14 @@ final class ImageCache {
     // MARK: Off the main thread
 
     nonisolated private static func key(_ url: URL) -> String {
-        SHA256.hash(data: Data(("v2:" + url.absoluteString).utf8)).prefix(16).map { String(format: "%02x", $0) }.joined()
+        SHA256.hash(data: Data(("v3:" + url.absoluteString).utf8)).prefix(16).map { String(format: "%02x", $0) }.joined()
     }
 
     nonisolated private static func readDisk(_ key: String) -> ProductPhoto? {
         let lifted = dir.appendingPathComponent("\(key)-cut.png")
         if let img = UIImage(contentsOfFile: lifted.path) { return ProductPhoto(image: img, lifted: true) }
+        let dark = dir.appendingPathComponent("\(key)-dark.png")
+        if let img = UIImage(contentsOfFile: dark.path) { return ProductPhoto(image: img, lifted: true, dark: true) }
         let flat = dir.appendingPathComponent("\(key)-flat.jpg")
         if let img = UIImage(contentsOfFile: flat.path) { return ProductPhoto(image: img, lifted: false) }
         return nil
@@ -94,6 +99,10 @@ final class ImageCache {
     nonisolated private static func quick(_ data: Data) -> ProductPhoto? {
         guard let raw = UIImage(data: data), raw.size.width >= 120, raw.size.height >= 120 else { return nil }
         let img = raw.preparingThumbnail(of: fit(raw.size, max: 800)) ?? raw
+        // Most store photos are shot on white: lifting that off is quick, so the tile looks right from the start.
+        if let cut = knockOutWhite(img), let look = visibility(cut) {
+            return ProductPhoto(image: cut, lifted: true, dark: look.brightness <= 0.28)
+        }
         return ProductPhoto(image: trimWhite(img) ?? img, lifted: false)
     }
 
@@ -101,16 +110,14 @@ final class ImageCache {
     nonisolated private static func process(_ data: Data, key: String) -> ProductPhoto? {
         guard let raw = UIImage(data: data), raw.size.width >= 120, raw.size.height >= 120 else { return nil }
         let img = raw.preparingThumbnail(of: fit(raw.size, max: 1000)) ?? raw
-        if let cut = lift(img), let look = visibility(cut), look.coverage > 0.12 {
-            if look.brightness > 0.28 {
-                if let png = cut.pngData() { try? png.write(to: dir.appendingPathComponent("\(key)-cut.png"), options: .atomic) }
-                return ProductPhoto(image: cut, lifted: true)
-            }
-            // A dark product (black bottle, dark shoe) vanishes on the app's dark tiles: put the cut-out on white instead.
-            if let white = onWhite(cut), let jpg = white.jpegData(compressionQuality: 0.85) {
-                try? jpg.write(to: dir.appendingPathComponent("\(key)-flat.jpg"), options: .atomic)
-                return ProductPhoto(image: white, lifted: false)
-            }
+        // Vision's cut-out first (it handles any background), then the plain white knock-out.
+        var cut: UIImage?
+        if let c = lift(img), let look = visibility(c), look.coverage > 0.12 { cut = c }
+        if cut == nil { cut = knockOutWhite(img) }
+        if let cut, let look = visibility(cut), let png = cut.pngData() {
+            let dark = look.brightness <= 0.28
+            try? png.write(to: dir.appendingPathComponent("\(key)-\(dark ? "dark" : "cut").png"), options: .atomic)
+            return ProductPhoto(image: cut, lifted: true, dark: dark)
         }
         let flat = trimWhite(img) ?? img
         if let jpg = flat.jpegData(compressionQuality: 0.85) { try? jpg.write(to: dir.appendingPathComponent("\(key)-flat.jpg"), options: .atomic) }
@@ -129,7 +136,7 @@ final class ImageCache {
         else { return nil }
         let w = CVPixelBufferGetWidth(buffer), h = CVPixelBufferGetHeight(buffer)
         let share = Double(w * h) / Double(max(1, cg.width * cg.height))
-        guard share > 0.04, share < 0.97 else { return nil }
+        guard share > 0.005, share < 0.97 else { return nil }
         let ci = CIImage(cvPixelBuffer: buffer)
         guard let out = CIContext(options: [.useSoftwareRenderer: false]).createCGImage(ci, from: ci.extent) else { return nil }
         return UIImage(cgImage: out)
@@ -157,18 +164,69 @@ final class ImageCache {
         return (Double(seen) / Double(w * h), light / Double(seen))
     }
 
-    /// The cut-out centered on white with a little margin, the way stores shoot products.
-    nonisolated private static func onWhite(_ img: UIImage) -> UIImage? {
-        let pad = max(img.size.width, img.size.height) * 0.08
-        let size = CGSize(width: img.size.width + pad * 2, height: img.size.height + pad * 2)
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = true
-        return UIGraphicsImageRenderer(size: size, format: format).image { ctx in
-            UIColor.white.setFill()
-            ctx.fill(CGRect(origin: .zero, size: size))
-            img.draw(in: CGRect(x: pad, y: pad, width: img.size.width, height: img.size.height))
+    /// Lifts a product off a plain white (or near-white) studio background: every near-white pixel connected
+    /// to the photo's edge becomes transparent, with a soft edge, and the result is cropped to the product.
+    /// Nil when the photo isn't on white, or nothing sensible is left (a white product on white, a scene).
+    nonisolated static func knockOutWhite(_ img: UIImage) -> UIImage? {
+        guard let cg = img.cgImage else { return nil }
+        let w = cg.width, h = cg.height
+        guard w >= 60, h >= 60 else { return nil }
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let ctx = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: w, height: h))
+        func bg(_ i: Int) -> Bool {
+            let r = Int(px[i * 4]), g = Int(px[i * 4 + 1]), b = Int(px[i * 4 + 2])
+            return min(r, g, b) > 226 && max(r, g, b) - min(r, g, b) < 20
         }
+        // The border has to be mostly white, or this isn't a studio shot.
+        var border: [Int] = []
+        for x in 0..<w { border.append(x); border.append((h - 1) * w + x) }
+        for y in 1..<(h - 1) { border.append(y * w); border.append(y * w + w - 1) }
+        let whiteEdge = border.filter(bg)
+        guard Double(whiteEdge.count) / Double(border.count) > 0.8 else { return nil }
+        // Flood fill the background from the edge.
+        var clear = [Bool](repeating: false, count: w * h)
+        var stack = whiteEdge
+        for i in whiteEdge { clear[i] = true }
+        @inline(__always) func visit(_ n: Int) { if !clear[n] && bg(n) { clear[n] = true; stack.append(n) } }
+        while let i = stack.popLast() {
+            let x = i % w, y = i / w
+            if x > 0 { visit(i - 1) }
+            if x < w - 1 { visit(i + 1) }
+            if y > 0 { visit(i - w) }
+            if y < h - 1 { visit(i + w) }
+        }
+        var minX = w, minY = h, maxX = -1, maxY = -1, kept = 0
+        for y in 0..<h {
+            for x in 0..<w {
+                let i = y * w + x
+                if clear[i] {
+                    px[i * 4] = 0; px[i * 4 + 1] = 0; px[i * 4 + 2] = 0; px[i * 4 + 3] = 0
+                    continue
+                }
+                kept += 1
+                minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y)
+                // Soften the edge: light pixels touching the background fade out a little.
+                let touches = (x > 0 && clear[i - 1]) || (x < w - 1 && clear[i + 1]) || (y > 0 && clear[i - w]) || (y < h - 1 && clear[i + w])
+                if touches {
+                    let lum = (Int(px[i * 4]) + Int(px[i * 4 + 1]) + Int(px[i * 4 + 2])) / 3
+                    if lum > 190 {
+                        let a = max(60, 255 - (lum - 190) * 3)
+                        for c in 0..<3 { px[i * 4 + c] = UInt8(Int(px[i * 4 + c]) * a / 255) }
+                        px[i * 4 + 3] = UInt8(a)
+                    }
+                }
+            }
+        }
+        let share = Double(kept) / Double(w * h)
+        guard share > 0.01, share < 0.95, maxX > minX, maxY > minY else { return nil }
+        guard let out = ctx.makeImage() else { return nil }
+        let pad = Int(Double(max(maxX - minX, maxY - minY)) * 0.03)
+        let rect = CGRect(x: max(0, minX - pad), y: max(0, minY - pad),
+                          width: min(w, maxX + pad + 1) - max(0, minX - pad), height: min(h, maxY + pad + 1) - max(0, minY - pad))
+        guard let cropped = out.cropping(to: rect) else { return nil }
+        return UIImage(cgImage: cropped)
     }
 
     /// Crops away plain white or near-white margins so the product fills the tile.

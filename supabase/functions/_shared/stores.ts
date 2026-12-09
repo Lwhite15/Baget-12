@@ -168,6 +168,8 @@ export function shopifyListing(p: ShopifyProduct, domain: string, storeName: str
   const avail = variants.filter((v) => v.available);
   const image = p.images?.[0]?.src;
   if (!title || !p.handle || !avail.length || !image) return null;
+  // A sample/decant page ("serene-santal-sample-decants"): the page sells sample sizes, so it isn't the product.
+  if (/(^|-)(samples?|decants?|sampler)(-|$)/i.test(p.handle)) return null;
   // The product's own price, not a sample's: a $7 vial sold next to a $395 bottle isn't the price of the bottle.
   const full = avail.filter((v) => !smallSize(`${v.title ?? ""} ${v.option1 ?? ""} ${v.option2 ?? ""}`));
   const prices = full.map((v) => Number(v.price)).filter((x) => x > 0);
@@ -205,14 +207,17 @@ type Scout = Agent & { pro?: boolean };
 export async function storeFeeds(limit: number, now = new Date(), fetchFn: FetchFn = fetch) {
   const due = await db.rpc<{ domain: string; categories: string[]; shopify: boolean | null }[]>("claim_feeds", { p_n: limit });
   if (!due.length) return { stores: 0, read: 0, kept: 0 };
-  const storeRows = await db.select<{ domain: string; name: string; currency: string | null }>("stores",
-    `select=domain,name,currency&domain=in.(${due.map((d) => `"${d.domain}"`).join(",")})`).catch(() => []);
+  const storeRows = await db.select<{ domain: string; name: string; currency: string | null; kind?: string }>("stores",
+    `select=domain,name,currency,kind&domain=in.(${due.map((d) => `"${d.domain}"`).join(",")})`).catch(() => []);
+  // Decant shops sell samples of other brands' perfumes: their pages aren't the full product.
+  const decants = new Set(storeRows.filter((r) => r.kind === "decants").map((r) => r.domain));
   const names = new Map(storeRows.map((r) => [r.domain, r.name]));
   const currencies = new Map(storeRows.filter((r) => r.currency).map((r) => [r.domain, r.currency!]));
   const cats = [...new Set(due.flatMap((d) => d.categories))];
   const scouts = await db.rpc<Scout[]>("feed_scouts", { p_categories: cats }).catch(() => [] as Scout[]);
   let read = 0, kept = 0;
   for (const d of due) {
+    if (decants.has(d.domain)) continue;
     const got = await shopifyProducts(d.domain, d.shopify === true ? currencies.get(d.domain) ?? null : null, fetchFn).catch(() => null);
     if (!got) {
       if (d.shopify !== false) await db.update("stores", `domain=eq.${d.domain}`, { shopify: false }).catch(() => {});

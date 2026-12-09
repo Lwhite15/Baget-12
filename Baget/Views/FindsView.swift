@@ -609,8 +609,11 @@ struct ProductThumb: View {
     var body: some View {
         ZStack {
             if let photo {
-                Rectangle().fill(photo.lifted ? AnyShapeStyle(Theme.panel) : AnyShapeStyle(Color.white))
-                Image(uiImage: photo.image).resizable().interpolation(.high).scaledToFit().padding(photo.lifted ? 8 : 4)
+                Rectangle().fill(Theme.panel)
+                if photo.dark { Rectangle().fill(RadialGradient(colors: [Color.white.opacity(0.28), .clear], center: .center, startRadius: 0, endRadius: 60)) }
+                Image(uiImage: photo.image).resizable().interpolation(.high).scaledToFit()
+                    .clipShape(RoundedRectangle(cornerRadius: photo.lifted ? 0 : 6, style: .continuous))
+                    .padding(photo.lifted ? 8 : 4)
             } else {
                 Theme.glass
                 RadialGradient(colors: [Theme.blue.opacity(0.35), .clear], center: .topLeading, startRadius: 0, endRadius: size)

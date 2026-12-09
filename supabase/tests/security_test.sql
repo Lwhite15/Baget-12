@@ -409,6 +409,21 @@ set role authenticated;
 select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
 select t.ok(exists (select 1 from public.for_you(24) x where x ->> 'kind' = 'similar' and x -> 'listing' ->> 'title' = 'Seedco Trail Suede' and x ->> 'reason' like 'Like your Seed Runner%'), 'comparable to a scout find: same brand, shared details, similar price');
 select t.ok(exists (select 1 from public.for_you(24) x where x ->> 'kind' = 'yours' and x -> 'listing' ->> 'title' = 'Seed Runner Suede'), 'and the find itself is there');
+reset role;
+update public.listings set title = 'Runner' where fingerprint = 'fy|seed';
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+select t.ok(exists (select 1 from public.for_you(24) x where x ->> 'kind' = 'similar' and x ->> 'reason' = 'Like your Seedco Runner'),
+            'a one-word product name gets its brand in the reason ("Like your Seedco Runner", not "Like your Runner")');
+reset role;
+update public.listings set title = 'OG', brand = '' where fingerprint = 'fy|seed';
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+select t.ok(not exists (select 1 from public.for_you(24) x where x ->> 'reason' = 'Like your OG'), 'never "Like your OG"');
+reset role;
+update public.listings set title = 'Seed Runner Suede', brand = 'Seedco' where fingerprint = 'fy|seed';
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
 select t.ok((select x ->> 'kind' = 'yours' from public.for_you(24) x limit 1), 'their scouts'' finds lead');
 -- "Like your …" stops once its row is full, and still shows the same product from two stores once.
 reset role;

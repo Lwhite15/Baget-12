@@ -183,8 +183,8 @@ struct Plate: View {
     private var radius: CGFloat { compact ? 10 : (lead ? 22 : 18) }
     /// A thumbnail (rows, the Trending line): the photo fills the tile, with no brand, store or initials over it.
     private var compact: Bool { height < 90 }
-    /// A photo that couldn't be cut out shows on white, the way stores shoot products.
-    private var onWhite: Bool { photo.map { !$0.lifted } ?? false }
+    /// Every photo sits on the same dark tile; one that couldn't be cut out shows as a rounded picture on it.
+    private var onWhite: Bool { false }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -194,7 +194,8 @@ struct Plate: View {
                     .resizable()
                     .interpolation(.high)
                     .scaledToFit()
-                    .shadow(color: photo.lifted ? .black.opacity(0.45) : .clear, radius: 14, y: 8)
+                    .clipShape(RoundedRectangle(cornerRadius: photo.lifted || compact ? 0 : 12, style: .continuous))
+                    .shadow(color: photo.lifted && !photo.dark ? .black.opacity(0.45) : .clear, radius: 14, y: 8)
                     .padding(.horizontal, compact ? 3 : (photo.lifted ? 18 : 10))
                     .padding(.top, compact ? 3 : 50)
                     .padding(.bottom, compact ? 3 : 24)
@@ -239,7 +240,12 @@ struct Plate: View {
         } else if photo != nil {
             // Cut-out product on a soft spotlight.
             shape.fill(Theme.panel)
-            shape.fill(RadialGradient(colors: [Theme.cyan.opacity(0.22), .clear], center: .center, startRadius: 0, endRadius: height * 0.8))
+            // A dark product gets a brighter, whiter spotlight so it stands out.
+            if photo?.dark == true {
+                shape.fill(RadialGradient(colors: [Color.white.opacity(0.30), Theme.cyan.opacity(0.22), .clear], center: .center, startRadius: 0, endRadius: height * 0.75))
+            } else {
+                shape.fill(RadialGradient(colors: [Theme.cyan.opacity(0.22), .clear], center: .center, startRadius: 0, endRadius: height * 0.8))
+            }
             shape.strokeBorder(Theme.line)
         } else if lead {
             shape.fill(Theme.gradient)

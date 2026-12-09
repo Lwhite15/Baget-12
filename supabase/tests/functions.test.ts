@@ -827,6 +827,9 @@ await test("scouts keep bringing new options that fit what was asked", async () 
   assert.equal(M.partialProduct(a, "Twisted Lily x After Hours (5 x 2ml)"), true);
   assert.equal(M.partialProduct(a, "Givenchy Organza Indecence EdP decant sample"), true);
   assert.equal(M.partialProduct(a, "Nishane Ani Extrait de Parfum 100 ml"), false);
+  // The page path counts too: a decant shop's sample page with a clean title.
+  assert.equal(M.partialProduct(a, `Serene Santal ${M.pagePath("https://scentsplit.com/products/june-thirtieth-serene-santal-sample-decants")}`), true);
+  assert.equal(M.partialProduct(a, `Serene Santal ${M.pagePath("https://junethirtieth.com/products/serene-santal")}`), false);
   const L = (title: string, price: number) => ({ title, brand: "", category: "fragrance", price, market: null, source: "x", traits: [], tags: [] });
   assert.equal(M.match(a, L("Rare niche fragrance extrait", 90), [], { own: true }), null, "under their floor");
   assert.equal(M.match(a, L("Rare niche fragrance mini 5ml", 300), [], { own: true }), null, "a mini");
@@ -1724,6 +1727,7 @@ await test("store map: a Shopify product becomes a listing in the right category
   const shoe = { title: "New Balance 990v6 Grey", handle: "nb-990v6-grey", vendor: "New Balance", product_type: "Footwear", tags: ["Mens", "Made in USA"],
     images: [{ src: "https://cdn.shopify.com/a.jpg" }],
     variants: [{ option1: "9", price: "199.99", available: false }, { option1: "10", price: "199.99", available: true }, { option1: "10.5", price: "199.99", available: true }] };
+  assert.equal(St.shopifyListing({ ...shoe, handle: "serene-santal-sample-decants" }, "kith.com", "Kith", ["sneakers", "apparel"]), null, "a sample/decant page isn't the product");
   const l = St.shopifyListing(shoe, "kith.com", "Kith", ["sneakers", "apparel"])!;
   assert.equal(l.category, "sneakers");
   assert.equal(l.price, 199.99);

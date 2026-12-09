@@ -210,6 +210,11 @@ export function minBudgetOf(a: Agent): number | null {
   return n >= 5 ? n : null;
 }
 
+/** A product page's path as words ("/products/serene-santal-sample-decants" → "products serene santal sample decants"). */
+export function pagePath(url: string | null | undefined): string {
+  try { return new URL(url ?? "").pathname.replace(/[-_/]+/g, " ").trim(); } catch { return ""; }
+}
+
 /** Samples, decants, minis and travel sizes: not the product itself, unless that's what they're hunting. */
 const PARTIAL = /\b(samples?|decants?|decanted|vials?|minis?|miniatures?|travel[- ]size|travel spray|atomi[sz]ers?|sampler|discovery set|\d+\s?x\s?\d+(?:\.\d+)?\s?ml|[1-9](?:\.\d+)?\s?ml)\b/i;
 export function partialProduct(a: Agent, title: string): boolean {
@@ -243,7 +248,8 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
   // A floor they set ("$250 and up") is a real limit too.
   const floor = minBudgetOf(a);
   if (floor && l.price && l.price < floor * 0.85) return null;
-  if ((a.mission_category === "fragrance" || l.category === "fragrance") && partialProduct(a, l.title)) return null;
+  // The page counts too: a store's "…-sample-decants" page shows the sample sizes first, whatever the title says.
+  if ((a.mission_category === "fragrance" || l.category === "fragrance") && partialProduct(a, `${l.title} ${pagePath(l.url)}`)) return null;
   const inf = info(l.category);
   const why: string[] = [];
   let pts = 0;
