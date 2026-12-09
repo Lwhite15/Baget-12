@@ -75,7 +75,12 @@ open_states = ("READY_FOR_REVIEW", "UNRESOLVED_ISSUES")
 subs = call("GET", f"/reviewSubmissions?filter[app]={aid}&filter[platform]=IOS&limit=20")["data"]
 for s in subs:
     if s["attributes"]["state"] in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
-        note(f"Already submitted: {s['attributes']['state']}"); sys.exit(0)
+        # Only "already submitted" if THIS version is in it: an in-app event can be waiting in its own submission.
+        items = call("GET", f"/reviewSubmissions/{s['id']}/items?include=appStoreVersion&limit=50")["data"]
+        if any(((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data", {}) and
+               i["relationships"]["appStoreVersion"]["data"]["id"] == vid for i in items):
+            note(f"Already submitted: {s['attributes']['state']}"); sys.exit(0)
+        note(f"A submission is {s['attributes']['state']} without this version (e.g. an in-app event); submitting the version separately")
 rs = next((s for s in subs if s["attributes"]["state"] in open_states), None)
 if not rs:
     rs = call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
