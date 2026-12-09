@@ -130,6 +130,7 @@ export async function quota(userId: string, fn: string, perHour: number, perDay:
   });
   if (r === "hour") throw new HttpError(429, "You're going fast. Give it a few minutes and try again.");
   if (r === "day") throw new HttpError(429, "That's the limit for today. It resets tomorrow.");
+  if (r === "busy") throw new HttpError(503, "Baget is extra busy right now. Try again in a little while.");
 }
 
 /** Scheduler and database-trigger calls carry a shared secret. */

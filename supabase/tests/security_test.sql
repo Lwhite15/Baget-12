@@ -943,3 +943,40 @@ select t.ok(public.clean_traits(array['kool grey', 'filter-gender_men', 'dev-sea
 insert into public.listings (fingerprint, title, brand, category, url, price, traits)
   values ('numbrand|1', 'New Balance 550 Leather Sneaker', '2718', 'sneakers', 'https://example.com/nb550', 110, array['white', 'filter-gender_men']);
 select t.ok((select brand = '' and traits = array['white'] from public.listings where fingerprint = 'numbrand|1'), 'a numeric store id is not a brand, and store tags are cleaned on save');
+
+-- Security hardening: no peeking at other people's friendships, names, finds; no table-wide access to blocks/reports;
+-- new accounts and bot floods are capped.
+reset role;
+insert into auth.users (id, email) values ('eeeeeeee-0000-0000-0000-000000000005', 'sec@example.com'), ('ffffffff-0000-0000-0000-000000000006', 'sec2@example.com'), ('dddddddd-0000-0000-0000-000000000004', 'sec3@example.com') on conflict do nothing;
+insert into public.friendships (requester, addressee, status) values ('ffffffff-0000-0000-0000-000000000006', 'dddddddd-0000-0000-0000-000000000004', 'accepted');
+select set_config('request.jwt.claim.sub', '', false);
+select t.ok(public.are_friends('ffffffff-0000-0000-0000-000000000006', 'dddddddd-0000-0000-0000-000000000004'), 'the server can still check a friendship');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
+select t.ok(not public.are_friends('ffffffff-0000-0000-0000-000000000006', 'dddddddd-0000-0000-0000-000000000004'),
+            'you can''t ask whether two other people are friends');
+select t.err($$select public.display_label('ffffffff-0000-0000-0000-000000000006')$$, 'you can''t look up any account''s name by id');
+select t.err($$truncate public.user_blocks$$, 'the app can''t wipe the blocks table');
+select t.err($$delete from public.user_reports$$, 'the app can''t delete reports directly');
+reset role;
+insert into public.finds (user_id, listing_id, score) select 'ffffffff-0000-0000-0000-000000000006', id, 50 from public.listings where fingerprint = 'test-upcoming'
+  on conflict do nothing;
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
+select public.set_release_reminder((select id from public.listings where fingerprint = 'test-upcoming'),
+  (select id from public.finds where user_id = 'ffffffff-0000-0000-0000-000000000006' limit 1), null, now() + interval '1 day');
+reset role;
+select t.ok((select find_id is null from public.release_reminders where user_id = 'eeeeeeee-0000-0000-0000-000000000005'
+              and listing_id = (select id from public.listings where fingerprint = 'test-upcoming')),
+            'a reminder can''t point at someone else''s find');
+delete from public.api_hits;
+select t.ok((select count(*) filter (where r = 'ok') = 5 from (select public.take_quota('eeeeeeee-0000-0000-0000-000000000005', 'hunt', 100, 20) r from generate_series(1, 8)) x),
+            'a brand-new account gets a quarter of the daily AI allowance');
+insert into public.api_hits (user_id, fn) select 'ffffffff-0000-0000-0000-000000000006', 'hunt' from generate_series(1, 1000);
+update public.profiles set created_at = now() - interval '3 days' where id = 'dddddddd-0000-0000-0000-000000000004';
+select t.ok(public.take_quota('dddddddd-0000-0000-0000-000000000004', 'hunt', 100, 50) = 'busy', 'a bot flood hits the all-accounts daily ceiling');
+delete from public.api_hits;
+select t.ok(exists (select 1 from pg_trigger where tgname = 'limit_signups'), 'sign-ups have an hourly ceiling');
+insert into public.events (id, install_id, session_id, name, occurred_at, props)
+  select gen_random_uuid(), 'dddddddd-0000-0000-0000-0000000000e9', gen_random_uuid(), 'spam_event', now(), '{}' from generate_series(1, 650);
+select t.ok((select count(*) = 600 from public.events where install_id = 'dddddddd-0000-0000-0000-0000000000e9'), 'one install can''t flood analytics');
