@@ -9,7 +9,7 @@ import { type Block, type ClaudeMessage, HttpError, MODEL, batchResults, batchSt
 import { addImages, linkIsDead, pageProduct, plausiblePrice, smaller, traceImage } from "../_shared/images.ts";
 import { setupDemo, setupShots } from "./demo.ts";
 import { restockCheck } from "../_shared/daily.ts";
-import { blockedDomains, notAProduct, pageKind, releaseLeads, storeFeeds, storeLeads } from "../_shared/stores.ts";
+import { blockedDomains, notAProduct, pageKind, releaseLeads, seenRows, storeFeeds, storeLeads } from "../_shared/stores.ts";
 import { geminiHunt, geminiOn } from "../_shared/gemini.ts";
 import { SEARCH_TOOL, hitsText, serperSearch, serperUsable } from "../_shared/search.ts";
 export { firstName };
@@ -559,7 +559,7 @@ export async function sweepAgent(a: Candidate, trigger: "scheduled" | "manual", 
     // Remember which products this person's scouts came across: their For You is built only from these.
     if (saved.length) {
       await db.raw("/rest/v1/listing_seen", { method: "POST", headers: { Prefer: "return=minimal,resolution=merge-duplicates" },
-        body: JSON.stringify(saved.map((x) => ({ user_id: a.user_id, listing_id: x.id, seen_at: new Date().toISOString() }))) })
+        body: JSON.stringify(seenRows(a.user_id, saved)) })
         .catch((e) => console.error("listing_seen", e));
     }
     const ids = new Map(saved.map((s) => [s.fingerprint, s]));
@@ -970,7 +970,7 @@ export async function pulseAgent(a: Candidate, now = new Date(), fetchFn: typeof
     const saved = await db.rpc<{ id: string }[]>("upsert_listings", { p_user: a.user_id, p_listings: keep });
     if (saved.length) {
       await db.raw("/rest/v1/listing_seen", { method: "POST", headers: { Prefer: "return=minimal,resolution=merge-duplicates" },
-        body: JSON.stringify(saved.map((x) => ({ user_id: a.user_id, listing_id: x.id, seen_at: now.toISOString() }))) })
+        body: JSON.stringify(seenRows(a.user_id, saved, now)) })
         .catch((e) => console.error("pulse seen", e));
     }
   }

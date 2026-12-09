@@ -1776,6 +1776,15 @@ await test("store map: catalogs feed matching scouts' For You; non-Shopify store
   assert.ok(patches.some((p) => p.q.includes("kith.com") && p.b.shopify === true));
 });
 
+await test("listing_seen: one row per listing even when two fingerprints land on the same listing", async () => {
+  const St = await import("../functions/_shared/stores.ts");
+  const at = new Date("2026-12-09T00:00:00Z");
+  const rows = St.seenRows("u1", [{ id: "l1" }, { id: "l2" }, { id: "l1" }], at);
+  assert.deepEqual(rows, [
+    { user_id: "u1", listing_id: "l1", seen_at: at.toISOString() },
+    { user_id: "u1", listing_id: "l2", seen_at: at.toISOString() }]);
+});
+
 await test("store map: each hunt searches its rotation of stores directly", async () => {
   const St = await import("../functions/_shared/stores.ts");
   process.env.SERPER_API_KEY = "serp";

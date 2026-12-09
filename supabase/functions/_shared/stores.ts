@@ -9,6 +9,12 @@ import { db } from "./platform.ts";
 import { type WebHit, serperSearch } from "./search.ts";
 import { queriesFor } from "./sources.ts";
 
+/** listing_seen rows for one person, one per listing: two fingerprints can land on the same listing, and a batch
+ *  that names a row twice fails as a whole ("ON CONFLICT DO UPDATE command cannot affect row a second time"). */
+export function seenRows(user: string, saved: { id: string }[], at: Date = new Date()) {
+  return [...new Set(saved.map((x) => x.id))].map((id) => ({ user_id: user, listing_id: id, seen_at: at.toISOString() }));
+}
+
 type FetchFn = typeof fetch;
 const hostOf = (url: string) => { try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; } };
 
@@ -239,7 +245,7 @@ export async function storeFeeds(limit: number, now = new Date(), fetchFn: Fetch
       }
       kept += saved.length;
       await db.raw("/rest/v1/listing_seen", { method: "POST", headers: { Prefer: "return=minimal,resolution=merge-duplicates" },
-        body: JSON.stringify(saved.map((x) => ({ user_id: user, listing_id: x.id, seen_at: now.toISOString() }))) }).catch((e) => console.error("feed seen", e));
+        body: JSON.stringify(seenRows(user, saved, now)) }).catch((e) => console.error("feed seen", e));
     }
   }
   return { stores: due.length, read, kept };
