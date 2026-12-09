@@ -43,6 +43,10 @@ if want and ver["attributes"]["versionString"] != want and ver["attributes"]["ap
           "relationships": {"app": {"data": {"type": "apps", "id": aid}}}}})["data"]
     note(f"Created version {want}")
 vid = ver["id"]
+# An unreleased version that was never submitted takes the new number (1.6.1 folded into 1.6.2).
+if want and ver["attributes"]["versionString"] != want and ver["attributes"]["appStoreState"] == "PREPARE_FOR_SUBMISSION":
+    ver = call("PATCH", f"/appStoreVersions/{ver['id']}", {"data": {"type": "appStoreVersions", "id": ver["id"],
+          "attributes": {"versionString": want}}})["data"]
 note(f"Editing version {ver['attributes']['versionString']}")
 # With a version live and the next one in progress there are two app infos; edit the one that isn't live.
 infos = call("GET", f"/apps/{aid}/appInfos")["data"]
