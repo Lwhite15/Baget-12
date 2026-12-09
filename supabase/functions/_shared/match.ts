@@ -19,6 +19,8 @@ export interface Agent {
   mode: "alert" | "ask" | "auto";
   voice: "hype" | "chill" | "straight";
   learned: Record<string, number>;
+  /** Style details learned from "Not this product" passes (counts 1-3; see style_details in the database). */
+  avoid?: Record<string, number>;
   price_note: number;
   /** "interest" (default) hunts wide; "specific" stays tight on one thing. */
   focus?: "interest" | "specific";
@@ -215,6 +217,15 @@ export function pagePath(url: string | null | undefined): string {
   try { return new URL(url ?? "").pathname.replace(/[-_/]+/g, " ").trim(); } catch { return ""; }
 }
 
+/** Style details a pass or a like can teach (same list as public.style_details in the database). */
+export const STYLE_DETAILS: string[] = ["black", "white", "red", "blue", "green", "pink", "purple", "yellow", "orange", "brown", "beige", "cream", "grey", "gray", "navy", "olive", "tan", "gold", "silver", "burgundy", "camo", "neon", "multicolor", "leather", "suede", "canvas", "mesh", "knit", "nylon", "denim", "wool", "cotton", "fleece", "velvet", "patent", "gore-tex", "rubber", "titanium", "ceramic", "linen", "corduroy", "sherpa", "cashmere", "chunky", "slim", "oversized", "cropped", "high-top", "low-top", "platform", "retro", "vintage", "minimalist", "graphic", "logo", "distressed", "tie-dye", "floral", "striped", "plaid", "sporty", "puffer", "quilted", "hooded", "slip-on", "boots", "sandals", "clogs", "loafers", "oud", "vanilla", "rose", "musk", "amber", "citrus", "tobacco", "patchouli", "sandalwood", "vetiver", "lavender", "jasmine", "coffee", "gourmand", "aquatic", "powdery", "smoky", "sweet", "fruity", "woody", "spicy", "leathery", "incense", "cherry", "coconut", "chronograph", "diver", "dress watch", "quartz", "automatic", "gmt", "field watch", "smartwatch", "skeleton"];
+
+/** The style details in a product's title and tags ("Black suede high-top" → black, high-top, suede). */
+export function styleDetails(title: string, traits: string[] = []): string[] {
+  const hay = ` ${`${title} ${traits.join(" ")}`.toLowerCase().replace(/[^a-z0-9-]+/g, " ")} `;
+  return [...new Set(STYLE_DETAILS.filter((w) => hay.includes(` ${w} `)).map((w) => w === "gray" ? "grey" : w))].sort();
+}
+
 /** Samples, decants, minis and travel sizes: not the product itself, unless that's what they're hunting. */
 const PARTIAL = /\b(samples?|decants?|decanted|vials?|minis?|miniatures?|travel[- ]size|travel spray|atomi[sz]ers?|sampler|discovery set|\d+\s?x\s?\d+(?:\.\d+)?\s?ml|[1-9](?:\.\d+)?\s?ml)\b/i;
 export function partialProduct(a: Agent, title: string): boolean {
@@ -274,6 +285,10 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
   const disliked = keys.filter((k) => (learned[norm(k)] ?? 0) < 0);
   if (liked.length) { pts += liked.reduce((t, k) => t + Math.min(3, learned[norm(k)]) * 6, 0); why.push(`You've gone for ${liked.slice(0, 3).join(", ")} before`); }
   if (disliked.length) { pts += disliked.reduce((t, k) => t + Math.max(-3, learned[norm(k)]) * 8, 0); why.push(`Heads up: you passed on ${disliked.slice(0, 2).join(", ")} before`); }
+  // Details they've passed on more than once ("Not this product" on two black, suede things): steer away from them.
+  const avoid = a.avoid ?? {};
+  const avoided = styleDetails(l.title, l.traits).filter((d) => (avoid[d] ?? 0) >= 2);
+  if (avoided.length) pts -= avoided.reduce((t, d) => t + (Math.min(3, avoid[d]) - 1) * 10, 0);
   if (fit === true) why.push(`In stock in your size, ${a.size}`);
   if (cap && l.price && l.price > cap * 1.1) { pts -= 25; why.push(`A bit over your $${Math.round(cap).toLocaleString("en-US")} budget`); }
   const boost = intel(a);

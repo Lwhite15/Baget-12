@@ -137,15 +137,27 @@ export function localNow(tz: string, now = new Date()): { date: string; hour: nu
   return { date: `${get("year")}-${get("month")}-${get("day")}`, hour: Number(get("hour")) };
 }
 
-interface Pick { id: string; score: number; listing: { title: string } | null; agent: { name: string } | null }
+interface Pick { id: string; score: number; why?: string[] | null; listing: { title: string } | null; agent: { name: string } | null }
 interface Payoff { kind: string; find: { listing: { title: string } | null } | null }
 
 const short = (t: string) => t.length > 38 ? t.slice(0, 37).trimEnd() + "…" : t;
 
-/** "Morning Larry! Your drop is in: 9 picks from 3 scouts. Plus the Goldwin Terry Zip Hoodie you're watching dropped in price." */
+/** "Morning Larry! Today's top pick: Salomon XT-6 GTX (matches your keywords: gore-tex). Plus 8 more in today's drop."
+ *  Leads with the single best pick (its photo rides along on the notification), not a count. Without one, the count. */
 export function digestText(name: string, picks: number, scouts: number, payoff?: { kind: string; title: string },
-                           firstDays?: { found: number }): string {
+                           firstDays?: { found: number }, top?: { title: string; why?: string }): string {
   const hi = name ? `Morning ${name}!` : "Morning!";
+  if (top?.title) {
+    const why = (top.why ?? "").trim().replace(/[.!]+$/, "");
+    const reason = why && why.length <= 70 ? ` (${why[0].toLowerCase()}${why.slice(1)})` : "";
+    const pick = `Today's top pick: ${top.title.length > 60 ? top.title.slice(0, 59).trimEnd() + "…" : top.title}${reason}.`;
+    const more = picks > 1 ? ` Plus ${picks - 1} more in today's drop.` : "";
+    const lead = firstDays && firstDays.found > picks ? ` ${scouts === 1 ? "Your scout" : `Your ${scouts} scouts`} hunted overnight.` : "";
+    const extra = !payoff ? "" : payoff.kind === "restock"
+      ? ` And the ${short(payoff.title)} you're watching is back in stock.`
+      : ` And the ${short(payoff.title)} you're watching dropped in price.`;
+    return `${hi}${lead} ${pick}${more}${extra}`.slice(0, 480);
+  }
   // Someone's first mornings: say what the scouts did while they were away, not just that a drop exists.
   if (firstDays && firstDays.found > picks) {
     const who = scouts === 1 ? "Your scout" : `Your ${scouts} scouts`;
@@ -172,7 +184,7 @@ export async function morningDigest(now = new Date()): Promise<number> {
     await db.update("profiles", `id=eq.${p.id}`, { last_digest_on: date }).catch(() => {});
     await db.rpc("make_drop", { p_user: p.id, p_date: date }).catch((e) => console.error("make_drop", e));
     const picks = await db.select<Pick>("finds",
-      `select=id,score,listing:listings(title),agent:agents(name)&user_id=eq.${p.id}&drop_on=eq.${date}&order=score.desc`);
+      `select=id,score,why,listing:listings(title),agent:agents(name)&user_id=eq.${p.id}&drop_on=eq.${date}&order=score.desc`);
     if (!picks.length || !picks[0].listing) continue;
     const since = new Date(now.getTime() - 24 * 3600_000).toISOString();
     const [pay] = await db.select<Payoff>("notes",
@@ -187,7 +199,8 @@ export async function morningDigest(now = new Date()): Promise<number> {
     }
     await db.insert("notes", {
       user_id: p.id, agent_id: null, sender_name: "Today's Drop", kind: "digest", find_id: picks[0].id,
-      body: digestText(firstName(p.display_name), picks.length, scouts, payoff, firstDays),
+      body: digestText(firstName(p.display_name), picks.length, scouts, payoff, firstDays,
+                       { title: picks[0].listing.title, why: (picks[0].why ?? []).find((w) => !/^heads up/i.test(w)) }),
     }, false);
     sent++;
   }

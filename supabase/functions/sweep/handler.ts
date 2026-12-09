@@ -162,6 +162,8 @@ export function sweepPrompt(a: Agent, today: string, r: Reactions = { liked: [],
     minBudgetOf(a) ? `Price floor: they want things from $${Math.round(minBudgetOf(a)!)} up. Skip anything well under that.` : "",
     Object.entries(a.learned ?? {}).filter(([, w]) => w < 0).length
       ? `Not into: ${Object.entries(a.learned).filter(([, w]) => w < 0).map(([k]) => k).join(", ")}` : "",
+    Object.entries(a.avoid ?? {}).filter(([, n]) => n >= 2).length
+      ? `They keep passing on things with these details, so mostly skip them: ${Object.entries(a.avoid ?? {}).filter(([, n]) => n >= 2).map(([k]) => k).join(", ")}` : "",
     leaning.length ? `Leaning into lately (from what they liked and bought): ${leaning.join(", ")}` : "",
     r.bought.length ? `They bought: ${r.bought.join("; ")}` : "",
     r.liked.length ? `They liked: ${r.liked.join("; ")}` : "",

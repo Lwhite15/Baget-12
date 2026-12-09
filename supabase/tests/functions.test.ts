@@ -50,6 +50,14 @@ const ts = { title: "Travis Scott x Air Jordan 1 Low OG", brand: "Jordan", categ
   creator: "Travis Scott", traits: ["suede", "low top", "reverse swoosh"], tags: ["aj1"], sizes_in_stock: ["9", "10.5", "11"] } as any;
 
 // ── shared logic ──
+await test("match: details passed on twice count against a product; once doesn't", () => {
+  const black = { ...ts, title: "Air Jordan 1 Low OG Black Toe" };
+  const base = M.match(jumpman, black)!.score;
+  assert.equal(M.match({ ...jumpman, avoid: { black: 1 } }, black)!.score, base, "one pass changes nothing");
+  assert.ok(M.match({ ...jumpman, avoid: { black: 3 } }, black)!.score < base, "passed black things three times: it ranks lower");
+  assert.equal(M.match({ ...jumpman, avoid: { black: 3 } }, ts)!.score, M.match(jumpman, ts)!.score, "other products aren't touched");
+});
+
 await test("match: strong fit with reasons and size", () => {
   const m = M.match(jumpman, ts, ["suede"])!;
   assert.ok(m.score >= 70, `score ${m.score}`);
@@ -960,7 +968,7 @@ await test("the daily drop goes out once, at each person's drop time (9am unless
     [/GET .*rest\/v1\/profiles/, () => ok(people)],
     [/POST .*rpc\/make_drop/, (_u, _i, b) => { made.push(b); return ok(3); }],
     [/GET .*rest\/v1\/finds/, (u) => { assert.match(String(u), /drop_on=eq\.2026-10-09/); return ok([
-      { id: "f9", score: 91, listing: { title: "2023 Porsche 911 Carrera T" }, agent: { name: "Porsche Boy" } },
+      { id: "f9", score: 91, why: ["Matches your keywords: carrera t"], listing: { title: "2023 Porsche 911 Carrera T" }, agent: { name: "Porsche Boy" } },
       { id: "f8", score: 80, listing: { title: "Lumen 2BR" }, agent: { name: "HomWrecka" } },
       { id: "f7", score: 78, listing: { title: "Cayman GT4" }, agent: { name: "Porsche Boy" } }]); }],
     [/GET .*rest\/v1\/notes/, () => ok(payoffs)],
@@ -976,7 +984,7 @@ await test("the daily drop goes out once, at each person's drop time (9am unless
   assert.deepEqual(made, [{ p_user: "u1", p_date: "2026-10-09" }], "only u1 is at their drop time");
   assert.equal(notes[0].kind, "digest");
   assert.equal(notes[0].find_id, "f9");
-  assert.equal(notes[0].body, "Morning Larry! Your drop is in: 3 picks from 2 scouts. Plus the Goldwin Terry Zip Hoodie you're watching dropped in price.");
+  assert.equal(notes[0].body, "Morning Larry! Today's top pick: 2023 Porsche 911 Carrera T (matches your keywords: carrera t). Plus 2 more in today's drop. And the Goldwin Terry Zip Hoodie you're watching dropped in price.");
   assert.equal(marked.last_digest_on, "2026-10-09");
   notes = []; made = [];
   route([{ id: "u1", tz: "America/New_York", last_digest_on: "2026-10-09" }]);
@@ -1078,6 +1086,14 @@ await test("personal texts: the agent writes them, with your name and taste; tem
   // Not more found than picked: the usual message.
   assert.equal(daily.digestText("Larry", 9, 3, undefined, { found: 9 }), "Morning Larry! Your drop is in: 9 picks from 3 scouts.");
   assert.equal(daily.digestText("", 1, 1, { kind: "restock", title: "Seiko SPB143" }), "Morning! Your drop is in: 1 pick for you. Plus the Seiko SPB143 you're watching is back in stock.");
+  // With the top pick: lead with it, by name, and why.
+  assert.equal(daily.digestText("Larry", 9, 3, undefined, undefined, { title: "Salomon XT-6 GTX", why: "Shares your gore-tex traits." }),
+    "Morning Larry! Today's top pick: Salomon XT-6 GTX (shares your gore-tex traits). Plus 8 more in today's drop.");
+  assert.equal(daily.digestText("", 1, 1, undefined, { found: 30 }, { title: "Seiko SPB143" }),
+    "Morning! Your scout hunted overnight. Today's top pick: Seiko SPB143.");
+  // Smarter passes: the details a product carries.
+  assert.deepEqual(M.styleDetails("Nike Dunk Low Black Suede High-Top", ["Gray"]), ["black", "grey", "high-top", "suede"]);
+  assert.deepEqual(M.styleDetails("Goldwin Terry Zip Hoodie"), [], "brand words aren't details (Goldwin isn't gold)");
   reset([[/rest\/v1\/finds/, () => ok([{ listing: { title: "Travis Scott x Air Jordan 1 Low OG Reverse Mocha Sail Ridgerock", price: 1500, source: "StockX", image_url: "https://proj.supabase.co/storage/v1/object/public/product-photos/x.jpg" } }])]]);
   assert.equal(await push.findSubtitle("f1"), "Travis Scott x Air Jordan 1 Low OG Reverse… · $1,500 · StockX");
   assert.equal((await push.findInfo("f1")).image, "https://proj.supabase.co/storage/v1/object/public/product-photos/x.jpg", "the photo rides along for the notification extension");

@@ -253,7 +253,7 @@ select t.ok(public.record_finds((select id from public.agents where name = 'Jump
   (select jsonb_agg(jsonb_build_object('listing_id', id, 'score', 90, 'why', '[]'::jsonb)) from public.listings where fingerprint like 'adult|%')) = 0
   and not exists (select 1 from public.finds f join public.listings l on l.id = f.listing_id where l.fingerprint like 'adult|%'), 'adult listings never become finds');
 delete from public.listings where fingerprint like 'adult|%';
--- Plenty of finds: up to 30 a day per scout on Free, strongest first; only the top 2 per hunt go to the inbox.
+-- Fewer, better finds: up to 8 a day per scout on Free, strongest first; only the top 2 per hunt go to the inbox.
 insert into public.listings (fingerprint, title, brand, category, url, price)
 select 'cap|' || g, 'Cap Test Shoe ' || g, 'Capbrand', 'sneakers', 'https://cap.example/' || g, 100 from generate_series(1, 36) g;
 update public.profiles set plan = 'free' where id = 'aaaaaaaa-0000-0000-0000-000000000001';
@@ -262,8 +262,10 @@ select t.ok(public.record_finds((select id from public.agents where name = 'Jump
           'note', jsonb_build_object('kind', 'available', 'body', 'Found ' || l.title)))
      from generate_series(1, 36) g join public.listings l on l.fingerprint = 'cap|' || g))
   + (select count(*) from public.finds f where f.agent_id = (select id from public.agents where name = 'Jumpman Scout')
-       and f.created_at > now() - interval '24 hours' and f.listing_id not in (select id from public.listings where fingerprint like 'cap|%'))::int = 30,
-  'a scout adds up to 30 finds a day on Free');
+       and f.created_at > now() - interval '24 hours' and f.listing_id not in (select id from public.listings where fingerprint like 'cap|%'))::int
+    = greatest(8, (select count(*) from public.finds f where f.agent_id = (select id from public.agents where name = 'Jumpman Scout')
+       and f.created_at > now() - interval '24 hours' and f.listing_id not in (select id from public.listings where fingerprint like 'cap|%'))::int),
+  'a scout adds up to 8 finds a day on Free');
 select t.ok(not exists (select 1 from public.finds f join public.listings l on l.id = f.listing_id where l.fingerprint = 'cap|1'),
   'and the weakest ones are the ones left out');
 select t.ok((select count(*) from public.notes n join public.finds f on f.id = n.find_id join public.listings l on l.id = f.listing_id
@@ -1036,3 +1038,26 @@ select t.err($$select public.gift_guides(12)$$, 'the app''s public role can''t r
 reset role;
 select t.ok(jsonb_typeof(public.gift_guides(12) -> 'guides') = 'array', 'gift guides come back as a list');
 select t.ok(not (public.gift_guides(24)::text ~* '(suppressor|ammo|glock)'), 'gift guides leave out weapons');
+
+-- Smarter passes: "Not this product" teaches the details; a like takes them back.
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+insert into public.listings (fingerprint, title, brand, category, url, image_url, price)
+  select 'capb|' || g, 'Avoid Test Sneaker ' || g || ' Black Suede', 'Avoidtest', 'sneakers', 'https://capb.example/p/' || g, 'https://img.example/c.jpg', 100
+    from generate_series(1, 2) g;
+insert into public.agents (user_id, name, mission_category, keywords, traits)
+  values ('eeeeeeee-0000-0000-0000-000000000005', 'Avoid Scout', 'sneakers', '{dunk}', '{suede}');
+insert into public.finds (user_id, agent_id, listing_id, score, why)
+  select 'eeeeeeee-0000-0000-0000-000000000005', (select id from public.agents where name = 'Avoid Scout'), id, 70, '{}'
+    from public.listings where fingerprint like 'capb|%';
+select t.ok(public.style_details('Nike Dunk Low Black Suede', '{gray}') = array['black', 'grey', 'suede'], 'style details from title and tags');
+update public.finds set status = 'passed', pass_reason = 'not this product'
+ where listing_id = (select id from public.listings where fingerprint = 'capb|1');
+select t.ok((select (avoid ->> 'black')::int = 1 and not (avoid ? 'suede') from public.agents where name = 'Avoid Scout'),
+            '"Not this product" counts the details it had, but never one the scout was asked for (suede)');
+update public.finds set status = 'liked' where listing_id = (select id from public.listings where fingerprint = 'capb|2');
+select t.ok((select not (avoid ? 'black') from public.agents where name = 'Avoid Scout'), 'liking something with those details takes the count back down');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
+select t.err($$update public.agents set avoid = '{}' where name = 'Avoid Scout'$$, 'the app can''t write what a scout learned to avoid');
+reset role;
