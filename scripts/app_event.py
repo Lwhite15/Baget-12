@@ -29,7 +29,7 @@ def note(m): print(f"::notice::{m}")
 
 aid = call("GET", f"/apps?filter[bundleId]={os.environ['BUNDLE_ID']}")["data"][0]["id"]
 attrs = {"referenceName": E["referenceName"], "badge": E["badge"], "purpose": E["purpose"], "priority": E["priority"],
-         "purchaseRequirement": E["purchaseRequirement"], "primaryLocale": E["locale"],
+         "purchaseRequirement": E["purchaseRequirement"], "primaryLocale": E["locale"], "deepLink": E["deepLink"],
          "territorySchedules": [{"territories": E["territories"], "publishStart": E["publishStart"],
                                  "eventStart": E["eventStart"], "eventEnd": E["eventEnd"]}]}
 existing = [x for x in call("GET", f"/apps/{aid}/appEvents?limit=50")["data"] if x["attributes"]["referenceName"] == E["referenceName"]]
