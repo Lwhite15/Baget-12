@@ -138,6 +138,10 @@ fun NewScoutSheet() {
     val starters = remember { NewScoutData.interests.shuffled().take(12) }
     val ready = text.trim().length >= 2
     LaunchedEffect(Unit) { store.syncProblem = null }
+    // Words a link started this scout with ("Gifts for "): put them in, ready to finish the sentence.
+    LaunchedEffect(app.baget.ui.Router.newScoutPrefill) {
+        app.baget.ui.Router.newScoutPrefill?.let { text = it; app.baget.ui.Router.newScoutPrefill = null }
+    }
 
     fun send() {
         val t = text.trim()

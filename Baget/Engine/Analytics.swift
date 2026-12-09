@@ -28,6 +28,7 @@ enum AnalyticsEvent: String {
     case autoPurchased = "auto_purchased"
     case findWatched = "find_watched"
     case huntStarted = "hunt_started"
+    case linkOpened = "link_opened"
     case onboardingDone = "onboarding_done"
     case swipe = "swipe"
     case askAbout = "ask_about"

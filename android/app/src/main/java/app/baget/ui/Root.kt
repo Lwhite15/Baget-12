@@ -75,6 +75,12 @@ fun RootScreen() {
         router.say(p)
     }
 
+    // A link that came in before sign-in or setup opens once you're in.
+    val linkReady = store.isCloud && onboarded && !store.needsWelcome
+    LaunchedEffect(linkReady, Router.pendingLink) {
+        val uri = Router.pendingLink
+        if (linkReady && uri != null) { kotlinx.coroutines.delay(800); Router.openLink(uri, true) }
+    }
     Box(Modifier.fillMaxSize().litBackground()) {
         when {
             store.needsWelcome -> WelcomeScreen()

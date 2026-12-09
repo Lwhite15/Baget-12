@@ -92,6 +92,11 @@ class MainActivity : ComponentActivity() {
     /** A tapped notification carries the note it's about. */
     private fun handle(intent: Intent?) {
         intent?.getStringExtra("noteID")?.let { AppStore.openNoteFromSystem = it }
+        // baget:// links: open now if signed in and set up, otherwise once you are (Root watches pendingLink).
+        if (intent?.action == Intent.ACTION_VIEW) intent.data?.let { uri ->
+            val ready = AppStore.isCloud && getSharedPreferences("baget.ui", MODE_PRIVATE).getBoolean("onboarded", false)
+            app.baget.ui.Router.openLink(uri, ready)
+        }
         intent?.getStringExtra("go")?.let { go(it) }
     }
 

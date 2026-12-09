@@ -177,6 +177,12 @@ struct RootView: View {
         .fullScreenCover(isPresented: Binding(get: { store.needsWelcome }, set: { _ in })) {
             WelcomeView().environment(store)
         }
+        // A link that came in before sign-in or setup opens once you're in.
+        .onChange(of: store.isCloud && onboarded && !store.needsWelcome, initial: true) { _, ready in
+            if ready, let url = router.pendingLink {
+                Task { @MainActor in try? await Task.sleep(for: .seconds(0.8)); router.open(url, ready: true) }
+            }
+        }
     }
 
     private func screen<V: View>(_ content: V) -> some View {

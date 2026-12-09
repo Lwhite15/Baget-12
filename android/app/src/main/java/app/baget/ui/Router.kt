@@ -65,6 +65,41 @@ object Router {
     var todayTop by mutableIntStateOf(0)
     /** "Not my size" on a scout that doesn't know your size yet: Baget asks once (the dialog lives in Root). */
     var askSize by mutableStateOf<String?>(null)
+    /** Words to start "Send a new scout" with (from a link like baget://gift). */
+    var newScoutPrefill by mutableStateOf<String?>(null)
+    /** A link that arrived before you were signed in and set up; it opens once you are. */
+    var pendingLink by mutableStateOf<android.net.Uri?>(null)
+
+    /**
+     * What a link asks for: a new scout to start (with its first words) or a tab. Handles baget:// links and
+     * shopbaget.com pages. Null for links Baget doesn't know. Same rules as the iPhone app.
+     */
+    fun linkTarget(uri: android.net.Uri): Pair<String?, AppTab?>? {
+        val q = uri.getQueryParameter("q")?.take(120)
+        val key = when {
+            uri.scheme == "baget" -> uri.host ?: ""
+            uri.host == "shopbaget.com" || uri.host == "www.shopbaget.com" -> uri.pathSegments.firstOrNull() ?: ""
+            else -> return null
+        }
+        if (key == "scout") return (q ?: "") to null
+        val starts = mapOf(
+            "gift" to "Gifts for ", "gifts" to "Gifts for ", "ai-gift-finder" to "Gifts for ",
+            "ai-perfume-finder" to "Perfume I'd love: ", "ai-sneaker-finder" to "Sneakers in my style: ",
+            "ai-watch-finder" to "A watch for me: ", "ai-fashion-stylist" to "Clothes in my style: ",
+            "ai-vintage-furniture-finder" to "Furniture and decor I'd love: ")
+        starts[key]?.let { return (q ?: it) to null }
+        return null to (if (key == "finds") AppTab.FINDS else AppTab.LIVE)
+    }
+
+    /** Opens a link now if you're signed in and set up, otherwise once you are. */
+    fun openLink(uri: android.net.Uri, ready: Boolean) {
+        val target = linkTarget(uri) ?: return
+        if (!ready) { pendingLink = uri; return }
+        pendingLink = null
+        app.baget.engine.Analytics.track(app.baget.engine.AnalyticsEvent.LINK_OPENED, mapOf("to" to (if (uri.scheme == "baget") uri.host ?: "" else uri.pathSegments.firstOrNull() ?: "home")))
+        target.first?.let { newScoutPrefill = it; open(Sheet.NewScout); return }
+        target.second?.let { closeAll(); tab = it }
+    }
 
     /** The note after passing on a find (or the size question, for "Not my size" on a scout without a size). */
     fun passed(r: PassReason, agent: Agent?) {

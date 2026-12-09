@@ -27,7 +27,7 @@ enum class AnalyticsEvent(val raw: String) {
     AGENT_LEARNED("agent_learned"), TASTE_PHOTO_ADDED("taste_photo_added"), SIGNED_IN("signed_in"), AVATAR_CHANGED("avatar_changed"),
     PROFILE_OPENED("profile_opened"), CHAT_SENT("chat_sent"), SWEEP_RUN("sweep_run"),
     FIND_CREATED("find_created"), STORY_SENT_TO_AGENT("story_sent_to_agent"), CHECKOUT_OPENED("checkout_opened"),
-    PURCHASE_CONFIRMED("purchase_confirmed"), AUTO_PURCHASED("auto_purchased"), FIND_WATCHED("find_watched"), HUNT_STARTED("hunt_started"),
+    PURCHASE_CONFIRMED("purchase_confirmed"), AUTO_PURCHASED("auto_purchased"), FIND_WATCHED("find_watched"), HUNT_STARTED("hunt_started"), LINK_OPENED("link_opened"),
     ONBOARDING_DONE("onboarding_done"), SWIPE("swipe"), ASK_ABOUT("ask_about"), TASTE_REMOVED("taste_removed"), TODAY_VIEWED("today_viewed"),
     FIND_PASSED("find_passed"), FIND_LIKED("find_liked"), REMINDER_SET("reminder_set"), FIND_UNLIKED("find_unliked"),
     NOTIFICATION_SENT("notification_sent"), NOTIFICATION_OPENED("notification_opened"),

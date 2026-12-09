@@ -122,6 +122,14 @@ struct NewScoutSheet: View {
 
     private var ready: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).count >= 2 }
 
+    /// Words a link started this scout with ("Gifts for "): put them in and open the keyboard to finish the sentence.
+    private func takePrefill() {
+        guard let p = router.newScoutPrefill else { return }
+        router.newScoutPrefill = nil
+        text = p
+        focused = true
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
@@ -195,7 +203,9 @@ struct NewScoutSheet: View {
         .onAppear {
             store.syncProblem = nil
             if starters.isEmpty { starters = Array(Self.interests.shuffled().prefix(12)) }
+            takePrefill()
         }
+        .onChange(of: router.newScoutPrefill) { _, _ in takePrefill() }
     }
 
     private var startersGrid: some View {

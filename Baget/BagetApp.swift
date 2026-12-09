@@ -40,6 +40,8 @@ struct BagetApp: App {
                 .environment(store)
                 .environment(router)
                 .preferredColorScheme(.dark)
+                // baget:// links, and website pages opened in the app from its "Open" banner.
+                .onOpenURL { url in router.open(url, ready: store.isCloud && UserDefaults.standard.bool(forKey: "baget.onboarded")) }
                 .task {
                     #if DEBUG
                     if SmokeTest.enabled { await SmokeTest.run(store: store, router: router); return }
@@ -157,6 +159,48 @@ final class Router {
     var scoutSent: (agentID: String, intro: String)?
     /// "Not my size" on a scout that doesn't know your size yet: Baget asks once (the alert lives in RootView).
     var askSize: String?
+    /// Words to start "Send a new scout" with (from a link like baget://gift or a website gift guide).
+    var newScoutPrefill: String?
+    /// A link that arrived before you were signed in and set up; it opens once you are.
+    var pendingLink: URL?
+
+    /// What a link asks for: a new scout to start (with its first words), or a tab. Handles baget:// links and
+    /// shopbaget.com pages (passed in by the website's "Open" banner). Nil for links Baget doesn't know.
+    nonisolated static func linkTarget(_ url: URL) -> (prefill: String?, tab: AppTab?)? {
+        let comps = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        let q = comps?.queryItems?.first { $0.name == "q" }?.value.map { String($0.prefix(120)) }
+        var key: String
+        if url.scheme == "baget" {
+            key = url.host ?? ""
+        } else if ["shopbaget.com", "www.shopbaget.com"].contains(url.host ?? "") {
+            key = url.pathComponents.dropFirst().first ?? ""
+        } else { return nil }
+        if key == "scout" { return (q ?? "", nil) }
+        let starts: [String: String] = [
+            "gift": String(localized: "Gifts for "), "gifts": String(localized: "Gifts for "), "ai-gift-finder": String(localized: "Gifts for "),
+            "ai-perfume-finder": String(localized: "Perfume I'd love: "), "ai-sneaker-finder": String(localized: "Sneakers in my style: "),
+            "ai-watch-finder": String(localized: "A watch for me: "), "ai-fashion-stylist": String(localized: "Clothes in my style: "),
+            "ai-vintage-furniture-finder": String(localized: "Furniture and decor I'd love: "),
+        ]
+        if let s = starts[key] { return (q ?? s, nil) }
+        if key == "finds" { return (nil, .finds) }
+        return (nil, .live)
+    }
+
+    /// Opens a link now if you're signed in and set up, otherwise once you are.
+    @MainActor func open(_ url: URL, ready: Bool) {
+        guard let target = Self.linkTarget(url) else { return }
+        guard ready else { pendingLink = url; return }
+        pendingLink = nil
+        Analytics.track(.linkOpened, ["to": url.scheme == "baget" ? (url.host ?? "") : (url.pathComponents.dropFirst().first ?? "home")])
+        if let p = target.prefill {
+            newScoutPrefill = p
+            sheet = .newScout
+        } else if let t = target.tab {
+            sheet = nil
+            tab = t
+        }
+    }
 
     /// The note after passing on a find (or the size question, for "Not my size" on a scout without a size).
     @MainActor func passed(_ r: AppStore.PassReason, agent: Agent?) {

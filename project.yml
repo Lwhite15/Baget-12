@@ -55,6 +55,10 @@ targets:
       path: Baget/Info.plist
       properties:
         CFBundleDisplayName: Baget
+        # baget:// links (gift guides, the holiday event, "start a scout" links) open the app.
+        CFBundleURLTypes:
+          - CFBundleURLName: app.baget.link
+            CFBundleURLSchemes: [baget]
         # The app's languages (Localizable.xcstrings). iOS shows a Language choice for Baget in Settings.
         CFBundleLocalizations: [en, es, fr, ko, vi, zh-Hans, zh-Hant, ja, th, id, hi, fil]
         CFBundleDevelopmentRegion: en
