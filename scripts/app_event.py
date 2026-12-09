@@ -67,8 +67,21 @@ for kind, f in (("EVENT_CARD", E["eventCard"]), ("EVENT_DETAILS_PAGE", E["detail
     call("PATCH", f"/appEventScreenshots/{shot['id']}", {"data": {"type": "appEventScreenshots", "id": shot["id"], "attributes": {"uploaded": True}}})
     note(f"Uploaded {kind}: {f}")
 
+# Apple processes uploads for a moment; an event can't go to review until both images are done.
+for _ in range(36):
+    states = [(x["attributes"].get("assetDeliveryState") or {}).get("state")
+              for x in call("GET", f"/appEventLocalizations/{loc['id']}/appEventScreenshots")["data"]]
+    print("image states:", states)
+    if any(st == "FAILED" for st in states):
+        raise SystemExit("::error::Apple couldn't process an event image (check its size: card 1920x1080, details 1080x1920).")
+    if states and all(st == "COMPLETE" for st in states):
+        break
+    time.sleep(5)
+
 if os.environ.get("SUBMIT", "").lower() == "true":
-    sub = call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+    # Reuse an open submission (e.g. one left by an earlier try) rather than starting a second.
+    open_subs = call("GET", f"/apps/{aid}/reviewSubmissions?filter[state]=READY_FOR_REVIEW&filter[platform]=IOS&limit=5")["data"]
+    sub = open_subs[0] if open_subs else call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
                "relationships": {"app": {"data": {"type": "apps", "id": aid}}}}})["data"]
     call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
          "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
