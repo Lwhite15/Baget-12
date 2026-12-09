@@ -8,6 +8,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -49,7 +52,7 @@ const val TODAY_DECK_SIZE = 12
  * Only sideways drags move a card, so scrolling the page over it still works.
  */
 @Composable
-fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit) {
+fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit, onList: () -> Unit = {}) {
     val store = AppStore
     val s = store.observe()
     val context = LocalContext.current
@@ -57,7 +60,19 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit) {
     val scope = rememberCoroutineScope()
     val dx = remember { Animatable(0f) }
     var liked by remember { mutableIntStateOf(0) }
+    var passed by remember { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }
+    // The card just passed, waiting a few seconds for its reason (ignored: "Not this product").
+    var pending by remember { mutableStateOf<Pair<String, Item>?>(null) }
+    var pendingJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    fun commitPass(reason: PassReason = PassReason.PRODUCT) {
+        pendingJob?.cancel(); pendingJob = null
+        val p = pending ?: return
+        pending = null
+        store.pass(p.first, reason)
+        if (reason != PassReason.PRODUCT) Analytics.track(AnalyticsEvent.SWIPE, mapOf("action" to "pass_reason", "reason" to reason.raw, "from" to "today"))
+    }
+    DisposableEffect(Unit) { onDispose { commitPass() } }
 
     fun find(i: Int): Pair<Find, Item>? {
         val id = ids.getOrNull(i) ?: return null
@@ -67,7 +82,14 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit) {
     }
 
     val cur = find(index)
-    if (cur == null) { DeckDone(ids.isEmpty(), liked); return }
+    if (cur == null) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (ids.isNotEmpty()) DeckHeader(ids.size, index) { commitPass(); onList() }
+            pending?.let { (_, pi) -> ReasonRow(pi) { r -> commitPass(r) } }
+            DeckDone(ids.isEmpty(), liked, passed)
+        }
+        return
+    }
     val (f, item) = cur
 
     fun act(a: String) {
@@ -85,7 +107,14 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit) {
             if (f.status != FindStatus.LIKED) store.like(f.id)
             liked++
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-        } else store.pass(f.id, PassReason.PRODUCT)
+        } else {
+            // The pass waits a few seconds for its reason; the next card comes right away.
+            commitPass()
+            passed++
+            pending = f.id to item
+            val id = f.id
+            pendingJob = scope.launch { kotlinx.coroutines.delay(3500); if (pending?.first == id) commitPass() }
+        }
         Analytics.track(AnalyticsEvent.SWIPE, mapOf("action" to a, "category" to item.category.raw, "score" to f.score, "from" to "today"))
         scope.launch {
             dx.animateTo(if (a == "like") 1400f else -1400f, tween(200))
@@ -96,6 +125,7 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        DeckHeader(ids.size, index) { commitPass(); onList() }
         Box(Modifier.fillMaxWidth()) {
             find(index + 1)?.let { (nf, ni) ->
                 Box(Modifier.scale(0.95f).offset(y = 12.dp).alpha(0.55f)) { DeckCard(nf, ni, index + 1, ids.size) }
@@ -144,7 +174,41 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit) {
                 }
             }
         }
-        Txt("Swipe right to like, left to pass. Tap for details.", size = T.caption, color = T.muted)
+        val p = pending
+        if (p != null) ReasonRow(p.second) { r -> commitPass(r) }
+        else Txt("Swipe right to save, left to pass. Tap for details.", size = T.caption, color = T.muted)
+    }
+}
+
+/** "Today's 8 picks" (or "5 picks left"), a progress bar, and "See as list". */
+@Composable
+private fun DeckHeader(total: Int, index: Int, onList: () -> Unit) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Txt(when { index == 0 -> "Today's $total picks"; index < total -> "${total - index} picks left"; else -> "Today's picks" },
+                size = T.body, weight = FontWeight.Bold)
+            Spacer(Modifier.weight(1f))
+            Txt("See as list", weight = FontWeight.SemiBold, color = T.cyan, modifier = Modifier.clip(CircleShape).clickable { onList() }.padding(4.dp))
+        }
+        Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(T.glass)) {
+            Box(Modifier.fillMaxWidth(index.coerceAtMost(total).toFloat() / total.coerceAtLeast(1)).fillMaxHeight().clip(CircleShape).background(T.cyan))
+        }
+    }
+}
+
+/** After a pass: what was off, for a few seconds. Optional. */
+@Composable
+private fun ReasonRow(item: Item, onPick: (PassReason) -> Unit) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Txt("What was off? (optional)", size = T.caption, color = T.muted)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            for (r in PassReason.options(item)) {
+                Box(Modifier.clip(CircleShape).background(T.glass).border(1.dp, T.line, CircleShape).clickable { onPick(r) }
+                    .padding(horizontal = 11.dp, vertical = 7.dp)) {
+                    Txt(r.label(item), size = T.caption, weight = FontWeight.SemiBold)
+                }
+            }
+        }
     }
 }
 
@@ -191,16 +255,23 @@ private fun DeckRound(icon: ImageVector, tint: Color, name: String, filled: Bool
 }
 
 @Composable
-private fun DeckDone(empty: Boolean, liked: Int) {
-    val shape = RoundedCornerShape(18.dp)
-    Row(Modifier.fillMaxWidth().clip(shape).background(T.green.copy(alpha = 0.08f)).border(1.dp, T.green.copy(alpha = 0.3f), shape).padding(14.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.Filled.Verified, null, tint = T.green, modifier = Modifier.size(26.dp))
-        Spacer(Modifier.width(12.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Txt(if (empty) "No new finds right now" else "That's today's finds", weight = FontWeight.Bold)
-            Txt(if (liked > 0) "$liked liked. Your scouts just got sharper. More for you below." else "Your scouts keep hunting. More for you below.",
-                size = T.caption, color = T.muted)
+private fun DeckDone(empty: Boolean, liked: Int, passed: Int) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(Modifier.fillMaxWidth().clip(shape).background(T.green.copy(alpha = 0.08f)).border(1.dp, T.green.copy(alpha = 0.3f), shape).padding(18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Icon(Icons.Filled.Verified, null, tint = T.green, modifier = Modifier.size(30.dp))
+        Txt(if (empty) "No new picks right now" else "You're caught up", size = T.body, weight = FontWeight.Bold)
+        Txt(when {
+                empty -> "Your scouts keep hunting. More for you below."
+                liked + passed == 0 -> "Your scouts keep hunting. New picks every morning."
+                else -> "$liked saved · $passed passed. Your scouts learned from all of them."
+            }, color = T.muted, align = TextAlign.Center)
+        if (!empty) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.clip(CircleShape).background(T.glass).border(1.dp, T.line, CircleShape)
+                .clickable { Router.openSaved = true; Router.tab = AppTab.FINDS }.padding(horizontal = 14.dp, vertical = 8.dp)) {
+                Txt("See your saves", weight = FontWeight.SemiBold, color = T.cyan)
+            }
+            Txt("New picks tomorrow morning", size = T.caption, color = T.muted)
         }
     }
 }

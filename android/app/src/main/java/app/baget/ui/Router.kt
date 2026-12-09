@@ -67,6 +67,8 @@ object Router {
     var askSize by mutableStateOf<String?>(null)
     /** Words to start "Send a new scout" with (from a link like baget://gift). */
     var newScoutPrefill by mutableStateOf<String?>(null)
+    /** Open Finds on Saved (from "See your saves" when Today's picks are done). */
+    var openSaved by mutableStateOf(false)
     /** Where the Pro screen was opened from (for "paywall_shown"). */
     var paywallFrom = "other"
     /** Opens the Pro screen, noting where from. */

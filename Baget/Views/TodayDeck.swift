@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Today's finds as a swipe deck, right on Today: right to like, left to pass, or use the buttons. Tap a card for details.
-/// Only sideways drags move a card, so scrolling the page over it still works.
+/// Today's picks as a swipe deck, first thing on Today: right to save, left to pass, or use the buttons. Tap a card for
+/// details. A pass offers its reasons for a few seconds (ignore them and it counts as "Not this product"). When the deck
+/// runs out: "You're caught up". Only sideways drags move a card, so scrolling the page over it still works.
 struct TodayDeck: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
@@ -12,7 +13,12 @@ struct TodayDeck: View {
     @State private var dx: CGFloat = 0
     @State private var swiping: Bool?
     @State private var liked = 0
+    @State private var passed = 0
     @State private var busy = false
+    /// The card just passed, waiting a moment for its reason.
+    @State private var pending: (id: String, item: Item)?
+    @State private var pendingTask: Task<Void, Never>?
+    @AppStorage("baget.todayLayout") private var layout = "cards"
     /// The Duo's inner display turned on its side: card and buttons side by side, so both fit above the tab bar.
     @Environment(\.duoWide) private var wide
 
@@ -22,7 +28,9 @@ struct TodayDeck: View {
     }
 
     var body: some View {
-        if let (f, item) = find(index) {
+        VStack(spacing: 12) {
+          if !ids.isEmpty { deckHeader }
+          if let (f, item) = find(index) {
             VStack(spacing: 12) {
               if wide {
                 // The Duo's inner display on its side: the card left of the fold, why it fits and the buttons right of it.
@@ -40,11 +48,74 @@ struct TodayDeck: View {
                     buyButton(f, item)
                 }
               }
-                Text("Swipe right to like, left to pass. Tap for details.").font(.caption).foregroundStyle(Theme.muted)
+                if pending != nil { reasonRow } else {
+                    Text("Swipe right to save, left to pass. Tap for details.").font(.caption).foregroundStyle(Theme.muted)
+                }
             }
-        } else {
+          } else {
+            if pending != nil { reasonRow }
             done
+          }
         }
+        .onDisappear { commitPass() }
+    }
+
+    /// "Today's 8 picks" (or "5 picks left"), a progress bar, and "See as list".
+    private var deckHeader: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(index == 0 ? String(localized: "Today's \(ids.count) picks")
+                     : index < ids.count ? String(localized: "\(ids.count - index) picks left") : String(localized: "Today's picks"))
+                    .font(.headline).foregroundStyle(Theme.ink)
+                Spacer()
+                Button { commitPass(); withAnimation(.snappy) { layout = "grid" }; Analytics.track(.todayLayout, ["layout": "grid", "from": "deck"]) } label: {
+                    Text("See as list").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.cyan)
+                }
+                .buttonStyle(.plain)
+            }
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.glass)
+                    Capsule().fill(Theme.cyan).frame(width: g.size.width * CGFloat(min(index, ids.count)) / CGFloat(max(1, ids.count)))
+                }
+            }
+            .frame(height: 4)
+            .animation(.snappy, value: index)
+            .accessibilityHidden(true)
+        }
+    }
+
+    /// After a pass: what was off, for a few seconds. Optional.
+    private var reasonRow: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("What was off? (optional)").font(.caption).foregroundStyle(Theme.muted)
+            if let p = pending {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(AppStore.PassReason.options(for: p.item)) { r in
+                            Button { commitPass(r) } label: {
+                                Text(r.label(for: p.item)).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
+                                    .padding(.horizontal, 11).padding(.vertical, 7)
+                                    .background(Theme.glass, in: Capsule()).overlay(Capsule().strokeBorder(Theme.line))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
+    }
+
+    /// Saves the waiting pass with the reason they picked, or "Not this product" if they didn't.
+    private func commitPass(_ reason: AppStore.PassReason = .product) {
+        pendingTask?.cancel()
+        pendingTask = nil
+        guard let p = pending else { return }
+        withAnimation(.snappy) { pending = nil }
+        store.pass(p.id, reason: reason)
+        if reason != .product { Analytics.track(.swipe, ["action": "pass_reason", "reason": reason.rawValue, "from": "today"]) }
     }
 
     /// The card with the next one peeking behind it, swipeable.
@@ -194,7 +265,15 @@ struct TodayDeck: View {
             liked += 1
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
         } else {
-            store.pass(f.id, reason: .product)
+            // The pass waits a few seconds for its reason; the next card comes right away.
+            commitPass()
+            passed += 1
+            withAnimation(.snappy) { pending = (f.id, item) }
+            let id = f.id
+            pendingTask = Task { @MainActor in
+                try? await Task.sleep(for: .seconds(3.5))
+                if !Task.isCancelled, pending?.id == id { commitPass() }
+            }
         }
         Analytics.track(.swipe, ["action": a == .like ? "like" : "pass", "category": item.category.rawValue, "score": f.score, "from": "today"])
         withAnimation(.easeIn(duration: 0.2)) { dx = a == .like ? 520 : -520 }
@@ -207,19 +286,28 @@ struct TodayDeck: View {
     }
 
     private var done: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "checkmark.seal.fill").font(.title2).foregroundStyle(Theme.green)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(ids.isEmpty ? String(localized: "No new finds right now") : String(localized: "That's today's finds"))
-                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
-                Text(liked > 0 ? String(localized: "\(liked) liked. Your scouts just got sharper. More for you below.")
-                               : String(localized: "Your scouts keep hunting. More for you below."))
-                    .font(.caption).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
+        VStack(spacing: 10) {
+            Image(systemName: "checkmark.seal.fill").font(.title).foregroundStyle(Theme.green)
+            Text(ids.isEmpty ? String(localized: "No new picks right now") : String(localized: "You're caught up"))
+                .font(.headline).foregroundStyle(Theme.ink)
+            Text(ids.isEmpty ? String(localized: "Your scouts keep hunting. More for you below.")
+                 : liked + passed == 0 ? String(localized: "Your scouts keep hunting. New picks every morning.")
+                 : String(localized: "\(liked) saved · \(passed) passed. Your scouts learned from all of them."))
+                .font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            if !ids.isEmpty {
+                HStack(spacing: 8) {
+                    Button { router.openSaved = true; router.tab = .finds } label: {
+                        Text("See your saves").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.cyan)
+                            .padding(.horizontal, 14).padding(.vertical, 8).background(Theme.glass, in: Capsule()).overlay(Capsule().strokeBorder(Theme.line))
+                    }
+                    .buttonStyle(.plain)
+                    Text("New picks tomorrow morning").font(.footnote).foregroundStyle(Theme.muted)
+                }
             }
-            Spacer(minLength: 0)
         }
-        .padding(14)
-        .background(Theme.green.opacity(0.08), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.green.opacity(0.3)))
+        .frame(maxWidth: .infinity)
+        .padding(18)
+        .background(Theme.green.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.green.opacity(0.3)))
     }
 }

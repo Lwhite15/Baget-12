@@ -163,6 +163,8 @@ final class Router {
     var newScoutPrefill: String?
     /// A link that arrived before you were signed in and set up; it opens once you are.
     var pendingLink: URL?
+    /// Open Finds on Saved (from "See your saves" when Today's picks are done).
+    var openSaved = false
     /// Where the Pro screen was opened from (for "paywall_shown").
     var paywallFrom = "other"
 

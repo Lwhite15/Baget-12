@@ -31,14 +31,16 @@ struct TodayView: View {
                         .id("today-top")
                         .onAppear { withAnimation { showTop = false } }
                         .onDisappear { withAnimation { showTop = true } }
-                    if store.plan?.pro != true { PlanStatusPill() }
-                    // New scout sits above today's finds (the full confirmation right after sending one).
-                    if router.scoutSent != nil { NewScoutCard() } else { NewScoutCard(compact: true) }
-                    if store.isCloud && !store.state.agents.isEmpty && store.state.finds.isEmpty { firstHuntCard }
-                    if store.isCloud { SizeNudgeCard() }
+                    // The scout you just sent gets its full confirmation first.
+                    if router.scoutSent != nil { NewScoutCard() }
+                    // Then today's picks, first thing: the swipe deck (or the grid, for people who prefer a list).
                     if !deckIDs.isEmpty {
                         if layout == "grid" { todayGrid } else { TodayDeck(ids: deckIDs, index: $deckIndex) }
                     }
+                    if store.plan?.pro != true { PlanStatusPill() }
+                    if router.scoutSent == nil { NewScoutCard(compact: true) }
+                    if store.isCloud && !store.state.agents.isEmpty && store.state.finds.isEmpty { firstHuntCard }
+                    if store.isCloud { SizeNudgeCard() }
                     // One slim line into Trending in your world (Today stays about your own picks).
                     TrendingStrip()
                     ForYouSection(mode: .today, exclude: deckItemIDs, pullUp: pullUp)

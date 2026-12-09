@@ -116,14 +116,21 @@ fun TodayScreen() {
                 prefs.edit().putString("todayLayout", v).apply()
                 Analytics.track(AnalyticsEvent.TODAY_LAYOUT, mapOf("layout" to v))
             }
+            // The scout you just sent gets its full confirmation first.
+            if (Router.scoutSent != null) NewScoutCard(compact = false)
+            // Then today's picks, first thing: the swipe deck (or the grid, for people who prefer a list).
+            if (deckIDs.isNotEmpty()) {
+                if (layout == "grid") TodayGrid(deckIDs)
+                else TodayDeck(deckIDs, deckIndex, onIndex = { deckIndex = it }, onList = {
+                    layout = "grid"
+                    prefs.edit().putString("todayLayout", "grid").apply()
+                    Analytics.track(AnalyticsEvent.TODAY_LAYOUT, mapOf("layout" to "grid", "from" to "deck"))
+                })
+            }
             if (store.plan?.pro != true) PlanStatusPill()
-            // New scout sits above today's finds (the full confirmation right after sending one).
-            NewScoutCard(compact = Router.scoutSent == null)
+            if (Router.scoutSent == null) NewScoutCard(compact = true)
             if (store.isCloud && s.agents.isNotEmpty() && s.finds.isEmpty()) FirstHuntCard()
             if (store.isCloud) SizeNudgeCard()
-            if (deckIDs.isNotEmpty()) {
-                if (layout == "grid") TodayGrid(deckIDs) else TodayDeck(deckIDs, deckIndex) { deckIndex = it }
-            }
             // What everyone else is into: a short row between Today's Drop and your own picks.
             TrendingStrip()
             ForYouSection(ForYouMode.TODAY, exclude = deckItemIDs, pullUp = pullUp, nearBottom = nearBottom)

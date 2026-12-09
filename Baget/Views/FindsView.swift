@@ -194,6 +194,9 @@ struct FindsView: View {
             } message: {
                 Text("They leave Finds and your scouts won't show them again. What your scouts learned about your taste stays.")
             }
+            .onChange(of: router.openSaved, initial: true) { _, go in
+                if go { show = .saved; router.openSaved = false }
+            }
             .onChange(of: router.focusFind, initial: true) { _, id in
                 guard let id else { return }
                 // Show it: everything, its section open, scrolled to and opened.

@@ -194,6 +194,7 @@ fun FindsScreen() {
     val leading = 4   // header, filters, tools, empty card or tip
 
     // Opened from Today, a notification or Live: show everything, its section open, scrolled to and opened.
+    LaunchedEffect(Router.openSaved) { if (Router.openSaved) { show = FindsShow.SAVED; Router.openSaved = false } }
     LaunchedEffect(Router.focusFind) {
         val id = Router.focusFind ?: return@LaunchedEffect
         show = FindsShow.ALL
