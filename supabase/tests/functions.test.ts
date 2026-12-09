@@ -992,6 +992,30 @@ await test("the daily drop goes out once, at each person's drop time (9am unless
   assert.equal(made.length, 0);
 });
 
+await test("leaving tomorrow: 6 PM local, not if they opened today, at most every 3 days", async () => {
+  const notes: any[] = []; const marked: any[] = [];
+  let opened: any[] = [];
+  reset([
+    [/GET .*rest\/v1\/device_tokens/, () => ok([{ user_id: "u1" }, { user_id: "u2" }, { user_id: "u1" }])],
+    [/GET .*rest\/v1\/profiles/, () => ok([
+      { id: "u1", tz: "America/New_York", display_name: "Larry White", last_leaving_on: null },
+      { id: "u2", tz: "America/New_York", last_leaving_on: "2026-10-08" }])],
+    [/GET .*rest\/v1\/activity_days/, () => ok(opened)],
+    [/POST .*rpc\/leaving_picks/, () => ok({ n: 3, find_id: "f1", title: "Salomon XT-6 GTX", scout: "Earth Tone Strider" })],
+    [/PATCH .*rest\/v1\/profiles/, (_u, _i, b) => { marked.push(b); return ok([]); }],
+    [/POST .*rest\/v1\/notes/, (_u, _i, b) => { notes.push(b); return ok([]); }],
+  ]);
+  const sixNY = new Date("2026-10-09T22:10:00Z");
+  assert.equal(await daily.leavingNudges(sixNY), 1, "u2 heard yesterday");
+  assert.equal(notes[0].find_id, "f1");
+  assert.equal(notes[0].kind, "reminder");
+  assert.match(notes[0].body, /^Larry, 3 picks leave Finds tomorrow/);
+  assert.equal(marked[0].last_leaving_on, "2026-10-09");
+  assert.equal(await daily.leavingNudges(new Date("2026-10-09T15:10:00Z")), 0, "not at 11 AM");
+  opened = [{ day: "2026-10-09" }];
+  assert.equal(await daily.leavingNudges(sixNY), 0, "they opened Baget today");
+});
+
 await test("onboarding: picked interests plus photos become a tuned squad", async () => {
   const inserted: any[] = [];
   let sent: any;
@@ -1091,6 +1115,10 @@ await test("personal texts: the agent writes them, with your name and taste; tem
     "Morning Larry! Today's top pick: Salomon XT-6 GTX (shares your gore-tex traits). Plus 8 more in today's drop.");
   assert.equal(daily.digestText("", 1, 1, undefined, { found: 30 }, { title: "Seiko SPB143" }),
     "Morning! Your scout hunted overnight. Today's top pick: Seiko SPB143.");
+  // Leaving tomorrow.
+  assert.equal(daily.leavingText("Larry", 3, "Salomon XT-6 GTX", "Earth Tone Strider"),
+    "Larry, 3 picks leave Finds tomorrow, including the Salomon XT-6 GTX from Earth Tone Strider. Save the ones you want to keep.");
+  assert.equal(daily.leavingText("", 1, "Seiko SPB143", null), "The Seiko SPB143 leaves Finds tomorrow. Save it if you want to keep it.");
   // Smarter passes: the details a product carries.
   assert.deepEqual(M.styleDetails("Nike Dunk Low Black Suede High-Top", ["Gray"]), ["black", "grey", "high-top", "suede"]);
   assert.deepEqual(M.styleDetails("Goldwin Terry Zip Hoodie"), [], "brand words aren't details (Goldwin isn't gold)");

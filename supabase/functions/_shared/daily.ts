@@ -206,3 +206,41 @@ export async function morningDigest(now = new Date()): Promise<number> {
   }
   return sent;
 }
+
+
+/** "Leaving tomorrow" text: "Larry, 3 picks leave Finds tomorrow, including the Salomon XT-6 from Earth Tone Strider.
+ *  Save the ones you want to keep." */
+export function leavingText(name: string, n: number, title: string, scout?: string | null): string {
+  const t = title.length > 48 ? title.slice(0, 47).trimEnd() + "…" : title;
+  const from = scout ? ` from ${scout}` : "";
+  const lead = n === 1 ? `the ${t}${from} leaves Finds tomorrow.` : `${n} picks leave Finds tomorrow, including the ${t}${from}.`;
+  const hi = name ? `${name}, ${lead}` : lead[0].toUpperCase() + lead.slice(1);
+  return `${hi} ${n === 1 ? "Save it if you want to keep it." : "Save the ones you want to keep."}`.slice(0, 480);
+}
+
+/** At 6 PM local, people with notifications on who didn't open Baget today hear once about unsaved picks that age out
+ *  in the next day, at most every 3 days. */
+export async function leavingNudges(now = new Date()): Promise<number> {
+  const tokens = await db.select<{ user_id: string }>("device_tokens", "select=user_id&limit=2000").catch(() => []);
+  const ids = [...new Set(tokens.map((t) => t.user_id))];
+  if (!ids.length) return 0;
+  const people = await db.select<{ id: string; tz: string; display_name?: string; last_leaving_on: string | null }>(
+    "profiles", `select=id,tz,display_name,last_leaving_on&id=in.(${ids.join(",")})`);
+  let sent = 0;
+  for (const p of people) {
+    const { date, hour } = localNow(p.tz || "America/New_York", now);
+    if (hour !== 18) continue;
+    if (p.last_leaving_on && Date.parse(date) - Date.parse(p.last_leaving_on) < 3 * 86400_000) continue;
+    const opened = await db.select<{ day: string }>("activity_days", `select=day&user_id=eq.${p.id}&day=eq.${date}&limit=1`).catch(() => []);
+    if (opened.length) continue;
+    const pick = await db.rpc<{ n: number; find_id: string; title: string; scout: string | null } | null>("leaving_picks", { p_user: p.id }).catch(() => null);
+    if (!pick?.find_id) continue;
+    await db.update("profiles", `id=eq.${p.id}`, { last_leaving_on: date }).catch(() => {});
+    await db.insert("notes", {
+      user_id: p.id, agent_id: null, sender_name: "Leaving tomorrow", kind: "reminder", find_id: pick.find_id,
+      body: leavingText(firstName(p.display_name), pick.n, pick.title, pick.scout),
+    }, false);
+    sent++;
+  }
+  return sent;
+}
