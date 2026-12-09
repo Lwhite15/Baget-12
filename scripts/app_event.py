@@ -19,6 +19,7 @@ def call(method, path, body=None, ok=(200, 201, 204)):
     r = requests.request(method, path if path.startswith("http") else API + path, headers=H, data=json.dumps(body) if body else None, timeout=60)
     if r.status_code not in ok:
         errs = r.json().get("errors", []) if r.content else []
+        print(json.dumps(r.json() if r.content else {}, indent=1)[:4000])   # includes Apple's associated errors
         raise RuntimeError(f"{method} {path.split('?')[0]} -> {r.status_code}: " + "; ".join(f"{e.get('title')}: {e.get('detail')}" for e in errs)[:600])
     return r.json() if r.content else {}
 
