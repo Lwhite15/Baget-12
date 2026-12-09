@@ -1004,3 +1004,10 @@ insert into storage.objects (bucket_id, name, created_at) values
 select t.ok((select array_agg(name order by name) from public.orphan_photos(50) where name like 'eeeeeeee%')
             = array['eeeeeeee-0000-0000-0000-000000000005/gone.jpg', 'eeeeeeee-0000-0000-0000-000000000005/old.jpg'],
             'leftover uploads are found for cleanup');
+
+-- Gift guides for the website are server-only and shaped for the site.
+set role anon;
+select t.err($$select public.gift_guides(12)$$, 'the app''s public role can''t read gift guides directly');
+reset role;
+select t.ok(jsonb_typeof(public.gift_guides(12) -> 'guides') = 'array', 'gift guides come back as a list');
+select t.ok(not (public.gift_guides(24)::text ~* '(suppressor|ammo|glock)'), 'gift guides leave out weapons');
