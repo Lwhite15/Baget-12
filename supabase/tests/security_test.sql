@@ -980,3 +980,27 @@ select t.ok(exists (select 1 from pg_trigger where tgname = 'limit_signups'), 's
 insert into public.events (id, install_id, session_id, name, occurred_at, props)
   select gen_random_uuid(), 'dddddddd-0000-0000-0000-0000000000e9', gen_random_uuid(), 'spam_event', now(), '{}' from generate_series(1, 650);
 select t.ok((select count(*) = 600 from public.events where install_id = 'dddddddd-0000-0000-0000-0000000000e9'), 'one install can''t flood analytics');
+
+-- Free-trial reminder two days before it turns paid; people can't mark their own trial state.
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+update public.profiles set plan = 'pro', pro_trial = true, pro_until = now() + interval '40 hours', pro_environment = 'play'
+ where id = 'eeeeeeee-0000-0000-0000-000000000005';
+select t.ok(public.trial_reminders() = 1 and public.trial_reminders() = 0, 'one trial reminder, sent once');
+select t.ok((select body ~ 'Google Play' from public.notes where user_id = 'eeeeeeee-0000-0000-0000-000000000005' and kind = 'reminder' order by created_at desc limit 1),
+            'an Android trial reminder says where to cancel on Google Play');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
+select t.err($$update public.profiles set pro_trial = false, trial_reminded_for = now() where id = 'eeeeeeee-0000-0000-0000-000000000005'$$,
+             'people can''t change their own trial state');
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+-- Leftover uploads are found for cleanup; live ones and icon photos aren't.
+insert into storage.objects (bucket_id, name, created_at) values
+  ('taste-photos', 'eeeeeeee-0000-0000-0000-000000000005/gone.jpg', now() - interval '2 days'),
+  ('taste-photos', 'eeeeeeee-0000-0000-0000-000000000005/new.jpg', now()),
+  ('taste-photos', 'eeeeeeee-0000-0000-0000-000000000005/avatars/me.jpg', now() - interval '2 days'),
+  ('feedback', 'eeeeeeee-0000-0000-0000-000000000005/old.jpg', now() - interval '2 days');
+select t.ok((select array_agg(name order by name) from public.orphan_photos(50) where name like 'eeeeeeee%')
+            = array['eeeeeeee-0000-0000-0000-000000000005/gone.jpg', 'eeeeeeee-0000-0000-0000-000000000005/old.jpg'],
+            'leftover uploads are found for cleanup');

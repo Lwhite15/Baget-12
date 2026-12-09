@@ -832,7 +832,23 @@ export async function maintain() {
   out.cards = await refreshTasteCards(num("TASTE_CARDS", 5)).catch((e) => { console.error("cards", e); return null; });
   // Finds nobody touched in a week step aside so Finds stays a short list of what's worth a look.
   out.archived = await db.rpc<number>("archive_stale_finds", { p_days: 7 }).catch((e) => { console.error("archive", e); return null; });
+  // Two days before a free trial turns paid, say when it ends and how to cancel.
+  out.trials = await db.rpc<number>("trial_reminders", {}).catch((e) => { console.error("trials", e); return null; });
+  out.photos = await cleanOrphanPhotos().catch((e) => { console.error("photos", e); return null; });
   return out;
+}
+
+/** Deletes uploads whose photo, scout or feedback is gone (taste photos and feedback screenshots). */
+export async function cleanOrphanPhotos(limit = 200): Promise<number> {
+  const rows = await db.rpc<{ bucket: string; name: string }[]>("orphan_photos", { p_limit: limit });
+  let removed = 0;
+  for (const bucket of ["taste-photos", "feedback"]) {
+    const names = rows.filter((r) => r.bucket === bucket).map((r) => r.name);
+    if (!names.length) continue;
+    const r = await db.raw(`/storage/v1/object/${bucket}`, { method: "DELETE", body: JSON.stringify({ prefixes: names }) });
+    if (r.ok) removed += names.length; else console.error("photos", bucket, r.status);
+  }
+  return removed;
 }
 
 // ── Taste Cards ──

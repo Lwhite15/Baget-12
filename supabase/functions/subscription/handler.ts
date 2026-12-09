@@ -14,7 +14,11 @@ export type Verifier = (jws: string) => Promise<Record<string, unknown>>;
 interface Tx {
   bundleId?: string; productId?: string; originalTransactionId?: string; transactionId?: string;
   expiresDate?: number; revocationDate?: number; appAccountToken?: string; environment?: string;
+  offerType?: number; offerDiscountType?: string; price?: number;
 }
+
+/** A free trial (Apple): an introductory offer that costs nothing. */
+export const appleTrial = (tx: Tx) => tx.offerDiscountType === "FREE_TRIAL" || (tx.offerType === 1 && tx.price === 0);
 
 const bundleId = () => env("APP_BUNDLE_ID") ?? env("APNS_TOPIC") ?? "";
 
@@ -42,6 +46,7 @@ export async function applyTransaction(tx: Tx, userId: string | null, now = Date
     pro_until: expires.toISOString(),
     pro_product: tx.productId,
     pro_environment: String(tx.environment ?? "").slice(0, 20),
+    pro_trial: !tx.revocationDate && appleTrial(tx),
     original_transaction_id: original,
   });
   return { applied: true, pro: p.plan === "comp" || expires.getTime() > now, pro_until: expires.toISOString(), product: tx.productId };
@@ -77,6 +82,8 @@ export async function applyPlay(userId: string, productId: string, token: string
     pro_until: until.toISOString(),
     pro_product: line.productId,
     pro_environment: sub.testPurchase ? "play-test" : "play",
+    // In a free trial that will turn into a paid plan (a canceled trial just ends, so no reminder is needed).
+    pro_trial: until.getTime() === expires.getTime() && line.offerPhase?.freeTrial !== undefined && state !== "SUBSCRIPTION_STATE_CANCELED",
   });
   return { applied: true, pro: p.plan === "comp" || until.getTime() > now, pro_until: until.toISOString(), product: line.productId };
 }
@@ -92,10 +99,17 @@ export function makeHandler(verify: Verifier, play: PlayLookup = playSubscriptio
     if (typeof body.signedPayload === "string") {
       // App Store Server Notification V2.
       const note = await verify(body.signedPayload).catch((e) => { throw new HttpError(400, "Invalid notification", String(e)); });
-      const data = (note.data ?? {}) as { signedTransactionInfo?: string };
+      const data = (note.data ?? {}) as { signedTransactionInfo?: string; signedRenewalInfo?: string };
       if (data.signedTransactionInfo) {
         const tx = await verify(data.signedTransactionInfo) as Tx;
         await applyTransaction(tx, null).catch((e) => console.error("notification", e));
+        // Auto-renew turned off during a trial: it just ends, so skip the "your trial ends soon" reminder.
+        if (data.signedRenewalInfo && /^\d{1,40}$/.test(String(tx.originalTransactionId ?? ""))) {
+          const renewal = await verify(data.signedRenewalInfo).catch(() => ({})) as { autoRenewStatus?: number };
+          if (renewal.autoRenewStatus === 0) {
+            await db.update("profiles", `original_transaction_id=eq.${tx.originalTransactionId}`, { pro_trial: false }).catch((e) => console.error("renewal", e));
+          }
+        }
       }
       return json({ ok: true });
     }

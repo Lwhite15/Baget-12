@@ -94,7 +94,7 @@ export async function sendFcm(token: string, data: Record<string, string>, colla
 export interface PlaySubscription {
   subscriptionState?: string;
   externalAccountIdentifiers?: { obfuscatedExternalAccountId?: string };
-  lineItems?: { productId?: string; expiryTime?: string }[];
+  lineItems?: { productId?: string; expiryTime?: string; offerPhase?: { freeTrial?: unknown; introductoryPrice?: unknown; basePrice?: unknown } }[];
   acknowledgementState?: string;
   testPurchase?: unknown;
 }

@@ -205,6 +205,31 @@ await test("upkeep runs on its own and one failing step doesn't stop the rest", 
   assert.deepEqual(out.about, { checked: 0, written: 0 });
   assert.deepEqual(out.brands, { brands: 0, written: 0, applied: 0 });
 });
+await test("leftover uploads are deleted from storage", async () => {
+  const deleted: { url: string; body: string }[] = [];
+  reset([
+    [/rpc\/orphan_photos/, () => ok([{ bucket: "taste-photos", name: "u1/a.jpg" }, { bucket: "feedback", name: "u1/b.jpg" }, { bucket: "taste-photos", name: "u2/c.jpg" }])],
+    [/DELETE .*storage\/v1\/object\//, (u, _i, b) => { deleted.push({ url: u.toString(), body: JSON.stringify(b) }); return ok([]); }],
+  ]);
+  assert.equal(await sweep.cleanOrphanPhotos(), 3);
+  assert.equal(deleted.length, 2);
+  assert.match(deleted.find((d) => d.url.includes("taste-photos"))!.body, /u1\/a\.jpg.*u2\/c\.jpg/);
+});
+await test("scout chat answers someone in crisis with 988, without calling Claude", async () => {
+  reset([[/auth\/v1\/user/, () => ok({ id: jumpman.user_id })], [/rpc\/take_quota/, () => ok("ok")]]);
+  const res = await chat.handler(post("chat", { agent_id: jumpman.id, messages: [{ role: "user", content: "honestly I just want to kill myself" }] }, { Authorization: "Bearer user-jwt" }));
+  const out = await res.json();
+  assert.equal(out.crisis, true);
+  assert.match(out.reply, /988/);
+  assert.equal(chat.inCrisis("find me killer heels, I'm dying for a deal"), false);
+  assert.equal(chat.inCrisis("Suicide Squad poster"), false);
+});
+await test("a free trial is remembered so the reminder can go out", async () => {
+  const subscription = await import("../functions/subscription/handler.ts");
+  assert.equal(subscription.appleTrial({ offerType: 1, offerDiscountType: "FREE_TRIAL" }), true);
+  assert.equal(subscription.appleTrial({ offerType: 1, price: 0 }), true);
+  assert.equal(subscription.appleTrial({ price: 39990 }), false);
+});
 await test("sweep refuses callers without the secret or a session", async () => {
   reset([[/auth\/v1\/user/, () => ok({ msg: "bad jwt" }, 401)]]);
   const res = await sweep.handler(post("sweep", {}, { "x-baget-secret": "wrong" }));
