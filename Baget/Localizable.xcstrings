@@ -90422,6 +90422,76 @@
           }
         }
       }
+    },
+    "Your scouts run on AI from Anthropic and Google. They get what you share with your scouts, never your email.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus scouts funcionan con IA de Anthropic y Google. Reciben lo que compartes con tus scouts, nunca tu correo."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gumagana ang iyong mga scout sa AI mula sa Anthropic at Google. Natatanggap nila ang ibinabahagi mo sa iyong mga scout, hindi kailanman ang iyong email."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes scouts fonctionnent avec l'IA d'Anthropic et de Google. Ils reçoivent ce que tu leur partages, jamais ton e-mail."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके स्काउट Anthropic और Google के AI पर चलते हैं। उन्हें वही मिलता है जो आप अपने स्काउट्स के साथ साझा करते हैं, आपका ईमेल कभी नहीं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scout-mu berjalan dengan AI dari Anthropic dan Google. Mereka menerima apa yang kamu bagikan ke scout-mu, tidak pernah email-mu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スカウトは Anthropic と Google の AI で動いています。AI に届くのはスカウトに伝えた内容だけで、メールアドレスは送られません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스카우트는 Anthropic과 Google의 AI로 움직여요. 스카우트에게 공유한 내용만 전달되고, 이메일은 절대 전달되지 않아요."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สเกาต์ของคุณทำงานด้วย AI จาก Anthropic และ Google โดยจะได้รับสิ่งที่คุณแชร์กับสเกาต์ แต่ไม่ได้รับอีเมลของคุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các scout của bạn chạy bằng AI của Anthropic và Google. Chúng nhận những gì bạn chia sẻ với scout, không bao giờ nhận email của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的侦察员由 Anthropic 和 Google 的 AI 驱动。它们只会收到你分享给侦察员的内容，绝不会收到你的邮箱。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的偵察員由 Anthropic 和 Google 的 AI 驅動。它們只會收到你分享給偵察員的內容，絕不會收到你的電子郵件。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

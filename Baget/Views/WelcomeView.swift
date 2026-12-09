@@ -84,10 +84,12 @@ struct WelcomeView: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// "By continuing, you agree to the Terms of Use and Privacy Policy", both as links.
+    /// The AI notice, then "By continuing, you agree to the Terms of Use and Privacy Policy", both as links.
     private static let legal: AttributedString = {
+        // AI notice first: what goes to an outside AI, before anything is shared (App Store guideline 5.1.2(i)).
+        let notice = AttributedString(String(localized: "Your scouts run on AI from Anthropic and Google. They get what you share with your scouts, never your email.") + " ")
         let md = String(localized: "By continuing, you agree to the [Terms of Use](\(AppStore.termsURL.absoluteString)) and [Privacy Policy](\(AppStore.privacyURL.absoluteString)).")
-        return (try? AttributedString(markdown: md)) ?? AttributedString(String(localized: "By continuing, you agree to the Terms of Use and Privacy Policy."))
+        return notice + ((try? AttributedString(markdown: md)) ?? AttributedString(String(localized: "By continuing, you agree to the Terms of Use and Privacy Policy.")))
     }()
 
     private var actions: some View {

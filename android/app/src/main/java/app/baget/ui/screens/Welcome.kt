@@ -96,6 +96,9 @@ fun WelcomeScreen() {
         }
         error?.let { Spacer(Modifier.height(10.dp)); Txt(it, size = T.footnote, color = T.hot, align = TextAlign.Center) }
         Spacer(Modifier.height(12.dp))
+        // AI notice before anything is shared with an outside AI (Apple 5.1.2(i), and the same on Android).
+        Txt("Your scouts run on AI from Anthropic and Google. They get what you share with your scouts, never your email.",
+            size = T.caption, color = T.muted, align = TextAlign.Center)
         Row(horizontalArrangement = Arrangement.Center) {
             Txt("By continuing, you agree to the ", size = T.caption, color = T.muted)
         }
