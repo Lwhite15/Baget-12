@@ -1,0 +1,279 @@
+Optional(Attributes: Application, 0x106bc8140, pid: 7761, label: 'Baget'
+Element subtree:
+ →Application, 0x106bc8140, pid: 7761, label: 'Baget'
+    Window (Main), 0x106bc92c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106bc9040, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106bca300, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106bc9180, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106bc9f40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106bc9a40, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x106bc9e00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x110908780, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x110a9b340, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x110a98a00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x110a99f40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x110a9a940, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x110a99180, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x110a9b700, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x110a9ae40, {{0.0, 0.0}, {402.0, 874.0}}, value: 16
+                            NavigationBar, 0x110a9bc00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI29PresentationHosting'
+                              Other, 0x110a9a1c0, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x110a9a6c0, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x110a9af80, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x110a98500, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x110a99e00, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x110a997c0, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x110a9a300, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x110a99900, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x110a99040, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x110a99cc0, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x110a98000, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x110a983c0, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x110a99540, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x110a98140, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x110a9ad00, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x110a9aa80, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x110a992c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x110a9bd40, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x110a9bac0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x110a99a40, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x110a9a440, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x110a9a800, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x110a9abc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x110a9b0c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x110a99680, {{0.0, 116.0}, {402.0, 1195.0}}
+                                        Other, 0x110a99400, {{16.0, 120.0}, {370.0, 1166.3}}
+                                          StaticText, 0x110a9b5c0, {{16.0, 120.0}, {75.7, 36.0}}, label: 'Finds'
+                                          Button, 0x110a9b480, {{298.0, 127.0}, {40.0, 40.0}}, identifier: 'arrow.clockwise', label: 'Hunt now'
+                                          Button, 0x110a9b980, {{346.0, 127.0}, {40.0, 40.0}}, label: 'More'
+                                            Button, 0x1063f4000, {{346.0, 127.0}, {40.0, 40.0}}
+                                              Image, 0x1063f4140, {{358.0, 145.0}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                                          StaticText, 0x1063f4280, {{16.0, 158.0}, {148.7, 15.7}}, label: '8 new · 2 scouts hunting'
+                                          ScrollView, 0x1063f43c0, {{16.0, 187.7}, {370.0, 29.7}}
+                                            Other, 0x1063f4500, {{16.0, 187.7}, {307.3, 29.7}}
+                                              Button, 0x1063f4640, {{16.0, 187.7}, {69.7, 29.7}}, label: 'New · 8'
+                                              Button, 0x1063f4780, {{91.7, 187.7}, {76.7, 29.7}}, label: '♥ Saved'
+                                              Button, 0x1063f48c0, {{174.3, 187.7}, {104.7, 29.7}}, label: 'Coming soon'
+                                              Button, 0x1063f4a00, {{285.0, 187.7}, {38.3, 29.7}}, label: 'All', Selected
+                                          Button, 0x1063f4b40, {{16.0, 238.7}, {121.7, 15.3}}, label: 'Sort:, Best match'
+                                            Button, 0x1063f4c80, {{16.0, 238.7}, {121.7, 15.3}}
+                                              StaticText, 0x1063f4dc0, {{16.0, 238.5}, {29.3, 15.7}}, label: 'Sort:'
+                                              StaticText, 0x1063f4f00, {{49.3, 238.5}, {71.7, 15.7}}, label: 'Best match'
+                                              Image, 0x1063f5040, {{126.3, 243.3}, {10.0, 6.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Button, 0x1063f5180, {{314.0, 231.3}, {36.0, 30.0}}, identifier: 'list.bullet', label: 'List', Selected
+                                          Button, 0x1063f52c0, {{362.0, 240.3}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x1063f5400, {{50.3, 284.3}, {233.0, 33.7}}, label: 'Tap the heart (or swipe right) to teach your scout'
+                                          Image, 0x1063f5540, {{29.3, 295.7}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                          Button, 0x1063f5680, {{362.7, 296.3}, {10.0, 10.0}}, identifier: 'xmark', label: 'Dismiss tip'
+                                          Button, 0x1063f57c0, {{16.0, 347.0}, {370.0, 35.7}}, label: 'Cardboard Grail Scout, 4 finds, 4 new'
+                                            StaticText, 0x1063f5900, {{16.0, 350.0}, {30.0, 30.0}}, label: '🃏'
+                                            StaticText, 0x1063f5a40, {{56.0, 347.0}, {176.3, 20.3}}, label: 'Cardboard Grail Scout'
+                                            StaticText, 0x1063f5b80, {{319.3, 358.2}, {33.7, 13.3}}, label: '4 new'
+                                            StaticText, 0x1063f5cc0, {{56.0, 368.3}, {66.3, 14.3}}, label: 'Collectibles'
+                                            Image, 0x1063f5e00, {{372.7, 361.3}, {11.7, 7.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Other, 0x1063f5f40, {{16.0, 390.7}, {370.0, 98.0}}
+                                            Other, 0x1063f6080, {{23.0, 403.7}, {11.0, 11.0}}, label: 'New to you'
+                                            Image, 0x1063f61c0, {{26.0, 406.7}, {66.0, 66.0}}
+                                            StaticText, 0x1063f6300, {{103.0, 403.3}, {220.3, 38.0}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card'
+                                            Button, 0x1063f6440, {{340.0, 400.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x1063f6580, {{103.0, 444.3}, {223.7, 14.3}}, label: 'Fastball Collectibles · $214 · 71% match'
+                                            Button, 0x1063f66c0, {{340.0, 442.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x1063f6800, {{103.0, 461.7}, {221.3, 14.3}}, label: 'For a vintage fan, this O-Pee-Chee rookie is a great find—rare and high-grade.'
+                                          Other, 0x1063f6940, {{16.0, 496.7}, {370.0, 98.0}}
+                                            Image, 0x1063f6a80, {{26.0, 512.7}, {66.0, 66.0}}
+                                            StaticText, 0x1063f6bc0, {{103.0, 509.3}, {222.7, 38.0}}, label: 'Pokémon TCG: 30th Celebration Binder Collection – English, Sealed'
+                                            Button, 0x1063f6d00, {{340.0, 506.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x1063f6e40, {{103.0, 550.3}, {194.7, 14.3}}, label: 'WD Card Shop · $60 · 68% match'
+                                            Button, 0x1063f6f80, {{340.0, 548.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x1063f70c0, {{103.0, 567.7}, {223.7, 14.3}}, label: 'Matches your keywords: pokemon cards'
+                                          Other, 0x1063f7200, {{16.0, 602.7}, {370.0, 98.0}}
+                                            Image, 0x1063f7340, {{26.0, 618.7}, {66.0, 66.0}}
+                                            StaticText, 0x1063f7480, {{103.0, 615.3}, {215.3, 38.0}}, label: 'Pokémon TCG: 30th Celebration ex Tin – Sylveon ex or Greninja ex – English, Sealed'
+                                            Button, 0x1063f75c0, {{340.0, 612.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x1063f7700, {{103.0, 656.3}, {194.7, 14.3}}, label: 'WD Card Shop · $45 · 68% match'
+                                            Button, 0x1063f7840, {{340.0, 654.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x1063f7980, {{103.0, 673.7}, {223.7, 14.3}}, label: 'Matches your keywords: pokemon cards'
+                                          Other, 0x1063f7ac0, {{16.0, 708.7}, {370.0, 98.0}}
+                                            Image, 0x1063f7c00, {{26.0, 724.7}, {66.0, 66.0}}
+                                            StaticText, 0x1063f7d40, {{103.0, 721.3}, {218.3, 38.0}}, label: 'Pokémon TCG: Unova Heavy Hitters Premium Collection – English, Sealed'
+                                            Button, 0x1063f7e80, {{340.0, 718.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x106bb0000, {{103.0, 762.3}, {199.7, 14.3}}, label: 'WD Card Shop · $125 · 68% match'
+                                            Button, 0x106bb0140, {{340.0, 760.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106bb0280, {{103.0, 779.7}, {223.7, 14.3}}, label: 'Matches your keywords: pokemon cards'
+                                          Button, 0x106bb03c0, {{16.0, 826.7}, {370.0, 35.7}}, label: 'Dirt Road Kicks, 4 finds, 4 new'
+                                            StaticText, 0x106bb0500, {{16.0, 829.7}, {30.0, 30.0}}, label: '👟'
+                                            StaticText, 0x106bb0640, {{56.0, 826.7}, {121.3, 20.3}}, label: 'Dirt Road Kicks'
+                                            StaticText, 0x106bb0780, {{319.3, 837.8}, {33.7, 13.3}}, label: '4 new'
+                                            StaticText, 0x106bb08c0, {{56.0, 848.0}, {52.0, 14.3}}, label: 'Sneakers'
+                                            Image, 0x106bb0a00, {{372.7, 841.0}, {11.7, 7.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Other, 0x106bb0b40, {{16.0, 870.3}, {370.0, 98.0}}
+                                            Image, 0x106bb0c80, {{26.0, 886.3}, {66.0, 66.0}}
+                                            StaticText, 0x106bb0dc0, {{103.0, 883.0}, {212.7, 38.0}}, label: 'SAUCONY SHADOW 6000 Suede Premium - Light Brown'
+                                            Button, 0x106bb0f00, {{340.0, 880.3}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x106bb1040, {{103.0, 924.0}, {226.0, 14.3}}, label: 'Freestyle Lloret · $89 · 73% match · Sold out'
+                                            Button, 0x106bb1180, {{340.0, 922.3}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106bb12c0, {{103.0, 941.3}, {224.0, 14.3}}, label: 'Light brown suede on a Saucony retro runner is about as close to bitter chocolate and desert tan as this brand gets.'
+                                          Other, 0x106bb1400, {{16.0, 976.3}, {370.0, 98.0}}
+                                            Image, 0x106bb1540, {{26.0, 992.3}, {66.0, 66.0}}
+                                            StaticText, 0x106bb1680, {{103.0, 989.0}, {192.0, 38.0}}, label: 'New Balance Abzorb 1890 U18903SM Mulled Wine'
+                                            Button, 0x106bb17c0, {{340.0, 986.3}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x106bb1900, {{103.0, 1030.0}, {172.7, 14.3}}, label: 'Sneakers N Stuff · 73% match'
+                                            Button, 0x106bb1a40, {{340.0, 1028.3}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106bb1b80, {{103.0, 1047.3}, {224.3, 14.3}}, label: 'A deep burgundy retro runner with ABZORB cushioning is a bold, cozy-toned pick from the 1890 line you already want.'
+                                          Other, 0x106bb1cc0, {{16.0, 1082.3}, {370.0, 98.0}}
+                                            Other, 0x106bb1e00, {{23.0, 1095.3}, {11.0, 11.0}}, label: 'New to you'
+                                            Image, 0x106bb1f40, {{26.0, 1098.3}, {66.0, 66.0}}
+                                            StaticText, 0x106bb2080, {{103.0, 1095.0}, {219.7, 38.0}}, label: 'New Balance Trailbuster Re-Engineered - Sandstone/Abyss'
+                                            Button, 0x106bb21c0, {{340.0, 1092.3}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x106bb2300, {{103.0, 1136.0}, {184.3, 14.3}}, label: 'Extra Butter · $130 · 66% match'
+                                            Button, 0x106bb2440, {{340.0, 1134.3}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106bb2580, {{103.0, 1153.3}, {224.0, 14.3}}, label: 'It's a retro trail runner in sandy earth tones, which hits your trail running and desert tan taste without being a model you already named.'
+                                          Other, 0x106bb26c0, {{16.0, 1188.3}, {370.0, 98.0}}
+                                            Image, 0x106bb2800, {{26.0, 1204.3}, {66.0, 66.0}}
+                                            StaticText, 0x106bb2940, {{103.0, 1201.0}, {192.7, 38.0}}, label: 'SAUCONY SHADOW 6000 Mens Sneakers (Tan)'
+                                            Button, 0x106bb2a80, {{340.0, 1198.3}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x106bb2bc0, {{103.0, 1242.0}, {170.0, 14.3}}, label: 'ASPHALT · $120 · 63% match'
+                                            Button, 0x106bb2d00, {{340.0, 1240.3}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x106bb2e40, {{103.0, 1259.3}, {222.7, 14.3}}, label: 'This is the Saucony Shadow 6000 in tan suede, the desert-tan, retro running combo you're after.'
+                            Toolbar, 0x106bb2f80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106bb30c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106bb3200, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106bb3340, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x106bb3480, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x106bb35c0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x106bb3700, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106bb3840, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x106bb3980, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x106bb3ac0, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today'
+                              Image, 0x106bb3c00, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x106bb3d40, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 16 items, Selected
+                              Image, 0x106bb3e80, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x11090c000, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x11090c140, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x11090c280, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x11090c3c0, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x11090c500, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x11090c640, {{109.7, 795.0}, {98.0, 54.0}}
+                            Other, 0x11090c780, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x11090c8c0, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x11090ca00, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x11090cb40, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x11090cc80, {{109.7, 795.0}, {98.0, 54.0}}
+                                    Other, 0x11090cdc0, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x11090cf00, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x11090d040, {{109.7, 795.0}, {98.0, 54.0}}
+                    Other, 0x11090d180, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x11090d2c0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x11090d400, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x11090d540, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x11090d680, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x11090d7c0, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x11090d900, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11090da40, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x11090db80, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x11090dcc0, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x11090de00, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x11090df40, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x11090e080, {{0.0, 62.0}, {402.0, 812.0}}
+                ScrollView, 0x11090e1c0, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x11090e300, {{0.0, 62.0}, {402.0, 1088.3}}
+                    Button, 0x11090e440, {{350.0, 72.0}, {34.0, 34.0}}, identifier: 'xmark', label: 'Close'
+                    StaticText, 0x11090e580, {{39.0, 136.0}, {48.7, 20.3}}, label: 'Topps'
+                    StaticText, 0x11090e6c0, {{290.3, 134.0}, {75.7, 13.3}}, label: '71% MATCH'
+                    StaticText, 0x11090e800, {{30.0, 386.0}, {97.0, 12.0}}, label: 'Fastball Collectibles'
+                    Image, 0x11090e940, {{57.0, 170.0}, {288.0, 216.0}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card'
+                    StaticText, 0x11090ea80, {{18.0, 424.0}, {359.0, 49.0}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card'
+                    StaticText, 0x11090ebc0, {{18.0, 478.0}, {313.7, 40.0}}, label: '$214 · Fastball Collectibles · from Cardboard Grail Scout'
+                    StaticText, 0x11090ed00, {{32.0, 544.0}, {340.0, 38.0}}, label: 'For a vintage fan, this O-Pee-Chee rookie is a great find—rare and high-grade.'
+                    StaticText, 0x11090ee40, {{18.0, 608.0}, {346.7, 83.7}}, label: 'ABOUT TOPPS, A trading card company founded in Brooklyn, New York, known for baseball cards and other sports and entertainment sets. Packs are cheap at a few dollars, but rare cards can get pricey.'
+                      StaticText, 0x11090ef80, {{18.0, 608.0}, {83.7, 12.0}}, label: 'ABOUT TOPPS'
+                      StaticText, 0x11090f0c0, {{18.0, 622.0}, {346.7, 69.7}}, label: 'A trading card company founded in Brooklyn, New York, known for baseball cards and other sports and entertainment sets. Packs are cheap at a few dollars, but rare cards can get pricey.'
+                    StaticText, 0x11090f200, {{18.0, 697.7}, {358.7, 51.7}}, label: 'A vintage O-Pee-Chee rookie card of Hall of Famer Carlton Fisk, graded PSA 7. O-Pee-Chee cards from this era are often more scarce than their Topps counterparts.'
+                    Button, 0x11090f340, {{18.0, 763.3}, {257.0, 48.0}}, label: 'Buy at Fastball Collectibles'
+                      Image, 0x11090f480, {{33.7, 781.3}, {12.0, 12.0}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                      StaticText, 0x11090f5c0, {{33.7, 778.3}, {227.3, 18.0}}, label: 'Buy at Fastball Collectibles'
+                    Button, 0x11090f700, {{285.0, 763.3}, {99.0, 48.0}}, label: 'Like'
+                      StaticText, 0x11090f840, {{307.0, 778.3}, {57.0, 18.0}}, label: 'Like'
+                      Image, 0x11090f980, {{307.0, 780.3}, {15.7, 14.7}}, identifier: 'heart', label: 'Love'
+                    Button, 0x11090fac0, {{32.4, 827.3}, {62.7, 31.2}}, label: 'Watch price'
+                      Image, 0x11090fc00, {{53.7, 827.3}, {20.3, 12.7}}, identifier: 'eye', label: 'Show'
+                      StaticText, 0x11090fd40, {{32.4, 845.2}, {62.7, 13.3}}, label: 'Watch price'
+                    Button, 0x11090fe80, {{129.4, 825.0}, {51.7, 35.7}}, label: 'Ask scout'
+                      Image, 0x111fc4000, {{144.7, 825.0}, {21.3, 17.0}}, identifier: 'bubble.left.and.text.bubble.right', label: 'Left Speech Bubble And Right Text Bubble'
+                      StaticText, 0x111fc4140, {{129.4, 847.3}, {51.7, 13.3}}, label: 'Ask scout'
+                    Button, 0x111fc4280, {{231.6, 824.7}, {30.3, 36.3}}, label: 'Share'
+                      Image, 0x111fc43c0, {{240.3, 824.7}, {13.0, 17.7}}, identifier: 'square.and.arrow.up', label: 'Share'
+                      StaticText, 0x111fc4500, {{231.6, 847.7}, {30.3, 13.3}}, label: 'Share'
+                    Button, 0x111fc4640, {{325.9, 827.7}, {24.7, 30.5}}, label: 'Pass'
+                      Image, 0x111fc4780, {{332.3, 827.7}, {12.0, 12.0}}, identifier: 'xmark', label: 'Close'
+                      StaticText, 0x111fc48c0, {{325.9, 844.8}, {24.7, 13.3}}, label: 'Pass'
+                    StaticText, 0x111fc4a00, {{18.0, 875.0}, {23.0, 20.3}}, label: '🟢'
+                    StaticText, 0x111fc4b40, {{47.0, 877.0}, {75.7, 18.0}}, label: 'Great deal'
+                    StaticText, 0x111fc4c80, {{128.7, 879.0}, {156.7, 15.7}}, label: '131% under resale ($495)'
+                    StaticText, 0x111fc4dc0, {{18.0, 913.3}, {33.0, 11.0}}, label: 'PRICE'
+                    StaticText, 0x111fc4f00, {{142.7, 913.3}, {45.3, 11.0}}, label: 'MARKET'
+                    StaticText, 0x111fc5040, {{267.3, 913.3}, {43.7, 11.0}}, label: 'SPREAD'
+                    StaticText, 0x111fc5180, {{18.0, 926.3}, {38.7, 18.0}}, label: '$214'
+                    StaticText, 0x111fc52c0, {{142.7, 926.3}, {38.7, 18.0}}, label: '$495'
+                    StaticText, 0x111fc5400, {{267.3, 926.3}, {53.3, 18.0}}, label: '+131%'
+                    StaticText, 0x111fc5540, {{18.0, 962.3}, {235.7, 14.3}}, label: 'baseball · vintage · rookie · graded · psa 7'
+                    StaticText, 0x111fc5680, {{18.0, 986.7}, {160.0, 11.0}}, label: 'WHY YOUR SCOUT PICKED IT'
+                    StaticText, 0x111fc57c0, {{30.0, 1001.7}, {255.0, 15.7}}, label: 'Discovery: something new it found for you'
+                    StaticText, 0x111fc5900, {{30.0, 1021.3}, {174.3, 15.7}}, label: 'From Topps, a brand you like'
+                    StaticText, 0x111fc5a40, {{30.0, 1041.0}, {259.0, 15.7}}, label: 'Shares your graded, rookie, vintage details'
+                    StaticText, 0x111fc5b80, {{28.0, 1076.7}, {340.7, 33.7}}, label: 'Cardboard Grail Scout: Asking is 131% under market. If you love it, this is the moment.'
+      Other, 0x111fc5cc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x111fc5e00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x111fc5f40, {{81.0, 299.0}, {240.0, 336.3}}
+          Other, 0x111fc6080, {{81.0, 299.0}, {240.0, 336.3}}
+            Other, 0x111fc61c0, {{81.0, 299.0}, {240.0, 336.3}}
+              Other, 0x111fc6300, {{81.0, 299.0}, {240.0, 336.3}}
+                Other, 0x111fc6440, {{81.0, 299.0}, {240.0, 336.3}}
+                  Other, 0x111fc6580, {{81.0, 299.0}, {240.0, 336.3}}
+                    Other, 0x111fc66c0, {{81.0, 299.0}, {0.0, 0.0}}
+                      Other, 0x111fc6800, {{81.0, 299.0}, {240.0, 336.3}}
+                        Other, 0x111fc6940, {{81.0, 299.0}, {240.0, 336.3}}
+                          Other, 0x111fc6a80, {{81.0, 299.0}, {240.0, 336.3}}
+                            Other, 0x111fc6bc0, {{81.0, 299.0}, {240.0, 336.3}}
+                              Sheet, 0x111fc6d00, {{81.0, 299.0}, {240.0, 336.3}}, label: 'What was off? Cardboard Grail Scout will learn from it.'
+                                Other, 0x111fc6e40, {{81.0, 299.0}, {240.0, 336.3}}
+                                  Other, 0x111fc6f80, {{81.0, 299.0}, {240.0, 336.3}}
+                                    Other, 0x111fc70c0, {{81.0, 299.0}, {240.0, 336.3}}
+                                    Other, 0x111fc7200, {{81.0, 299.0}, {240.0, 336.3}}
+                                      ScrollView, 0x111fc7340, {{81.0, 299.0}, {240.0, 88.3}}
+                                        Other, 0x111fc7480, {{81.0, 299.0}, {240.0, 88.3}}
+                                          StaticText, 0x111fc75c0, {{111.0, 321.0}, {180.0, 64.3}}, label: 'What was off? Cardboard Grail Scout will learn from it.'
+                                        Other, 0x111fc7700, {{288.0, 333.0}, {30.0, 54.3}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x111fc7840, {{315.0, 260.0}, {3.0, 36.0}}
+                                        Other, 0x111fc7980, {{81.0, 354.3}, {240.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                          Other, 0x111fc7ac0, {{42.0, 381.3}, {36.0, 3.0}}
+                                        Other, 0x111fc7c00, {{288.0, 333.0}, {30.0, 54.3}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x111fc7d40, {{315.0, 260.0}, {3.0, 36.0}}
+                                        Other, 0x111fc7e80, {{81.0, 354.3}, {240.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                          Other, 0x1061c8000, {{42.0, 381.3}, {36.0, 3.0}}
+                                      ScrollView, 0x1061c8140, {{81.0, 387.3}, {240.0, 248.0}}
+                                        Other, 0x1061c8280, {{81.0, 387.3}, {240.0, 248.0}}
+                                          Other, 0x1061c83c0, {{97.0, 403.3}, {208.0, 216.0}}
+                                            Button, 0x1061c8500, {{97.0, 403.3}, {208.0, 48.0}}, label: 'Not into Topps'
+                                            Button, 0x1061c8640, {{97.0, 459.3}, {208.0, 48.0}}, label: 'Not this product'
+                                            Button, 0x1061c8780, {{97.0, 515.3}, {208.0, 48.0}}, label: 'Too expensive'
+                                            Button, 0x1061c88c0, {{97.0, 571.3}, {208.0, 48.0}}, label: 'Just not right now'
+                                        Other, 0x1061c8a00, {{288.0, 387.3}, {30.0, 214.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x1061c8b40, {{315.0, 477.3}, {3.0, 7.0}}
+                                        Other, 0x1061c8c80, {{115.0, 602.3}, {172.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                          Other, 0x1061c8dc0, {{171.0, 629.3}, {7.0, 3.0}}
+                                        Other, 0x1061c8f00, {{288.0, 387.3}, {30.0, 214.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x1061c9040, {{315.0, 477.3}, {3.0, 7.0}}
+                                        Other, 0x1061c9180, {{115.0, 602.3}, {172.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                          Other, 0x1061c92c0, {{171.0, 629.3}, {7.0, 3.0}}
+    Window, 0x1061c9400, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1061c9540, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1061c9680, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x106bc8140, pid: 7761, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1061c97c0, pid: 7761, label: 'Baget'
+  }
+)

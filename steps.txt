@@ -1,0 +1,129 @@
+[01] snap 01-welcome
+[02] snap 02-welcome-scrolled
+[02] tap Continue with email
+[03] snap 03-email-sheet
+[04] snap 04-email-filled
+[04] submit at y=402 enabled=true
+[05] snap 05-after-submit
+[05] TIME sign-up to setup 1.4s
+[06] snap 06-setup-1-interests
+[06] tap Sneakers
+[06] tap Trading cards
+[07] snap 07-setup-1-picked
+[07] tap Watches
+[08] snap 08-setup-1-third-pick
+[08] tap + More interests, or describe your own
+[09] snap 09-setup-1-more
+[09] tap Describe your taste in your own words
+[10] snap 10-setup-1-editor
+[11] snap 11-setup-1-editor-typed
+[11] tap Done
+[12] snap 12-setup-1-typed
+[12] tap Tune my taste first
+[13] snap 13-setup-2-vibe
+[13] tap New Balance
+[13] tap Salomon
+[13] tap (forced) Size 10.5
+[13] tap Running & retro
+[13] tap (forced) Up to $250
+[14] snap 14-setup-2-picked
+[14] MISSING Next
+[14] MISSING Skip
+[15] snap 15-setup-3-taste-check
+[15] TIME taste check load 5.1s
+[15] tap Love it
+[15] tap Love it
+[16] snap 16-setup-3-mid
+[16] tap Not for me
+[16] tap Love it
+[16] tap Love it
+[16] tap Not for me
+[17] snap 17-setup-3-after
+[17] MISSING Next
+[17] tap Done
+[18] snap 18-setup-4-photos
+[18] tap Skip and build my scouts
+[19] snap 19-setup-5-building
+[19] TIME build squad 15.7s
+[20] snap 20-setup-5-first-hunt
+[21] snap 21-setup-5-wait-45s
+[21] TIME first finds appeared 90.4s
+[22] snap 22-setup-5-end
+[22] tap Not now, see my finds
+[23] snap 23-howto-1
+[23] tap Next
+[24] snap 24-howto-2
+[24] tap Next
+[25] snap 25-howto-3
+[25] tap Next
+[26] snap 26-howto-4
+[26] tap Next
+[27] snap 27-howto-5
+[27] tap Start exploring
+[28] snap 28-today
+[29] snap 29-today-scroll-1
+[30] snap 30-today-scroll-2
+[31] snap 31-today-scroll-3
+[31] TIME scroll to bottom of Today (3 swipes) 15.0s
+[31] bottom button: Check for new picks
+[32] snap 32-today-bottom
+[32] tap Check for new picks
+[33] snap 33-today-bottom-loading
+[33] TIME bottom button finished 19.7s
+[33] stayed at the bottom after the button
+[34] snap 34-today-bottom-after
+[35] snap 35-today-bottom-more
+[36] snap 36-today-pull-up
+[36] TIME pull-up finished 14.9s
+[36] still at the bottom after pull-up
+[36] tap Today
+[37] snap 37-today-back-top
+[37] MISSING Send a new scout
+[37] MISSING Send a new scout
+[38] snap 38-trending-door
+[39] snap 39-trending-all
+[39] MISSING Trending row
+[39] close via Done
+[39] tap Today
+[39] MISSING See all
+[39] tap Finds
+[40] snap 40-finds
+[41] snap 41-finds-new
+[42] snap 42-finds-♥ saved
+[43] snap 43-finds-coming soon
+[44] snap 44-finds-all
+[44] tap Grid
+[45] snap 45-finds-grid
+[45] tap List
+[45] MISSING New
+[46] snap 46-find-detail
+[47] snap 47-find-detail-scroll
+[47] close via swipe
+[48] snap 48-finds-after-detail
+[48] tap Pass
+[49] snap 49-pass-reasons
+[49] MISSING Not my size
+[49] MISSING Not my size (this find may not be clothing or shoes)
+[49] close via swipe
+[49] tap Scouts
+[50] snap 50-squad
+[51] snap 51-squad-scroll
+[51] tap Friends
+[52] snap 52-friends
+[52] tap ~Notifications
+[53] snap 53-inbox
+[53] close via Done
+[53] tap You: icon, settings and account
+[54] snap 54-profile
+[55] snap 55-profile-baget-icons
+[56] snap 56-profile-scroll-1
+[57] snap 57-profile-scroll-2
+[57] close via Done
+[57] tap Scouts
+[57] MISSING ~Go Pro
+[57] MISSING ~Pro
+[57] tap Today
+[58] snap 58-today-later
+[58] tap Finds
+[59] snap 59-finds-later
+[59] TIME whole session 722.4s

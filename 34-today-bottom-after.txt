@@ -1,0 +1,281 @@
+Optional(Attributes: Application, 0x10585e300, pid: 7761, label: 'Baget'
+Element subtree:
+ →Application, 0x10585e300, pid: 7761, label: 'Baget'
+    Window (Main), 0x10585f340, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10585fc00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10585ee40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10585c780, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10585c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10585f480, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10585c500, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10585ed00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10585cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10585f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10585ef80, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10585e440, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10585f840, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10585d040, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x10585fac0, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x10585fd40, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x10585dcc0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x10585d7c0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x10585f0c0, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x10585e1c0, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x10585de00, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x10585fe80, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x10585ea80, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x10585d400, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x10585e6c0, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x10585f700, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x10585ebc0, {{349.3, 66.0}, {29.3, 36.0}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x10585e580, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x10585f980, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10585d2c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10585f200, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10585cf00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x10585db80, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10585e080, {{0.0, -6152.0}, {402.0, 32025.0}}
+                                        Other, 0x10585d540, {{16.0, -5321.0}, {370.0, 31169.3}}
+                                          StaticText, 0x10585df40, {{16.0, -5321.0}, {122.3, 24.0}}, label: 'More for you'
+                                          StaticText, 0x10585e940, {{16.0, -5285.0}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x106210500, {{16.0, -5258.7}, {370.0, 29.7}}
+                                            Other, 0x106210780, {{16.0, -5258.7}, {398.7, 29.7}}
+                                              Button, 0x1062112c0, {{16.0, -5258.7}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x106211b80, {{61.3, -5258.7}, {75.3, 29.7}}, label: 'Clothing'
+                                              Button, 0x1062117c0, {{143.7, -5258.7}, {96.7, 29.7}}, label: 'Collectibles'
+                                              Button, 0x106212bc0, {{247.3, -5258.7}, {80.0, 29.7}}, label: 'Furniture'
+                                              Button, 0x1108fcc80, {{334.3, -5258.7}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x1108fcf00, {{16.0, -835.0}, {370.0, 2492.0}}
+                                            Button, 0x1108fc280, {{16.0, -835.0}, {179.0, 150.0}}, label: 'U190681D, New Balance, Overkill'
+                                              StaticText, 0x1108ff840, {{37.0, -819.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x1108fcdc0, {{40.0, -785.0}, {131.0, 76.0}}, label: 'U190681D'
+                                              StaticText, 0x1108febc0, {{28.0, -709.0}, {36.7, 12.0}}, label: 'Overkill'
+                                            Button, 0x1108fc640, {{207.0, -835.0}, {179.0, 150.0}}, label: 'Women's Lahar Low, Nike, Sneakersnstuff'
+                                              StaticText, 0x1108ff0c0, {{228.0, -819.0}, {35.3, 20.3}}, label: 'Nike'
+                                              Image, 0x1108fca00, {{225.0, -783.7}, {143.0, 73.3}}, label: 'Women's Lahar Low'
+                                              StaticText, 0x1108fc780, {{219.0, -709.0}, {73.0, 12.0}}, label: 'Sneakersnstuff'
+                                            StaticText, 0x1108fd2c0, {{16.0, -679.0}, {66.7, 15.7}}, label: 'U190681D'
+                                            StaticText, 0x1108ffe80, {{207.0, -679.0}, {126.3, 15.7}}, label: 'Women's Lahar Low'
+                                            StaticText, 0x1108ffac0, {{16.0, -639.0}, {85.3, 13.3}}, label: '≈ $155 · Overkill'
+                                            StaticText, 0x1108fee40, {{207.0, -639.0}, {125.0, 13.3}}, label: '≈ $152 · Sneakersnstuff'
+                                            StaticText, 0x1108fd040, {{16.0, -619.7}, {178.3, 26.3}}, label: 'A gray low-top sneaker from New Balance with a retro look. Its upper is made of Cordura, a tough, hard-wearing fabric, so it suits everyday fall wear.'
+                                            StaticText, 0x1108fed00, {{207.0, -619.7}, {176.3, 26.3}}, label: 'A low-cut sneaker with a rugged, outdoor-style look and a sturdy rubber sole. It's made for everyday wear and suits anyone who wants a tough-looking shoe that's easy to pair with casual clothes.'
+                                            Image, 0x1108ff5c0, {{16.7, -585.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1108fea80, {{31.3, -587.3}, {163.7, 13.3}}, label: 'Like your New Balance Trailbuster Re-Engineered - …'
+                                            Image, 0x1108fc140, {{207.7, -585.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1108ff980, {{222.3, -587.3}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Button, 0x1108fc500, {{16.0, -568.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1108fc8c0, {{109.7, -568.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1108ff700, {{207.0, -568.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1108fc000, {{300.7, -568.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1108ff340, {{16.0, -522.0}, {179.0, 150.0}}, label: 'Jordan 1 Retro High OG (Neutral Grey) 555088 018 resale, Air Jordan, 555088 018 · Flight Club'
+                                              StaticText, 0x1108fef80, {{37.0, -506.0}, {82.0, 20.3}}, label: 'Air Jordan'
+                                              Image, 0x1108fc3c0, {{49.0, -472.0}, {113.0, 76.0}}, label: 'Jordan 1 Retro High OG (Neutral Grey) 555088 018 resale'
+                                              StaticText, 0x1108ffd40, {{28.0, -396.0}, {122.0, 12.0}}, label: '555088 018 · Flight Club'
+                                            Button, 0x1108ffc00, {{207.0, -522.0}, {179.0, 150.0}}, label: 'Salomon Men's XT-6 Gore-Tex Pepper/Sage/Tan, SALOMON, West NYC'
+                                              StaticText, 0x1108fd180, {{228.0, -506.0}, {84.7, 20.3}}, label: 'SALOMON'
+                                              Image, 0x1108ff480, {{225.0, -468.7}, {143.0, 69.3}}, label: 'Salomon Men's XT-6 Gore-Tex Pepper/Sage/Tan'
+                                              StaticText, 0x1108ff200, {{219.0, -396.0}, {48.3, 12.0}}, label: 'West NYC'
+                                            StaticText, 0x1108fcb40, {{16.0, -366.0}, {174.7, 33.7}}, label: 'Jordan 1 Retro High OG (Neutral Grey) 555088 018 resale'
+                                            StaticText, 0x102a83200, {{207.0, -366.0}, {170.7, 33.7}}, label: 'Salomon Men's XT-6 Gore-Tex Pepper/Sage/Tan'
+                                            StaticText, 0x102a83ac0, {{16.0, -326.0}, {56.7, 13.3}}, label: 'Flight Club'
+                                            StaticText, 0x102a83d40, {{207.0, -326.0}, {90.0, 13.3}}, label: '$200 · West NYC'
+                                            StaticText, 0x102a81540, {{16.0, -306.7}, {155.7, 26.3}}, label: 'Duplicate placeholder for the same Flight Club listing.'
+                                            StaticText, 0x102a83840, {{207.0, -306.7}, {176.3, 26.3}}, label: 'A men's sneaker with a rugged outdoor look and a Gore-Tex lining that keeps water out while letting air through. Its pepper, sage, and tan colors suit everyday wear, including wet or rough weather.'
+                                            Image, 0x102a81400, {{17.0, -272.7}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x102a83c00, {{30.7, -274.3}, {125.0, 13.3}}, label: 'New to you · Air Jordan'
+                                            Image, 0x102a83980, {{207.7, -272.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x102a83480, {{222.3, -274.3}, {158.0, 13.3}}, label: 'Like your XT-PATHWAY 2 Blue / Black'
+                                            Button, 0x102a83700, {{16.0, -255.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a99e00, {{109.7, -255.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110a9b480, {{207.0, -255.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a98500, {{300.7, -255.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110a99400, {{16.0, -209.0}, {179.0, 150.0}}, label: 'Nike Boys Dunk Low - Boys' Toddler, Sneakers, Simon'
+                                              StaticText, 0x110a9bc00, {{37.0, -193.0}, {73.7, 20.3}}, label: 'Sneakers'
+                                              Image, 0x110a9b5c0, {{67.7, -159.0}, {76.0, 76.0}}, label: 'Nike Boys Dunk Low - Boys' Toddler'
+                                              StaticText, 0x110a99040, {{28.0, -83.0}, {30.0, 12.0}}, label: 'Simon'
+                                            Button, 0x110a9ae40, {{207.0, -209.0}, {179.0, 150.0}}, label: 'GEL-SD Lyte Glacier Grey / Pure Silver Low Top Sneakers, Asics x Dime, Sneakinpeace'
+                                              StaticText, 0x110a99540, {{228.0, -193.0}, {101.3, 20.3}}, label: 'Asics x Dime'
+                                              Image, 0x110a99cc0, {{225.0, -154.7}, {143.0, 67.3}}, label: 'GEL-SD Lyte Glacier Grey / Pure Silver Low Top Sneakers'
+                                              StaticText, 0x110a9bac0, {{219.0, -83.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x110a9be80, {{16.0, -53.0}, {140.0, 33.7}}, label: 'Nike Boys Dunk Low - Boys' Toddler'
+                                            StaticText, 0x110a9a940, {{207.0, -53.0}, {177.0, 33.7}}, label: 'GEL-SD Lyte Glacier Grey / Pure Silver Low Top Sneakers'
+                                            StaticText, 0x110a9af80, {{16.0, -13.0}, {62.7, 13.3}}, label: '$57 · Simon'
+                                            StaticText, 0x110a9a080, {{207.0, -13.0}, {119.3, 13.3}}, label: '≈ $180 · Sneakinpeace'
+                                            StaticText, 0x110a99180, {{16.0, 6.3}, {173.0, 26.3}}, label: 'Low-top Nike sneakers in a retro basketball style, sized for toddler boys. A casual, easy-to-wear shoe for everyday play.'
+                                            StaticText, 0x110a98000, {{207.0, 6.3}, {176.7, 26.3}}, label: 'Limited-edition grey and silver low-top sneakers for men and women, made in a collaboration between Asics and Dime. They have a sporty running-shoe look.'
+                                            Image, 0x110a98dc0, {{16.7, 40.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x110a9b700, {{31.3, 38.7}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Image, 0x110a9b0c0, {{208.0, 40.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x110a99900, {{221.7, 38.7}, {138.3, 13.3}}, label: 'New to you · Asics x Dime'
+                                            Button, 0x110a988c0, {{16.0, 58.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a9a1c0, {{109.7, 58.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110a99a40, {{207.0, 58.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a9b200, {{300.7, 58.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110a98a00, {{16.0, 104.3}, {179.0, 150.0}}, label: 'Saucony Pro Grid Paramount, Saucony, Asphaltgold'
+                                              StaticText, 0x110a9a300, {{37.0, 120.2}, {68.7, 20.3}}, label: 'Saucony'
+                                              Image, 0x110a98140, {{34.0, 154.7}, {143.0, 75.0}}, label: 'Saucony Pro Grid Paramount'
+                                              StaticText, 0x110a997c0, {{28.0, 230.2}, {57.7, 12.0}}, label: 'Asphaltgold'
+                                            Button, 0x110a9b840, {{207.0, 104.0}, {179.0, 150.0}}, label: 'Women's Air Max Bella Tr 4 Training Shoe In Black White, Sneakers, Simon'
+                                              StaticText, 0x110a992c0, {{228.0, 120.0}, {73.7, 20.3}}, label: 'Sneakers'
+                                              Image, 0x110a9b980, {{225.0, 158.0}, {143.0, 68.0}}, label: 'Women's Air Max Bella Tr 4 Training Shoe In Black White'
+                                              StaticText, 0x110a9ad00, {{219.0, 230.0}, {30.0, 12.0}}, label: 'Simon'
+                                            StaticText, 0x110a9b340, {{16.0, 260.2}, {99.0, 33.7}}, label: 'Saucony Pro Grid Paramount'
+                                            StaticText, 0x110a9abc0, {{207.0, 260.0}, {178.7, 33.7}}, label: 'Women's Air Max Bella Tr 4 Training Shoe In Black White'
+                                            StaticText, 0x110a9a6c0, {{16.0, 300.2}, {103.7, 13.3}}, label: '≈ $80 · Asphaltgold'
+                                            StaticText, 0x110a99b80, {{207.0, 300.0}, {62.7, 13.3}}, label: '$57 · Simon'
+                                            StaticText, 0x110a99680, {{16.0, 319.5}, {136.0, 13.3}}, label: 'Black and white sneakers.'
+                                            StaticText, 0x110a9bd40, {{207.0, 319.3}, {173.0, 26.3}}, label: 'A black and white women's training shoe for workouts at the gym or in class. Its Air Max sole has a visible cushion for comfortable steps.'
+                                            Image, 0x110a9a800, {{16.7, 353.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x110a9aa80, {{31.3, 351.5}, {159.7, 13.3}}, label: 'Like your SAUCONY SHADOW 6000 Suede Premium - Ligh…'
+                                            Image, 0x110a9a440, {{207.7, 353.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x110a98f00, {{222.3, 351.7}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Button, 0x110a99f40, {{16.0, 371.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a983c0, {{109.7, 371.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd3200, {{207.0, 371.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd0780, {{300.7, 371.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd0b40, {{16.0, 417.0}, {179.0, 150.0}}, label: 'Grid Jazz 9 'Scorpion' Red / Red Low Top Sneakers, Saucony x Westside Gunn, Sneakinpeace'
+                                              StaticText, 0x106bd0280, {{37.0, 433.0}, {120.0, 40.7}}, label: 'Saucony x Westside Gunn'
+                                              Image, 0x106bd03c0, {{35.0, 467.0}, {141.0, 76.0}}, label: 'Grid Jazz 9 'Scorpion' Red / Red Low Top Sneakers'
+                                              StaticText, 0x106bd1900, {{28.0, 543.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x106bd1b80, {{207.0, 417.0}, {179.0, 150.0}}, label: 'Nike Dunk Low Retro SE Nubuck, Nike, B6651002 · Foot Locker'
+                                              StaticText, 0x106bd1cc0, {{228.0, 433.0}, {35.3, 20.3}}, label: 'Nike'
+                                              Image, 0x106bd1040, {{258.7, 467.0}, {76.0, 76.0}}, label: 'Nike Dunk Low Retro SE Nubuck'
+                                              StaticText, 0x106bd2d00, {{219.0, 543.0}, {117.7, 12.0}}, label: 'B6651002 · Foot Locker'
+                                            StaticText, 0x106bd3d40, {{16.0, 573.0}, {178.3, 33.7}}, label: 'Grid Jazz 9 'Scorpion' Red / Red Low Top Sneakers'
+                                            StaticText, 0x106bd3ac0, {{207.0, 573.0}, {134.0, 33.7}}, label: 'Nike Dunk Low Retro SE Nubuck'
+                                            StaticText, 0x106bd3c00, {{16.0, 613.0}, {121.0, 13.3}}, label: '≈ $286 · Sneakinpeace'
+                                            StaticText, 0x106bd2e40, {{207.0, 613.0}, {97.7, 13.3}}, label: '$120 · Foot Locker'
+                                            StaticText, 0x106bd0c80, {{16.0, 632.3}, {177.3, 26.3}}, label: 'All-red low-top sneakers from a Saucony and Westside Gunn collaboration, based on the Saucony Jazz 9 style. Made for men and women.'
+                                            StaticText, 0x106bd1400, {{207.0, 632.3}, {178.7, 26.3}}, label: 'A special-edition Dunk Low featuring a monochromatic suede upper and matching outsole for a clean, premium look.'
+                                            Image, 0x106bd2800, {{17.0, 666.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bd26c0, {{30.7, 664.7}, {164.3, 13.3}}, label: 'New to you · Saucony x Westside Gunn'
+                                            Image, 0x106bd2a80, {{207.7, 666.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bd0000, {{222.3, 664.7}, {163.7, 13.3}}, label: 'Like your New Balance Trailbuster Re-Engineered - …'
+                                            Button, 0x106bd3e80, {{16.0, 684.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd2940, {{109.7, 684.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd1e00, {{207.0, 684.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd3480, {{300.7, 684.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd3980, {{16.0, 730.0}, {179.0, 150.0}}, label: 'Nike SB Dunk Low Pro Atmos Elephant Shoes (medium grey clear jade), Nike SB, Skate Deluxe'
+                                              StaticText, 0x106bd12c0, {{37.0, 746.0}, {61.3, 20.3}}, label: 'Nike SB'
+                                              Image, 0x106bd1f40, {{68.7, 780.0}, {73.7, 76.0}}, label: 'Nike SB Dunk Low Pro Atmos Elephant Shoes (medium grey clear jade)'
+                                              StaticText, 0x106bd0500, {{28.0, 856.0}, {63.0, 12.0}}, label: 'Skate Deluxe'
+                                            Button, 0x106bd3700, {{207.0, 730.0}, {179.0, 150.0}}, label: 'Adizero F50 SP5DER Mens Lifestyle Shoes (Solar Green/Core Black/Silver Metallic), ADIDAS, Shoe Palace'
+                                              StaticText, 0x106bd1540, {{228.0, 746.0}, {62.7, 20.3}}, label: 'ADIDAS'
+                                              Image, 0x106bd2580, {{225.7, 780.0}, {141.7, 76.0}}, label: 'Adizero F50 SP5DER Mens Lifestyle Shoes (Solar Green/Core Black/Silver Metallic)'
+                                              StaticText, 0x106bd0640, {{219.0, 856.0}, {59.3, 12.0}}, label: 'Shoe Palace'
+                                            StaticText, 0x106bd17c0, {{16.0, 886.0}, {174.0, 33.7}}, label: 'Nike SB Dunk Low Pro Atmos Elephant Shoes (medium grey clear jade)'
+                                            StaticText, 0x106bd3340, {{207.0, 886.0}, {175.3, 33.7}}, label: 'Adizero F50 SP5DER Mens Lifestyle Shoes (Solar Green/Core Black/Silver Metallic)'
+                                            StaticText, 0x106bd30c0, {{16.0, 926.0}, {68.3, 13.3}}, label: 'Skate Deluxe'
+                                            StaticText, 0x106bd1180, {{207.0, 926.0}, {101.7, 13.3}}, label: '$200 · Shoe Palace'
+                                            StaticText, 0x106bd1680, {{16.0, 945.3}, {174.3, 26.3}}, label: 'A skate-built SB Dunk Low Pro from the atmos x Nike collab, in medium grey with suede and leather. The page says it's out of stock.'
+                                            StaticText, 0x106bd2f80, {{207.0, 945.3}, {179.0, 26.3}}, label: 'A low-top men's sneaker in green, black, and silver, sold for everyday wear. It comes from adidas' Adizero running line but has a casual, street style.'
+                                            Image, 0x106bd35c0, {{17.0, 979.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bd0f00, {{30.7, 977.7}, {111.3, 13.3}}, label: 'New to you · Nike SB'
+                                            Image, 0x106bd2440, {{207.7, 979.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bd2080, {{222.3, 977.7}, {161.3, 13.3}}, label: 'Like your XT-PATHWAY 2 Red / Grey'
+                                            Button, 0x106bd2bc0, {{16.0, 997.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd0140, {{109.7, 997.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd3840, {{207.0, 997.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd08c0, {{300.7, 997.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd1a40, {{16.0, 1043.0}, {179.0, 150.0}}, label: 'Speedgoat TS Galactic Grey / High Rise Running Shoes, Hoka x WTAPS, Sneakinpeace'
+                                              StaticText, 0x106bc8780, {{37.0, 1059.0}, {117.3, 20.3}}, label: 'Hoka x WTAPS'
+                                              Image, 0x106bc8140, {{34.0, 1096.3}, {143.0, 69.3}}, label: 'Speedgoat TS Galactic Grey / High Rise Running Shoes'
+                                              StaticText, 0x106bc9b80, {{28.0, 1169.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x106bc8dc0, {{207.0, 1043.0}, {179.0, 150.0}}, label: 'Asics Gel-1130 in 'White / Taro Purple', Asics, Oneness'
+                                              StaticText, 0x106bc9180, {{228.0, 1059.0}, {43.0, 20.3}}, label: 'Asics'
+                                              Image, 0x106bc9040, {{225.0, 1095.7}, {143.0, 70.7}}, label: 'Asics Gel-1130 in 'White / Taro Purple''
+                                              StaticText, 0x106bca1c0, {{219.0, 1169.0}, {42.3, 12.0}}, label: 'Oneness'
+                                            StaticText, 0x106bc9e00, {{16.0, 1199.0}, {167.3, 33.7}}, label: 'Speedgoat TS Galactic Grey / High Rise Running Shoes'
+                                            StaticText, 0x106bc92c0, {{207.0, 1199.0}, {164.3, 33.7}}, label: 'Asics Gel-1130 in 'White / Taro Purple''
+                                            StaticText, 0x106bc83c0, {{16.0, 1239.0}, {121.0, 13.3}}, label: '≈ $209 · Sneakinpeace'
+                                            StaticText, 0x106bc97c0, {{207.0, 1239.0}, {80.0, 13.3}}, label: '$110 · Oneness'
+                                            StaticText, 0x106bc9a40, {{16.0, 1258.3}, {179.0, 26.3}}, label: 'Grey running shoes with light grey and high-rise accents, built for trail runs on rough, uneven ground. A good pick for runners who like soft cushioning off the road.'
+                                            StaticText, 0x106bc8a00, {{207.0, 1258.3}, {174.7, 26.3}}, label: 'Men's retro-style running sneakers with GEL cushioning, in a white and pale purple colorway.'
+                                            Image, 0x106bca580, {{17.0, 1292.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bca440, {{30.7, 1290.7}, {148.7, 13.3}}, label: 'New to you · Hoka x WTAPS'
+                                            Image, 0x106bc88c0, {{207.7, 1292.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bc8000, {{222.3, 1290.7}, {161.3, 13.3}}, label: 'Like your XT-PATHWAY 2 Red / Grey'
+                                            Button, 0x106bca300, {{16.0, 1310.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bc9f40, {{109.7, 1310.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11090a940, {{207.0, 1310.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x11090aa80, {{300.7, 1310.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11090ad00, {{16.0, 1356.0}, {179.0, 150.0}}, label: 'Air Force 1 Low '07 'GTA 6' Multi-Color Low Top Sneakers, Nike x Travis Scott, Sneakinpeace'
+                                              StaticText, 0x11090ae40, {{37.0, 1372.0}, {104.3, 40.7}}, label: 'Nike x Travis Scott'
+                                              Image, 0x11090af80, {{37.3, 1406.0}, {136.3, 76.0}}, label: 'Air Force 1 Low '07 'GTA 6' Multi-Color Low Top Sneakers'
+                                              StaticText, 0x11090b0c0, {{28.0, 1482.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x11090b200, {{207.0, 1356.0}, {179.0, 150.0}}, label: 'Air Max 95 Black / Stadium Green / Light Lemon Twist / Varsity Maize Low Top Sneakers, Nike SB x Kyle Wilson, Sneakinpeace'
+                                              StaticText, 0x11090b340, {{228.0, 1372.0}, {91.7, 40.7}}, label: 'Nike SB x Kyle Wilson'
+                                              Image, 0x11090b480, {{225.0, 1407.0}, {143.0, 74.0}}, label: 'Air Max 95 Black / Stadium Green / Light Lemon Twist / Varsity Maize Low Top Sneakers'
+                                              StaticText, 0x11090b5c0, {{219.0, 1482.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x11090b700, {{16.0, 1512.0}, {173.7, 33.7}}, label: 'Air Force 1 Low '07 'GTA 6' Multi-Color Low Top Sneakers'
+                                            StaticText, 0x11090b840, {{207.0, 1512.0}, {175.7, 33.7}}, label: 'Air Max 95 Black / Stadium Green / Light Lemon Twist / Varsity Maize Low Top Sneakers'
+                                            StaticText, 0x11090b980, {{16.0, 1552.0}, {119.3, 13.3}}, label: '≈ $130 · Sneakinpeace'
+                                            StaticText, 0x11090bac0, {{207.0, 1552.0}, {120.0, 13.3}}, label: '≈ $227 · Sneakinpeace'
+                                            StaticText, 0x11090bc00, {{16.0, 1571.3}, {178.7, 26.3}}, label: 'A low-top Air Force 1 sneaker in a multi-color design from the Nike and Travis Scott collaboration. Listed as an upcoming, limited release for men and women.'
+                                            StaticText, 0x11090bd40, {{207.0, 1571.3}, {174.0, 26.3}}, label: 'A low-top sneaker in black with green, lemon yellow, and gold accents, made by Nike SB for skateboarders with a design by Kyle Wilson. It's a limited release that is not yet available to buy.'
+                                            Image, 0x11090be80, {{17.0, 1605.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x11090abc0, {{30.7, 1603.7}, {164.0, 13.3}}, label: 'New to you · Nike x Travis Scott'
+                                            Image, 0x106bac000, {{208.0, 1605.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bac140, {{221.7, 1603.7}, {155.7, 13.3}}, label: 'New to you · Nike SB x Kyle Wilson'
+                                            Button, 0x106bac280, {{16.0, 1623.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bac3c0, {{109.7, 1623.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bac500, {{207.0, 1623.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bac640, {{300.7, 1623.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x106bac780, {{16.0, 25776.0}, {370.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x106bac8c0, {{117.7, 25792.0}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x106baca00, {{138.2, 25790.0}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x106bacb40, {{127.5, 25834.0}, {147.0, 14.3}}, label: 'That's everything for now.'
+                                      Other, 0x106bacc80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106bacdc0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106bacf00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x106bad040, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106bad180, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106bad2c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                    Button, 0x106bad400, {{338.0, 731.0}, {46.0, 46.0}}, identifier: 'arrow.up', label: 'Back to top'
+                            Toolbar, 0x106bad540, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106bad680, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106bad7c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106bad900, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x106bada40, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x106badb80, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x106badcc0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106bade00, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x106badf40, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x106bae080, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                              Image, 0x106bae1c0, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x106bae300, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 16 items
+                              Image, 0x106bae440, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x106bae580, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x106bae6c0, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x106bae800, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x106bae940, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x106baea80, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106baebc0, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x106baed00, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x106baee40, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x106baef80, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x106baf0c0, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x106baf200, {{25.0, 795.0}, {98.0, 54.0}}
+                                    Other, 0x106baf340, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x106baf480, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x106baf5c0, {{25.0, 795.0}, {98.0, 54.0}}
+                    Other, 0x106baf700, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x106baf840, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x106baf980, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x106bafac0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x106bafc00, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x106bafd40, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x106bafe80, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1061c8000, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1061c8140, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1061c8280, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1061c83c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10585e300, pid: 7761, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1061c8500, pid: 7761, label: 'Baget'
+  }
+)

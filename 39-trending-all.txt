@@ -1,0 +1,493 @@
+Optional(Attributes: Application, 0x110900f00, pid: 7761, label: 'Baget'
+Element subtree:
+ →Application, 0x110900f00, pid: 7761, label: 'Baget'
+    Window (Main), 0x110900b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x110900dc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x110900a00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x110901040, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x110901180, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x110903480, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x110903340, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x110901b80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x110903d40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x110903700, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x110903980, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x110901a40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x110902940, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10585df40, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10585d040, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI29PresentationHosting'
+                              Other, 0x10585d400, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x10585e6c0, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x10585f700, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x10585ebc0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x10585f0c0, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x10585e580, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x10585e1c0, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x10585fe80, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x10585d2c0, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x10585f200, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x10585db80, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x10585e080, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x10585d540, {{349.3, 66.0}, {29.3, 36.0}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x10585e940, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x1108fc8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1108ff200, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1108ff480, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1108febc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x1108ff700, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x11090c000, {{0.0, -313.0}, {402.0, 32025.0}}
+                                        Other, 0x11090c140, {{16.0, -309.0}, {370.0, 31996.3}}
+                                          StaticText, 0x11090c280, {{16.0, -309.0}, {288.3, 33.7}}, label: 'Good morning, Claude'
+                                          Button, 0x11090c3c0, {{314.0, -288.7}, {36.0, 30.0}}, identifier: 'rectangle.portrait', label: 'Swipe cards', Selected
+                                          StaticText, 0x11090c500, {{16.0, -272.3}, {262.3, 15.7}}, label: '2 scouts hunting for you · Thursday, Dec 10'
+                                          Button, 0x11090c640, {{362.0, -279.7}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x11090c780, {{16.0, -236.7}, {123.0, 20.3}}, label: 'Today's 4 picks'
+                                          Button, 0x11090c8c0, {{313.3, -234.7}, {72.7, 18.0}}, label: 'See as list'
+                                          Other, 0x11090ca00, {{16.0, -208.3}, {370.0, 4.0}}
+                                          StaticText, 0x11090cb40, {{16.0, -192.3}, {370.0, 424.0}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card, Topps, Fastball Collectibles, 71% match, 1 of 4, from Cardboard Grail Scout, 1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card, $214 · Fastball Collectibles, For a vintage fan, this O-Pee-Chee rookie is a great find—rare and high-grade.'
+                                            StaticText, 0x11090cc80, {{37.0, -176.3}, {48.7, 20.3}}, label: 'Topps'
+                                            StaticText, 0x11090cdc0, {{295.0, -177.3}, {72.0, 14.3}}, label: '71% match'
+                                            Image, 0x11090cf00, {{50.3, -142.3}, {301.3, 226.0}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card'
+                                            StaticText, 0x11090d040, {{28.0, 83.7}, {97.0, 12.0}}, label: 'Fastball Collectibles'
+                                            StaticText, 0x11090d180, {{30.0, 119.7}, {32.3, 13.3}}, label: '1 of 4'
+                                            StaticText, 0x11090d2c0, {{222.0, 119.7}, {150.0, 13.3}}, label: 'from Cardboard Grail Scout'
+                                            StaticText, 0x11090d400, {{30.0, 137.0}, {295.7, 42.3}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card'
+                                            StaticText, 0x11090d540, {{30.0, 183.3}, {183.3, 18.0}}, label: '$214 · Fastball Collectibles'
+                                            Image, 0x11090d680, {{31.3, 207.0}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                            StaticText, 0x11090d7c0, {{31.3, 205.3}, {339.0, 14.3}}, label: 'For a vintage fan, this O-Pee-Chee rookie is a great find—rare and high-grade.'
+                                          StaticText, 0x11090d900, {{45.2, -154.5}, {70.3, 19.3}}, label: 'Pokémon'
+                                          StaticText, 0x11090da40, {{290.3, -155.5}, {68.4, 13.6}}, label: '68% match'
+                                          Image, 0x11090db80, {{120.2, -122.2}, {161.5, 214.7}}, label: 'Pokémon TCG: 30th Celebration Binder Collection – English, Sealed'
+                                          StaticText, 0x11090dcc0, {{36.6, 92.5}, {67.4, 11.4}}, label: 'WD Card Shop'
+                                          StaticText, 0x11090de00, {{38.5, 126.7}, {30.7, 12.7}}, label: '1 of 4'
+                                          StaticText, 0x11090df40, {{220.9, 126.7}, {142.5, 12.7}}, label: 'from Cardboard Grail Scout'
+                                          StaticText, 0x11090e080, {{38.5, 143.1}, {300.5, 40.2}}, label: 'Pokémon TCG: 30th Celebration Binder Collection – English, Sealed'
+                                          StaticText, 0x11090e1c0, {{38.5, 187.1}, {134.3, 17.1}}, label: '$60 · WD Card Shop'
+                                          StaticText, 0x11090e300, {{39.8, 208.1}, {236.2, 13.6}}, label: 'Matches your keywords: pokemon cards'
+                                          Image, 0x11090e440, {{39.8, 209.6}, {11.1, 10.4}}, identifier: 'heart.fill', label: 'Love'
+                                          Button, 0x11090e580, {{87.3, 247.7}, {52.0, 52.0}}, identifier: 'xmark', label: 'Pass'
+                                          Button, 0x11090e6c0, {{155.3, 243.7}, {60.0, 60.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x11090e800, {{231.3, 247.7}, {83.7, 52.0}}, label: 'Buy'
+                                            Image, 0x11090e940, {{249.0, 268.0}, {11.7, 11.7}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                            StaticText, 0x11090ea80, {{249.0, 264.7}, {49.8, 18.0}}, label: 'Buy'
+                                          StaticText, 0x11090ebc0, {{66.7, 315.7}, {268.7, 14.3}}, label: 'Swipe right to save, left to pass. Tap for details.'
+                                          Button, 0x11090ed00, {{16.0, 350.0}, {370.0, 70.0}}, label: 'New scout'
+                                            Image, 0x11090ee40, {{42.3, 376.3}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x11090ef80, {{84.0, 374.8}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x11090f0c0, {{362.7, 377.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x11090f200, {{16.0, 440.0}, {370.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            Image, 0x11090f340, {{31.0, 459.7}, {32.0, 18.7}}, label: 'AIR JORDAN 10 RETRO "BLACK AND DARK CONCORD" SACRAMENTO'
+                                            Image, 0x11090f480, {{69.3, 453.0}, {19.3, 32.0}}, label: '2026 Panini Prizm World Cup 26 Triple Signatures Gold Vinyl Prizm #TS-LNA Lamine Yamal/Nico Williams/Alvaro Morata Multi-Signed Card (#1/1) - PSA Authentic'
+                                            Image, 0x11090f5c0, {{47.0, 461.7}, {32.0, 14.7}}, label: 'New Balance Numeric 1010 NM1010BN Sneakers Men's Brown Skate Shoes'
+                                            Image, 0x11090f700, {{111.0, 454.3}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x11090f840, {{127.3, 451.8}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            Image, 0x11090f980, {{366.7, 463.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x11090fac0, {{110.0, 471.8}, {229.7, 14.3}}, label: 'AIR JORDAN 10 RETRO "BLACK AND DARK CONCORD" SACRAMENTO · Spotted by 4 scouts'
+                                          StaticText, 0x11090fc00, {{16.0, 518.0}, {122.3, 24.0}}, label: 'More for you'
+                                          StaticText, 0x11090fd40, {{16.0, 554.0}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x11090fe80, {{16.0, 580.3}, {370.0, 29.7}}
+                                            Other, 0x1061c8000, {{16.0, 580.3}, {398.7, 29.7}}
+                                              Button, 0x1061c8140, {{16.0, 580.3}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x1061c8280, {{61.3, 580.3}, {75.3, 29.7}}, label: 'Clothing'
+                                              Button, 0x1061c83c0, {{143.7, 580.3}, {96.7, 29.7}}, label: 'Collectibles'
+                                              Button, 0x1061c8500, {{247.3, 580.3}, {80.0, 29.7}}, label: 'Furniture'
+                                              Button, 0x1061c8640, {{334.3, 580.3}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x1061c8780, {{16.0, 622.0}, {370.0, 927.0}}
+                                            Button, 0x1061c88c0, {{16.0, 622.0}, {179.0, 150.0}}, label: 'Pokémon TCG: 30th Celebration ex Tin – Sylveon ex – English, Sealed, Pokémon, WD Card Shop'
+                                              StaticText, 0x1061c8a00, {{37.0, 638.0}, {74.0, 20.3}}, label: 'Pokémon'
+                                              Image, 0x1061c8b40, {{76.0, 672.0}, {59.0, 76.0}}, label: 'Pokémon TCG: 30th Celebration ex Tin – Sylveon ex – English, Sealed'
+                                              StaticText, 0x1061c8c80, {{28.0, 748.0}, {71.0, 12.0}}, label: 'WD Card Shop'
+                                            Button, 0x1061c8dc0, {{207.0, 622.0}, {179.0, 150.0}}, label: '1890T Black / Magnet Low Top Sneakers, New Balance, Sneakinpeace'
+                                              StaticText, 0x1061c8f00, {{228.0, 638.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x1061c9040, {{225.0, 677.3}, {143.0, 65.3}}, label: '1890T Black / Magnet Low Top Sneakers'
+                                              StaticText, 0x1061c9180, {{219.0, 748.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x1061c92c0, {{16.0, 778.0}, {174.7, 33.7}}, label: 'Pokémon TCG: 30th Celebration ex Tin – Sylveon ex – English, Sealed'
+                                            StaticText, 0x1061c9400, {{207.0, 778.0}, {169.0, 33.7}}, label: '1890T Black / Magnet Low Top Sneakers'
+                                            StaticText, 0x1061c9540, {{16.0, 818.0}, {107.7, 13.3}}, label: '$50 · WD Card Shop'
+                                            StaticText, 0x1061c9680, {{207.0, 818.0}, {119.7, 13.3}}, label: '≈ $194 · Sneakinpeace'
+                                            StaticText, 0x1061c97c0, {{16.0, 837.3}, {179.0, 26.3}}, label: 'A sealed English Pokémon trading card tin with a Sylveon ex theme, released for the 30th anniversary celebration. It appeals to fans of Sylveon and Pokémon collectors.'
+                                            StaticText, 0x1061c9900, {{207.0, 837.3}, {174.7, 26.3}}, label: 'Low-top sneakers for men and women in black and grey tones, for casual everyday wear.'
+                                            Image, 0x1061c9a40, {{16.7, 871.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1061c9b80, {{31.3, 869.7}, {158.7, 13.3}}, label: 'Like your Pokémon TCG: Unova Heavy Hitters Premium…'
+                                            Image, 0x1061c9cc0, {{207.7, 871.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1061c9e00, {{222.3, 869.7}, {87.3, 13.3}}, label: 'Matches "1890"'
+                                            Button, 0x1061c9f40, {{16.0, 889.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1061ca080, {{109.7, 889.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1061ca1c0, {{207.0, 889.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1061ca300, {{300.7, 889.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1061ca440, {{16.0, 935.0}, {179.0, 150.0}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand", adidas, Sneakersnstuff'
+                                              StaticText, 0x1061ca580, {{37.0, 951.0}, {52.7, 20.3}}, label: 'adidas'
+                                              Image, 0x1061ca6c0, {{34.3, 985.0}, {142.3, 76.0}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand"'
+                                              StaticText, 0x1061ca800, {{28.0, 1061.0}, {73.0, 12.0}}, label: 'Sneakersnstuff'
+                                            Button, 0x1061ca940, {{207.0, 935.0}, {179.0, 150.0}}, label: 'NB Numeric 272, New Balance, UN272V1_SK-FTW-844129 · New Balance US'
+                                              StaticText, 0x1061caa80, {{228.0, 951.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x1061cabc0, {{225.0, 990.0}, {143.0, 66.0}}, label: 'NB Numeric 272'
+                                              StaticText, 0x1061cad00, {{219.0, 1061.0}, {149.7, 12.0}}, label: 'UN272V1_SK-FTW-844129 · New Balance US'
+                                            StaticText, 0x1061cae40, {{16.0, 1091.0}, {176.3, 33.7}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand"'
+                                            StaticText, 0x1061caf80, {{207.0, 1091.0}, {102.7, 15.7}}, label: 'NB Numeric 272'
+                                            StaticText, 0x1061cb0c0, {{16.0, 1131.0}, {126.7, 13.3}}, label: '≈ $325 · Sneakersnstuff'
+                                            StaticText, 0x1061cb200, {{207.0, 1131.0}, {117.0, 13.3}}, label: '$80 · New Balance US'
+                                            StaticText, 0x1061cb340, {{16.0, 1150.3}, {176.0, 26.3}}, label: 'A version of the Pharrell Williams Adistar Jellyfish sneaker in a sandy "Crystal Sand" colorway, keeping the same clear, jelly-like sole. It's for shoppers who want a bold, see-through look.'
+                                            StaticText, 0x1061cb480, {{207.0, 1150.3}, {179.0, 26.3}}, label: 'A New Balance skate shoe with a suede and mesh upper and a classic skate-inspired shape. Built for durability and board feel.'
+                                            Image, 0x1061cb5c0, {{17.0, 1184.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x1061cb700, {{30.7, 1182.7}, {105.3, 13.3}}, label: 'New to you · adidas'
+                                            Image, 0x1061cb840, {{207.7, 1184.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1061cb980, {{222.3, 1182.7}, {163.7, 13.3}}, label: 'Like your New Balance Trailbuster Re-Engineered - …'
+                                            Button, 0x1061cbac0, {{16.0, 1202.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1061cbc00, {{109.7, 1202.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1061cbd40, {{207.0, 1202.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1061cbe80, {{300.7, 1202.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110908000, {{16.0, 1248.0}, {179.0, 150.0}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers, New Balance, Sneakinpeace'
+                                              StaticText, 0x110908140, {{37.0, 1264.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x110908280, {{34.0, 1301.0}, {143.0, 70.0}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers'
+                                              StaticText, 0x1109083c0, {{28.0, 1374.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x110908500, {{207.0, 1248.0}, {179.0, 150.0}}, label: 'Moab 2 RPT Diorite Low Top Sneakers, Merrell 1TRL, Sneakinpeace'
+                                              StaticText, 0x110908640, {{228.0, 1264.0}, {99.3, 20.3}}, label: 'Merrell 1TRL'
+                                              Image, 0x110908780, {{225.0, 1300.7}, {143.0, 70.7}}, label: 'Moab 2 RPT Diorite Low Top Sneakers'
+                                              StaticText, 0x1109088c0, {{219.0, 1374.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x110908a00, {{16.0, 1404.0}, {175.0, 33.7}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers'
+                                            StaticText, 0x110908b40, {{207.0, 1404.0}, {153.3, 33.7}}, label: 'Moab 2 RPT Diorite Low Top Sneakers'
+                                            StaticText, 0x110908c80, {{16.0, 1444.0}, {119.7, 13.3}}, label: '≈ $194 · Sneakinpeace'
+                                            StaticText, 0x110908dc0, {{207.0, 1444.0}, {119.3, 13.3}}, label: '≈ $189 · Sneakinpeace'
+                                            StaticText, 0x110908f00, {{16.0, 1463.3}, {179.0, 26.3}}, label: 'Low-top sneakers for men and women in silver metallic and concrete tones, for casual everyday wear.'
+                                            StaticText, 0x110909040, {{207.0, 1463.3}, {178.7, 26.3}}, label: 'Low-top sporty sneakers for men and women, in a color called Diorite. Made for an active, casual everyday style.'
+                                            Image, 0x110909180, {{16.7, 1497.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1109092c0, {{31.3, 1495.7}, {87.3, 13.3}}, label: 'Matches "1890"'
+                                            Image, 0x110909400, {{208.0, 1497.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x110909540, {{221.7, 1495.7}, {137.0, 13.3}}, label: 'New to you · Merrell 1TRL'
+                                            Button, 0x110909680, {{16.0, 1515.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1109097c0, {{109.7, 1515.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110909900, {{207.0, 1515.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110909a40, {{300.7, 1515.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x110909b80, {{16.0, 31615.0}, {370.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x110909cc0, {{117.7, 31631.0}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x110909e00, {{138.2, 31629.0}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x110909f40, {{127.5, 31673.0}, {147.0, 14.3}}, label: 'That's everything for now.'
+                                      Other, 0x11090a080, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x11090a1c0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x11090a300, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x11090a440, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x11090a580, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x11090a6c0, {{0.0, 741.0}, {402.0, 133.0}}
+                            Toolbar, 0x11090a800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x11090a940, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11090aa80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11090abc0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x11090ad00, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x11090ae40, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x11090af80, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x11090b0c0, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x11090b200, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x11090b340, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                              Image, 0x11090b480, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x11090b5c0, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 16 items
+                              Image, 0x11090b700, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x11090b840, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x11090b980, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x11090bac0, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x11090bc00, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x11090bd40, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x11090be80, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x106bac000, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x106bac140, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x106bac280, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x106bac3c0, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x106bac500, {{25.0, 795.0}, {98.0, 54.0}}
+                                    Other, 0x106bac640, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x106bac780, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x106bac8c0, {{25.0, 795.0}, {98.0, 54.0}}
+                    Other, 0x106baca00, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x106bacb40, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x106bacc80, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x106bacdc0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x106bacf00, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x106bad040, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x106bad180, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106bad2c0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x106bad400, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x106bad540, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x106bad680, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x106bad7c0, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x106bad900, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x106bada40, {{0.0, 62.0}, {402.0, 812.0}}
+                  NavigationBar, 0x106badb80, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Trending in your world'
+                    StaticText, 0x106badcc0, {{112.3, 89.7}, {177.0, 20.7}}, label: 'Trending in your world'
+                    Other, 0x106bade00, {{316.3, 82.0}, {65.7, 36.0}}
+                      Other, 0x106badf40, {{316.3, 82.0}, {65.7, 36.0}}
+                        Button, 0x106bae080, {{316.3, 82.0}, {65.7, 36.0}}, label: 'Done'
+                  Other, 0x106bae1c0, {{0.0, 62.0}, {402.0, 812.0}}
+                    Other, 0x106bae300, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x106bae440, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x106bae580, {{0.0, 62.0}, {402.0, 812.0}}
+                          ScrollView, 0x106bae6c0, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x106bae800, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x106bae940, {{0.0, 62.0}, {402.0, 110.0}}
+                            Other, 0x106baea80, {{0.0, 62.0}, {402.0, 812.0}}
+                            Other, 0x106baebc0, {{0.0, 132.0}, {402.0, 3858.3}}
+                              StaticText, 0x106baed00, {{16.0, 148.0}, {350.3, 38.0}}, label: 'What people into the same things as you are going after this week.'
+                              ScrollView, 0x106baee40, {{16.0, 200.0}, {370.0, 31.7}}
+                                Other, 0x106baef80, {{16.0, 200.0}, {236.0, 31.7}}
+                                  Button, 0x106baf0c0, {{16.0, 200.0}, {41.0, 31.7}}, label: 'All', Selected
+                                  Button, 0x106baf200, {{64.0, 200.0}, {98.7, 31.7}}, label: 'Collectibles'
+                                  Button, 0x106baf340, {{169.7, 200.0}, {82.3, 31.7}}, label: 'Sneakers'
+                              StaticText, 0x106baf480, {{16.0, 245.7}, {149.0, 14.3}}, label: 'HOT IN YOUR WORLD'
+                              Button, 0x106baf5c0, {{16.0, 274.0}, {370.0, 78.0}}, label: '1, AIR JORDAN 10 RETRO "BLACK AND DARK CONCORD" SACRAMENTO, AIR JORDAN 10 RETRO "BLACK AND DARK CONCORD" SACRAMENTO, $215 · Social Status, Spotted by 4 scouts'
+                                StaticText, 0x106baf700, {{132.0, 287.7}, {204.0, 18.0}}, label: 'AIR JORDAN 10 RETRO "BLACK AND DARK CONCORD" SACRAMENTO'
+                                StaticText, 0x106baf840, {{33.5, 302.8}, {9.0, 20.3}}, label: '1'
+                                Image, 0x106baf980, {{65.0, 297.7}, {52.0, 30.7}}, label: 'AIR JORDAN 10 RETRO "BLACK AND DARK CONCORD" SACRAMENTO'
+                                StaticText, 0x106bafac0, {{132.0, 307.7}, {112.0, 14.3}}, label: '$215 · Social Status'
+                                Image, 0x106bafc00, {{368.7, 307.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x106bafd40, {{132.0, 324.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x106bafe80, {{16.0, 366.0}, {370.0, 78.0}}, label: '2, New Balance Numeric 1010 NM1010BN Sneakers Men's Brown Skate Shoes, New Balance Numeric 1010 NM1010BN Sneakers Men's Brown Skate Shoes, $110 · Simon, Spotted by 4 scouts'
+                                StaticText, 0x106bb0000, {{132.0, 379.7}, {202.3, 18.0}}, label: 'New Balance Numeric 1010 NM1010BN Sneakers Men's Brown Skate Shoes'
+                                StaticText, 0x106bb0140, {{32.5, 394.8}, {11.0, 20.3}}, label: '2'
+                                Image, 0x106bb0280, {{65.0, 393.0}, {52.0, 24.0}}, label: 'New Balance Numeric 1010 NM1010BN Sneakers Men's Brown Skate Shoes'
+                                StaticText, 0x106bb03c0, {{132.0, 399.7}, {72.0, 14.3}}, label: '$110 · Simon'
+                                Image, 0x106bb0500, {{368.7, 399.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x106bb0640, {{132.0, 416.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x106bb0780, {{16.0, 458.0}, {370.0, 78.0}}, label: '3, Air Max 95 Black / Stadium Green / Light Lemon Twist / Varsity Maize Low Top Sneakers, Air Max 95 Black / Stadium Green / Light Lemon Twist / Varsity Maize Low Top Sneakers, ≈ $227 · Sneakinpeace, Spotted by 4 scouts'
+                                StaticText, 0x106bb08c0, {{132.0, 471.7}, {209.7, 18.0}}, label: 'Air Max 95 Black / Stadium Green / Light Lemon Twist / Varsity Maize Low Top Sneakers'
+                                StaticText, 0x106bb0a00, {{32.3, 486.8}, {11.3, 20.3}}, label: '3'
+                                Image, 0x106bb0b40, {{65.0, 483.7}, {52.0, 26.7}}, label: 'Air Max 95 Black / Stadium Green / Light Lemon Twist / Varsity Maize Low Top Sneakers'
+                                StaticText, 0x106bb0c80, {{132.0, 491.7}, {129.3, 14.3}}, label: '≈ $227 · Sneakinpeace'
+                                Image, 0x106bb0dc0, {{368.7, 491.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x106bb0f00, {{132.0, 508.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x106bb1040, {{16.0, 550.0}, {370.0, 78.0}}, label: '4, MR Trax SP Volt Low Top Sneakers, MR Trax SP Volt Low Top Sneakers, ≈ $295 · Sneakinpeace, Spotted by 4 scouts'
+                                StaticText, 0x106bb1180, {{132.0, 563.7}, {206.7, 18.0}}, label: 'MR Trax SP Volt Low Top Sneakers'
+                                StaticText, 0x106bb12c0, {{32.2, 578.8}, {11.7, 20.3}}, label: '4'
+                                Image, 0x106bb1400, {{65.0, 577.7}, {52.0, 22.7}}, label: 'MR Trax SP Volt Low Top Sneakers'
+                                StaticText, 0x106bb1540, {{132.0, 583.7}, {130.3, 14.3}}, label: '≈ $295 · Sneakinpeace'
+                                Image, 0x106bb1680, {{368.7, 583.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x106bb17c0, {{132.0, 600.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x106bb1900, {{16.0, 642.0}, {370.0, 78.0}}, label: '5, Paul Rodriguez Zoom Air Low Green Apple / Varsity Red / Imperial Blue / Bright Cactus Low Top Sneakers, Paul Rodriguez Zoom Air Low Green Apple / Varsity Red / Imperial Blue / Bright Cactus Low Top Sneakers, ≈ $135 · Sneakinpeace, Spotted by 4 scouts'
+                                StaticText, 0x106bb1a40, {{132.0, 655.7}, {206.0, 18.0}}, label: 'Paul Rodriguez Zoom Air Low Green Apple / Varsity Red / Imperial Blue / Bright Cactus Low Top Sneakers'
+                                StaticText, 0x106bb1b80, {{32.3, 670.8}, {11.3, 20.3}}, label: '5'
+                                Image, 0x106bb1cc0, {{65.0, 669.3}, {52.0, 23.3}}, label: 'Paul Rodriguez Zoom Air Low Green Apple / Varsity Red / Imperial Blue / Bright Cactus Low Top Sneakers'
+                                StaticText, 0x106bb1e00, {{132.0, 675.7}, {128.3, 14.3}}, label: '≈ $135 · Sneakinpeace'
+                                Image, 0x106bb1f40, {{368.7, 675.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x106bb2080, {{132.0, 692.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x106bb21c0, {{16.0, 734.0}, {370.0, 78.0}}, label: '6, Air Max 1 Low Poly 'King' Low Top Sneakers, Air Max 1 Low Poly 'King' Low Top Sneakers, ≈ $188 · Sneakinpeace, Spotted by 4 scouts'
+                                StaticText, 0x106bb2300, {{132.0, 747.7}, {207.7, 18.0}}, label: 'Air Max 1 Low Poly 'King' Low Top Sneakers'
+                                StaticText, 0x106bb2440, {{32.2, 762.8}, {11.7, 20.3}}, label: '6'
+                                Image, 0x106bb2580, {{65.0, 760.0}, {52.0, 26.0}}, label: 'Air Max 1 Low Poly 'King' Low Top Sneakers'
+                                StaticText, 0x106bb26c0, {{132.0, 767.7}, {129.0, 14.3}}, label: '≈ $188 · Sneakinpeace'
+                                Image, 0x106bb2800, {{368.7, 767.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x106bb2940, {{132.0, 784.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x106bb2a80, {{16.0, 826.0}, {370.0, 78.0}}, label: '7, New Balance TL900 in Altitude / Black, $140 · Oneness, Spotted by 3 scouts'
+                                StaticText, 0x106bb2bc0, {{132.0, 839.7}, {206.0, 18.0}}, label: 'New Balance TL900 in Altitude / Black'
+                                StaticText, 0x106bb2d00, {{32.8, 854.8}, {10.3, 20.3}}, label: '7'
+                                StaticText, 0x106bb2e40, {{132.0, 859.7}, {88.3, 14.3}}, label: '$140 · Oneness'
+                                Image, 0x106bb2f80, {{368.7, 859.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x106bb30c0, {{132.0, 876.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x106bb3200, {{16.0, 918.0}, {370.0, 78.0}}, label: '8, New Balance Made in USA 990v7 in Black Cement / Black / Light Arctic Grey, $200 · Oneness, Spotted by 3 scouts'
+                                StaticText, 0x106bb3340, {{132.0, 931.7}, {204.7, 18.0}}, label: 'New Balance Made in USA 990v7 in Black Cement / Black / Light Arctic Grey'
+                                StaticText, 0x106bb3480, {{32.0, 946.8}, {12.0, 20.3}}, label: '8'
+                                StaticText, 0x106bb35c0, {{132.0, 951.7}, {89.7, 14.3}}, label: '$200 · Oneness'
+                                Image, 0x106bb3700, {{368.7, 951.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x106bb3840, {{132.0, 968.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x106bb3980, {{16.0, 1010.0}, {370.0, 78.0}}, label: '9, ACG ULTRAFLY TRAIL "RACER BLUE", $260 · Packer Shoes, Spotted by 3 scouts'
+                                StaticText, 0x106bb3ac0, {{132.0, 1023.7}, {205.3, 18.0}}, label: 'ACG ULTRAFLY TRAIL "RACER BLUE"'
+                                StaticText, 0x106bb3c00, {{32.2, 1038.8}, {11.7, 20.3}}, label: '9'
+                                StaticText, 0x106bb3d40, {{132.0, 1043.7}, {117.0, 14.3}}, label: '$260 · Packer Shoes'
+                                Image, 0x106bb3e80, {{368.7, 1043.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110910000, {{132.0, 1060.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x110910140, {{16.0, 1102.0}, {370.0, 78.0}}, label: '10, NIKE KOBE PROTRO 3 - SAFETY ORANGE/ PICANTE RED/ SUNDIAL, $190 · Undefeated, Spotted by 3 scouts'
+                                StaticText, 0x110910280, {{132.0, 1115.7}, {208.3, 18.0}}, label: 'NIKE KOBE PROTRO 3 - SAFETY ORANGE/ PICANTE RED/ SUNDIAL'
+                                StaticText, 0x1109103c0, {{27.7, 1130.8}, {20.7, 20.3}}, label: '10'
+                                StaticText, 0x110910500, {{132.0, 1135.7}, {105.0, 14.3}}, label: '$190 · Undefeated'
+                                Image, 0x110910640, {{368.7, 1135.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110910780, {{132.0, 1152.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x1109108c0, {{16.0, 1194.0}, {370.0, 78.0}}, label: '11, Nike Dunk Low SP, $100 · Oneness, Spotted by 3 scouts'
+                                StaticText, 0x110910a00, {{132.0, 1207.7}, {131.0, 18.0}}, label: 'Nike Dunk Low SP'
+                                StaticText, 0x110910b40, {{29.2, 1222.8}, {17.7, 20.3}}, label: '11'
+                                StaticText, 0x110910c80, {{132.0, 1227.7}, {88.0, 14.3}}, label: '$100 · Oneness'
+                                Image, 0x110910dc0, {{368.7, 1227.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110910f00, {{132.0, 1244.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x110911040, {{16.0, 1286.0}, {370.0, 78.0}}, label: '12, Air Force 1 '01 Sneakers Metallic Platinum, ≈ $163 · Slam Jam, Spotted by 3 scouts'
+                                StaticText, 0x110911180, {{132.0, 1299.7}, {206.0, 18.0}}, label: 'Air Force 1 '01 Sneakers Metallic Platinum'
+                                StaticText, 0x1109112c0, {{28.2, 1314.8}, {19.7, 20.3}}, label: '12'
+                                StaticText, 0x110911400, {{132.0, 1319.7}, {104.3, 14.3}}, label: '≈ $163 · Slam Jam'
+                                Image, 0x110911540, {{368.7, 1319.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110911680, {{132.0, 1336.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x1109117c0, {{16.0, 1378.0}, {370.0, 78.0}}, label: '13, NIKE GOADOME LOW FOAM, $200 · Social Status, Spotted by 3 scouts'
+                                StaticText, 0x110911900, {{132.0, 1391.7}, {202.7, 18.0}}, label: 'NIKE GOADOME LOW FOAM'
+                                StaticText, 0x110911a40, {{27.8, 1406.8}, {20.3, 20.3}}, label: '13'
+                                StaticText, 0x110911b80, {{132.0, 1411.7}, {114.0, 14.3}}, label: '$200 · Social Status'
+                                Image, 0x110911cc0, {{368.7, 1411.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110911e00, {{132.0, 1428.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x110911f40, {{16.0, 1470.0}, {370.0, 78.0}}, label: '14, AIR MAX FOAMDOME "ELECTRO PURPLE", $265 · Packer Shoes, Spotted by 3 scouts'
+                                StaticText, 0x110912080, {{132.0, 1483.7}, {209.7, 18.0}}, label: 'AIR MAX FOAMDOME "ELECTRO PURPLE"'
+                                StaticText, 0x1109121c0, {{27.7, 1498.8}, {20.7, 20.3}}, label: '14'
+                                StaticText, 0x110912300, {{132.0, 1503.7}, {117.0, 14.3}}, label: '$265 · Packer Shoes'
+                                Image, 0x110912440, {{368.7, 1503.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110912580, {{132.0, 1520.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x1109126c0, {{16.0, 1562.0}, {370.0, 78.0}}, label: '15, NIKE AIR MAX JOGA BONITO R9 - METALLIC SILVER/ VARSITY MAIZE, $92 · Undefeated, Spotted by 3 scouts'
+                                StaticText, 0x110912800, {{132.0, 1575.7}, {204.0, 18.0}}, label: 'NIKE AIR MAX JOGA BONITO R9 - METALLIC SILVER/ VARSITY MAIZE'
+                                StaticText, 0x110912940, {{28.0, 1590.8}, {20.0, 20.3}}, label: '15'
+                                StaticText, 0x110912a80, {{132.0, 1595.7}, {99.0, 14.3}}, label: '$92 · Undefeated'
+                                Image, 0x110912bc0, {{368.7, 1595.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110912d00, {{132.0, 1612.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x110912e40, {{16.0, 1654.0}, {370.0, 78.0}}, label: '16, Air Force 1 Low NYC Rat Mens Lifestyle Shoe - Baroque Brown/Black, $140 · Nice Kicks, Spotted by 3 scouts'
+                                StaticText, 0x110912f80, {{132.0, 1667.7}, {205.3, 18.0}}, label: 'Air Force 1 Low NYC Rat Mens Lifestyle Shoe - Baroque Brown/Black'
+                                StaticText, 0x1109130c0, {{27.8, 1682.8}, {20.3, 20.3}}, label: '16'
+                                StaticText, 0x110913200, {{132.0, 1687.7}, {98.0, 14.3}}, label: '$140 · Nice Kicks'
+                                Image, 0x110913340, {{368.7, 1687.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110913480, {{132.0, 1704.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x1109135c0, {{16.0, 1746.0}, {370.0, 78.0}}, label: '17, Air Jordan 1 Low SE (GS) - Black/Team Red, $110 · Sneaker Politics, Spotted by 3 scouts'
+                                StaticText, 0x110913700, {{132.0, 1759.7}, {204.7, 18.0}}, label: 'Air Jordan 1 Low SE (GS) - Black/Team Red'
+                                StaticText, 0x110913840, {{28.5, 1774.8}, {19.0, 20.3}}, label: '17'
+                                StaticText, 0x110913980, {{132.0, 1779.7}, {126.7, 14.3}}, label: '$110 · Sneaker Politics'
+                                Image, 0x110913ac0, {{368.7, 1779.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x110913c00, {{132.0, 1796.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x110913d40, {{16.0, 1838.0}, {370.0, 78.0}}, label: '18, ABZORB 1890 Altitude Blue Mens Lifestyle Shoe - Altitude Blue/Black/Silver Metallic, $180 · Nice Kicks, Spotted by 2 scouts'
+                                StaticText, 0x110913e80, {{132.0, 1851.7}, {207.0, 18.0}}, label: 'ABZORB 1890 Altitude Blue Mens Lifestyle Shoe - Altitude Blue/Black/Silver Metallic'
+                                StaticText, 0x1063f4000, {{27.7, 1866.8}, {20.7, 20.3}}, label: '18'
+                                StaticText, 0x1063f4140, {{132.0, 1871.7}, {97.7, 14.3}}, label: '$180 · Nice Kicks'
+                                Image, 0x1063f4280, {{368.7, 1871.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x1063f43c0, {{132.0, 1888.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x1063f4500, {{16.0, 1930.0}, {370.0, 78.0}}, label: '19, New Balance 1890A in Pink Eraser, $200 · Oneness, Spotted by 2 scouts'
+                                StaticText, 0x1063f4640, {{132.0, 1943.7}, {203.7, 18.0}}, label: 'New Balance 1890A in Pink Eraser'
+                                StaticText, 0x1063f4780, {{27.8, 1958.8}, {20.3, 20.3}}, label: '19'
+                                StaticText, 0x1063f48c0, {{132.0, 1963.7}, {89.7, 14.3}}, label: '$200 · Oneness'
+                                Image, 0x1063f4a00, {{368.7, 1963.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x1063f4b40, {{132.0, 1980.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x1063f4c80, {{16.0, 2022.0}, {370.0, 78.0}}, label: '20, NEW BALANCE MADE IN USA 992V1, $200 · Social Status, Spotted by 2 scouts'
+                                StaticText, 0x1063f4dc0, {{132.0, 2035.7}, {207.0, 18.0}}, label: 'NEW BALANCE MADE IN USA 992V1'
+                                StaticText, 0x1063f4f00, {{26.7, 2050.8}, {22.7, 20.3}}, label: '20'
+                                StaticText, 0x1063f5040, {{132.0, 2055.7}, {114.0, 14.3}}, label: '$200 · Social Status'
+                                Image, 0x1063f5180, {{368.7, 2055.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x1063f52c0, {{132.0, 2072.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x1063f5400, {{16.0, 2114.0}, {370.0, 78.0}}, label: '21, New Balance 1954G GORE-TEX in White / Silver Metallic, $200 · Oneness, Spotted by 2 scouts'
+                                StaticText, 0x1063f5540, {{132.0, 2127.7}, {206.0, 18.0}}, label: 'New Balance 1954G GORE-TEX in White / Silver Metallic'
+                                StaticText, 0x1063f5680, {{28.2, 2142.8}, {19.7, 20.3}}, label: '21'
+                                StaticText, 0x1063f57c0, {{132.0, 2147.7}, {89.7, 14.3}}, label: '$200 · Oneness'
+                                Image, 0x1063f5900, {{368.7, 2147.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x1063f5a40, {{132.0, 2164.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x1063f5b80, {{16.0, 2206.0}, {370.0, 78.0}}, label: '22, 530 Mens Lifestyle Shoe - Turtledove/Angora/Mushroom, $110 · Nice Kicks, Spotted by 2 scouts'
+                                StaticText, 0x1063f5cc0, {{132.0, 2219.7}, {205.0, 18.0}}, label: '530 Mens Lifestyle Shoe - Turtledove/Angora/Mushroom'
+                                StaticText, 0x1063f5e00, {{27.0, 2234.8}, {22.0, 20.3}}, label: '22'
+                                StaticText, 0x1063f5f40, {{132.0, 2239.7}, {95.7, 14.3}}, label: '$110 · Nice Kicks'
+                                Image, 0x1063f6080, {{368.7, 2239.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x1063f61c0, {{132.0, 2256.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x1063f6300, {{16.0, 2298.0}, {370.0, 78.0}}, label: '23, 2010 Mens Lifestyle Shoe - Light Mushroom/Timberwolf, $190 · Nice Kicks, Spotted by 2 scouts'
+                                StaticText, 0x1063f6440, {{132.0, 2311.7}, {201.7, 18.0}}, label: '2010 Mens Lifestyle Shoe - Light Mushroom/Timberwolf'
+                                StaticText, 0x1063f6580, {{26.8, 2326.8}, {22.3, 20.3}}, label: '23'
+                                StaticText, 0x1063f66c0, {{132.0, 2331.7}, {97.7, 14.3}}, label: '$190 · Nice Kicks'
+                                Image, 0x1063f6800, {{368.7, 2331.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x1063f6940, {{132.0, 2348.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x1063f6a80, {{16.0, 2390.0}, {370.0, 78.0}}, label: '24, Abzorb 1890A, Abzorb 1890A, ≈ $206 · Sneakersnstuff, Spotted by 2 scouts'
+                                StaticText, 0x1063f6bc0, {{132.0, 2403.7}, {105.0, 18.0}}, label: 'Abzorb 1890A'
+                                StaticText, 0x1063f6d00, {{26.7, 2418.8}, {22.7, 20.3}}, label: '24'
+                                Image, 0x1063f6e40, {{65.0, 2417.0}, {52.0, 24.0}}, label: 'Abzorb 1890A'
+                                StaticText, 0x1063f6f80, {{132.0, 2423.7}, {136.7, 14.3}}, label: '≈ $206 · Sneakersnstuff'
+                                Image, 0x1063f70c0, {{368.7, 2423.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x1063f7200, {{132.0, 2440.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x1063f7340, {{16.0, 2482.0}, {370.0, 78.0}}, label: '25, Air Jordan 11 Retro Green Screen Mens Lifestyle Shoes (Multicolor/Gym Green/Lucky Green), $255 · Shoe Palace, Spotted by 2 scouts'
+                                StaticText, 0x1063f7480, {{132.0, 2495.7}, {199.7, 18.0}}, label: 'Air Jordan 11 Retro Green Screen Mens Lifestyle Shoes (Multicolor/Gym Green/Lucky Green)'
+                                StaticText, 0x1063f75c0, {{26.8, 2510.8}, {22.3, 20.3}}, label: '25'
+                                StaticText, 0x1063f7700, {{132.0, 2515.7}, {109.3, 14.3}}, label: '$255 · Shoe Palace'
+                                Image, 0x1063f7840, {{368.7, 2515.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x1063f7980, {{132.0, 2532.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x1063f7ac0, {{16.0, 2574.0}, {370.0, 78.0}}, label: '26, Jordan 11 Retro 'Space Jam' (TD) - Varsity Royal/Black, $90 · Sneaker Politics, Spotted by 2 scouts'
+                                StaticText, 0x1063f7c00, {{132.0, 2587.7}, {202.0, 18.0}}, label: 'Jordan 11 Retro 'Space Jam' (TD) - Varsity Royal/Black'
+                                StaticText, 0x1063f7d40, {{26.7, 2602.8}, {22.7, 20.3}}, label: '26'
+                                StaticText, 0x1063f7e80, {{132.0, 2607.7}, {123.3, 14.3}}, label: '$90 · Sneaker Politics'
+                                Image, 0x111fc0000, {{368.7, 2607.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc0140, {{132.0, 2624.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x111fc0280, {{16.0, 2666.0}, {370.0, 78.0}}, label: '27, Air Jordan 11 Retro Magic Ball Womens Lifestyle Shoe - Light British Tan/Off Noir/Metallic Silver, $235 · Nice Kicks, Spotted by 2 scouts'
+                                StaticText, 0x111fc03c0, {{132.0, 2679.7}, {199.7, 18.0}}, label: 'Air Jordan 11 Retro Magic Ball Womens Lifestyle Shoe - Light British Tan/Off Noir/Metallic Silver'
+                                StaticText, 0x111fc0500, {{27.3, 2694.8}, {21.3, 20.3}}, label: '27'
+                                StaticText, 0x111fc0640, {{132.0, 2699.7}, {99.3, 14.3}}, label: '$235 · Nice Kicks'
+                                Image, 0x111fc0780, {{368.7, 2699.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc08c0, {{132.0, 2716.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x111fc0a00, {{16.0, 2758.0}, {370.0, 78.0}}, label: '28, Air Jordan 3 Retro Space Jam Grade School Lifestyle Shoes (Light Soft Pink/White), $155 · Shoe Palace, Spotted by 2 scouts'
+                                StaticText, 0x111fc0b40, {{132.0, 2771.7}, {208.3, 18.0}}, label: 'Air Jordan 3 Retro Space Jam Grade School Lifestyle Shoes (Light Soft Pink/White)'
+                                StaticText, 0x111fc0c80, {{26.5, 2786.8}, {23.0, 20.3}}, label: '28'
+                                StaticText, 0x111fc0dc0, {{132.0, 2791.7}, {107.7, 14.3}}, label: '$155 · Shoe Palace'
+                                Image, 0x111fc0f00, {{368.7, 2791.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc1040, {{132.0, 2808.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x111fc1180, {{16.0, 2850.0}, {370.0, 78.0}}, label: '29, Air Jordan 11 Retro Sneaker, ≈ $259 · END., Spotted by 2 scouts'
+                                StaticText, 0x111fc12c0, {{132.0, 2863.7}, {201.3, 18.0}}, label: 'Air Jordan 11 Retro Sneaker'
+                                StaticText, 0x111fc1400, {{26.7, 2878.8}, {22.7, 20.3}}, label: '29'
+                                StaticText, 0x111fc1540, {{132.0, 2883.7}, {79.0, 14.3}}, label: '≈ $259 · END.'
+                                Image, 0x111fc1680, {{368.7, 2883.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc17c0, {{132.0, 2900.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x111fc1900, {{16.0, 2942.0}, {370.0, 78.0}}, label: '30, ASICS GEL-KAYANO 14 - White / Ivory, $160 · Kith, Spotted by 2 scouts'
+                                StaticText, 0x111fc1a40, {{132.0, 2955.7}, {193.7, 18.0}}, label: 'ASICS GEL-KAYANO 14 - White / Ivory'
+                                StaticText, 0x111fc1b80, {{26.5, 2970.8}, {23.0, 20.3}}, label: '30'
+                                StaticText, 0x111fc1cc0, {{132.0, 2975.7}, {61.0, 14.3}}, label: '$160 · Kith'
+                                Image, 0x111fc1e00, {{368.7, 2975.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc1f40, {{132.0, 2992.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x111fc2080, {{16.0, 3034.0}, {370.0, 78.0}}, label: '31, ADIDAS X INVINCIBLE SAMBA - EARSTR/ WONWH, $140 · Undefeated, Spotted by 2 scouts'
+                                StaticText, 0x111fc21c0, {{132.0, 3047.7}, {199.7, 18.0}}, label: 'ADIDAS X INVINCIBLE SAMBA - EARSTR/ WONWH'
+                                StaticText, 0x111fc2300, {{27.8, 3062.8}, {20.3, 20.3}}, label: '31'
+                                StaticText, 0x111fc2440, {{132.0, 3067.7}, {105.0, 14.3}}, label: '$140 · Undefeated'
+                                Image, 0x111fc2580, {{368.7, 3067.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc26c0, {{132.0, 3084.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x111fc2800, {{16.0, 3126.0}, {370.0, 78.0}}, label: '32, Zoom Hyperflight Green Apple Mens Basketball Shoes (Green Apple/Black/Volt), $170 · Shoe Palace, Spotted by 2 scouts'
+                                StaticText, 0x111fc2940, {{132.0, 3139.7}, {205.3, 18.0}}, label: 'Zoom Hyperflight Green Apple Mens Basketball Shoes (Green Apple/Black/Volt)'
+                                StaticText, 0x111fc2a80, {{26.8, 3154.8}, {22.3, 20.3}}, label: '32'
+                                StaticText, 0x111fc2bc0, {{132.0, 3159.7}, {107.0, 14.3}}, label: '$170 · Shoe Palace'
+                                Image, 0x111fc2d00, {{368.7, 3159.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc2e40, {{132.0, 3176.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x111fc2f80, {{16.0, 3218.0}, {370.0, 78.0}}, label: '33, Adidas Samba XLG, ≈ $44 · Asphaltgold, Spotted by 2 scouts'
+                                StaticText, 0x111fc30c0, {{132.0, 3231.7}, {138.3, 18.0}}, label: 'Adidas Samba XLG'
+                                StaticText, 0x111fc3200, {{26.7, 3246.8}, {22.7, 20.3}}, label: '33'
+                                StaticText, 0x111fc3340, {{132.0, 3251.7}, {111.7, 14.3}}, label: '≈ $44 · Asphaltgold'
+                                Image, 0x111fc3480, {{368.7, 3251.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc35c0, {{132.0, 3268.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x111fc3700, {{16.0, 3310.0}, {370.0, 78.0}}, label: '34, NIKE CRYOSHOT MERCURIAL VAPOR R9 OG - VARSITY ROYAL, $126 · Undefeated, Spotted by 2 scouts'
+                                StaticText, 0x111fc3840, {{132.0, 3323.7}, {206.0, 18.0}}, label: 'NIKE CRYOSHOT MERCURIAL VAPOR R9 OG - VARSITY ROYAL'
+                                StaticText, 0x111fc3980, {{26.5, 3338.8}, {23.0, 20.3}}, label: '34'
+                                StaticText, 0x111fc3ac0, {{132.0, 3343.7}, {104.7, 14.3}}, label: '$126 · Undefeated'
+                                Image, 0x111fc3c00, {{368.7, 3343.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc3d40, {{132.0, 3360.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              StaticText, 0x111fc3e80, {{16.0, 3408.0}, {157.3, 14.3}}, label: 'DROPPING THIS WEEK'
+                              Button, 0x111fc4000, {{16.0, 3436.3}, {370.0, 78.0}}, label: '2026 Panini Prizm World Cup 26 Triple Signatures Gold Vinyl Prizm #TS-LNA Lamine Yamal/Nico Williams/Alvaro Morata Multi-Signed Card (#1/1) - PSA Authentic, 2026 Panini Prizm World Cup 26 Triple Signatures Gold Vinyl Prizm #TS-LNA Lamine Yamal/Nico Williams/Alvaro Morata Multi-Signed Card (#1/1) - PSA Authentic, $2,750 · Goldin, Releases Sunday'
+                                Image, 0x111fc4140, {{39.7, 3449.3}, {30.7, 52.0}}, label: '2026 Panini Prizm World Cup 26 Triple Signatures Gold Vinyl Prizm #TS-LNA Lamine Yamal/Nico Williams/Alvaro Morata Multi-Signed Card (#1/1) - PSA Authentic'
+                                StaticText, 0x111fc4280, {{96.0, 3450.0}, {240.3, 18.0}}, label: '2026 Panini Prizm World Cup 26 Triple Signatures Gold Vinyl Prizm #TS-LNA Lamine Yamal/Nico Williams/Alvaro Morata Multi-Signed Card (#1/1) - PSA Authentic'
+                                StaticText, 0x111fc43c0, {{96.0, 3470.0}, {86.3, 14.3}}, label: '$2,750 · Goldin'
+                                Image, 0x111fc4500, {{368.7, 3470.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc4640, {{96.0, 3486.3}, {102.3, 14.3}}, label: 'Releases Sunday'
+                              Button, 0x111fc4780, {{16.0, 3528.3}, {370.0, 78.0}}, label: 'Pokemon TCG: Mega Greninja ex League Battle Deck, Pokémon.com, Releases Friday'
+                                StaticText, 0x111fc48c0, {{96.0, 3542.0}, {242.7, 18.0}}, label: 'Pokemon TCG: Mega Greninja ex League Battle Deck'
+                                StaticText, 0x111fc4a00, {{96.0, 3562.0}, {80.0, 14.3}}, label: 'Pokémon.com'
+                                Image, 0x111fc4b40, {{368.7, 3562.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc4c80, {{96.0, 3578.3}, {95.0, 14.3}}, label: 'Releases Friday'
+                              Button, 0x111fc4dc0, {{16.0, 3620.3}, {370.0, 78.0}}, label: 'New Balance 992 "Sport Green/Interstellar/Arctic Grey", $195 · New Balance, Releases Thursday'
+                                StaticText, 0x111fc4f00, {{96.0, 3634.0}, {242.0, 18.0}}, label: 'New Balance 992 "Sport Green/Interstellar/Arctic Grey"'
+                                StaticText, 0x111fc5040, {{96.0, 3654.0}, {111.7, 14.3}}, label: '$195 · New Balance'
+                                Image, 0x111fc5180, {{368.7, 3654.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc52c0, {{96.0, 3670.3}, {114.0, 14.3}}, label: 'Releases Thursday'
+                              Button, 0x111fc5400, {{16.0, 3712.3}, {370.0, 78.0}}, label: 'Salomon XA PRO 3D - SOULGOODS, $160 · Salomon, Releases Friday'
+                                StaticText, 0x111fc5540, {{96.0, 3726.0}, {240.7, 18.0}}, label: 'Salomon XA PRO 3D - SOULGOODS'
+                                StaticText, 0x111fc5680, {{96.0, 3746.0}, {87.7, 14.3}}, label: '$160 · Salomon'
+                                Image, 0x111fc57c0, {{368.7, 3746.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc5900, {{96.0, 3762.3}, {95.0, 14.3}}, label: 'Releases Friday'
+                              Button, 0x111fc5a40, {{16.0, 3804.3}, {370.0, 78.0}}, label: 'adidas Handball Spezial University of Miami, $120 · adidas, Releases Tuesday'
+                                StaticText, 0x111fc5b80, {{96.0, 3818.0}, {240.0, 18.0}}, label: 'adidas Handball Spezial University of Miami'
+                                StaticText, 0x111fc5cc0, {{96.0, 3838.0}, {75.7, 14.3}}, label: '$120 · adidas'
+                                Image, 0x111fc5e00, {{368.7, 3838.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc5f40, {{96.0, 3854.3}, {108.0, 14.3}}, label: 'Releases Tuesday'
+                              Button, 0x111fc6080, {{16.0, 3896.3}, {370.0, 78.0}}, label: 'Puma Deviate NITRO Elite 4 Represent, $160 · Puma, Releases Saturday'
+                                StaticText, 0x111fc61c0, {{96.0, 3910.0}, {237.3, 18.0}}, label: 'Puma Deviate NITRO Elite 4 Represent'
+                                StaticText, 0x111fc6300, {{96.0, 3930.0}, {70.3, 14.3}}, label: '$160 · Puma'
+                                Image, 0x111fc6440, {{368.7, 3930.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111fc6580, {{96.0, 3946.3}, {111.7, 14.3}}, label: 'Releases Saturday'
+                            Other, 0x111fc66c0, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 6 pages', value: 0%
+                              Other, 0x111fc6800, {{396.0, 135.0}, {3.0, 138.0}}
+                            Other, 0x111fc6940, {{369.0, 132.0}, {30.0, 680.0}}, label: 'Vertical scroll bar, 6 pages', value: 0%
+                              Other, 0x111fc6a80, {{396.0, 135.0}, {3.0, 138.0}}
+                  Toolbar, 0x111fc6bc0, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x111fc6d00, {{0.0, 62.0}, {402.0, 812.0}}
+    Window, 0x111fc6e40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x111fc6f80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x111fc70c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x110900f00, pid: 7761, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x111fc7200, pid: 7761, label: 'Baget'
+  }
+)

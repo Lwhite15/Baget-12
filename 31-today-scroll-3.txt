@@ -1,0 +1,274 @@
+Optional(Attributes: Application, 0x10585c500, pid: 7761, label: 'Baget'
+Element subtree:
+ →Application, 0x10585c500, pid: 7761, label: 'Baget'
+    Window (Main), 0x10585f840, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10585f480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10585e440, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10585ed00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10585f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10585ef80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10585f700, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10585f980, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10585e580, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10585ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10585e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10585d400, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10585ea80, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x10585df40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x10585e300, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x10585cdc0, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x10585c780, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x10585c8c0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x10585f200, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x10585d040, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x10585f340, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x10585fc00, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x10585ee40, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x10585d540, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x10585e080, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x10585d2c0, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x10585cf00, {{349.3, 66.0}, {29.3, 36.0}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x10585db80, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x10585fac0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10585fd40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10585fe80, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10585e1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x10585dcc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10585d7c0, {{0.0, -1736.7}, {402.0, 4752.0}}
+                                        Other, 0x10585f0c0, {{16.0, -905.7}, {370.0, 3896.7}}
+                                          StaticText, 0x10585e940, {{16.0, -905.7}, {122.3, 24.0}}, label: 'More for you'
+                                          StaticText, 0x10585de00, {{16.0, -869.7}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          Other, 0x106bc8780, {{16.0, -843.3}, {370.0, 2492.0}}
+                                            Button, 0x106bc8280, {{16.0, -843.3}, {179.0, 150.0}}, label: '1890T Black / Magnet Low Top Sneakers, New Balance, Sneakinpeace'
+                                              StaticText, 0x106bc8500, {{37.0, -827.3}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x106bca080, {{34.0, -788.0}, {143.0, 65.3}}, label: '1890T Black / Magnet Low Top Sneakers'
+                                              StaticText, 0x106bc9900, {{28.0, -717.3}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x106bc8c80, {{207.0, -843.3}, {179.0, 150.0}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand", adidas, Sneakersnstuff'
+                                              StaticText, 0x106bc9540, {{228.0, -827.3}, {52.7, 20.3}}, label: 'adidas'
+                                              Image, 0x106bc8f00, {{225.3, -793.3}, {142.3, 76.0}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand"'
+                                              StaticText, 0x106bc9400, {{219.0, -717.3}, {73.0, 12.0}}, label: 'Sneakersnstuff'
+                                            StaticText, 0x106bc9680, {{16.0, -687.3}, {169.0, 33.7}}, label: '1890T Black / Magnet Low Top Sneakers'
+                                            StaticText, 0x106bc8640, {{207.0, -687.3}, {176.3, 33.7}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand"'
+                                            StaticText, 0x106bc8b40, {{16.0, -647.3}, {119.7, 13.3}}, label: '≈ $194 · Sneakinpeace'
+                                            StaticText, 0x106bc9cc0, {{207.0, -647.3}, {126.7, 13.3}}, label: '≈ $325 · Sneakersnstuff'
+                                            StaticText, 0x106bca440, {{16.0, -628.0}, {174.7, 26.3}}, label: 'Low-top sneakers for men and women in black and grey tones, for casual everyday wear.'
+                                            StaticText, 0x106bca580, {{207.0, -628.0}, {176.0, 26.3}}, label: 'A version of the Pharrell Williams Adistar Jellyfish sneaker in a sandy "Crystal Sand" colorway, keeping the same clear, jelly-like sole. It's for shoppers who want a bold, see-through look.'
+                                            Image, 0x106bc9f40, {{16.7, -593.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bc83c0, {{31.3, -595.7}, {87.3, 13.3}}, label: 'Matches "1890"'
+                                            Image, 0x106bc92c0, {{208.0, -594.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bc9a40, {{221.7, -595.7}, {105.3, 13.3}}, label: 'New to you · adidas'
+                                            Button, 0x106bc8a00, {{16.0, -576.3}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bc97c0, {{109.7, -576.3}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bc88c0, {{207.0, -576.3}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bc8000, {{300.7, -576.3}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bca1c0, {{16.0, -530.3}, {179.0, 150.0}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers, New Balance, Sneakinpeace'
+                                              StaticText, 0x106bca300, {{37.0, -514.3}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x106bc9b80, {{34.0, -477.3}, {143.0, 70.0}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers'
+                                              StaticText, 0x106bc9180, {{28.0, -404.3}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x106bc9e00, {{207.0, -530.3}, {179.0, 150.0}}, label: 'Moab 2 RPT Diorite Low Top Sneakers, Merrell 1TRL, Sneakinpeace'
+                                              StaticText, 0x106bc9040, {{228.0, -514.3}, {99.3, 20.3}}, label: 'Merrell 1TRL'
+                                              Image, 0x106bc8dc0, {{225.0, -477.7}, {143.0, 70.7}}, label: 'Moab 2 RPT Diorite Low Top Sneakers'
+                                              StaticText, 0x106bc8140, {{219.0, -404.3}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x106bd0140, {{16.0, -374.3}, {175.0, 33.7}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers'
+                                            StaticText, 0x106bd3200, {{207.0, -374.3}, {153.3, 33.7}}, label: 'Moab 2 RPT Diorite Low Top Sneakers'
+                                            StaticText, 0x106bd0f00, {{16.0, -334.3}, {119.7, 13.3}}, label: '≈ $194 · Sneakinpeace'
+                                            StaticText, 0x106bd2440, {{207.0, -334.3}, {119.3, 13.3}}, label: '≈ $189 · Sneakinpeace'
+                                            StaticText, 0x106bd3340, {{16.0, -315.0}, {179.0, 26.3}}, label: 'Low-top sneakers for men and women in silver metallic and concrete tones, for casual everyday wear.'
+                                            StaticText, 0x106bd35c0, {{207.0, -315.0}, {178.7, 26.3}}, label: 'Low-top sporty sneakers for men and women, in a color called Diorite. Made for an active, casual everyday style.'
+                                            Image, 0x106bd1180, {{16.7, -280.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bd1680, {{31.3, -282.7}, {87.3, 13.3}}, label: 'Matches "1890"'
+                                            Image, 0x106bd17c0, {{208.0, -281.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bd30c0, {{221.7, -282.7}, {137.0, 13.3}}, label: 'New to you · Merrell 1TRL'
+                                            Button, 0x106bd2f80, {{16.0, -263.3}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd0640, {{109.7, -263.3}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd3840, {{207.0, -263.3}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd08c0, {{300.7, -263.3}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd1540, {{16.0, -217.3}, {179.0, 150.0}}, label: 'Saucony Shadow 6000 Premium Retro Suede Sneaker, Saucony, S70441-62 · Purple Carpet Miami'
+                                              StaticText, 0x106bd2bc0, {{37.0, -201.3}, {68.7, 20.3}}, label: 'Saucony'
+                                              Image, 0x106bd2080, {{34.0, -166.0}, {143.0, 73.3}}, label: 'Saucony Shadow 6000 Premium Retro Suede Sneaker'
+                                              StaticText, 0x106bd1a40, {{28.0, -91.3}, {154.7, 12.0}}, label: 'S70441-62 · Purple Carpet Miami'
+                                            Button, 0x106bd12c0, {{207.0, -217.3}, {179.0, 150.0}}, label: 'Air Jordan 1 Low SE Little Kids (PS), Jordan, Sneakersnstuff'
+                                              StaticText, 0x106bd2580, {{228.0, -201.3}, {55.3, 20.3}}, label: 'Jordan'
+                                              Image, 0x106bd3700, {{225.0, -163.0}, {143.0, 67.3}}, label: 'Air Jordan 1 Low SE Little Kids (PS)'
+                                              StaticText, 0x106bd1f40, {{219.0, -91.3}, {73.0, 12.0}}, label: 'Sneakersnstuff'
+                                            StaticText, 0x106bd0500, {{16.0, -61.3}, {176.0, 33.7}}, label: 'Saucony Shadow 6000 Premium Retro Suede Sneaker'
+                                            StaticText, 0x106bd3480, {{207.0, -61.3}, {162.7, 33.7}}, label: 'Air Jordan 1 Low SE Little Kids (PS)'
+                                            StaticText, 0x106bd1e00, {{16.0, -21.3}, {142.7, 13.3}}, label: '$150 · Purple Carpet Miami'
+                                            StaticText, 0x106bd3980, {{207.0, -21.3}, {110.0, 13.3}}, label: '$80 · Sneakersnstuff'
+                                            StaticText, 0x106bd2940, {{16.0, -2.0}, {178.3, 26.3}}, label: 'A premium retro runner from the 90s, featuring a rich suede and leather construction in a versatile beige and olive colorway. It combines classic aesthetics with modern cushioning.'
+                                            StaticText, 0x106bd0000, {{207.0, -2.0}, {172.0, 26.3}}, label: 'A low-top version of the classic Air Jordan 1 basketball shoe, in a special edition design sized for young kids.'
+                                            Image, 0x106bd1400, {{16.7, 32.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bd3e80, {{31.3, 30.3}, {133.7, 13.3}}, label: 'Matches "shadow 6000"'
+                                            Image, 0x106bd2a80, {{208.0, 32.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bd26c0, {{221.7, 30.3}, {107.0, 13.3}}, label: 'New to you · Jordan'
+                                            Button, 0x106bd2800, {{16.0, 49.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd3ac0, {{109.7, 49.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd0c80, {{207.0, 49.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd2e40, {{300.7, 49.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd1040, {{16.0, 95.7}, {179.0, 150.0}}, label: 'XT-Pathway Gore-Tex Alloy / Ftw Silver / Castlerock Low Top Sneakers, Salomon, Sneakinpeace'
+                                              StaticText, 0x106bd3c00, {{37.0, 111.7}, {69.3, 20.3}}, label: 'Salomon'
+                                              Image, 0x106bd3d40, {{34.0, 146.0}, {143.0, 75.3}}, label: 'XT-Pathway Gore-Tex Alloy / Ftw Silver / Castlerock Low Top Sneakers'
+                                              StaticText, 0x106bd2d00, {{28.0, 221.7}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x106bd03c0, {{207.0, 95.7}, {179.0, 150.0}}, label: 'MR Trax SP Volt Low Top Sneakers, Nike x Martine Rose, Sneakinpeace'
+                                              StaticText, 0x106bd1cc0, {{228.0, 111.7}, {117.7, 40.7}}, label: 'Nike x Martine Rose'
+                                              Image, 0x106bd1b80, {{225.0, 152.7}, {143.0, 62.0}}, label: 'MR Trax SP Volt Low Top Sneakers'
+                                              StaticText, 0x106bd1900, {{219.0, 221.7}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x106bd0280, {{16.0, 251.7}, {172.3, 33.7}}, label: 'XT-Pathway Gore-Tex Alloy / Ftw Silver / Castlerock Low Top Sneakers'
+                                            StaticText, 0x106bd0b40, {{207.0, 251.7}, {132.0, 33.7}}, label: 'MR Trax SP Volt Low Top Sneakers'
+                                            StaticText, 0x106bd0780, {{16.0, 291.7}, {119.3, 13.3}}, label: '≈ $183 · Sneakinpeace'
+                                            StaticText, 0x110a983c0, {{207.0, 291.7}, {120.7, 13.3}}, label: '≈ $295 · Sneakinpeace'
+                                            StaticText, 0x110a98f00, {{16.0, 311.0}, {174.3, 26.3}}, label: 'Low-cut gray sneakers with a Gore-Tex lining to keep feet dry in wet weather. A casual sporty look for walking outdoors or everyday wear.'
+                                            StaticText, 0x110a9a440, {{207.0, 311.0}, {175.3, 26.3}}, label: 'Low-top sneakers in bright volt yellow-green, made as a limited collaboration between Nike and designer Martine Rose. A bold pair for everyday wear and sport-style looks.'
+                                            Image, 0x110a99680, {{16.7, 345.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x110a99f40, {{31.3, 343.3}, {121.0, 13.3}}, label: 'Matches "xt-pathway"'
+                                            Image, 0x110a9aa80, {{208.0, 345.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x110a9a800, {{221.7, 343.3}, {156.3, 13.3}}, label: 'New to you · Nike x Martine Rose'
+                                            Button, 0x110a9bd40, {{16.0, 362.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a9b340, {{109.7, 362.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110a99b80, {{207.0, 362.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a9a6c0, {{300.7, 362.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110a992c0, {{16.0, 408.7}, {179.0, 150.0}}, label: 'SAUCONY X AFEW PROGRID OMNI 9, SAUCONY, Social Status'
+                                              StaticText, 0x110a9abc0, {{37.0, 424.7}, {83.3, 20.3}}, label: 'SAUCONY'
+                                              Image, 0x110a9ad00, {{34.0, 464.0}, {143.0, 65.3}}, label: 'SAUCONY X AFEW PROGRID OMNI 9'
+                                              StaticText, 0x110a9b980, {{28.0, 534.7}, {63.0, 12.0}}, label: 'Social Status'
+                                            Button, 0x110a9a300, {{207.0, 408.7}, {179.0, 150.0}}, label: 'Hypersync Cream / Cream Low Top Sneakers, Asics x Studio Nicholson, Sneakinpeace'
+                                              StaticText, 0x110a9b840, {{228.0, 424.7}, {116.0, 40.7}}, label: 'Asics x Studio Nicholson'
+                                              Image, 0x110a997c0, {{225.0, 459.0}, {143.0, 75.3}}, label: 'Hypersync Cream / Cream Low Top Sneakers'
+                                              StaticText, 0x110a98140, {{219.0, 534.7}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x110a9b200, {{16.0, 564.7}, {122.3, 33.7}}, label: 'SAUCONY X AFEW PROGRID OMNI 9'
+                                            StaticText, 0x110a99a40, {{207.0, 564.7}, {168.3, 33.7}}, label: 'Hypersync Cream / Cream Low Top Sneakers'
+                                            StaticText, 0x110a9a1c0, {{16.0, 604.7}, {104.3, 13.3}}, label: '$195 · Social Status'
+                                            StaticText, 0x110a98a00, {{207.0, 604.7}, {120.7, 13.3}}, label: '≈ $220 · Sneakinpeace'
+                                            StaticText, 0x110a99900, {{16.0, 624.0}, {175.3, 26.3}}, label: 'A men's running-style sneaker from Saucony's Omni 9 line, made as a collaboration with AFEW. It has a mix of colors and is meant for everyday wear.'
+                                            StaticText, 0x110a9b0c0, {{207.0, 624.0}, {175.3, 26.3}}, label: 'Cream-colored low-top sneakers from a limited collaboration between Asics and Studio Nicholson. Sporty in style, made for men and women.'
+                                            Image, 0x110a99180, {{16.7, 658.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x110a988c0, {{31.3, 656.3}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Image, 0x110a9b700, {{208.0, 658.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x110a98dc0, {{221.7, 656.3}, {155.0, 13.3}}, label: 'New to you · Asics x Studio Nicholson'
+                                            Button, 0x110a98000, {{16.0, 675.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a9be80, {{109.7, 675.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110a9a080, {{207.0, 675.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110a9af80, {{300.7, 675.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110a99540, {{16.0, 721.7}, {179.0, 150.0}}, label: 'Snowclog Mid Castlerock / Castlerock / Black Boots, Salomon, Sneakinpeace'
+                                              StaticText, 0x110a9a940, {{37.0, 737.7}, {69.3, 20.3}}, label: 'Salomon'
+                                              Image, 0x110a9bac0, {{43.0, 771.7}, {125.0, 76.0}}, label: 'Snowclog Mid Castlerock / Castlerock / Black Boots'
+                                              StaticText, 0x110a99cc0, {{28.0, 847.7}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x110a9bc00, {{207.0, 721.7}, {179.0, 150.0}}, label: 'Paul Rodriguez Zoom Air Low Green Apple / Varsity Red / Imperial Blue / Bright Cactus Low Top Sneakers, Nike SB x Paisaboys, Sneakinpeace'
+                                              StaticText, 0x110a9ae40, {{228.0, 737.7}, {80.3, 40.7}}, label: 'Nike SB x Paisaboys'
+                                              Image, 0x110a99040, {{225.0, 777.3}, {143.0, 64.7}}, label: 'Paul Rodriguez Zoom Air Low Green Apple / Varsity Red / Imperial Blue / Bright Cactus Low Top Sneakers'
+                                              StaticText, 0x110a9b5c0, {{219.0, 847.7}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x110a98500, {{16.0, 877.7}, {170.3, 33.7}}, label: 'Snowclog Mid Castlerock / Castlerock / Black Boots'
+                                            StaticText, 0x110a9b480, {{207.0, 877.7}, {173.3, 33.7}}, label: 'Paul Rodriguez Zoom Air Low Green Apple / Varsity Red / Imperial Blue / Bright Cactus Low Top Sneakers'
+                                            StaticText, 0x110a99e00, {{16.0, 917.7}, {118.3, 13.3}}, label: '≈ $157 · Sneakinpeace'
+                                            StaticText, 0x110a99400, {{207.0, 917.7}, {119.0, 13.3}}, label: '≈ $135 · Sneakinpeace'
+                                            StaticText, 0x102a83480, {{16.0, 937.0}, {176.7, 26.3}}, label: 'Mid-height gray and black boots with a sporty look, suited to snow and cold, wet weather.'
+                                            StaticText, 0x102a83980, {{207.0, 937.0}, {174.3, 26.3}}, label: 'Low-top skate-style sneakers from a Nike SB and Paisaboys collaboration, in green apple, red, blue, and cactus green. Good for skating or casual wear.'
+                                            Image, 0x102a81540, {{16.7, 971.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x102a83700, {{31.3, 969.3}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Image, 0x102a83c00, {{208.0, 971.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x102a81400, {{221.7, 969.3}, {161.3, 13.3}}, label: 'New to you · Nike SB x Paisaboys'
+                                            Button, 0x102a83840, {{16.0, 988.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x102a83200, {{109.7, 988.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x102a83d40, {{207.0, 988.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x102a83ac0, {{300.7, 988.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1108fd180, {{16.0, 1034.7}, {179.0, 150.0}}, label: 'Nike Dunk Low Retro SE Men's Shoes (HF5441-105), Nike, HF5441-105 · Nike'
+                                              StaticText, 0x1108fcb40, {{37.0, 1050.7}, {35.3, 20.3}}, label: 'Nike'
+                                              Image, 0x1108ff200, {{34.0, 1087.3}, {143.0, 70.7}}, label: 'Nike Dunk Low Retro SE Men's Shoes (HF5441-105)'
+                                              StaticText, 0x1108ff480, {{28.0, 1160.7}, {93.3, 12.0}}, label: 'HF5441-105 · Nike'
+                                            Button, 0x1108fef80, {{207.0, 1034.7}, {179.0, 150.0}}, label: 'Gel-Teremoa II Black / Obsidian Grey Low Top Sneakers, Asics, Sneakinpeace'
+                                              StaticText, 0x1108ffc00, {{228.0, 1050.7}, {43.0, 20.3}}, label: 'Asics'
+                                              Image, 0x1108ffd40, {{225.0, 1088.0}, {143.0, 69.3}}, label: 'Gel-Teremoa II Black / Obsidian Grey Low Top Sneakers'
+                                              StaticText, 0x1108fc3c0, {{219.0, 1160.7}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x1108fc000, {{16.0, 1190.7}, {173.3, 33.7}}, label: 'Nike Dunk Low Retro SE Men's Shoes (HF5441-105)'
+                                            StaticText, 0x1108ff700, {{207.0, 1190.7}, {175.7, 33.7}}, label: 'Gel-Teremoa II Black / Obsidian Grey Low Top Sneakers'
+                                            StaticText, 0x1108fc8c0, {{16.0, 1230.7}, {58.7, 13.3}}, label: '$120 · Nike'
+                                            StaticText, 0x1108ff340, {{207.0, 1230.7}, {120.7, 13.3}}, label: '≈ $250 · Sneakinpeace'
+                                            StaticText, 0x1108ff980, {{16.0, 1250.0}, {178.3, 26.3}}, label: 'A Dunk Low Retro SE with color blocking in suede and leather, in a suede/pale ivory/beach/black colorway. It has plush padding and the classic Dunk low-top shape.'
+                                            StaticText, 0x1108fc140, {{207.0, 1250.0}, {173.0, 26.3}}, label: 'Low-top sneakers in black and dark gray, made for everyday wear by men and women. Their neutral colors go with almost any outfit.'
+                                            Image, 0x1108fd040, {{16.7, 1284.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x1108fc500, {{31.3, 1282.3}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Image, 0x1108fea80, {{208.0, 1284.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x1108ff5c0, {{221.7, 1282.3}, {98.7, 13.3}}, label: 'New to you · Asics'
+                                            Button, 0x1108fed00, {{16.0, 1301.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1108fd2c0, {{109.7, 1301.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1108fee40, {{207.0, 1301.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1108ffac0, {{300.7, 1301.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1108ff0c0, {{16.0, 1347.7}, {179.0, 150.0}}, label: 'Women's Lahar Low, Nike, Sneakersnstuff'
+                                              StaticText, 0x1108ffe80, {{37.0, 1363.7}, {35.3, 20.3}}, label: 'Nike'
+                                              Image, 0x1108fc780, {{34.0, 1399.0}, {143.0, 73.3}}, label: 'Women's Lahar Low'
+                                              StaticText, 0x1108fca00, {{28.0, 1473.7}, {73.0, 12.0}}, label: 'Sneakersnstuff'
+                                            Button, 0x1108ff840, {{207.0, 1347.7}, {179.0, 150.0}}, label: 'Zuperklimb Core Black / Core Black / Core Black Low Top Sneakers, Adidas x Brain Dead, Sneakinpeace'
+                                              StaticText, 0x1108fc640, {{228.0, 1363.7}, {87.0, 40.7}}, label: 'Adidas x Brain Dead'
+                                              Image, 0x1108febc0, {{225.0, 1399.7}, {143.0, 72.0}}, label: 'Zuperklimb Core Black / Core Black / Core Black Low Top Sneakers'
+                                              StaticText, 0x1108fcdc0, {{219.0, 1473.7}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x1108fc280, {{16.0, 1503.7}, {126.3, 15.7}}, label: 'Women's Lahar Low'
+                                            StaticText, 0x1108fcf00, {{207.0, 1503.7}, {177.0, 33.7}}, label: 'Zuperklimb Core Black / Core Black / Core Black Low Top Sneakers'
+                                            StaticText, 0x1108fcc80, {{16.0, 1543.7}, {125.0, 13.3}}, label: '≈ $152 · Sneakersnstuff'
+                                            StaticText, 0x106212bc0, {{207.0, 1543.7}, {119.3, 13.3}}, label: '≈ $185 · Sneakinpeace'
+                                            StaticText, 0x106210780, {{16.0, 1563.0}, {176.3, 26.3}}, label: 'A low-cut sneaker with a rugged, outdoor-style look and a sturdy rubber sole. It's made for everyday wear and suits anyone who wants a tough-looking shoe that's easy to pair with casual clothes.'
+                                            StaticText, 0x106210280, {{207.0, 1563.0}, {179.0, 26.3}}, label: 'All-black low-top sneakers from a joint Adidas and Brain Dead design. A simple, casual pair for men and women to wear every day.'
+                                            Image, 0x106211540, {{16.7, 1597.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106211180, {{31.3, 1595.3}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Image, 0x106211900, {{208.0, 1597.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106211040, {{221.7, 1595.3}, {156.0, 13.3}}, label: 'New to you · Adidas x Brain Dead'
+                                            Button, 0x1062103c0, {{16.0, 1614.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1062108c0, {{109.7, 1614.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106211a40, {{207.0, 1614.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106211e00, {{300.7, 1614.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x106210a00, {{16.0, 2918.7}, {370.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x106210c80, {{117.7, 2934.7}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x106210140, {{138.2, 2932.7}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x106211680, {{127.5, 2976.7}, {147.0, 14.3}}, label: 'That's everything for now.'
+                                      Other, 0x106211400, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106210dc0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106210f00, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x106210b40, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106210640, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106210000, {{0.0, 741.0}, {402.0, 133.0}}
+                                    Button, 0x106211cc0, {{338.0, 731.0}, {46.0, 46.0}}, identifier: 'arrow.up', label: 'Back to top'
+                            Toolbar, 0x1062117c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106211f40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106211b80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106210500, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1062112c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x110900000, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x110900140, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x110900280, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x1109003c0, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x110900500, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                              Image, 0x110900640, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x110900780, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 16 items
+                              Image, 0x1109008c0, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x110900a00, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x110900b40, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x110900c80, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x110900dc0, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x110900f00, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x110901040, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x110901180, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x1109012c0, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x110901400, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x110901540, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x110901680, {{25.0, 795.0}, {98.0, 54.0}}
+                                    Other, 0x1109017c0, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x110901900, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x110901a40, {{25.0, 795.0}, {98.0, 54.0}}
+                    Other, 0x110901b80, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x110901cc0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x110901e00, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x110901f40, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x110902080, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x1109021c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x110902300, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x110902440, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x110902580, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1109026c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x110902800, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10585c500, pid: 7761, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x110902940, pid: 7761, label: 'Baget'
+  }
+)

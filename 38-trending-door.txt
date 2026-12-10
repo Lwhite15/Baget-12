@@ -1,0 +1,216 @@
+Optional(Attributes: Application, 0x1108fef80, pid: 7761, label: 'Baget'
+Element subtree:
+ →Application, 0x1108fef80, pid: 7761, label: 'Baget'
+    Window (Main), 0x1108fd180, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1108ffc00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1108fcf00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1108fcb40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1108fcdc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1108ff840, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1108ff340, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1108ffd40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1108fc3c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1108fd2c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1108ffac0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1108fd040, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1108fc280, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1108ff0c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x1108fca00, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x1108fc640, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x1108fc780, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x1108ffe80, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x1108fee40, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x1108fc000, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x1108fed00, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x1108fc140, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x1108fea80, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x1108ff5c0, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x1108fc500, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x1108ff980, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 5 unread'
+                                    Image, 0x10585dcc0, {{349.3, 66.0}, {29.3, 36.0}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x10585de00, {{376.3, 65.7}, {6.3, 11.0}}, label: '5'
+                            Other, 0x10585ea80, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10585fd40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10585fac0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10585d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x10585fc00, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10585f480, {{0.0, -313.0}, {402.0, 32025.0}}
+                                        Other, 0x10585c500, {{16.0, -309.0}, {370.0, 31996.3}}
+                                          StaticText, 0x10585ed00, {{16.0, -309.0}, {288.3, 33.7}}, label: 'Good morning, Claude'
+                                          Button, 0x10585ee40, {{314.0, -288.7}, {36.0, 30.0}}, identifier: 'rectangle.portrait', label: 'Swipe cards', Selected
+                                          StaticText, 0x10585c780, {{16.0, -272.3}, {262.3, 15.7}}, label: '2 scouts hunting for you · Thursday, Dec 10'
+                                          Button, 0x10585e300, {{362.0, -279.7}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x10585f340, {{16.0, -236.7}, {123.0, 20.3}}, label: 'Today's 4 picks'
+                                          Button, 0x10585c8c0, {{313.3, -234.7}, {72.7, 18.0}}, label: 'See as list'
+                                          Other, 0x10585f5c0, {{16.0, -208.3}, {370.0, 4.0}}
+                                          StaticText, 0x10585f840, {{16.0, -192.3}, {370.0, 424.0}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card, Topps, Fastball Collectibles, 71% match, 1 of 4, from Cardboard Grail Scout, 1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card, $214 · Fastball Collectibles, For a vintage fan, this O-Pee-Chee rookie is a great find—rare and high-grade.'
+                                            StaticText, 0x10585ef80, {{37.0, -176.3}, {48.7, 20.3}}, label: 'Topps'
+                                            StaticText, 0x10585e440, {{295.0, -177.3}, {72.0, 14.3}}, label: '71% match'
+                                            Image, 0x10585cdc0, {{50.3, -142.3}, {301.3, 226.0}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card'
+                                            StaticText, 0x10585cf00, {{28.0, 83.7}, {97.0, 12.0}}, label: 'Fastball Collectibles'
+                                            StaticText, 0x10585f980, {{30.0, 119.7}, {32.3, 13.3}}, label: '1 of 4'
+                                            StaticText, 0x102a83200, {{222.0, 119.7}, {150.0, 13.3}}, label: 'from Cardboard Grail Scout'
+                                            StaticText, 0x102a83d40, {{30.0, 137.0}, {295.7, 42.3}}, label: '1972 Carlton Fisk O-Pee-Chee PSA 7 Rookie Card'
+                                            StaticText, 0x102a83ac0, {{30.0, 183.3}, {183.3, 18.0}}, label: '$214 · Fastball Collectibles'
+                                            Image, 0x102a83c00, {{31.3, 207.0}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                            StaticText, 0x102a81540, {{31.3, 205.3}, {339.0, 14.3}}, label: 'For a vintage fan, this O-Pee-Chee rookie is a great find—rare and high-grade.'
+                                          StaticText, 0x102a83840, {{45.2, -154.5}, {70.3, 19.3}}, label: 'Pokémon'
+                                          StaticText, 0x102a81400, {{290.3, -155.5}, {68.4, 13.6}}, label: '68% match'
+                                          Image, 0x102a83980, {{120.2, -122.2}, {161.5, 214.7}}, label: 'Pokémon TCG: 30th Celebration Binder Collection – English, Sealed'
+                                          StaticText, 0x102a83480, {{36.6, 92.5}, {67.4, 11.4}}, label: 'WD Card Shop'
+                                          StaticText, 0x102a83700, {{38.5, 126.7}, {30.7, 12.7}}, label: '1 of 4'
+                                          StaticText, 0x110a9a6c0, {{220.9, 126.7}, {142.5, 12.7}}, label: 'from Cardboard Grail Scout'
+                                          StaticText, 0x110a99e00, {{38.5, 143.1}, {300.5, 40.2}}, label: 'Pokémon TCG: 30th Celebration Binder Collection – English, Sealed'
+                                          StaticText, 0x110a9b480, {{38.5, 187.1}, {134.3, 17.1}}, label: '$60 · WD Card Shop'
+                                          StaticText, 0x110a98500, {{39.8, 208.1}, {236.2, 13.6}}, label: 'Matches your keywords: pokemon cards'
+                                          Image, 0x110a9bc00, {{39.8, 209.6}, {11.1, 10.4}}, identifier: 'heart.fill', label: 'Love'
+                                          Button, 0x110a9b5c0, {{87.3, 247.7}, {52.0, 52.0}}, identifier: 'xmark', label: 'Pass'
+                                          Button, 0x110a99040, {{155.3, 243.7}, {60.0, 60.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x110a99400, {{231.3, 247.7}, {83.7, 52.0}}, label: 'Buy'
+                                            Image, 0x110a99540, {{249.0, 268.0}, {11.7, 11.7}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                            StaticText, 0x110a99cc0, {{249.0, 264.7}, {49.8, 18.0}}, label: 'Buy'
+                                          StaticText, 0x110a9bac0, {{66.7, 315.7}, {268.7, 14.3}}, label: 'Swipe right to save, left to pass. Tap for details.'
+                                          Button, 0x110a9ae40, {{16.0, 350.0}, {370.0, 70.0}}, label: 'New scout'
+                                            Image, 0x110a9a080, {{42.3, 376.3}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x110a9be80, {{84.0, 374.8}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x110a9a940, {{362.7, 377.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x110a9af80, {{16.0, 440.0}, {370.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            Image, 0x110a9b700, {{31.0, 459.7}, {32.0, 18.7}}, label: 'AIR JORDAN 10 RETRO "BLACK AND DARK CONCORD" SACRAMENTO'
+                                            Image, 0x110a99180, {{69.3, 453.0}, {19.3, 32.0}}, label: '2026 Panini Prizm World Cup 26 Triple Signatures Gold Vinyl Prizm #TS-LNA Lamine Yamal/Nico Williams/Alvaro Morata Multi-Signed Card (#1/1) - PSA Authentic'
+                                            Image, 0x110a98000, {{47.0, 461.7}, {32.0, 14.7}}, label: 'New Balance Numeric 1010 NM1010BN Sneakers Men's Brown Skate Shoes'
+                                            Image, 0x110a98dc0, {{111.0, 454.3}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x110a9b0c0, {{127.3, 451.8}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            Image, 0x110a99900, {{366.7, 463.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x110a988c0, {{110.0, 471.8}, {229.7, 14.3}}, label: 'AIR JORDAN 10 RETRO "BLACK AND DARK CONCORD" SACRAMENTO · Spotted by 4 scouts'
+                                          StaticText, 0x110a9a1c0, {{16.0, 518.0}, {122.3, 24.0}}, label: 'More for you'
+                                          StaticText, 0x110a99a40, {{16.0, 554.0}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x110a9b200, {{16.0, 580.3}, {370.0, 29.7}}
+                                            Other, 0x110a9a300, {{16.0, 580.3}, {398.7, 29.7}}
+                                              Button, 0x110a98140, {{16.0, 580.3}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x110a997c0, {{61.3, 580.3}, {75.3, 29.7}}, label: 'Clothing'
+                                              Button, 0x110a98a00, {{143.7, 580.3}, {96.7, 29.7}}, label: 'Collectibles'
+                                              Button, 0x110a992c0, {{247.3, 580.3}, {80.0, 29.7}}, label: 'Furniture'
+                                              Button, 0x110a9b980, {{334.3, 580.3}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x110a9ad00, {{16.0, 622.0}, {370.0, 927.0}}
+                                            Button, 0x110a9b840, {{16.0, 622.0}, {179.0, 150.0}}, label: 'Pokémon TCG: 30th Celebration ex Tin – Sylveon ex – English, Sealed, Pokémon, WD Card Shop'
+                                              StaticText, 0x110a99b80, {{37.0, 638.0}, {74.0, 20.3}}, label: 'Pokémon'
+                                              Image, 0x110a9b340, {{76.0, 672.0}, {59.0, 76.0}}, label: 'Pokémon TCG: 30th Celebration ex Tin – Sylveon ex – English, Sealed'
+                                              StaticText, 0x110a9abc0, {{28.0, 748.0}, {71.0, 12.0}}, label: 'WD Card Shop'
+                                            Button, 0x110a99f40, {{207.0, 622.0}, {179.0, 150.0}}, label: '1890T Black / Magnet Low Top Sneakers, New Balance, Sneakinpeace'
+                                              StaticText, 0x110a98f00, {{228.0, 638.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x110a9aa80, {{225.0, 677.3}, {143.0, 65.3}}, label: '1890T Black / Magnet Low Top Sneakers'
+                                              StaticText, 0x110a99680, {{219.0, 748.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x110a9bd40, {{16.0, 778.0}, {174.7, 33.7}}, label: 'Pokémon TCG: 30th Celebration ex Tin – Sylveon ex – English, Sealed'
+                                            StaticText, 0x110a9a800, {{207.0, 778.0}, {169.0, 33.7}}, label: '1890T Black / Magnet Low Top Sneakers'
+                                            StaticText, 0x110a9a440, {{16.0, 818.0}, {107.7, 13.3}}, label: '$50 · WD Card Shop'
+                                            StaticText, 0x110a983c0, {{207.0, 818.0}, {119.7, 13.3}}, label: '≈ $194 · Sneakinpeace'
+                                            StaticText, 0x106bd3200, {{16.0, 837.3}, {179.0, 26.3}}, label: 'A sealed English Pokémon trading card tin with a Sylveon ex theme, released for the 30th anniversary celebration. It appeals to fans of Sylveon and Pokémon collectors.'
+                                            StaticText, 0x106bd0b40, {{207.0, 837.3}, {174.7, 26.3}}, label: 'Low-top sneakers for men and women in black and grey tones, for casual everyday wear.'
+                                            Image, 0x106bd0780, {{16.7, 871.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bd0280, {{31.3, 869.7}, {158.7, 13.3}}, label: 'Like your Pokémon TCG: Unova Heavy Hitters Premium…'
+                                            Image, 0x106bd03c0, {{207.7, 871.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bd1900, {{222.3, 869.7}, {87.3, 13.3}}, label: 'Matches "1890"'
+                                            Button, 0x106bd1cc0, {{16.0, 889.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd1040, {{109.7, 889.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd2d00, {{207.0, 889.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd1b80, {{300.7, 889.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd2e40, {{16.0, 935.0}, {179.0, 150.0}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand", adidas, Sneakersnstuff'
+                                              StaticText, 0x106bd3d40, {{37.0, 951.0}, {52.7, 20.3}}, label: 'adidas'
+                                              Image, 0x106bd3ac0, {{34.3, 985.0}, {142.3, 76.0}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand"'
+                                              StaticText, 0x106bd3c00, {{28.0, 1061.0}, {73.0, 12.0}}, label: 'Sneakersnstuff'
+                                            Button, 0x106bd1400, {{207.0, 935.0}, {179.0, 150.0}}, label: 'NB Numeric 272, New Balance, UN272V1_SK-FTW-844129 · New Balance US'
+                                              StaticText, 0x106bd26c0, {{228.0, 951.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x106bd0c80, {{225.0, 990.0}, {143.0, 66.0}}, label: 'NB Numeric 272'
+                                              StaticText, 0x106bd2800, {{219.0, 1061.0}, {149.7, 12.0}}, label: 'UN272V1_SK-FTW-844129 · New Balance US'
+                                            StaticText, 0x106bd2a80, {{16.0, 1091.0}, {176.3, 33.7}}, label: 'VIRGINIA Adistar Jellyfish By Pharrell Williams "Crystal Sand"'
+                                            StaticText, 0x106bd0000, {{207.0, 1091.0}, {102.7, 15.7}}, label: 'NB Numeric 272'
+                                            StaticText, 0x106bd3e80, {{16.0, 1131.0}, {126.7, 13.3}}, label: '≈ $325 · Sneakersnstuff'
+                                            StaticText, 0x106bd2940, {{207.0, 1131.0}, {117.0, 13.3}}, label: '$80 · New Balance US'
+                                            StaticText, 0x106bd1e00, {{16.0, 1150.3}, {176.0, 26.3}}, label: 'A version of the Pharrell Williams Adistar Jellyfish sneaker in a sandy "Crystal Sand" colorway, keeping the same clear, jelly-like sole. It's for shoppers who want a bold, see-through look.'
+                                            StaticText, 0x106bd3480, {{207.0, 1150.3}, {179.0, 26.3}}, label: 'A New Balance skate shoe with a suede and mesh upper and a classic skate-inspired shape. Built for durability and board feel.'
+                                            Image, 0x106bd12c0, {{17.0, 1184.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bd1f40, {{30.7, 1182.7}, {105.3, 13.3}}, label: 'New to you · adidas'
+                                            Image, 0x106bd0500, {{207.7, 1184.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bd1540, {{222.3, 1182.7}, {163.7, 13.3}}, label: 'Like your New Balance Trailbuster Re-Engineered - …'
+                                            Button, 0x106bd2580, {{16.0, 1202.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd2f80, {{109.7, 1202.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd3980, {{207.0, 1202.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bd0640, {{300.7, 1202.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bd1180, {{16.0, 1248.0}, {179.0, 150.0}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers, New Balance, Sneakinpeace'
+                                              StaticText, 0x106bd17c0, {{37.0, 1264.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x106bd3700, {{34.0, 1301.0}, {143.0, 70.0}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers'
+                                              StaticText, 0x106bd30c0, {{28.0, 1374.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            Button, 0x106bd0f00, {{207.0, 1248.0}, {179.0, 150.0}}, label: 'Moab 2 RPT Diorite Low Top Sneakers, Merrell 1TRL, Sneakinpeace'
+                                              StaticText, 0x106bd3340, {{228.0, 1264.0}, {99.3, 20.3}}, label: 'Merrell 1TRL'
+                                              Image, 0x106bd1680, {{225.0, 1300.7}, {143.0, 70.7}}, label: 'Moab 2 RPT Diorite Low Top Sneakers'
+                                              StaticText, 0x106bd35c0, {{219.0, 1374.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x106bd08c0, {{16.0, 1404.0}, {175.0, 33.7}}, label: '1890T Silver Metallic / Concrete Low Top Sneakers'
+                                            StaticText, 0x106bd1a40, {{207.0, 1404.0}, {153.3, 33.7}}, label: 'Moab 2 RPT Diorite Low Top Sneakers'
+                                            StaticText, 0x106bd3840, {{16.0, 1444.0}, {119.7, 13.3}}, label: '≈ $194 · Sneakinpeace'
+                                            StaticText, 0x106bd0140, {{207.0, 1444.0}, {119.3, 13.3}}, label: '≈ $189 · Sneakinpeace'
+                                            StaticText, 0x106bd2bc0, {{16.0, 1463.3}, {179.0, 26.3}}, label: 'Low-top sneakers for men and women in silver metallic and concrete tones, for casual everyday wear.'
+                                            StaticText, 0x106bd2080, {{207.0, 1463.3}, {178.7, 26.3}}, label: 'Low-top sporty sneakers for men and women, in a color called Diorite. Made for an active, casual everyday style.'
+                                            Image, 0x106bd2440, {{16.7, 1497.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x106bc8a00, {{31.3, 1495.7}, {87.3, 13.3}}, label: 'Matches "1890"'
+                                            Image, 0x106bca580, {{208.0, 1497.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x106bc83c0, {{221.7, 1495.7}, {137.0, 13.3}}, label: 'New to you · Merrell 1TRL'
+                                            Button, 0x106bc97c0, {{16.0, 1515.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bca1c0, {{109.7, 1515.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x106bc88c0, {{207.0, 1515.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106bc8780, {{300.7, 1515.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x106bc8140, {{16.0, 31615.0}, {370.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x106bc9b80, {{117.7, 31631.0}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x106bc8dc0, {{138.2, 31629.0}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x106bc9040, {{127.5, 31673.0}, {147.0, 14.3}}, label: 'That's everything for now.'
+                                      Other, 0x106bc9180, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106bc92c0, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106bca440, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x106bca300, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106bc8000, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106bc9a40, {{0.0, 741.0}, {402.0, 133.0}}
+                            Toolbar, 0x106bc9e00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106bc9f40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1062117c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106210500, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x106211f40, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x106211400, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x106210b40, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106210000, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x106210280, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x106210a00, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                              Image, 0x106210640, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x106210dc0, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 16 items
+                              Image, 0x106210f00, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x106211cc0, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x106211680, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x106211e00, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x106211040, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x1062103c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106211a40, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x106211180, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x1062108c0, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x106211540, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x106211b80, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x106210c80, {{25.0, 795.0}, {98.0, 54.0}}
+                                    Other, 0x106210140, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1062112c0, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x106211900, {{25.0, 795.0}, {98.0, 54.0}}
+                    Other, 0x106212bc0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x106210780, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x110902080, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x110900c80, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x110902440, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x110901cc0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1109021c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x110902580, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1109026c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x110902300, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x110902bc0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1108fef80, pid: 7761, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x110902d00, pid: 7761, label: 'Baget'
+  }
+)

@@ -1,0 +1,189 @@
+Optional(Attributes: Application, 0x1108ffac0, pid: 7761, label: 'Baget'
+Element subtree:
+ →Application, 0x1108ffac0, pid: 7761, label: 'Baget'
+    Window (Main), 0x1108fc640, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1108fc280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1108fcf00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1108ffd40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1108fcdc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1108ff840, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1108ff980, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1108febc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1108fee40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1108fcb40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1108fc8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1108fc780, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1108ff200, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1108fca00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI29PresentationHosting'
+                              Other, 0x1108fd2c0, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x1108ff0c0, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x1108fcc80, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x1108ffe80, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x1108fc500, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x1108fd040, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x1108ff340, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x1108fef80, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x1108ff700, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x1108fed00, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x1108ff5c0, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x1108fc000, {{349.3, 66.0}, {29.3, 36.0}}, identifier: 'bell.fill', label: 'Notifications, 0 unread'
+                            Other, 0x1108ff480, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1108fea80, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1108ffc00, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1108fc3c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x1108fc140, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1108fd180, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x106bd0b40, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x106bd3340, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x106bd1400, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x106bd0c80, {{0.0, 116.0}, {402.0, 462.0}}
+                                        Other, 0x106bd3840, {{16.0, 120.0}, {370.0, 417.3}}
+                                          StaticText, 0x106bd3480, {{16.0, 120.0}, {288.3, 33.7}}, label: 'Good morning, Claude'
+                                          StaticText, 0x106bd17c0, {{16.0, 156.7}, {262.7, 15.7}}, label: '0 scouts hunting for you · Thursday, Dec 10'
+                                          Button, 0x106bd35c0, {{16.0, 192.3}, {370.0, 70.0}}, label: 'New scout'
+                                            Image, 0x106bd3d40, {{42.3, 218.7}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x106bd1180, {{84.0, 217.2}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x106bd3700, {{362.7, 220.0}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x106bd2f80, {{16.0, 282.3}, {370.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            Image, 0x106bd3980, {{35.0, 295.3}, {24.0, 32.0}}, label: 'Air Jordan 1 Retro High OG 'Red Suede''
+                                            Image, 0x106bd2a80, {{47.0, 300.0}, {32.0, 22.7}}, label: 'Air Jordan 1 Mid 'Black Gum''
+                                            Image, 0x106bd2bc0, {{63.0, 303.7}, {32.0, 15.3}}, label: 'New Balance 990v6 Made in USA'
+                                            Image, 0x106bd30c0, {{111.0, 296.7}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x106bd1e00, {{127.3, 294.2}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            Image, 0x106bd1b80, {{366.7, 306.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x106bd1a40, {{110.0, 314.2}, {229.7, 14.3}}, label: 'Air Jordan 1 Retro High OG 'Red Suede' · Popular on Baget'
+                                          StaticText, 0x106bd2d00, {{16.0, 360.3}, {122.3, 24.0}}, label: 'More for you'
+                                          StaticText, 0x106bd2800, {{16.0, 396.3}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          StaticText, 0x106bd1540, {{32.0, 438.7}, {325.0, 38.0}}, label: 'Tell Baget what you're into and this fills up with picks for you.'
+                                          Button, 0x106bd1900, {{32.0, 486.7}, {71.7, 22.3}}, label: 'Sneakers'
+                                          Button, 0x106bd0640, {{109.7, 486.7}, {76.7, 22.3}}, label: 'Fragrance'
+                                          Button, 0x106bd3c00, {{192.3, 486.7}, {68.0, 22.3}}, label: 'Watches'
+                                          Button, 0x106bd3e80, {{266.3, 486.7}, {67.0, 22.3}}, label: 'Clothing'
+                                          Button, 0x106bd3ac0, {{32.0, 515.0}, {71.0, 22.3}}, label: 'Furniture'
+                                          Button, 0x106bd0140, {{109.0, 515.0}, {44.7, 22.3}}, label: 'Cars'
+                            Toolbar, 0x106bd12c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106bd2580, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106bd2080, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106bd2440, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x106bd1680, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x106bd2940, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x106bd1f40, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106bd26c0, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x106bd08c0, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x106bd2e40, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                              Image, 0x106bd0500, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x106bd0780, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds'
+                              Image, 0x106bd0000, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x106bd03c0, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x106bd1cc0, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x106bd1040, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x106bd0280, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x106bd0f00, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x106bd3200, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x106211a40, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x1062117c0, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x106211e00, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x106212bc0, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x106211cc0, {{25.0, 795.0}, {98.0, 54.0}}
+                                    Other, 0x106211f40, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x106211b80, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x106211900, {{25.0, 795.0}, {98.0, 54.0}}
+                    Other, 0x106211680, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x106211540, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x110a98500, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x110a983c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x110a98dc0, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x110a98640, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x110a98a00, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x110a988c0, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x110a98f00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x110a98140, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x110a98000, {{0.0, 0.0}, {402.0, 874.0}}
+            StaticText, 0x110909180, {{24.0, 86.0}, {262.0, 71.7}}, label: 'What should your scouts hunt?'
+            StaticText, 0x110908dc0, {{24.0, 171.7}, {354.0, 38.0}}, label: 'Tap 1 or 2. Each becomes a scout that hunts all day and learns what you like.'
+            ScrollView, 0x110908f00, {{24.0, 223.7}, {354.0, 508.7}}
+              Other, 0x110908a00, {{24.0, 223.7}, {354.0, 1127.3}}
+                Other, 0x11090a580, {{24.0, 223.7}, {354.0, 294.0}}
+                  Button, 0x110908c80, {{24.0, 223.7}, {172.0, 66.0}}, label: 'Sneakers', Selected
+                    Image, 0x110908780, {{176.0, 230.7}, {13.0, 13.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                    Image, 0x110908140, {{40.0, 250.3}, {26.3, 12.7}}, identifier: 'shoe.fill', label: 'Shoe, Filled'
+                    StaticText, 0x110909900, {{80.0, 247.7}, {68.0, 18.0}}, label: 'Sneakers'
+                  Button, 0x11090a440, {{206.0, 223.7}, {172.0, 66.0}}, label: 'Clothing'
+                    Image, 0x11090af80, {{223.7, 247.3}, {22.7, 18.7}}, identifier: 'tshirt.fill', label: 'T-Shirt, Filled'
+                    StaticText, 0x110908280, {{262.0, 247.7}, {62.3, 18.0}}, label: 'Clothing'
+                  Button, 0x11090a1c0, {{24.0, 299.7}, {172.0, 66.0}}, label: 'Fragrance'
+                    Image, 0x110908640, {{47.0, 324.0}, {12.3, 17.3}}, identifier: 'drop.fill', label: 'Water Drop'
+                    StaticText, 0x110908000, {{80.0, 323.7}, {74.3, 18.0}}, label: 'Fragrance'
+                  Button, 0x110908500, {{206.0, 299.7}, {172.0, 66.0}}, label: 'Watches'
+                    Image, 0x110909680, {{228.0, 322.7}, {14.3, 20.3}}, identifier: 'watch.analog', label: 'Analog Wristwatch With Hands'
+                    StaticText, 0x1109083c0, {{262.0, 323.7}, {63.7, 18.0}}, label: 'Watches'
+                  Button, 0x11090a300, {{24.0, 375.7}, {172.0, 66.0}}, label: 'Trading cards', Selected
+                    Image, 0x110909e00, {{44.0, 397.3}, {19.0, 22.7}}, identifier: 'rectangle.portrait.on.rectangle.portrait.fill', label: 'Portrait Rectangle On Another Portrait Rectangle, Filled'
+                    StaticText, 0x11090ae40, {{80.0, 389.7}, {59.7, 38.0}}, label: 'Trading cards'
+                    Image, 0x11090a800, {{176.0, 382.7}, {13.0, 13.0}}, identifier: 'checkmark.circle.fill', label: 'Selected', Selected
+                  Button, 0x11090a940, {{206.0, 375.7}, {172.0, 66.0}}, label: 'Camping & outdoor'
+                    StaticText, 0x110909400, {{262.0, 389.7}, {72.7, 38.0}}, label: 'Camping & outdoor'
+                    Image, 0x11090a6c0, {{222.0, 399.7}, {26.0, 18.0}}, identifier: 'tent.fill', label: 'Tent, Filled'
+                  Button, 0x110909f40, {{24.0, 451.7}, {172.0, 66.0}}, label: 'Tech & gadgets'
+                    StaticText, 0x11090a080, {{80.0, 465.7}, {60.0, 38.0}}, label: 'Tech & gadgets'
+                    Image, 0x110909cc0, {{40.7, 477.7}, {25.0, 14.3}}, identifier: 'laptopcomputer', label: 'Laptop Computer'
+                  Button, 0x1109088c0, {{206.0, 451.7}, {172.0, 66.0}}, label: 'Furniture'
+                    Image, 0x110909b80, {{222.0, 477.0}, {26.0, 15.3}}, identifier: 'sofa.fill', label: 'Sofa, Filled'
+                    StaticText, 0x110909a40, {{262.0, 475.7}, {67.7, 18.0}}, label: 'Furniture'
+                StaticText, 0x11090b5c0, {{24.0, 531.7}, {339.3, 30.3}}, label: 'Free includes 2 scouts. You can go Pro any time for up to 5, hunting around the clock.'
+                StaticText, 0x11090ad00, {{24.0, 576.0}, {46.0, 14.3}}, label: 'STYLE'
+                Button, 0x11090bc00, {{24.0, 597.3}, {115.0, 34.0}}, label: 'Accessories'
+                Button, 0x11090b340, {{145.0, 597.3}, {63.7, 34.0}}, label: 'Bags'
+                Button, 0x11090b980, {{214.7, 597.3}, {84.0, 34.0}}, label: 'Jewelry'
+                Button, 0x11090be80, {{24.0, 637.3}, {157.0, 34.0}}, label: 'Beauty & skincare'
+                Button, 0x11090b200, {{187.0, 637.3}, {83.3, 34.0}}, label: 'Vintage'
+                StaticText, 0x11090bd40, {{24.0, 685.3}, {121.7, 14.3}}, label: 'HOBBIES & GEAR'
+                Button, 0x11090b700, {{24.0, 706.7}, {112.3, 34.0}}, label: 'Collectibles'
+                Button, 0x11090b0c0, {{142.3, 706.7}, {79.7, 34.0}}, label: 'Fishing'
+                Button, 0x11090b480, {{228.0, 706.7}, {94.7, 34.0}}, label: 'Bike gear'
+                Button, 0x11090bac0, {{24.0, 746.7}, {57.7, 34.0}}, label: 'Golf'
+                Button, 0x11090b840, {{87.7, 746.7}, {79.7, 34.0}}, label: 'Fitness'
+                Button, 0x110908b40, {{173.3, 746.7}, {91.7, 34.0}}, label: 'Cameras'
+                Button, 0x110900000, {{24.0, 786.7}, {124.3, 34.0}}, label: 'Vinyl & music'
+                Button, 0x110900140, {{154.3, 786.7}, {127.0, 34.0}}, label: 'Toys & games'
+                StaticText, 0x110900280, {{24.0, 834.7}, {102.0, 14.3}}, label: 'HOME & MORE'
+                Button, 0x1109003c0, {{24.0, 856.0}, {61.0, 34.0}}, label: 'Cars'
+                Button, 0x110900500, {{91.0, 856.0}, {115.3, 34.0}}, label: 'Home decor'
+                Button, 0x110900640, {{212.3, 856.0}, {146.7, 34.0}}, label: 'Kitchen & coffee'
+                Button, 0x110900780, {{24.0, 896.0}, {110.3, 34.0}}, label: 'Art & prints'
+                Button, 0x1109008c0, {{140.3, 896.0}, {72.0, 34.0}}, label: 'Books'
+                Button, 0x110900a00, {{218.3, 896.0}, {62.3, 34.0}}, label: 'Gifts'
+                StaticText, 0x110900b40, {{37.3, 961.3}, {324.3, 38.3}}, label: 'The more you tell your scouts, the better they hunt'
+                StaticText, 0x110900c80, {{36.0, 1007.6}, {297.7, 30.3}}, label: 'Scouts only know what you share. A few details turn generic results into things you'd actually buy.'
+                StaticText, 0x110900dc0, {{44.0, 1054.0}, {65.7, 11.7}}, label: 'TOO VAGUE'
+                StaticText, 0x110900f00, {{212.0, 1054.0}, {50.3, 11.7}}, label: 'SPOT ON'
+                StaticText, 0x110901040, {{44.0, 1067.6}, {68.3, 14.3}}, label: '“Fragrance”'
+                StaticText, 0x110901180, {{212.0, 1067.6}, {139.0, 46.3}}, label: '“Fresh citrus scents like Le Labo, under $200, nothing sweet”'
+                StaticText, 0x1109012c0, {{44.0, 1134.0}, {83.7, 13.3}}, label: 'Brands you love'
+                StaticText, 0x110901400, {{149.7, 1134.0}, {75.3, 13.3}}, label: 'Brands to skip'
+                StaticText, 0x110901540, {{247.0, 1134.0}, {28.0, 13.3}}, label: 'Sizes'
+                StaticText, 0x110901680, {{297.0, 1134.0}, {38.0, 13.3}}, label: 'Budget'
+                StaticText, 0x1109017c0, {{44.0, 1161.3}, {79.0, 13.3}}, label: 'Colors & styles'
+                StaticText, 0x110901900, {{145.0, 1161.3}, {64.7, 13.3}}, label: 'What it's for'
+                Button, 0x110901a40, {{24.0, 1200.7}, {354.0, 90.0}}, label: 'Describe your taste in your own words'
+                  StaticText, 0x110901b80, {{36.0, 1212.6}, {290.3, 20.3}}, label: 'Describe your taste in your own words'
+                  Image, 0x110901cc0, {{348.0, 1214.0}, {18.0, 18.0}}, identifier: 'square.and.pencil', label: 'Compose'
+                Image, 0x110901e00, {{35.3, 1312.7}, {9.7, 9.7}}, identifier: 'pencil', label: 'Edit'
+                StaticText, 0x110901f40, {{54.3, 1310.6}, {309.7, 30.3}}, label: 'Nothing's locked in. Change what any scout hunts any time: Scouts, then ••• on the scout, or just text it.'
+              Other, 0x110902080, {{345.0, 223.7}, {30.0, 508.7}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                Other, 0x1109021c0, {{372.0, 365.0}, {3.0, 364.3}}
+              Other, 0x110902300, {{345.0, 223.7}, {30.0, 508.7}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                Other, 0x110902440, {{372.0, 365.0}, {3.0, 364.3}}
+            Button, 0x110902580, {{24.0, 746.3}, {354.0, 40.0}}, identifier: 'startHunting', label: 'Start hunting · 2 scouts'
+            Button, 0x1109026c0, {{56.7, 800.3}, {288.7, 15.7}}, identifier: 'tuneTaste', label: 'Tune my taste first'
+    Window, 0x110902800, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x110902940, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x110902a80, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1108ffac0, pid: 7761, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x110902bc0, pid: 7761, label: 'Baget'
+  }
+)
