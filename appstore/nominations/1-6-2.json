@@ -1,0 +1,15 @@
+{
+  "name": "Baget 1.6.2: your daily picks, one swipe at a time",
+  "type": "APP_ENHANCEMENTS",
+  "description": "Baget is an AI personal shopper from an independent developer. Tell it what you're into, and AI scouts search official stores, resale sites and small boutiques, learn your taste from every like and pass, and bring you things you'll love, including brands you didn't know to look for.\n\nVersion 1.6.2 rebuilds the daily experience around that idea. Today now opens on a swipeable stack of the morning's best picks, each with the reason it suits you. Swipe right to save, left to pass, and say what was off in one tap so your scouts learn faster. Every product sits on the same dark tile, lifted out of its store photo. Baget's holiday gift guides open straight into a new gift scout. And Baget tells people up front that its scouts run on AI from Anthropic and Google and never see their email.",
+  "publishStartDate": "2026-12-17T14:00:00Z",
+  "deviceFamilies": ["IPHONE"],
+  "locales": ["en-US"],
+  "supplementalMaterialsUris": ["https://shopbaget.com/", "https://shopbaget.com/press/", "https://shopbaget.com/gifts/"],
+  "notes": "Baget launched on the App Store in the US on Nov 24, 2026. Our Holiday Gift Hunt in-app event runs Dec 11-25. Version 1.6.2 goes to App Review on Dec 13. Built and run by one developer; the app is localized into 11 languages besides English.",
+  "hasInAppEvents": true,
+  "inAppEventIds": ["6844502120"],
+  "territories": ["USA"],
+  "launchInSelectMarketsFirst": false,
+  "preOrderEnabled": false
+}
