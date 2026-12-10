@@ -1062,11 +1062,11 @@ select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005
 select t.err($$update public.agents set avoid = '{}' where name = 'Avoid Scout'$$, 'the app can''t write what a scout learned to avoid');
 reset role;
 
--- Leaving tomorrow: finds 2-3 days old, unsaved, are what's about to go.
+-- Leaving tomorrow: finds 6-7 days old, unsaved, are what's about to go.
 insert into public.listings (fingerprint, title, brand, category, url, image_url, price)
   values ('leave|1', 'Leaving Test Jacket', 'Leavebrand', 'apparel', 'https://leave.example/1', 'https://img.example/l.jpg', 90);
 insert into public.finds (user_id, agent_id, listing_id, score, why, created_at)
-  select 'eeeeeeee-0000-0000-0000-000000000005', (select id from public.agents where name = 'Avoid Scout'), id, 77, '{}', now() - interval '2 days 6 hours'
+  select 'eeeeeeee-0000-0000-0000-000000000005', (select id from public.agents where name = 'Avoid Scout'), id, 77, '{}', now() - interval '6 days 6 hours'
     from public.listings where fingerprint = 'leave|1';
 select t.ok((select (public.leaving_picks('eeeeeeee-0000-0000-0000-000000000005') ->> 'title') = 'Leaving Test Jacket'), 'an unsaved find about to age out is leaving tomorrow');
 update public.finds set watching = true where listing_id = (select id from public.listings where fingerprint = 'leave|1');
