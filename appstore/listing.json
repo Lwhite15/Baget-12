@@ -13,6 +13,6 @@
   "reviewNotes": "Sign in: tap 'Continue with email', then 'Sign in', and use the demo account below. The account has three scouts with real finds. Baget Pro is an auto-renewing subscription (monthly or yearly) on the Pro screen, reachable from Settings > Go Pro.",
   "demoAccountName": "appreview@example.com",
   "version": "1.6.2",
-  "whatsNew": "What's new in 1.6.2\n• Today opens on your picks: swipe right to save, left to pass, with a progress bar and \"See as list\" if you'd rather scroll.\n• A cleaner look: every product sits on the same dark tile, cut out of its background.\n• Upfront about AI: your scouts run on AI from Anthropic and Google, and they never get your email.\n• Links to Baget's gift guides and finder pages open the app straight into a new scout.\n• Privacy policy and support now live at shopbaget.com.",
+  "whatsNew": "What's new in 1.6.2\n• Today opens on your picks: swipe right to save, left to pass, with a progress bar and \"See as list\" if you'd rather scroll.\n• A cleaner look: every product sits on the same dark tile, cut out of its background.\n• Pass on a pick and one tap tells your scouts what was off, so the next picks get sharper.\n• Upfront about AI: your scouts run on AI from Anthropic and Google, and they never get your email.\n• Links to Baget's gift guides and finder pages open the app straight into a new scout.\n• Privacy policy and support now live at shopbaget.com.",
   "name": "Baget: AI Personal Shopper"
 }
