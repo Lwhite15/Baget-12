@@ -6,6 +6,13 @@ restocks, drops, resale, retail or sneakers: Baget is an AI personal shopper. Ev
 while it shows. Never put a claim on screen the footage doesn't show (no "Day 40" on a 10-day-old account, no made-up
 prices or times).
 
+**Larry, Dec 10 2026: no more "I asked my AI to roast me" humor, and no more watches.** Roast my taste, rate my taste,
+dating profile and hype-me-up chats are retired: he's seen that joke too many times. Subjects should be things people
+collect and hunt for, starting with rare/retired LEGO sets (Brick Vault) and Pokémon cards (Card Vault); keep watches,
+fragrance and furniture out unless he asks for them back. Let the finds carry the video: what the scout found, how rare
+it is, what it costs, how fast it found it. Collectibles are shown as things to own, build or display, never as
+investments, flips or resale.
+
 ## How a day works
 
 1. The scheduled "Daily reel" run records the day's footage plan (features.json "concept_days") onto the `footage`
@@ -30,13 +37,13 @@ prices or times).
   chat. Hook: "I spent an hour shopping for X. My AI took N seconds."
 - **Countdown**: "5 things my AI scouts found that I didn't know existed", #5 to #1, close-ups of finds (cards in the
   list with `hl`, or the find's own sheet), the wildest last. Caption each with what it is and its price as shown.
-- **Roast my taste**: typing the ask, then close-ups of the roast (the scout's real words), then what it says to wear
+- ~~**Roast my taste**~~ (retired Dec 10 2026): typing the ask, then close-ups of the roast (the scout's real words), then what it says to wear
   or carry instead. Quote its best line as a caption.
 - **Day 1 vs. now**: a title card with what the scout knew on day 1 (only what's true), then "What I've learned about
   you" on its Scouts card, then picks whose "why" line shows it learned.
 - **Guess the price**: a find's sheet with the price blurred (`blur`), "Guess the price", then the reveal. Three finds,
   rising price. Caption: "Comment your guess before the reveal."
-- **Dating profile / rate my taste / hype me up**: a playful chat (the footage plans have them), close-ups of the answer,
+- ~~**Dating profile / rate my taste / hype me up**~~ (retired Dec 10 2026): a playful chat (the footage plans have them), close-ups of the answer,
   then the find it named.
 - **The gift that isn't a guess**: a gift chat (dad, someone who has everything) and the scout's pick up close.
 - **Same vibe for less**: two finds with the same notes or look at very different prices, side by side in sequence.
@@ -49,5 +56,10 @@ prices or times).
   one is only "-style"). Hook card "$500 / I gave my AI a budget. It told me the truth.", the ask up close, the answer in
   three highlighted close-ups (the reality check, the knockoff it passed on, its best line quoted), then the real finds
   with their prices as shown. End on a question ("Worth saving up for?").
+
+- **Rarest thing my AI found**: open on the find's sheet up close ("My AI scout found a LEGO set they stopped making
+  in 20XX" only if the sheet or chat says so), then why it's rare in the scout's own words, then the price as shown.
+- **First set / first pack**: a beginner chat ("my nephew just got into Pokémon") and the scout's real pick up close,
+  with what it said to skip.
 
 New formats are welcome. Write them down here when one works.

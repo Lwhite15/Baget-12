@@ -342,73 +342,59 @@
   "concepts_how": "Daily Reels are new concepts cut by Claude from raw footage (Larry, Dec 5 2026: 'that's the type of videos I like'). Each day's run records the footage in the next \"concept_days\" plan (a scout's card, two chats read from the top, and up to five finds up close: 'Scout|#1' is that scout's first card in All, 'Scout|word' the first card whose title has the word) and puts it on the 'footage' branch. The 7:43am delivery task picks a format from scripts/reels/concepts/FORMATS.md, cuts it with scripts/reels/concepts/build.py and logs it in scripts/reels/concepts/LOG.md.",
   "concept_days": [
     {
-      "card": "Watch Desk",
+      "card": "Brick Vault",
       "items": [
-        "Watch Desk|#1",
-        "Watch Desk|#2",
-        "Watch Desk|#3",
-        "Watch Desk|#4",
-        "Watch Desk|#5"
+        "Brick Vault|#1",
+        "Brick Vault|#2",
+        "Brick Vault|#3",
+        "Brick Vault|#4",
+        "Brick Vault|#5"
       ],
       "chats": [
-        "Watch Desk|Roast my taste in watches in 3 short sentences. Be brutal and funny. Then name the one watch I should wear instead.",
-        "Bag Check|I need one bag that works for the office and a weekend away and doesn't look like a laptop bag. Under $300. What should I get?"
+        "Brick Vault|I want one LEGO set I'll still be proud to display in 10 years. Under $300. What should I get and why?",
+        "Card Vault|My nephew just got into Pokémon cards. What's a good first box under $60, and what should I skip?"
       ]
     },
     {
-      "card": "Furniture Scout",
+      "card": "Card Vault",
       "items": [
-        "Scent Hunter|#1",
-        "Scent Hunter|#2",
-        "Scent Hunter|#3",
-        "Scent Hunter|#4",
-        "Scent Hunter|#5"
+        "Card Vault|#1",
+        "Card Vault|#2",
+        "Card Vault|#3",
+        "Card Vault|#4",
+        "Card Vault|#5"
       ],
       "chats": [
-        "Furniture Scout|Describe my taste in home decor like a dating profile, in 3 short sentences. Then name the one piece that would make my place.",
-        "Scent Hunter|I want a scent that smells expensive but costs under $80. What should I get?"
+        "Card Vault|If I only ever buy one Charizard card, which one should it be? Show me the one you found and its price.",
+        "Brick Vault|Which retired LEGO sets are hardest to find complete now, and which one did you find for me?"
       ]
     },
     {
-      "card": "Bag Check",
+      "card": "Brick Vault",
       "items": [
-        "Furniture Scout|#1",
-        "Furniture Scout|#2",
-        "Furniture Scout|#3",
-        "Furniture Scout|#4",
-        "Furniture Scout|#5"
+        "Card Vault|#1",
+        "Card Vault|#2",
+        "Card Vault|#3",
+        "Brick Vault|#1",
+        "Brick Vault|#2"
       ],
       "chats": [
-        "Scent Hunter|Pick my signature scent for a first date. Say it in two sentences like you're my best friend hyping me up.",
-        "Furniture Scout|What's one piece that would make my apartment look like a design magazine, under $500?"
+        "Brick Vault|My dad builds Technic. What's the best LEGO set for him under $150?",
+        "Card Vault|What should a Pokémon Elite Trainer Box cost right now, and what's the best one you found?"
       ]
     },
     {
-      "card": "Scent Hunter",
+      "card": "Card Vault",
       "items": [
-        "Bag Check|#1",
-        "Bag Check|#2",
-        "Bag Check|#3",
-        "Bag Check|#4",
-        "Bag Check|#5"
+        "Brick Vault|#1",
+        "Brick Vault|#2",
+        "Brick Vault|#3",
+        "Brick Vault|#4",
+        "Brick Vault|#5"
       ],
       "chats": [
-        "Watch Desk|My dad has worn the same watch for 30 years. Find him one he'll actually wear, under $400.",
-        "Bag Check|Roast my taste in bags in 3 short sentences. Be brutal and funny. Then name the bag I should carry instead."
-      ]
-    },
-    {
-      "card": "Tech Drop",
-      "items": [
-        "Watch Desk|#1",
-        "Watch Desk|#2",
-        "Watch Desk|#3",
-        "Watch Desk|#4",
-        "Watch Desk|#5"
-      ],
-      "chats": [
-        "Tech Drop|Find a gift for someone who has literally everything, under $100. Make it something they'd never buy themselves.",
-        "Scent Hunter|Rate my fragrance taste out of 10 in 3 short sentences. Be honest. Then tell me what would make it a 10."
+        "Card Vault|Build me a Pokémon binder starter: three cards under $50 each that look great together.",
+        "Brick Vault|What's the rarest LEGO set you've found for me so far, and what makes it rare?"
       ]
     }
   ]
