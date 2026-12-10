@@ -118,18 +118,27 @@ jobs:
           xcrun simctl io "$UDID" screenshot --type=png --display=primary-1 "$RUNNER_TEMP/duo/inner.png" || true
           echo "::notice::iPhone Duo screenshots: $(ls "$RUNNER_TEMP/duo" | tr '\n' ' ')"
       - name: Keep the iPhone Duo screenshots
+        # Informational: a stuck artifact upload must never hold up the build.
+        continue-on-error: true
+        timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
           name: duo-shots
           path: ${{ runner.temp }}/duo
           if-no-files-found: ignore
       - name: Keep the paywall screenshot
+        # Informational: a stuck artifact upload must never hold up the build.
+        continue-on-error: true
+        timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
           name: paywall-shot
           path: ${{ runner.temp }}/paywall.png
           if-no-files-found: ignore
       - name: Upload build log
+        # Informational: a stuck artifact upload must never hold up the build.
+        continue-on-error: true
+        timeout-minutes: 5
         if: failure()
         uses: actions/upload-artifact@v4
         with:
