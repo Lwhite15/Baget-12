@@ -253,7 +253,7 @@ select t.ok(public.record_finds((select id from public.agents where name = 'Jump
   (select jsonb_agg(jsonb_build_object('listing_id', id, 'score', 90, 'why', '[]'::jsonb)) from public.listings where fingerprint like 'adult|%')) = 0
   and not exists (select 1 from public.finds f join public.listings l on l.id = f.listing_id where l.fingerprint like 'adult|%'), 'adult listings never become finds');
 delete from public.listings where fingerprint like 'adult|%';
--- Fewer, better finds: up to 8 a day per scout on Free, strongest first; only the top 2 per hunt go to the inbox.
+-- Finds per scout: up to 20 a day on Free, strongest first; only the top 2 per hunt go to the inbox.
 insert into public.listings (fingerprint, title, brand, category, url, price)
 select 'cap|' || g, 'Cap Test Shoe ' || g, 'Capbrand', 'sneakers', 'https://cap.example/' || g, 100 from generate_series(1, 36) g;
 update public.profiles set plan = 'free' where id = 'aaaaaaaa-0000-0000-0000-000000000001';
@@ -263,9 +263,9 @@ select t.ok(public.record_finds((select id from public.agents where name = 'Jump
      from generate_series(1, 36) g join public.listings l on l.fingerprint = 'cap|' || g))
   + (select count(*) from public.finds f where f.agent_id = (select id from public.agents where name = 'Jumpman Scout')
        and f.created_at > now() - interval '24 hours' and f.listing_id not in (select id from public.listings where fingerprint like 'cap|%'))::int
-    = greatest(8, (select count(*) from public.finds f where f.agent_id = (select id from public.agents where name = 'Jumpman Scout')
+    = greatest(20, (select count(*) from public.finds f where f.agent_id = (select id from public.agents where name = 'Jumpman Scout')
        and f.created_at > now() - interval '24 hours' and f.listing_id not in (select id from public.listings where fingerprint like 'cap|%'))::int),
-  'a scout adds up to 8 finds a day on Free');
+  'a scout adds up to 20 finds a day on Free');
 select t.ok(not exists (select 1 from public.finds f join public.listings l on l.id = f.listing_id where l.fingerprint = 'cap|1'),
   'and the weakest ones are the ones left out');
 select t.ok((select count(*) from public.notes n join public.finds f on f.id = n.find_id join public.listings l on l.id = f.listing_id
