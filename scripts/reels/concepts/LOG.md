@@ -12,3 +12,4 @@
 | 2026-12-08 | The gift that isn't a guess | Watch Desk, dad who wore one watch 30 years → Seiko 5 SRPJ81 $315 (+ $139 G-Shock plan B) | "My dad has worn the same watch for 30 years." |
 | 2026-12-09 | Guess the price | Watch Desk, Seiko 5 Honda Motocompo $375 → Prospex Alpinist $750 → Tudor Ranger 36 mm $3,900 | "My AI scout found this watch. Guess the price." |
 | 2026-12-10 | Roast my taste (new subject: watches) | Watch Desk, its taste chips (Seiko, Tudor, steel, under 40mm) → roast → Seiko 5 Sports Motocompo $375 | "My AI scout knows my watch taste. So I asked it to roast me." |
+| 2026-12-11 | If I could only own one (new) | Card Vault Celebrations Charizard 4/102 PSA 10 $500 (honest: modern reprint) + Brick Vault hardest-to-find-complete sets → 10179 Millennium Falcon | "If I could only ever buy ONE Charizard card…" |

@@ -62,4 +62,9 @@ investments, flips or resale.
 - **First set / first pack**: a beginner chat ("my nephew just got into Pokémon") and the scout's real pick up close,
   with what it said to skip.
 
+- **If I could only own one**: hook card "ONE / If I could only ever buy one X…", the ask sent (phone, sped up, caption
+  the real reply time), the scout's single pick up close with its price as shown, then its honest caveat highlighted
+  (reprint vs. original, condition). Second act: the other scout's "the one I'd chase first" pick. Short-lived sheet
+  views can be held as a still with a tiny `speed` (e.g. a 0.04 s window at speed 0.0133 = 3 s).
+
 New formats are welcome. Write them down here when one works.
