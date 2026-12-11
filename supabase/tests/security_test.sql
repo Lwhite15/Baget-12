@@ -1038,6 +1038,7 @@ select t.err($$select public.gift_guides(12)$$, 'the app''s public role can''t r
 reset role;
 select t.ok(jsonb_typeof(public.gift_guides(12) -> 'guides') = 'array', 'gift guides come back as a list');
 select t.ok(not (public.gift_guides(24)::text ~* '(suppressor|ammo|glock)'), 'gift guides leave out weapons');
+select t.ok(not exists (select 1 from jsonb_array_elements(public.gift_guides(12) -> 'guides') g where (g ->> 'scouts')::int < 1 or g ->> 'stores' is null), 'each gift guide says how many scouts and stores fed it');
 
 -- Smarter passes: "Not this product" teaches the details; a like takes them back.
 reset role;
