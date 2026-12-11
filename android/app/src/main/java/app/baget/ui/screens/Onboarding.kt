@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.platform.LocalContext
@@ -113,6 +114,10 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val vibes = remember { mutableStateMapOf<Category, Set<String>>() }
     var budget by remember { mutableStateOf<Int?>(null) }
     val brands = remember { mutableStateMapOf<Category, Set<String>>() }
+    val allBrands = remember { mutableStateMapOf<Category, Boolean>() }          // "More brands" opened
+    val addedBrands = remember { mutableStateMapOf<Category, List<String>>() }   // typed with "Add a brand"
+    var addingBrand by remember { mutableStateOf<Category?>(null) }
+    var newBrand by remember { mutableStateOf("") }
     val sizes = remember { mutableStateMapOf<Category, String>() }
     val womens = remember { mutableStateListOf<Category>() }
     // Who they shop for, from the size step: Women's picked anywhere means women's; a size picked on Men's means men's.
@@ -270,7 +275,47 @@ fun OnboardingScreen(onDone: () -> Unit) {
                                 Txt(c.info.label, size = T.body, weight = FontWeight.SemiBold)
                             }
                             Txt("Brands you like", size = T.caption, weight = FontWeight.SemiBold, color = T.muted)
-                            Flow { Vibes.brands(c).forEach { b -> val on = b in (brands[c] ?: emptySet()); Pill(b, on) { brands[c] = (brands[c] ?: emptySet()).let { if (on) it - b else it + b } } } }
+                            // The 12 best-known brands first; "More brands" shows the rest, and "Add a brand" takes any other name,
+                            // which joins the list already picked.
+                            val all = Vibes.brands(c)
+                            val open = allBrands[c] == true
+                            val shown = (addedBrands[c] ?: emptyList()) + (if (open) all else all.take(12))
+                            fun addBrand() {
+                                val name = newBrand.trim().take(40)
+                                newBrand = ""; addingBrand = null
+                                if (name.length < 2) return
+                                val known = (all + (addedBrands[c] ?: emptyList())).firstOrNull { it.equals(name, ignoreCase = true) }
+                                if (known == null) addedBrands[c] = listOf(name) + (addedBrands[c] ?: emptyList())
+                                brands[c] = (brands[c] ?: emptySet()) + (known ?: name)
+                            }
+                            Flow {
+                                shown.forEach { b -> val on = b in (brands[c] ?: emptySet()); Pill(b, on) { brands[c] = (brands[c] ?: emptySet()).let { if (on) it - b else it + b } } }
+                                if (!open && all.size > 12) {
+                                    Row(Modifier.clip(CircleShape).border(1.dp, T.line, CircleShape).clickable { allBrands[c] = true }
+                                        .padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Txt("${all.size - 12} more brands", color = T.muted, weight = FontWeight.SemiBold, maxLines = 1)
+                                        Icon(Icons.Filled.KeyboardArrowDown, null, tint = T.muted, modifier = Modifier.size(18.dp))
+                                    }
+                                }
+                                if (addingBrand != c) {
+                                    Row(Modifier.clip(CircleShape).border(1.dp, T.accent.copy(alpha = 0.7f), CircleShape).clickable { newBrand = ""; addingBrand = c }
+                                        .padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(Icons.Filled.Add, null, tint = T.accent, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(4.dp))
+                                        Txt("Add a brand", color = T.accent, weight = FontWeight.SemiBold, maxLines = 1)
+                                    }
+                                }
+                            }
+                            if (addingBrand == c) {
+                                val focus = remember { FocusRequester() }
+                                LaunchedEffect(c) { focus.requestFocus() }
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Field(newBrand, { newBrand = it }, "Any brand", Modifier.weight(1f).focusRequester(focus),
+                                        keyboard = androidx.compose.foundation.text.KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Words,
+                                            imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                                        actions = androidx.compose.foundation.text.KeyboardActions(onDone = { addBrand() }))
+                                    Button(onClick = { addBrand() }, colors = ButtonDefaults.buttonColors(containerColor = T.accent)) { Txt("Add", color = T.accentInk, weight = FontWeight.SemiBold) }
+                                }
+                            }
                             val women = c in womens
                             Vibes.sizes(c, women)?.let { options ->
                                 // Sneaker and clothing scouts only flag what's in stock in your size, so ask here.

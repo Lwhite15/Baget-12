@@ -104,6 +104,11 @@ struct OnboardingView: View {
     @State private var vibes: [Category: Set<String>] = [:]
     @State private var budget: Int? = nil
     @State private var brands: [Category: Set<String>] = [:]
+    @State private var allBrands: Set<Category> = []          // "More brands" opened
+    @State private var addedBrands: [Category: [String]] = [:] // typed with "Add a brand"
+    @State private var addingBrand: Category?
+    @State private var newBrand = ""
+    @FocusState private var brandFocused: Bool
     @State private var sizes: [Category: String] = [:]
     @State private var womens: Set<Category> = []
     /// Who they shop for, from the size step: Women's picked anywhere means women's; a size picked on Men's means men's.
@@ -316,6 +321,66 @@ struct OnboardingView: View {
         }
     }
 
+    /// The 12 best-known brands first; "More brands" shows the rest in place, and "Add a brand" takes any other name,
+    /// which joins the list already picked.
+    @ViewBuilder private func brandPicker(_ c: Category) -> some View {
+        let all = Vibes.brands(c)
+        let shown = addedBrands[c, default: []] + (allBrands.contains(c) ? all : Array(all.prefix(12)))
+        FlowRow {
+            ForEach(shown, id: \.self) { b in
+                let on = brands[c, default: []].contains(b)
+                Button {
+                    if on { brands[c, default: []].remove(b) } else { brands[c, default: []].insert(b) }
+                } label: { Pill(text: b, selected: on) }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? .isSelected : [])
+            }
+            if !allBrands.contains(c) && all.count > 12 {
+                Button { withAnimation(.snappy) { _ = allBrands.insert(c) } } label: {
+                    Label(String(localized: "\(all.count - 12) more brands"), systemImage: "chevron.down")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .overlay(Capsule().strokeBorder(Theme.line, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
+                }
+                .buttonStyle(.plain)
+            }
+            if addingBrand != c {
+                Button { newBrand = ""; addingBrand = c; brandFocused = true } label: {
+                    Label(String(localized: "Add a brand"), systemImage: "plus")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .overlay(Capsule().strokeBorder(Theme.accent.opacity(0.7)))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        if addingBrand == c {
+            HStack(spacing: 8) {
+                TextField(String(localized: "Any brand"), text: $newBrand)
+                    .focused($brandFocused).submitLabel(.done).textInputAutocapitalization(.words).autocorrectionDisabled()
+                    .onSubmit { addBrand(c) }
+                    .padding(.horizontal, 12).padding(.vertical, 9)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Theme.glass))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.accent.opacity(0.7)))
+                    .foregroundStyle(Theme.ink)
+                Button(String(localized: "Add")) { addBrand(c) }
+                    .font(.subheadline.weight(.semibold)).buttonStyle(.borderedProminent).tint(Theme.accent)
+            }
+        }
+    }
+
+    private func addBrand(_ c: Category) {
+        let name = String(newBrand.trimmingCharacters(in: .whitespacesAndNewlines).prefix(40))
+        defer { newBrand = ""; addingBrand = nil; brandFocused = false }
+        guard name.count >= 2 else { return }
+        // Already on the list (any case): just pick it.
+        if let known = (Vibes.brands(c) + addedBrands[c, default: []]).first(where: { $0.caseInsensitiveCompare(name) == .orderedSame }) {
+            brands[c, default: []].insert(known); return
+        }
+        addedBrands[c, default: []].insert(name, at: 0)
+        brands[c, default: []].insert(name)
+    }
+
     // MARK: 2. Your vibe, in plain words (no brand knowledge needed)
 
     private var vibeStep: some View {
@@ -330,16 +395,7 @@ struct OnboardingView: View {
                             Label(c.info.label, systemImage: c.info.symbol)
                                 .font(.headline).foregroundStyle(Theme.ink)
                             Text("Brands you like").font(.caption.weight(.semibold)).foregroundStyle(Theme.muted)
-                            FlowRow {
-                                ForEach(Vibes.brands(c), id: \.self) { b in
-                                    let on = brands[c, default: []].contains(b)
-                                    Button {
-                                        if on { brands[c, default: []].remove(b) } else { brands[c, default: []].insert(b) }
-                                    } label: { Pill(text: b, selected: on) }
-                                        .buttonStyle(.plain)
-                                        .accessibilityAddTraits(on ? .isSelected : [])
-                                }
-                            }
+                            brandPicker(c)
                             if let options = Vibes.sizes(c, women: womens.contains(c)) {
                                 // Sneaker and clothing scouts only flag what's in stock in your size, so ask here.
                                 HStack {
