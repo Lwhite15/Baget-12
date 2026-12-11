@@ -64,23 +64,44 @@ enum Vibes {
     static func brands(_ c: Category) -> [String] {
         switch c {
         case .fragrance:
-            return ["Dior", "Chanel", "Tom Ford", "Le Labo", "Byredo", "Maison Margiela", "Creed", "YSL", "Versace", "Jo Malone",
-                    "Parfums de Marly", "Diptyque"]
+            return ["Dior", "Chanel", "Tom Ford", "Le Labo", "Byredo", "Maison Margiela", "Creed", "YSL", "Versace",
+                    "Jo Malone", "Parfums de Marly", "Diptyque", "Kilian", "Maison Francis Kurkdjian", "Xerjoff",
+                    "Initio", "Armani", "Prada", "Gucci", "Valentino", "Hermès", "Guerlain", "Viktor&Rolf",
+                    "Carolina Herrera", "Glossier", "Phlur", "Lattafa", "Armaf"]
         case .sneakers:
-            return ["Nike", "Jordan", "Adidas", "New Balance", "Asics", "Salomon", "Converse", "Vans", "Puma", "On", "Hoka"]
+            return ["Nike", "Jordan", "Adidas", "New Balance", "Asics", "Salomon", "Converse", "Vans", "Puma", "On",
+                    "Hoka", "Reebok", "Saucony", "Brooks", "Onitsuka Tiger", "Birkenstock", "Dr. Martens", "Clarks",
+                    "UGG", "Veja", "Common Projects", "Golden Goose", "Balenciaga", "Rick Owens",
+                    "Maison Mihara Yasuhiro", "Mizuno", "Merrell", "Crocs"]
         case .apparel:
-            return ["Supreme", "Stüssy", "Carhartt WIP", "Fear of God", "Aimé Leon Dore", "Kith", "Palace", "Ralph Lauren",
-                    "Arc'teryx", "Patagonia", "Uniqlo", "Bape"]
+            return ["Supreme", "Stüssy", "Carhartt WIP", "Fear of God", "Aimé Leon Dore", "Kith", "Palace",
+                    "Ralph Lauren", "Arc'teryx", "Patagonia", "Uniqlo", "Bape", "Stone Island", "Essentials",
+                    "Lululemon", "Alo", "Aritzia", "Zara", "J.Crew", "Levi's", "Acne Studios", "AMI Paris", "Corteiz",
+                    "Denim Tears", "Rhude", "The North Face", "Madewell", "Reformation", "Skims", "Abercrombie & Fitch"]
         case .watches:
-            return ["Rolex", "Omega", "Seiko", "Tudor", "Cartier", "Casio G-Shock", "Tissot", "Hamilton", "Grand Seiko", "Apple"]
+            return ["Rolex", "Omega", "Seiko", "Tudor", "Cartier", "Casio G-Shock", "Tissot", "Hamilton",
+                    "Grand Seiko", "Apple", "Audemars Piguet", "Patek Philippe", "Breitling", "TAG Heuer", "IWC",
+                    "Longines", "Oris", "Citizen", "Bulova", "Timex", "Swatch", "Garmin", "Panerai",
+                    "Jaeger-LeCoultre", "Zenith", "Nomos", "Sinn", "Christopher Ward"]
         case .cars:
-            return ["Toyota", "Honda", "BMW", "Mercedes-Benz", "Porsche", "Tesla", "Ford", "Lexus", "Audi", "Jeep"]
+            return ["Toyota", "Honda", "BMW", "Mercedes-Benz", "Porsche", "Tesla", "Ford", "Lexus", "Audi", "Jeep",
+                    "Chevrolet", "Subaru", "Mazda", "Volkswagen", "Hyundai", "Kia", "Nissan", "Acura", "Land Rover",
+                    "Volvo", "Genesis", "Rivian", "Dodge", "Ram", "GMC", "Cadillac", "Ferrari", "Lamborghini"]
         case .furniture:
-            return ["Herman Miller", "Article", "West Elm", "CB2", "Restoration Hardware", "IKEA", "Knoll", "Vitra"]
+            return ["Herman Miller", "Article", "West Elm", "CB2", "Restoration Hardware", "IKEA", "Knoll", "Vitra",
+                    "Design Within Reach", "Crate & Barrel", "Pottery Barn", "Room & Board", "Burrow", "Floyd", "Hay",
+                    "Muuto", "Fritz Hansen", "Cassina", "Ligne Roset", "Steelcase", "Arhaus", "Anthropologie",
+                    "Blu Dot", "Joybird", "Castlery", "Interior Define", "Lulu and Georgia", "Serena & Lily"]
         case .accessories:
-            return ["Louis Vuitton", "Gucci", "Goyard", "Chrome Hearts", "Ray-Ban", "New Era", "Telfar", "Coach", "Tiffany & Co."]
+            return ["Louis Vuitton", "Gucci", "Goyard", "Chrome Hearts", "Ray-Ban", "New Era", "Telfar", "Coach",
+                    "Tiffany & Co.", "Hermès", "Prada", "Bottega Veneta", "Saint Laurent", "Celine", "Loewe", "Chanel",
+                    "Dior", "Miu Miu", "Balenciaga", "Cartier", "Van Cleef & Arpels", "Mejuri", "David Yurman",
+                    "Oakley", "Gentle Monster", "Tumi", "Rimowa", "Longchamp", "Polène", "Kate Spade", "Michael Kors"]
         case .collectibles:
-            return ["Pokémon", "Funko", "LEGO", "KAWS", "Bearbrick", "Hot Wheels", "Topps", "Panini"]
+            return ["Pokémon", "Funko", "LEGO", "KAWS", "Bearbrick", "Hot Wheels", "Topps", "Panini", "Upper Deck",
+                    "Bowman", "Magic: The Gathering", "Yu-Gi-Oh!", "One Piece TCG", "Lorcana", "Pop Mart", "Labubu",
+                    "Hasbro", "Mattel", "Bandai", "Hot Toys", "Sideshow", "Mondo", "NECA", "Sonny Angel",
+                    "Squishmallows", "Jellycat"]
         case .other:
             return []
         }
