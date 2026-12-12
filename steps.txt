@@ -1,0 +1,41 @@
+[00] tap Scouts
+[00] SCENE card 1797036998.62
+[00] tap Scouts
+[00] MISSING ~Talk to Brick Vault
+[00] MISSING ~Talk to Brick Vault
+[00] MISSING ~Talk to Brick Vault
+[00] MISSING ~Talk to Brick Vault
+[00] MISSING ~Talk to Brick Vault
+[00] tap ~Talk to Brick Vault
+[00] SCENE chat0 1797037063.27
+[00] tap Send
+[00] SCENE send0 1797037129.39
+[00] SCENE answer0 1797037144.58
+[00] SCENE readtop0 1797037148.36
+[00] SCENE readmore0 1797037155.39
+[00] close via Done
+[00] tap Finds
+[00] tap Scouts
+[00] MISSING ~Talk to Card Vault
+[00] MISSING ~Talk to Card Vault
+[00] MISSING ~Talk to Card Vault
+[00] tap ~Talk to Card Vault
+[00] SCENE chat1 1797037417.24
+[00] tap Send
+[00] SCENE send1 1797037473.38
+[00] SCENE answer1 1797037482.62
+[00] SCENE readtop1 1797037486.86
+[00] SCENE readmore1 1797037493.96
+[00] close via Done
+[00] tap Finds
+[00] tap Finds
+[00] tap All
+[00] no section for Card Vault
+[00] tap Finds
+[00] tap All
+[00] no section for Card Vault
+[00] tap Finds
+[00] tap All
+[00] no section for Card Vault
+[00] tap Finds
+[00] tap All
