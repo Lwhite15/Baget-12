@@ -1072,3 +1072,45 @@ insert into public.finds (user_id, agent_id, listing_id, score, why, created_at)
 select t.ok((select (public.leaving_picks('eeeeeeee-0000-0000-0000-000000000005') ->> 'title') = 'Leaving Test Jacket'), 'an unsaved find about to age out is leaving tomorrow');
 update public.finds set watching = true where listing_id = (select id from public.listings where fingerprint = 'leave|1');
 select t.ok(public.leaving_picks('eeeeeeee-0000-0000-0000-000000000005') is null, 'a watched one isn''t leaving');
+
+-- A new scout's first hunt runs once: the app's hunt and the scheduler don't both start it.
+reset role;
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('12121212-0000-0000-0000-000000000012', 'firsthunt@example.com', '{"full_name":"First Hunt"}') on conflict do nothing;
+insert into public.agents (user_id, name, mission_category) values
+  ('12121212-0000-0000-0000-000000000012', 'Fresh Scout A', 'watches'), ('12121212-0000-0000-0000-000000000012', 'Fresh Scout B', 'sneakers');
+update public.agents set paused = false where user_id = '12121212-0000-0000-0000-000000000012';
+set role service_role;
+select t.ok(t.n($$select * from public.sweep_candidates(20, 30, '12121212-0000-0000-0000-000000000012', null)$$) = 2, 'a new person''s scouts can hunt from the app');
+-- The scheduler hands out Fresh Scout B first; then the app asks for both.
+reset role;
+update public.agents set sweep_claimed_at = now() where name = 'Fresh Scout B' and user_id = '12121212-0000-0000-0000-000000000012';
+set role service_role;
+select t.ok(t.n($$select * from public.sweep_candidates(20, 30, '12121212-0000-0000-0000-000000000012', null) c where c ->> 'name' = 'Fresh Scout B'$$) = 0,
+            'the app skips a scout whose first hunt the scheduler already started');
+select t.ok(t.n($$select * from public.sweep_candidates(20, 30, '12121212-0000-0000-0000-000000000012', null) c where c ->> 'name' = 'Fresh Scout A'$$) = 1,
+            'and still hunts the other one');
+-- The app's hunt claims Fresh Scout A (sweep handler), so the scheduler leaves it alone.
+reset role;
+update public.agents set sweep_claimed_at = now() where name = 'Fresh Scout A' and user_id = '12121212-0000-0000-0000-000000000012';
+set role service_role;
+select t.ok(t.n($$select * from public.sweep_candidates(20, 30, null, null) c where c ->> 'user_id' = '12121212-0000-0000-0000-000000000012'$$) = 0,
+            'the scheduler doesn''t start a hunt the app already started');
+-- A hunt that died without finishing frees the scout again after 10 minutes.
+reset role;
+update public.agents set sweep_claimed_at = now() - interval '11 minutes' where user_id = '12121212-0000-0000-0000-000000000012';
+set role service_role;
+select t.ok(t.n($$select * from public.sweep_candidates(20, 30, '12121212-0000-0000-0000-000000000012', null)$$) = 2, 'a stuck claim lets go after 10 minutes');
+-- Once a hunt finishes, the usual cooldown decides (finished after the claim: not "still running").
+reset role;
+update public.profiles set settings = coalesce(settings, '{}') || jsonb_build_object('huntStart', extract(hour from now() at time zone coalesce(nullif(tz, ''), 'America/New_York'))::int)
+ where id = '12121212-0000-0000-0000-000000000012';
+update public.agents set sweep_claimed_at = now() - interval '3 minutes', last_swept_at = now() - interval '21 hours'
+ where user_id = '12121212-0000-0000-0000-000000000012';
+set role service_role;
+select t.ok(t.n($$select * from public.sweep_candidates(20, 30, '12121212-0000-0000-0000-000000000012', null)$$) = 0, 'a claim newer than the last hunt still blocks refresh');
+reset role;
+update public.agents set sweep_claimed_at = now() - interval '22 hours' where user_id = '12121212-0000-0000-0000-000000000012';
+set role service_role;
+select t.ok(t.n($$select * from public.sweep_candidates(20, 30, '12121212-0000-0000-0000-000000000012', null)$$) = 2, 'finished hunts fall back to the usual cooldown');
+reset role;

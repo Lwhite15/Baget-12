@@ -1169,6 +1169,9 @@ export const handler = handle(async (req) => {
       const resting = await restingMessage(user.id) ?? await huntedTodayMessage(user.id);
       return json({ swept: 0, found: 0, resting: !!resting, message: resting ?? "Your agents swept recently. They'll go again in a few minutes." });
     }
+    // Claim these scouts like the scheduler does, so it doesn't start the same hunt again (a new scout's first hunt).
+    await db.update("agents", `id=in.(${candidates.map((a) => enc(a.id)).join(",")})`, { sweep_claimed_at: new Date().toISOString() })
+      .catch((e) => console.error("claim", e));
   }
   // A deep hunt can take a couple of minutes. Asked from the app, it keeps going on the server and the finds sync in.
   // deno-lint-ignore no-explicit-any
