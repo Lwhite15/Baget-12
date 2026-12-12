@@ -67,4 +67,9 @@ investments, flips or resale.
   (reprint vs. original, condition). Second act: the other scout's "the one I'd chase first" pick. Short-lived sheet
   views can be held as a still with a tiny `speed` (e.g. a 0.04 s window at speed 0.0133 = 3 s).
 
+- **Skip this, buy that**: a price-check chat ("what should X cost, and what's the best one you found?"). Hook card
+  "$68 vs $100 / Same kind of box. My AI scout told me which one to skip.", the ask up close, the thinking sped up
+  (caption the reply time), then highlighted close-ups: the one it says to skip with its price, the best value with its
+  price, its honest line quoted, and its offer to keep hunting. Crop out any line about restocks or resale.
+
 New formats are welcome. Write them down here when one works.

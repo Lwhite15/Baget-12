@@ -13,3 +13,4 @@
 | 2026-12-09 | Guess the price | Watch Desk, Seiko 5 Honda Motocompo $375 → Prospex Alpinist $750 → Tudor Ranger 36 mm $3,900 | "My AI scout found this watch. Guess the price." |
 | 2026-12-10 | Roast my taste (new subject: watches) | Watch Desk, its taste chips (Seiko, Tudor, steel, under 40mm) → roast → Seiko 5 Sports Motocompo $375 | "My AI scout knows my watch taste. So I asked it to roast me." |
 | 2026-12-11 | If I could only own one (new) | Card Vault Celebrations Charizard 4/102 PSA 10 $500 (honest: modern reprint) + Brick Vault hardest-to-find-complete sets → 10179 Millennium Falcon | "If I could only ever buy ONE Charizard card…" |
+| 2026-12-12 | Skip this, buy that (new) | Card Vault Elite Trainer Box price check: skip 30th Celebration ~$100.55, best value Chaos Rising ~$68, "I'd rather not push one blind" (Brick Vault answer missing from footage) | "$68 vs $100: same kind of Pokémon box. My AI scout told me which one to skip." |
