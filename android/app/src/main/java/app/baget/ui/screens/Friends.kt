@@ -347,7 +347,7 @@ private fun MoreMenu(friend: Friend, reportLabel: String, onReport: () -> Unit, 
         Box(Modifier.size(30.dp).clickable { expanded = true }, contentAlignment = Alignment.Center) {
             Icon(Icons.Filled.MoreHoriz, "More options for ${friend.name}", tint = T.muted)
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, containerColor = T.panel) {
+        BagetMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(text = { Txt(reportLabel) }, leadingIcon = { Icon(Icons.Filled.Flag, null, tint = T.ink) },
                 onClick = { expanded = false; onReport() })
             DropdownMenuItem(text = { Txt("Block ${friend.handle}", color = T.hot) }, leadingIcon = { Icon(Icons.Filled.Block, null, tint = T.hot) },
@@ -555,7 +555,7 @@ private fun FriendSheet(friend: Friend, onClose: () -> Unit) {
         Box(Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 16.dp)) { RoundClose(onClose) }
     }
     SafetyDialogs(reporting, blocking, onDone = { reporting = null; blocking = null }, onBlocked = onClose)
-    if (confirmRemove) AlertDialog(onDismissRequest = { confirmRemove = false }, containerColor = T.panel,
+    if (confirmRemove) AlertDialog(onDismissRequest = { confirmRemove = false },
         title = { Txt("Remove ${friend.name}?", size = T.body, weight = FontWeight.Bold) },
         confirmButton = { TextButton(onClick = {
             confirmRemove = false; store.removeFriend(friend.id); Router.say("Removed ${friend.name}"); onClose()

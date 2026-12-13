@@ -301,6 +301,7 @@ fun AppStore.rateInQuiz(item: Item, liked: Boolean) {
 /** "Watch it for me": the agent re-prices it twice a day and texts on a drop, restock or release. */
 fun AppStore.toggleWatch(findID: String) {
     val f = state.finds.firstOrNull { it.id == findID } ?: return
+    markEdited(findID)
     val item = Catalog.item(f.itemID) ?: return
     if (f.watching) {
         f.watching = false

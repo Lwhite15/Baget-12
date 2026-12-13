@@ -191,14 +191,14 @@ fun FriendProfileSheet(friend: Friend, onClose: () -> Unit) {
 
     SafetyDialogs(reporting, blocking, onDone = { reporting = null; blocking = null }, onBlocked = onClose)
     if (showCards) TasteCardSwap(friend.name, profile?.card, profile?.myCard, profile?.match) { showCards = false }
-    if (confirmRemove) AlertDialog(onDismissRequest = { confirmRemove = false }, containerColor = T.panel,
+    if (confirmRemove) AlertDialog(onDismissRequest = { confirmRemove = false },
         title = { Txt("Remove ${friend.name}?", size = T.body, weight = FontWeight.Bold) },
         confirmButton = { TextButton(onClick = {
             confirmRemove = false; store.removeFriend(friend.id); Router.say("Removed ${friend.name}"); onClose()
         }) { Txt("Remove", color = T.hot, weight = FontWeight.Bold) } },
         dismissButton = { TextButton(onClick = { confirmRemove = false }) { Txt("Cancel", color = T.muted) } })
     hunting?.let { h ->
-        AlertDialog(onDismissRequest = { hunting = null }, containerColor = T.panel,
+        AlertDialog(onDismissRequest = { hunting = null },
             title = { Txt("Start a scout for $h?", size = T.body, weight = FontWeight.Bold) },
             text = { Txt("A new scout hunts it for you, the way $first loves it.", color = T.muted) },
             confirmButton = { TextButton(onClick = {
@@ -496,7 +496,7 @@ private fun MenuPick(options: List<String>, selected: Int, onPick: (Int) -> Unit
             Txt(options.getOrElse(selected) { "" }, color = T.cyan)
             Icon(Icons.Filled.ArrowDropDown, null, tint = T.cyan)
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, containerColor = T.panel,
+        BagetMenu(expanded = expanded, onDismissRequest = { expanded = false },
             modifier = Modifier.heightIn(max = 320.dp)) {
             options.forEachIndexed { i, o ->
                 DropdownMenuItem(text = { Txt(o, weight = if (i == selected) FontWeight.Bold else FontWeight.Normal) }, onClick = { expanded = false; onPick(i) })

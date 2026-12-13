@@ -231,6 +231,9 @@ extension AppStore {
         state.accountID = uid
         Catalog.cloud = [:]
         Catalog.useCloud = true
+        // The blank settings above are only a placeholder until pull() loads the account's own; never send them to the
+        // server (that reset everyone's icon, hunting window and notification choices at each sign-in).
+        lastSettingsSnapshot = settingsSnapshot()
         save()
         if let name = fullName?.trimmingCharacters(in: .whitespaces), !name.isEmpty {
             try? await api.update("profiles", "id=eq.\(uid)", ["display_name": String(name.prefix(60))])
@@ -333,9 +336,15 @@ extension AppStore {
                       icon: r.icon?.avatar,
                       paused: r.paused ?? false, alerts: r.alerts.flatMap(AgentAlerts.init(rawValue:)) ?? .normal, focus: r.focus)
             }
+            // A find changed on this phone in the last 30 seconds keeps the phone's version: this pull may have started
+            // before that change reached the server.
+            recentFindEdits = recentFindEdits.filter { $0.value > Date.now.addingTimeInterval(-30) }
+            let local = Dictionary(state.finds.filter { recentFindEdits[$0.id] != nil }.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
             state.finds = finds.map { f in
-                Find(id: f.id, itemID: f.listingId, agentID: f.agentId ?? "", score: f.score, why: f.why,
-                     status: FindStatus(rawValue: f.status) ?? .open, passReason: f.passReason, watching: f.watching, foundAt: f.createdAt)
+                let mine = local[f.id]
+                return Find(id: f.id, itemID: f.listingId, agentID: f.agentId ?? "", score: f.score, why: f.why,
+                            status: mine?.status ?? FindStatus(rawValue: f.status) ?? .open, passReason: mine != nil ? mine!.passReason : f.passReason,
+                            watching: mine?.watching ?? f.watching, foundAt: f.createdAt)
             }
             state.purchases = purchases.map { p in
                 Purchase(id: p.id, date: p.purchasedAt, title: p.title, amount: p.amount, agentID: p.agentId ?? "",

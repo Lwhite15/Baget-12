@@ -193,31 +193,22 @@ private fun NameSection() {
 private fun AccountSection() {
     val store = AppStore
     val s = store.observe()
-    var handle by remember { mutableStateOf(s.profile?.handle ?: "") }
-    var handleError by remember { mutableStateOf<String?>(null) }
-    var saved by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
+    var confirmSignOut by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
     if (store.isCloud) {
-        FormSection("Account", "Friends add you by your handle. Deleting your account permanently removes your scouts, finds, purchases, photos and friends.") {
-            Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Txt("@", color = T.muted); Spacer(Modifier.width(6.dp))
-                // Handles are lowercase letters, numbers, dots and underscores: show exactly what will be saved.
-                Field(handle, { v -> handle = v.lowercase().filter { (it.isLetter() && it.code < 128) || it.isDigit() || it == '.' || it == '_' }.take(24); saved = false },
-                    "handle", Modifier.weight(1f))
-                if (handle != s.profile?.handle && handle.isNotEmpty()) TextButton(onClick = {
-                    store.scope.launch {
-                        handleError = store.updateHandle(handle)
-                        if (handleError == null) { handle = store.state.profile?.handle ?: handle; saved = true; delay(2500); saved = false }
-                    }
-                }) { Txt("Save", color = T.accent, weight = FontWeight.Bold) }
-                else if (saved) Txt("✓ Saved", size = T.footnote, weight = FontWeight.SemiBold, color = T.green)
-            }
-            handleError?.let { Txt(it, size = T.footnote, color = T.hot) }
-            RowButton("Sign out") { store.scope.launch { Router.closeAll(); store.signOut() } }
+        // The username lives in its own section above, so it isn't repeated here.
+        FormSection("Account", "Deleting your account permanently removes your scouts, finds, purchases, photos and friends.") {
+            RowButton("Sign out") { confirmSignOut = true }
             RowButton(if (deleting) "Deleting…" else "Delete my account", tint = T.hot, enabled = !deleting) { confirmDelete = true }
         }
-        if (confirmDelete) AlertDialog(onDismissRequest = { confirmDelete = false }, containerColor = T.panel,
+        if (confirmSignOut) AlertDialog(onDismissRequest = { confirmSignOut = false },
+            title = { Txt("Sign out of Baget?", size = T.body, weight = FontWeight.Bold) },
+            text = { Txt("Your scouts keep hunting and everything stays in your account. Sign back in any time to pick up where you left off.", color = T.muted) },
+            confirmButton = { TextButton(onClick = { confirmSignOut = false; store.scope.launch { Router.closeAll(); store.signOut() } }) { Txt("Sign out", color = T.hot, weight = FontWeight.Bold) } },
+            dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Txt("Cancel", color = T.muted) } },
+            containerColor = T.panel)
+        if (confirmDelete) AlertDialog(onDismissRequest = { confirmDelete = false },
             title = { Txt("Delete your Baget account?", size = T.body, weight = FontWeight.Bold) },
             text = { Txt("Everything goes for good: your scouts, finds, photos, friends and messages. This can't be undone. Deleting doesn't cancel Baget Pro: cancel it in Google Play → Payments & subscriptions.", color = T.muted) },
             confirmButton = { TextButton(onClick = {
@@ -296,7 +287,9 @@ fun PaywallSheet() {
     SheetFrame("", leading = "Close", trailing = null) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             Row { Txt("Baget ", size = 36.sp, weight = FontWeight.Black); GradientText("Pro", 36.sp) }
-            Billing.proTrial?.let { Txt("Try it free for ${Billing.spoken(it)}.", size = T.body, weight = FontWeight.SemiBold, color = T.green) }
+            // Only when the plan picked below has the trial (yearly does, monthly doesn't).
+            if (Billing.trial(products.firstOrNull { it.productId == selected } ?: products.firstOrNull()) != null)
+                Billing.proTrial?.let { Txt("Try it free for ${Billing.spoken(it)}.", size = T.body, weight = FontWeight.SemiBold, color = T.green) }
             Txt("Your scouts never clock out and dig twice as deep: more searches, more stores and more angles on every hunt.", color = T.muted)
             Column(Modifier.fillMaxWidth().glass()) {
                 listOf(Triple("", "Free", "Pro"), Triple("Scouts", "2", "Up to 5"), Triple("Hunting", "4 hours a day", "Around the clock"),

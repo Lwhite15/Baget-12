@@ -770,7 +770,12 @@ struct FindDetailView: View {
                     Text(v.detail).font(.footnote).foregroundStyle(Theme.ink)
                 }
             }
-            if item.isProduct, let offers = item.offers, !offers.isEmpty {
+            if item.isProduct, let was = store.priceWas[item.id] {
+                Label(String(localized: "Price updated from the store just now (was \(Fmt.money(was)))."), systemImage: "arrow.triangle.2.circlepath")
+                    .font(.caption).foregroundStyle(Theme.muted)
+            }
+            // Other stores only: this store's own price is the one above, never a second, older copy of it.
+            if item.isProduct, let offers = item.offers?.filter({ $0.store.lowercased() != item.source.lowercased() }), !offers.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("OTHER STORES").font(.system(size: 9, weight: .semibold)).tracking(1).foregroundStyle(Theme.muted)
                     ForEach(offers.prefix(4), id: \.self) { o in

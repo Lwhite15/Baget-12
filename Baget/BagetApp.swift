@@ -149,7 +149,8 @@ final class Router {
     var deployPrefill: Mission?
     var toast: String?
     /// Set when Buy opens a store; when you come back, Baget asks whether you bought it.
-    var buyOpened: String?
+    var buyOpened: String? { didSet { if buyOpened != nil { buyOpenedAt = .now } } }
+    var buyOpenedAt = Date.distantPast
     var askBought: String?
     /// A find to scroll to and highlight on the Finds tab (from tapping an item on Live).
     var focusFind: String?

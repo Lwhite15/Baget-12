@@ -341,7 +341,7 @@ struct ChatView: View {
         if let item = aboutItem, !sentContext {
             // The first question carries the item, so the agent knows exactly what we're talking about.
             let price = item.priceKnown && item.price > 0 ? Fmt.money(item.price) : "price not listed"
-            t = String(localized: "About the \(item.title) (\(price) at \(item.source)\(item.url.map { ", \($0)" } ?? "")): \(t)")
+            t = String(localized: "About the \(item.title) (\(price) at \(item.source)): \(t)")   // no raw store link in the bubble
             sentContext = true
             Analytics.track(.askAbout, ["category": item.category.rawValue])
         }
@@ -393,33 +393,26 @@ struct AccountSection: View {
     @State private var handleSave: SaveState = .idle
     @FocusState private var handleFocused: Bool
     @State private var confirmDelete = false
+    @State private var confirmSignOut = false
     @State private var deleting = false
 
     var body: some View {
         if store.isCloud {
+            // The username has its own section above, so it isn't repeated here.
             Section {
-                HStack {
-                    Text("@").foregroundStyle(Theme.muted)
-                    TextField("handle", text: $handle)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                        .focused($handleFocused)
-                        .onSubmit(saveHandle)
-                        // Handles are lowercase letters, numbers, dots and underscores: show exactly what will be saved.
-                        .onChange(of: handle) { _, v in
-                            let clean = String(v.lowercased().filter { $0.isLetter && $0.isASCII || $0.isNumber || $0 == "." || $0 == "_" }.prefix(24))
-                            if clean != v { handle = clean }
-                            if handleSave == .saved && clean != store.state.profile?.handle { handleSave = .idle }
-                        }
-                    InlineSave(state: handleSave, dirty: handle != store.state.profile?.handle && !handle.isEmpty, action: saveHandle)
-                }
-                if let handleError { Text(handleError).font(.footnote).foregroundStyle(Theme.hot) }
-                Button("Sign out") { Task { await store.signOut() } }
+                Button("Sign out") { confirmSignOut = true }
                 Button(deleting ? String(localized: "Deleting…") : String(localized: "Delete my account"), role: .destructive) { confirmDelete = true }
                     .disabled(deleting)
             } header: { Text("Account") } footer: {
-                Text("Friends add you by your handle. Deleting your account permanently removes your scouts, finds, purchases, photos and friends.")
+                Text("Deleting your account permanently removes your scouts, finds, purchases, photos and friends.")
             }
             .onAppear { handle = store.state.profile?.handle ?? "" }
+            .confirmationDialog("Sign out of Baget?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+                Button("Sign out", role: .destructive) { Task { await store.signOut() } }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Your scouts keep hunting and everything stays in your account. Sign back in any time to pick up where you left off.")
+            }
             .confirmationDialog("Delete your Baget account?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive) {
                     deleting = true

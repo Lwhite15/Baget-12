@@ -475,14 +475,16 @@ fun PlanStatusPill() {
     store.observe()
     val p = store.plan ?: return
     if (!store.isCloud) return
-    val text = if (p.pro) "Pro · hunting around the clock" else {
+    // Scouts made, nothing found yet: their first hunt runs right away, whatever the hunting window says.
+    val firstHunt = store.state.agents.isNotEmpty() && store.state.finds.isEmpty()
+    val text = if (p.pro) "Pro · hunting around the clock" else if (firstHunt) "First hunt running now" else {
         val m = p.minutesToChange()
         val left = if (m >= 60) "${m / 60}h ${m % 60}m" else "${m}m"
         if (p.huntingNow) "Hunting now · $left left today" else "Scouts resting · back at ${PlanInfo.hourLabel(p.huntStart)}"
     }
     Row(Modifier.clip(CircleShape).background(T.glass).border(1.dp, T.line, CircleShape).clickable { if (!p.pro) Router.showPro("plan_pill") }
         .padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(7.dp).clip(CircleShape).background(if (p.huntingNow) T.green else T.muted))
+        Box(Modifier.size(7.dp).clip(CircleShape).background(if (p.huntingNow || firstHunt) T.green else T.muted))
         Spacer(Modifier.width(6.dp))
         Txt(text, size = T.caption, weight = FontWeight.SemiBold)
         if (!p.pro) {

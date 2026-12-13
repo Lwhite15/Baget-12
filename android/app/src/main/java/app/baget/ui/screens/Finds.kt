@@ -263,7 +263,7 @@ fun FindsScreen() {
 
     opened?.let { id -> FindDetailDialog(id) { opened = null } }
 
-    if (confirmClear) AlertDialog(onDismissRequest = { confirmClear = false }, containerColor = T.panel,
+    if (confirmClear) AlertDialog(onDismissRequest = { confirmClear = false },
         title = { Txt("$clearLabel?", size = T.body, weight = FontWeight.Bold) },
         text = { Txt("They leave Finds and your scouts won't show them again. What your scouts learned about your taste stays.", color = T.muted) },
         confirmButton = { TextButton(onClick = {
@@ -298,7 +298,7 @@ private fun FindsHeader(newTotal: Int, sweeping: Boolean, empty: Boolean, clearL
         // Clearing lives behind this menu (and asks first), so it can't be hit by accident.
         Box {
             SquareButton("More", { menu = true }) { Icon(Icons.Filled.MoreHoriz, "More", tint = T.ink, modifier = Modifier.size(20.dp)) }
-            DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = T.panel) {
+            BagetMenu(menu, onDismissRequest = { menu = false }) {
                 Txt("Swipe a find left, or tap ✕, to pass on one", size = T.caption, color = T.muted,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).widthIn(max = 260.dp))
                 DropdownMenuItem(text = { Txt("$clearLabel…", color = if (empty) T.muted else T.hot) }, enabled = !empty,
@@ -341,7 +341,7 @@ private fun ToolsRow(sort: FindsSort, grid: Boolean, onSort: (FindsSort) -> Unit
                 Txt(sort.label, size = T.footnote, weight = FontWeight.SemiBold)
                 Icon(Icons.Filled.ExpandMore, null, tint = T.muted, modifier = Modifier.size(16.dp))
             }
-            DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = T.panel) {
+            BagetMenu(menu, onDismissRequest = { menu = false }) {
                 FindsSort.entries.forEach { o ->
                     DropdownMenuItem(text = { Txt(o.label, weight = if (o == sort) FontWeight.Bold else FontWeight.Normal) },
                         trailingIcon = { if (o == sort) Icon(Icons.Filled.Check, null, tint = T.accent) },
@@ -419,7 +419,7 @@ private fun FindMeta(find: Find, item: Item) {
 @Composable
 private fun PassDialog(find: Find, item: Item, agent: Agent?, onDone: () -> Unit, onDismiss: () -> Unit) {
     val store = AppStore
-    AlertDialog(onDismissRequest = onDismiss, containerColor = T.panel,
+    AlertDialog(onDismissRequest = onDismiss,
         title = { Txt("What was off? ${agent?.name ?: "Your scout"} will learn from it.", size = T.body, weight = FontWeight.Bold) },
         text = {
             Column {
@@ -754,7 +754,15 @@ private fun DetailFacts(find: Find, item: Item, agent: Agent?) {
                 Txt(v.detail, size = T.footnote)
             }
         }
-        if (item.isProduct) item.offers?.takeIf { it.isNotEmpty() }?.let { offers ->
+        if (item.isProduct) store.priceWas[item.id]?.let { was ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.Refresh, null, tint = T.muted, modifier = Modifier.size(14.dp))
+                Spacer(Modifier.width(6.dp))
+                Txt("Price updated from the store just now (was ${Fmt.money(was)}).", size = T.caption, color = T.muted)
+            }
+        }
+        // Other stores only: this store's own price is the one above, never a second, older copy of it.
+        if (item.isProduct) item.offers?.filter { !it.store.equals(item.source, ignoreCase = true) }?.takeIf { it.isNotEmpty() }?.let { offers ->
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Txt("OTHER STORES", size = 9.sp, weight = FontWeight.SemiBold, tracking = 1.sp, color = T.muted)
                 offers.take(4).forEach { o ->

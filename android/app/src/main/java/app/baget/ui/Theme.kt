@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.sp
 object T {
     val bg = Color(0.02f, 0.04f, 0.09f)
     val panel = Color(0.05f, 0.08f, 0.15f)
+    /** Pop-up menus: a step lighter than the page, so a menu reads as a sheet, not loose text over the screen. */
+    val menu = Color(0.10f, 0.14f, 0.25f)
     val ink = Color(0.92f, 0.95f, 1.0f)
     val muted = Color(0.55f, 0.62f, 0.73f)
     val line = Color(0.58f, 0.75f, 1.0f, 0.14f)
@@ -304,3 +306,11 @@ fun Hairline() { Box(Modifier.fillMaxWidth().height(1.dp).background(T.line)) }
 fun Spinner(size: Dp = 20.dp, color: Color = T.cyan) {
     CircularProgressIndicator(color = color, strokeWidth = 2.dp, modifier = Modifier.size(size))
 }
+
+/** Every pop-up menu: its own lighter sheet with an outline and shadow, so it never looks like text floating on the page. */
+@androidx.compose.runtime.Composable
+fun BagetMenu(expanded: Boolean, onDismissRequest: () -> Unit, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
+              content: @androidx.compose.runtime.Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) =
+    androidx.compose.material3.DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest, modifier = modifier,
+        containerColor = T.menu, shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, T.line), shadowElevation = 12.dp, content = content)

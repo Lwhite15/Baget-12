@@ -57,6 +57,8 @@ object Router {
     var toast by mutableStateOf<String?>(null)
     /** Set when Buy opens a store; when you come back, Baget asks whether you bought it. */
     var buyOpened: String? = null
+        set(v) { field = v; if (v != null) buyOpenedAt = System.currentTimeMillis() }
+    var buyOpenedAt = 0L
     var askBought by mutableStateOf<String?>(null)
     /** A find to scroll to and highlight on the Finds tab. */
     var focusFind by mutableStateOf<String?>(null)

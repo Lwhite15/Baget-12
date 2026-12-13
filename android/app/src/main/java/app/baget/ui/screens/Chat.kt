@@ -67,7 +67,7 @@ fun ChatSheet(agentID: String, aboutFindID: String?) {
         if (aboutItem != null && !sentContext) {
             // The first question carries the item, so the agent knows exactly what we're talking about.
             val price = if (aboutItem.priceKnown && aboutItem.price > 0) Fmt.money(aboutItem.price) else "price not listed"
-            t = "About the ${aboutItem.title} ($price at ${aboutItem.source}${aboutItem.url?.let { ", $it" } ?: ""}): $t"
+            t = "About the ${aboutItem.title} ($price at ${aboutItem.source}): $t"   // no raw store link in the bubble
             sentContext = true
             Analytics.track(AnalyticsEvent.ASK_ABOUT, mapOf("category" to aboutItem.category.raw))
         }

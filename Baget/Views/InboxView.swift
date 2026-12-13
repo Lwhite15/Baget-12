@@ -103,16 +103,40 @@ struct AlertSettingsForm: View {
                 }
             }
             Section {
-                Picker("Each scout searches the web", selection: $store.state.settings.sweepMinutes) {
-                    Text("Every hour").tag(60)
-                    Text("Every 3 hours").tag(180)
-                    Text("Every 6 hours").tag(360)
-                    Text("Twice a day").tag(720)
-                    Text("Once a day").tag(1440)
+                // What the server actually does: Free hunts once a day in the hunting window; Pro every 6 hours at most often.
+                if store.isCloud && !store.isPro {
+                    Button { router.showPro(from: "search_frequency") } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Each scout searches the web").foregroundStyle(Theme.ink)
+                                Text("Pro searches every 6 hours").font(.caption).foregroundStyle(Theme.accent)
+                            }
+                            Spacer()
+                            Text("Once a day").foregroundStyle(Theme.muted)
+                        }
+                    }
+                } else if store.isCloud {
+                    Picker("Each scout searches the web", selection: Binding(
+                        get: { max(360, store.state.settings.sweepMinutes) },
+                        set: { store.state.settings.sweepMinutes = $0 })) {
+                        Text("Every 6 hours").tag(360)
+                        Text("Twice a day").tag(720)
+                        Text("Once a day").tag(1440)
+                    }
+                } else {
+                    Picker("Each scout searches the web", selection: $store.state.settings.sweepMinutes) {
+                        Text("Every hour").tag(60)
+                        Text("Every 3 hours").tag(180)
+                        Text("Every 6 hours").tag(360)
+                        Text("Twice a day").tag(720)
+                        Text("Once a day").tag(1440)
+                    }
                 }
             } footer: {
-                Text(store.isCloud
-                     ? String(localized: "Your scouts search on our servers even when your phone is off. Each search costs a little, so less often is cheaper. You can always pull down on Live to check now.")
+                Text(store.isCloud && !store.isPro
+                     ? String(localized: "On Free, your scouts search once a day during your hunting window, on our servers even when your phone is off. You can always pull down on Today to check now.")
+                     : store.isCloud
+                     ? String(localized: "Your scouts search on our servers even when your phone is off. You can always pull down on Today to check now.")
                      : String(localized: "In the sample tour, sweeps are simulated each time you come back to the app."))
             }
             Section {

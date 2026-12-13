@@ -201,6 +201,7 @@ extension AppStore {
 
     /// "Watch it for me": the agent re-prices it twice a day and texts on a drop, restock or release.
     func toggleWatch(_ findID: String) {
+        markEdited(findID)
         guard let fi = state.finds.firstIndex(where: { $0.id == findID }), let item = Catalog.item(state.finds[fi].itemID) else { return }
         if state.finds[fi].watching {
             state.finds[fi].watching = false

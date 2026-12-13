@@ -78,6 +78,12 @@ final class AppStore {
     var pushRegistered = false
     @ObservationIgnored var pulling = false
     @ObservationIgnored var lastSettingsSnapshot: Data?
+    /// Finds changed on this phone in the last moments (liked, passed, watched…). A pull that started before the change
+    /// reached the server would otherwise put the old state back (a Like that "un-likes" itself).
+    @ObservationIgnored var recentFindEdits: [String: Date] = [:]
+    /// Prices that changed when a find's store page was re-read just now (listing id → the old price).
+    var priceWas: [String: Double] = [:]
+    func markEdited(_ findID: String) { recentFindEdits[findID] = .now }
     @ObservationIgnored var downloading: Set<String> = []
 
     private static let fileURL: URL = {
@@ -177,6 +183,8 @@ final class AppStore {
         if let p = r.price, p > 0 { it.price = p; it.priceKnown = true }
         it.stockSeenAt = r.stockSeenAt
         guard it != before else { return }
+        // Said out loud on the page ("Price updated, was $275") instead of a number that silently changes.
+        if before.priceKnown, it.price > 0, abs(it.price - before.price) / max(before.price, 1) > 0.01 { priceWas[item.id] = before.price }
         Catalog.cloud[item.id] = it
         if let i = state.listings.firstIndex(where: { $0.id == item.id }) { state.listings[i] = it }
         stockTick += 1
@@ -556,6 +564,7 @@ final class AppStore {
 
     /// You like it: the agent leans into its brand and traits, and keeps an eye on it if it isn't buyable yet.
     func like(_ findID: String) {
+        markEdited(findID)
         guard let fi = state.finds.firstIndex(where: { $0.id == findID }), let item = Catalog.item(state.finds[fi].itemID) else { return }
         guard state.finds[fi].status != .liked else { return }
         state.finds[fi].status = .liked
@@ -598,6 +607,7 @@ final class AppStore {
     }
 
     func unlike(_ findID: String) {
+        markEdited(findID)
         guard let fi = state.finds.firstIndex(where: { $0.id == findID }), state.finds[fi].status == .liked,
               let item = Catalog.item(state.finds[fi].itemID) else { return }
         state.finds[fi].status = .open
@@ -628,6 +638,7 @@ final class AppStore {
     }
 
     func pass(_ findID: String, reason: PassReason) {
+        markEdited(findID)
         guard let fi = state.finds.firstIndex(where: { $0.id == findID }), let item = Catalog.item(state.finds[fi].itemID) else { return }
         if state.finds[fi].status == .liked { learn(state.finds[fi].agentID, from: item, delta: -2) }
         state.finds[fi].status = .passed
@@ -674,6 +685,7 @@ final class AppStore {
 
     /// Takes finds off the Finds screen. Unlike Pass, this teaches the agent nothing; it just won't show them again.
     func removeFinds(_ ids: [String]) {
+        ids.forEach(markEdited)
         let set = Set(ids)
         guard !set.isEmpty else { return }
         for i in state.finds.indices where set.contains(state.finds[i].id) {
@@ -691,6 +703,7 @@ final class AppStore {
 
     /// Brings a removed find back (for example when you tap that item again in Today).
     func restoreFind(_ findID: String) {
+        markEdited(findID)
         guard let fi = state.finds.firstIndex(where: { $0.id == findID }), state.finds[fi].status == .removed else { return }
         state.finds[fi].status = .open
         push { api in try await api.update("finds", "id=eq.\(findID)", ["status": "open"]) }
@@ -698,6 +711,7 @@ final class AppStore {
     }
 
     func undoPass(_ findID: String) {
+        markEdited(findID)
         guard let fi = state.finds.firstIndex(where: { $0.id == findID }) else { return }
         state.finds[fi].status = .open
         state.finds[fi].passReason = nil

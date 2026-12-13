@@ -148,6 +148,9 @@ suspend fun AppStore.didSignIn(fullName: String?) {
     state = AppState().also { it.accountID = uid }
     Catalog.cloud = mutableMapOf()
     Catalog.useCloud = true
+    // The blank settings above are only a placeholder until pull() loads the account's own; never send them to the
+    // server (that reset everyone's icon, hunting window and notification choices at each sign-in).
+    lastSettingsSnapshot = settingsSnapshot()
     save()
     val name = fullName?.trim()
     if (!name.isNullOrEmpty()) runCatching { Backend.update("profiles", "id=eq.$uid", jobj("display_name" to name.take(60))) }
@@ -246,9 +249,15 @@ suspend fun AppStore.pull() {
                     tasteBoard = (board[r.id] ?: emptyList()).map { TastePhoto(it.id, parseDate(it.createdAt) ?: now(), it.tags, it.summary, it.storagePath) }.toMutableList(),
                     icon = iconFromJson(r.icon), paused = r.paused ?: false, alerts = AgentAlerts.of(r.alerts) ?: AgentAlerts.NORMAL, focus = r.focus)
             }.toMutableList()
+            // A find changed on this phone in the last 30 seconds keeps the phone's version: this pull may have started
+            // before that change reached the server.
+            val cutoff = System.currentTimeMillis() - 30_000
+            recentFindEdits.entries.removeAll { it.value < cutoff }
+            val local = state.finds.filter { it.id in recentFindEdits }.associateBy { it.id }
             state.finds = finds.map { f ->
-                Find(f.id, f.listingId, f.agentId ?: "", f.score, f.why, FindStatus.of(f.status) ?: FindStatus.OPEN, f.passReason, f.watching,
-                    parseDate(f.createdAt) ?: now())
+                val mine = local[f.id]
+                Find(f.id, f.listingId, f.agentId ?: "", f.score, f.why, mine?.status ?: FindStatus.of(f.status) ?: FindStatus.OPEN,
+                    if (mine != null) mine.passReason else f.passReason, mine?.watching ?: f.watching, parseDate(f.createdAt) ?: now())
             }.toMutableList()
             state.purchases = purchases.map { p ->
                 Purchase(p.id, parseDate(p.purchasedAt) ?: now(), p.title, p.amount, p.agentId ?: "", Category.of(p.category) ?: Category.OTHER,

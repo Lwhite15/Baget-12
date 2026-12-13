@@ -67,7 +67,7 @@ data class SafetyTarget(val userID: String, val name: String, val handle: String
 fun SafetyDialogs(reporting: SafetyTarget?, blocking: SafetyTarget?, onDone: () -> Unit, onBlocked: () -> Unit = {}) {
     val store = AppStore
     if (reporting != null) ReportSheet(reporting, onClose = onDone, onBlocked = onBlocked)
-    if (blocking != null) AlertDialog(onDismissRequest = onDone, containerColor = T.panel,
+    if (blocking != null) AlertDialog(onDismissRequest = onDone,
         title = { Txt("Block ${blocking.label}?", size = T.body, weight = FontWeight.Bold) },
         text = { Txt("They won't be able to find you, add you or send you anything, and you won't see them. They aren't told. Unblock any time in Settings.", color = T.muted) },
         confirmButton = { TextButton(onClick = {

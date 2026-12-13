@@ -39,8 +39,14 @@ class BagetApplication : Application() {
                 Analytics.track(AnalyticsEvent.APP_OPENED, mapOf("minutesAway" to gone.toInt(), "signedIn" to store.isCloud))
                 Analytics.flush()
                 // Back from a store after tapping Buy: ask whether they bought it.
+                // Only after a real look at the store (20 seconds or more), and only once per find.
                 Router.buyOpened?.let { id ->
                     Router.buyOpened = null
+                    if (System.currentTimeMillis() - Router.buyOpenedAt < 20_000) return@let
+                    val asked = getSharedPreferences("baget.ui", 0)
+                    val seen = asked.getStringSet("askedBought", emptySet()) ?: emptySet()
+                    if (id in seen) return@let
+                    asked.edit().putStringSet("askedBought", (seen + id).toList().takeLast(300).toSet()).apply()
                     store.scope.launch {
                         delay(700)
                         if (store.state.finds.any { it.id == id && it.status != app.baget.model.FindStatus.ACQUIRED }) Router.askBought = id

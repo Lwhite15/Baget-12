@@ -413,7 +413,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                                 Icon(if (i == photos.size) Icons.Filled.PhotoCamera else Icons.Filled.Add, null, tint = if (i == photos.size) T.accent else T.muted)
                                 if (i == photos.size) Txt("Add", size = T.caption2, weight = FontWeight.SemiBold, color = T.accent)
                             }
-                            DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = T.panel) {
+                            BagetMenu(menu, onDismissRequest = { menu = false }) {
                                 DropdownMenuItem(text = { Txt("Take a photo") }, onClick = { menu = false; shotUri = cameraUri(context); camera.launch(shotUri!!) })
                                 DropdownMenuItem(text = { Txt("Choose from library") }, onClick = { menu = false; picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) })
                                 if (i < photos.size) DropdownMenuItem(text = { Txt("Remove", color = T.hot) }, onClick = { menu = false; photos.removeAt(i) })

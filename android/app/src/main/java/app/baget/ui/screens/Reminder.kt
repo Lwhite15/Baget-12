@@ -97,7 +97,7 @@ fun ReminderSheet(itemID: String, findID: String?) {
             DatePicker(dateState)
         } else {
             val timeState = rememberTimePickerState(initialHour = 10, initialMinute = 0)
-            AlertDialog(onDismissRequest = { picking = false }, containerColor = T.panel,
+            AlertDialog(onDismissRequest = { picking = false },
                 confirmButton = { TextButton(onClick = {
                     // The date picker returns UTC midnight; combine its calendar day with the local time picked.
                     val utc = Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")).apply { timeInMillis = pickedDay!! }

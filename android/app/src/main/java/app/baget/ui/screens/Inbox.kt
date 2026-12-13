@@ -80,11 +80,25 @@ fun AlertSettings(onSimulate: () -> Unit = {}) {
                 else context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
             }
         }
-        FormSection(footer = if (store.isCloud) "Your scouts search on our servers even when your phone is off. Each search costs a little, so less often is cheaper. You can always pull down on Today to check now."
+        FormSection(footer = if (store.isCloud && !store.isPro) "On Free, your scouts search once a day during your hunting window, on our servers even when your phone is off. You can always pull down on Today to check now."
+            else if (store.isCloud) "Your scouts search on our servers even when your phone is off. You can always pull down on Today to check now."
             else "In the sample tour, sweeps are simulated each time you come back to the app.") {
-            val opts = listOf(60 to "Every hour", 180 to "Every 3 hours", 360 to "Every 6 hours", 720 to "Twice a day", 1440 to "Once a day")
-            Choice("Each scout searches the web", opts.map { it.second }, opts.indexOfFirst { it.first == s.settings.sweepMinutes }.coerceAtLeast(0)) {
-                s.settings.sweepMinutes = opts[it].first; store.save()
+            // What the server actually does: Free hunts once a day in the hunting window; Pro every 6 hours at most often.
+            if (store.isCloud && !store.isPro) {
+                Row(Modifier.fillMaxWidth().clickable { Router.showPro("search_frequency") }.padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Txt("Each scout searches the web")
+                        Txt("Pro searches every 6 hours", size = T.caption, color = T.accent)
+                    }
+                    Txt("Once a day", color = T.muted)
+                }
+            } else {
+                val opts = if (store.isCloud) listOf(360 to "Every 6 hours", 720 to "Twice a day", 1440 to "Once a day")
+                    else listOf(60 to "Every hour", 180 to "Every 3 hours", 360 to "Every 6 hours", 720 to "Twice a day", 1440 to "Once a day")
+                val current = if (store.isCloud) s.settings.sweepMinutes.coerceAtLeast(360) else s.settings.sweepMinutes
+                Choice("Each scout searches the web", opts.map { it.second }, opts.indexOfFirst { it.first == current }.coerceAtLeast(0)) {
+                    s.settings.sweepMinutes = opts[it].first; store.save()
+                }
             }
         }
         FormSection("How often Baget texts you", ((s.settings.pushLevel ?: PushLevel.BEST).blurb) + " Everything else still shows up in your inbox.") {

@@ -106,6 +106,12 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active, let id = router.buyOpened else { return }
             router.buyOpened = nil
+            // Only after a real look at the store (20 seconds or more), and only once per find.
+            guard Date.now.timeIntervalSince(router.buyOpenedAt) >= 20 else { return }
+            var asked = UserDefaults.standard.stringArray(forKey: "baget.askedBought") ?? []
+            guard !asked.contains(id) else { return }
+            asked.append(id)
+            UserDefaults.standard.set(Array(asked.suffix(300)), forKey: "baget.askedBought")
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(700))
                 if store.state.finds.contains(where: { $0.id == id && $0.status != .acquired }) { router.askBought = id }

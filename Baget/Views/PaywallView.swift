@@ -53,7 +53,8 @@ struct PaywallView: View {
                 Text("Pro").gradientText()
             }
             .font(.system(size: 36, weight: .heavy)).tracking(-1)
-            if let t = store.proTrial {
+            // Only when the plan picked below has the trial (yearly does, monthly doesn't).
+            if let t = store.proTrial, store.trialLength(selectedProduct) != nil {
                 Text("Try it free for \(AppStore.spoken(t)).").font(.headline).foregroundStyle(Theme.green)
             }
             Text("Your scouts never clock out and dig twice as deep: more searches, more stores and more angles on every hunt.")
@@ -167,7 +168,7 @@ struct PlanStatusPill: View {
         if store.isCloud, let p = store.plan {
             Button { if !p.pro { router.showPro(from: "plan_pill") } } label: {
                 HStack(spacing: 6) {
-                    Circle().fill(p.huntingNow ? Theme.green : Theme.muted).frame(width: 7, height: 7)
+                    Circle().fill(p.huntingNow || firstHunt ? Theme.green : Theme.muted).frame(width: 7, height: 7)
                     Text(text(p)).font(.caption.weight(.semibold)).foregroundStyle(Theme.ink)
                     if !p.pro {
                         Text("Go 24/7").font(.caption.weight(.bold)).foregroundStyle(Theme.accentInk)
@@ -182,8 +183,12 @@ struct PlanStatusPill: View {
         }
     }
 
+    /// Scouts made, nothing found yet: their first hunt runs right away, whatever the hunting window says.
+    private var firstHunt: Bool { !store.state.agents.isEmpty && store.state.finds.isEmpty }
+
     private func text(_ p: PlanInfo) -> String {
         if p.pro { return String(localized: "Pro · hunting around the clock") }
+        if firstHunt { return String(localized: "First hunt running now") }
         let m = p.minutesToChange()
         let left = m >= 60 ? String(localized: "\(m / 60)h \(m % 60)m") : String(localized: "\(m)m")
         return p.huntingNow ? String(localized: "Hunting now · \(left) left today") : String(localized: "Scouts resting · back at \(PlanInfo.hourLabel(p.huntStart))")

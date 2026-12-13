@@ -68,6 +68,13 @@ object AppStore {
     var state: AppState = AppState()
     /** Bumped on every change, so Compose redraws whatever read it. */
     var tick by mutableIntStateOf(0)
+
+    /** Finds changed on this phone in the last moments (liked, passed, watched…). A pull that started before the change
+     *  reached the server would otherwise put the old state back (a Like that "un-likes" itself). */
+    val recentFindEdits = mutableMapOf<String, Long>()
+    fun markEdited(findID: String) { recentFindEdits[findID] = System.currentTimeMillis() }
+    /** Prices that changed when a find's store page was re-read just now (listing id → the old price). */
+    val priceWas = mutableMapOf<String, Double>()
         private set
 
     /** In-app banner (the phone-style notification shown while the app is open). */
@@ -205,6 +212,8 @@ object AppStore {
         var next = cur.copy(soldOutAtStart = soldOut, stockSeenAt = seen)
         if (price != null && price > 0) next = next.copy(price = price, priceKnown = true)
         if (next == cur) return
+        // Said out loud on the page ("Price updated, was $275") instead of a number that silently changes.
+        if (cur.priceKnown && next.price > 0 && kotlin.math.abs(next.price - cur.price) / maxOf(cur.price, 1.0) > 0.01) priceWas[item.id] = cur.price
         Catalog.cloud[item.id] = next
         val i = state.listings.indexOfFirst { l -> l.id == item.id }
         if (i >= 0) state.listings[i] = next
@@ -588,6 +597,7 @@ object AppStore {
 
     /** You like it: the agent leans into its brand and traits, and keeps an eye on it if it isn't buyable yet. */
     fun like(findID: String) {
+        markEdited(findID)
         val fi = findIndex(findID) ?: return
         val f = state.finds[fi]
         val item = Catalog.item(f.itemID) ?: return
@@ -628,6 +638,7 @@ object AppStore {
     }
 
     fun unlike(findID: String) {
+        markEdited(findID)
         val fi = findIndex(findID) ?: return
         val f = state.finds[fi]
         if (f.status != FindStatus.LIKED) return
@@ -640,6 +651,7 @@ object AppStore {
     }
 
     fun pass(findID: String, reason: PassReason) {
+        markEdited(findID)
         val fi = findIndex(findID) ?: return
         val f = state.finds[fi]
         val item = Catalog.item(f.itemID) ?: return
@@ -696,6 +708,7 @@ object AppStore {
 
     /** Takes finds off the Finds screen. Unlike Pass, this teaches the agent nothing; it just won't show them again. */
     fun removeFinds(ids: List<String>) {
+        ids.forEach(::markEdited)
         val set = ids.toSet()
         if (set.isEmpty()) return
         for (f in state.finds) if (f.id in set) { f.status = FindStatus.REMOVED; f.watching = false }
@@ -709,6 +722,7 @@ object AppStore {
 
     /** Brings a removed find back (for example when you tap that item again in Today). */
     fun restoreFind(findID: String) {
+        markEdited(findID)
         val f = state.finds.firstOrNull { it.id == findID } ?: return
         if (f.status != FindStatus.REMOVED) return
         f.status = FindStatus.OPEN
@@ -717,6 +731,7 @@ object AppStore {
     }
 
     fun undoPass(findID: String) {
+        markEdited(findID)
         val f = state.finds.firstOrNull { it.id == findID } ?: return
         f.status = FindStatus.OPEN
         f.passReason = null

@@ -102,7 +102,7 @@ private fun AgentCard(agent: Agent) {
                 Box(Modifier.size(34.dp).clip(CircleShape).background(T.glass).clickable { menuOpen = true }, contentAlignment = Alignment.Center) {
                     Icon(Icons.Filled.MoreHoriz, "Change or delete ${agent.name}", tint = T.muted, modifier = Modifier.size(18.dp))
                 }
-                DropdownMenu(menuOpen, onDismissRequest = { menuOpen = false }, containerColor = T.panel) {
+                BagetMenu(menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(text = { Txt("Change what it hunts") }, leadingIcon = { Icon(Icons.Filled.Edit, null, tint = T.ink) },
                         onClick = { menuOpen = false; if (store.isCloud) Router.open(Sheet.Chat(agent.id)) })
                     DropdownMenuItem(text = { Txt(if (agent.isOff) "Turn on" else "Turn off") },
@@ -179,7 +179,7 @@ private fun AgentCard(agent: Agent) {
     }
     if (confirmRetire) {
         val mine = s.finds.filter { it.agentID == agent.id && (it.status == FindStatus.OPEN || it.status == FindStatus.LIKED) }.map { it.id }
-        AlertDialog(onDismissRequest = { confirmRetire = false }, containerColor = T.panel,
+        AlertDialog(onDismissRequest = { confirmRetire = false },
             title = { Txt("Delete ${agent.name}?", size = T.body, weight = FontWeight.Bold) },
             text = {
                 Column {
@@ -229,7 +229,7 @@ fun MenuButton(label: String, icon: ImageVector, modifier: Modifier, options: Li
             Icon(icon, null, tint = T.ink, modifier = Modifier.size(14.dp)); Spacer(Modifier.width(5.dp))
             Txt(label, size = T.footnote, weight = FontWeight.SemiBold, maxLines = 1)
         }
-        DropdownMenu(open, onDismissRequest = { open = false }, containerColor = T.panel) {
+        BagetMenu(open, onDismissRequest = { open = false }) {
             options.forEachIndexed { i, (title, blurb) ->
                 DropdownMenuItem(text = {
                     Column { Txt(title); if (blurb != null) Txt(blurb, size = T.caption, color = T.muted) }

@@ -127,8 +127,11 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit, onList: () 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         DeckHeader(ids.size, index) { commitPass(); onList() }
         Box(Modifier.fillMaxWidth()) {
-            find(index + 1)?.let { (nf, ni) ->
-                Box(Modifier.scale(0.95f).offset(y = 12.dp).alpha(0.55f)) { DeckCard(nf, ni, index + 1, ids.size) }
+            // The next card shows only as a blank edge behind this one, sized to it: its own text peeking out
+            // underneath read like a cut-off extra line.
+            if (find(index + 1) != null) {
+                val shape = RoundedCornerShape(24.dp)
+                Box(Modifier.matchParentSize().scale(0.95f).offset(y = 12.dp).alpha(0.55f).clip(shape).background(T.panel).border(1.dp, T.line, shape))
             }
             Box(Modifier
                 .offset { IntOffset(dx.value.roundToInt(), 0) }

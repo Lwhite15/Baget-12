@@ -121,8 +121,13 @@ struct TodayDeck: View {
     /// The card with the next one peeking behind it, swipeable.
     private func deckCard(_ f: Find, _ item: Item) -> some View {
                 ZStack {
-                    if let (nf, ni) = find(index + 1) {
-                        card(nf, ni).scaleEffect(0.95).offset(y: 12).opacity(0.55).allowsHitTesting(false).accessibilityHidden(true)
+                    // The next card shows only as a blank edge behind this one, sized to it: its own text peeking out
+                    // underneath read like a cut-off extra line.
+                    if find(index + 1) != nil {
+                        card(f, item).hidden()
+                            .background(Theme.panel, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.line))
+                            .scaleEffect(0.95).offset(y: 12).opacity(0.55).allowsHitTesting(false).accessibilityHidden(true)
                     }
                     card(f, item)
                         .offset(x: dx)

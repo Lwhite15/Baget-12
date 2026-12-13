@@ -347,7 +347,7 @@ fun HuntDoneCard() {
         }
     }
     confirmRetire?.let { a ->
-        AlertDialog(onDismissRequest = { confirmRetire = null }, containerColor = T.panel,
+        AlertDialog(onDismissRequest = { confirmRetire = null },
             title = { Txt("Retire ${a.name}?", size = T.body, weight = FontWeight.Bold) },
             text = { Txt("It stops hunting. Your finds and what it learned about your taste stay.", color = T.muted) },
             confirmButton = { TextButton(onClick = {

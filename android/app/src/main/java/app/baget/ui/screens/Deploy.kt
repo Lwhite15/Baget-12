@@ -202,9 +202,12 @@ fun Choice(title: String, options: List<String>, selected: Int, onPick: (Int) ->
             Txt(options.getOrNull(selected) ?: "", color = T.muted, maxLines = 1)
             Icon(Icons.Filled.UnfoldMore, null, tint = T.muted, modifier = Modifier.size(16.dp))
         }
-        DropdownMenu(open, onDismissRequest = { open = false }, containerColor = T.panel, modifier = Modifier.heightIn(max = 360.dp)) {
-            options.forEachIndexed { i, o ->
-                DropdownMenuItem(text = { Txt(o, color = if (i == selected) T.accent else T.ink) }, onClick = { open = false; onPick(i) })
+        // Anchored at the right edge, under the value it changes (not at the far left of the row).
+        Box(Modifier.align(Alignment.BottomEnd)) {
+            BagetMenu(open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 360.dp)) {
+                options.forEachIndexed { i, o ->
+                    DropdownMenuItem(text = { Txt(o, color = if (i == selected) T.accent else T.ink) }, onClick = { open = false; onPick(i) })
+                }
             }
         }
     }
