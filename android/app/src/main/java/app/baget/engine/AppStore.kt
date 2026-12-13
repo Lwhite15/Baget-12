@@ -68,6 +68,7 @@ object AppStore {
     var state: AppState = AppState()
     /** Bumped on every change, so Compose redraws whatever read it. */
     var tick by mutableIntStateOf(0)
+        private set
 
     /** Finds changed on this phone in the last moments (liked, passed, watched…). A pull that started before the change
      *  reached the server would otherwise put the old state back (a Like that "un-likes" itself). */
@@ -75,7 +76,6 @@ object AppStore {
     fun markEdited(findID: String) { recentFindEdits[findID] = System.currentTimeMillis() }
     /** Prices that changed when a find's store page was re-read just now (listing id → the old price). */
     val priceWas = mutableMapOf<String, Double>()
-        private set
 
     /** In-app banner (the phone-style notification shown while the app is open). */
     var banner by mutableStateOf<AppNote?>(null)
