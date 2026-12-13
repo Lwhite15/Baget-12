@@ -91962,6 +91962,636 @@
           }
         }
       }
+    },
+    "About the %@ (%@ at %@): %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre el %1$@ (%2$@ en %3$@): %4$@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tungkol sa %1$@ (%2$@ sa %3$@): %4$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos de %1$@ (%2$@ chez %3$@) : %4$@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ के बारे में (%3$@ पर %2$@): %4$@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentang %1$@ (%2$@ di %3$@): %4$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@について（%3$@の%2$@）：%4$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 정보 (%3$@ %2$@): %4$@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เกี่ยวกับ %1$@ (%2$@ ที่ %3$@): %4$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Về %1$@ (%2$@ tại %3$@): %4$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于%1$@(%3$@ 售价 %2$@):%4$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關於 %1$@(%2$@,%3$@):%4$@"
+          }
+        }
+      }
+    },
+    "Sign out of Baget?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cerrar sesión en Baget?"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mag-sign out sa Baget?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se déconnecter de Baget ?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget से साइन आउट करें?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keluar dari Baget?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagetからサインアウトしますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget에서 로그아웃할까요?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ออกจากระบบ Baget ไหม"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng xuất khỏi Baget?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出 Baget 登录？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要登出 Baget 嗎？"
+          }
+        }
+      }
+    },
+    "Your scouts keep hunting and everything stays in your account. Sign back in any time to pick up where you left off.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus scouts siguen buscando y todo queda en tu cuenta. Vuelve a iniciar sesión cuando quieras para seguir donde lo dejaste."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patuloy na maghahanap ang mga scout mo at mananatili ang lahat sa account mo. Mag-sign in ulit kahit kailan para ituloy kung saan ka huminto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos scouts continuent de chercher et tout reste dans votre compte. Reconnectez-vous quand vous voulez pour reprendre là où vous en étiez."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके स्काउट खोजते रहेंगे और सब कुछ आपके अकाउंट में रहेगा। जब चाहें दोबारा साइन इन करें और वहीं से शुरू करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scout kamu tetap berburu dan semuanya tetap di akunmu. Masuk lagi kapan saja untuk melanjutkan."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スカウトは探し続け、すべてアカウントに残ります。いつでもサインインし直せば、続きから使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스카우트는 계속 찾고, 모든 내용은 계정에 그대로 남아요. 언제든 다시 로그인하면 이어서 쓸 수 있어요."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สเกาต์ของคุณยังคงหาของต่อ และทุกอย่างยังอยู่ในบัญชีของคุณ ลงชื่อเข้าใช้อีกครั้งได้ทุกเมื่อเพื่อใช้ต่อจากเดิม"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các scout của bạn vẫn tiếp tục săn và mọi thứ vẫn ở trong tài khoản. Đăng nhập lại bất cứ lúc nào để tiếp tục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的侦察员会继续寻找，所有内容都保留在你的账户中。随时重新登录即可继续。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的偵察員會繼續尋找，所有內容都保留在你的帳號中。隨時重新登入即可繼續。"
+          }
+        }
+      }
+    },
+    "First hunt running now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primera búsqueda en marcha"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tumatakbo na ang unang paghahanap"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Première recherche en cours"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहली खोज अभी चल रही है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perburuan pertama sedang berjalan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の探索を実行中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첫 탐색 진행 중"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังหาของรอบแรก"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lượt săn đầu tiên đang chạy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次寻找进行中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次尋找進行中"
+          }
+        }
+      }
+    },
+    "Pro searches every 6 hours": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro busca cada 6 horas"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naghahanap ang Pro kada 6 na oras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro cherche toutes les 6 heures"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro हर 6 घंटे में खोजता है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro mencari setiap 6 jam"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proは6時間ごとに探します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro는 6시간마다 찾아요"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro ค้นหาทุก 6 ชั่วโมง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro tìm mỗi 6 giờ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro 每 6 小时寻找一次"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro 每 6 小時尋找一次"
+          }
+        }
+      }
+    },
+    "On Free, your scouts search once a day during your hunting window, on our servers even when your phone is off. You can always pull down on Today to check now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Free, tus scouts buscan una vez al día durante tu franja de búsqueda, en nuestros servidores aunque el teléfono esté apagado. Siempre puedes deslizar hacia abajo en Hoy para comprobar ahora."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa Free, naghahanap ang mga scout mo isang beses kada araw sa oras ng paghahanap mo, sa aming servers kahit naka-off ang phone mo. Puwede mong hilahin pababa ang Today para tumingin ngayon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Free, vos scouts cherchent une fois par jour pendant votre plage de recherche, sur nos serveurs même téléphone éteint. Tirez vers le bas sur Aujourd’hui pour vérifier maintenant."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free में, आपके स्काउट दिन में एक बार आपकी खोज विंडो के दौरान खोजते हैं, हमारे सर्वर पर, फ़ोन बंद होने पर भी। अभी देखने के लिए Today पर नीचे खींचें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di Free, scout kamu mencari sekali sehari selama jendela berburu, di server kami meski ponselmu mati. Tarik ke bawah di Today kapan saja untuk cek sekarang."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freeでは、スカウトは探索時間帯に1日1回、スマホがオフでもサーバー上で探します。今すぐ確認するには「今日」を下に引いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free에서는 스카우트가 탐색 시간대에 하루 한 번, 휴대폰이 꺼져 있어도 서버에서 찾아요. 지금 확인하려면 오늘 화면을 아래로 당기세요."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ในแผน Free สเกาต์จะค้นหาวันละครั้งในช่วงเวลาค้นหาของคุณ บนเซิร์ฟเวอร์ของเราแม้โทรศัพท์ปิดอยู่ ดึงลงที่หน้า Today เพื่อเช็กตอนนี้ได้เสมอ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Với gói Free, các scout tìm một lần mỗi ngày trong khung giờ săn của bạn, trên máy chủ của chúng tôi kể cả khi điện thoại tắt. Kéo xuống ở Hôm nay để kiểm tra ngay."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费版中，你的侦察员每天在你的寻找时段内寻找一次，在我们的服务器上运行，手机关机也不受影响。随时在“今天”下拉即可立即查看。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費版中，你的偵察員每天在你的尋找時段內尋找一次，在我們的伺服器上執行，手機關機也不受影響。隨時在「今天」下拉即可立即查看。"
+          }
+        }
+      }
+    },
+    "Your scouts search on our servers even when your phone is off. You can always pull down on Today to check now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus scouts buscan en nuestros servidores aunque el teléfono esté apagado. Siempre puedes deslizar hacia abajo en Hoy para comprobar ahora."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naghahanap ang mga scout mo sa aming servers kahit naka-off ang phone mo. Puwede mong hilahin pababa ang Today para tumingin ngayon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos scouts cherchent sur nos serveurs même téléphone éteint. Tirez vers le bas sur Aujourd’hui pour vérifier maintenant."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके स्काउट हमारे सर्वर पर खोजते हैं, फ़ोन बंद होने पर भी। अभी देखने के लिए Today पर नीचे खींचें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scout kamu mencari di server kami meski ponselmu mati. Tarik ke bawah di Today kapan saja untuk cek sekarang."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スカウトはスマホがオフでもサーバー上で探します。今すぐ確認するには「今日」を下に引いてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스카우트는 휴대폰이 꺼져 있어도 서버에서 찾아요. 지금 확인하려면 오늘 화면을 아래로 당기세요."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สเกาต์ของคุณค้นหาบนเซิร์ฟเวอร์ของเราแม้โทรศัพท์ปิดอยู่ ดึงลงที่หน้า Today เพื่อเช็กตอนนี้ได้เสมอ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các scout tìm trên máy chủ của chúng tôi kể cả khi điện thoại tắt. Kéo xuống ở Hôm nay để kiểm tra ngay."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的侦察员在我们的服务器上寻找，手机关机也不受影响。随时在“今天”下拉即可立即查看。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的偵察員在我們的伺服器上尋找，手機關機也不受影響。隨時在「今天」下拉即可立即查看。"
+          }
+        }
+      }
+    },
+    "Price updated from the store just now (was %@).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precio actualizado desde la tienda ahora mismo (antes %@)."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na-update ang presyo mula sa tindahan ngayon lang (dati %@)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prix mis à jour depuis la boutique à l’instant (avant : %@)."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दुकान से कीमत अभी अपडेट हुई (पहले %@ थी)।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harga baru saja diperbarui dari toko (sebelumnya %@)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストアの価格を今更新しました（以前は%@）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방금 스토어에서 가격이 업데이트됐어요(이전 %@)."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัปเดตราคาจากร้านเมื่อสักครู่ (เดิม %@)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giá vừa được cập nhật từ cửa hàng (trước đó %@)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刚刚从商店更新了价格（原为 %@）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剛剛從商店更新了價格（原為 %@）。"
+          }
+        }
+      }
+    },
+    "Deleting your account permanently removes your scouts, finds, purchases, photos and friends.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar tu cuenta borra para siempre tus scouts, hallazgos, compras, fotos y amigos."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapag binura mo ang account mo, permanenteng mabubura ang mga scout, finds, binili, litrato at kaibigan mo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer votre compte efface définitivement vos scouts, trouvailles, achats, photos et amis."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अकाउंट हटाने से आपके स्काउट, फ़ाइंड्स, खरीदारी, फ़ोटो और दोस्त हमेशा के लिए हट जाते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menghapus akun akan menghapus permanen scout, temuan, pembelian, foto, dan temanmu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アカウントを削除すると、スカウト、見つけたもの、購入、写真、友だちが完全に削除されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계정을 삭제하면 스카우트, 찾은 상품, 구매 기록, 사진, 친구가 영구적으로 삭제돼요."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การลบบัญชีจะลบสเกาต์ ของที่เจอ การซื้อ รูปภาพ และเพื่อนของคุณอย่างถาวร"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa tài khoản sẽ xóa vĩnh viễn các scout, món tìm được, giao dịch mua, ảnh và bạn bè của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除账户会永久删除你的侦察员、发现、购买记录、照片和好友。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除帳號會永久刪除你的偵察員、發現、購買紀錄、照片和好友。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
