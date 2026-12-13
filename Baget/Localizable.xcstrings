@@ -92592,6 +92592,146 @@
           }
         }
       }
+    },
+    "Yo! The %@ drops %@ at %@. Total %@ energy. Want me to text you when it drops?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Ey! El %1$@ sale %2$@ en %3$@. Pura energía %4$@. ¿Te aviso cuando salga?"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uy! Magda-drop ang %1$@ ng %2$@ sa %3$@. Sobrang %4$@ energy. Gusto mo bang i-text kita pag lumabas na?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hé ! Le %1$@ sort %2$@ à %3$@. Grosse énergie %4$@. Je te préviens à la sortie ?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अरे! %1$@ %2$@ को %3$@ पर ड्रॉप हो रहा है। पूरा %4$@ वाला मूड। ड्रॉप होने पर आपको बता दूँ?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yo! %1$@ rilis %2$@ di %3$@. Vibes %4$@ banget. Mau aku kabari saat rilis?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ねえ!%1$@が%3$@で%2$@に発売だよ。まさに%4$@って感じ。発売されたら知らせようか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "야! %1$@ %2$@에 %3$@에서 출시돼요. 완전 %4$@ 느낌이에요. 나오면 알려 줄까요?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เฮ้ย! %1$@ จะวางขาย %2$@ ที่ %3$@ ฟีลแบบ %4$@ สุด ๆ ให้บอกตอนวางขายไหม"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ê! %1$@ ra mắt %2$@ lúc %3$@. Đúng chất %4$@ luôn. Muốn mình báo khi mở bán không?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "嘿!%1$@ 将于 %2$@ 在 %3$@ 发售。满满的 %4$@ 风。发售时要我提醒你吗？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "嘿！%1$@ 將於 %2$@ 在 %3$@ 發售，滿滿的 %4$@ 感。發售時要我提醒你嗎？"
+          }
+        }
+      }
+    },
+    "Heads up, the %@ drops %@ at %@. It's very your %@ thing. Want me to text you when it drops?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso: el %1$@ sale el %2$@ en %3$@. Va muy con tu estilo %4$@. ¿Te aviso cuando salga?"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heads up, mag-drop ang %1$@ %2$@ sa %3$@. Bagay na bagay sa %4$@ mong hilig. Gusto mo bang i-text kita pag lumabas na?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info : le %1$@ sort %2$@ chez %3$@. Très ton style %4$@. Je te préviens à la sortie ?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ध्यान दें, %1$@ %3$@ पर %2$@ को आ रहा है। एकदम आपके %4$@ वाले अंदाज़ का। ड्रॉप होने पर आपको बता दूँ?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info nih, %1$@ rilis %2$@ di %3$@. Ini banget gaya %4$@-mu. Mau aku kabari saat rilis?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お知らせです。%1$@が%3$@で%2$@に発売されます。まさにあなた好みの%4$@系。発売されたら知らせようか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알려드려요, %3$@에서 %1$@ 제품이 %2$@에 출시돼요. 딱 %4$@ 취향이에요. 나오면 알려 줄까요?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เตือนไว้ก่อน %1$@ จะวางขาย %2$@ ที่ %3$@ ใช่สาย %4$@ ของคุณเลย ให้บอกตอนวางขายไหม"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu ý nhé, %1$@ sẽ ra mắt %2$@ tại %3$@. Rất hợp gu %4$@ của bạn. Muốn mình báo khi mở bán không?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒一下,%1$@将于%2$@在%3$@发售。特别符合你的%4$@风格。发售时要我提醒你吗？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注意,%1$@ 將於 %2$@ 在 %3$@ 發售。超符合你的 %4$@ 風格。發售時要我提醒你嗎？"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

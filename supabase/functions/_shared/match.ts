@@ -353,9 +353,9 @@ export function friendLine(a: Agent, kind: Kind, l: Listing, score = 0, now = Da
   const v = a.voice;
   switch (kind) {
     case "release":
-      return v === "hype" ? `Yo! The ${t} drops ${when} at ${src}. Total ${hook} energy. Want me to line up checkout?`
+      return v === "hype" ? `Yo! The ${t} drops ${when} at ${src}. Total ${hook} energy. Want me to text you when it drops?`
         : v === "straight" ? `${t} releases ${when} at ${src}, ${price}. Matches your ${hook} preference.`
-        : `Heads up, the ${t} drops ${when} at ${src}. It's very your ${hook} thing. Want me to get checkout ready?`;
+        : `Heads up, the ${t} drops ${when} at ${src}. It's very your ${hook} thing. Want me to text you when it drops?`;
     case "steal":
       return v === "hype" ? `Okay this is a steal: the ${t} is ${price}, about ${pct}% under what it trades for. Don't sleep on it.`
         : v === "straight" ? `${t}: asking ${price}, market ${money(l.market)}. About ${pct}% under.`

@@ -266,8 +266,8 @@ enum FriendVoice {
         let market = item.map { Fmt.money($0.market) } ?? ""
 
         switch (kind, a.voice) {
-        case (.release, .hype): return String(localized: "Yo! The \(t) drops \(when) at \(src). Total \(hook) energy. Want me to line up checkout?")
-        case (.release, .chill): return String(localized: "Heads up, the \(t) drops \(when) at \(src). It's very your \(hook) thing. Want me to get checkout ready?")
+        case (.release, .hype): return String(localized: "Yo! The \(t) drops \(when) at \(src). Total \(hook) energy. Want me to text you when it drops?")
+        case (.release, .chill): return String(localized: "Heads up, the \(t) drops \(when) at \(src). It's very your \(hook) thing. Want me to text you when it drops?")
         case (.release, .straight): return String(localized: "\(t) releases \(when) at \(src), \(price). Matches your \(hook) preference.")
 
         case (.available, .hype): return String(localized: "Found one for you! The \(t) is up right now at \(src) for \(price). It's so you.")

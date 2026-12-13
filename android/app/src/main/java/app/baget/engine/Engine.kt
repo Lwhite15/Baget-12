@@ -254,8 +254,8 @@ object FriendVoice {
         val v = a.voice
         return when (kind) {
             NoteKind.RELEASE -> when (v) {
-                Voice.HYPE -> "Yo! The $t drops $whenText at $src. Total $hook energy. Want me to line up checkout?"
-                Voice.CHILL -> "Heads up, the $t drops $whenText at $src. It's very your $hook thing. Want me to get checkout ready?"
+                Voice.HYPE -> "Yo! The $t drops $whenText at $src. Total $hook energy. Want me to text you when it drops?"
+                Voice.CHILL -> "Heads up, the $t drops $whenText at $src. It's very your $hook thing. Want me to text you when it drops?"
                 Voice.STRAIGHT -> "$t releases $whenText at $src, $price. Matches your $hook preference."
             }
             NoteKind.AVAILABLE -> when (v) {
