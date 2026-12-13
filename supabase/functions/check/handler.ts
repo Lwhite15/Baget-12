@@ -4,7 +4,7 @@ import { pageProduct, plausiblePrice } from "../_shared/images.ts";
 import { HttpError, db, enc, handle, json, quota, requireUser } from "../_shared/platform.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-interface Row { id: string; url: string | null; price: number | null; sold_out: boolean; page_checked_at: string | null; stock_seen_at: string | null; tags: string[] | null }
+interface Row { id: string; url: string | null; price: number | null; sold_out: boolean; page_checked_at: string | null; stock_seen_at: string | null; tags: string[] | null; page_gone_at?: string | null }
 
 export const handler = handle(async (req) => {
   const user = await requireUser(req);
@@ -23,7 +23,8 @@ export const handler = handle(async (req) => {
 
   const p = await pageProduct(l.url).catch(() => null);
   const patch: Partial<Row> = { page_checked_at: now.toISOString() };
-  if (p === "gone") patch.sold_out = true;
+  // Gone (404, or sent to the homepage): Buy opens a search for it on that store instead (see the go function).
+  if (p === "gone") { patch.sold_out = true; patch.page_gone_at = now.toISOString(); }
   else if (p) {
     if (p.price && (!l.price || Math.abs(p.price - l.price) / l.price > 0.01) && plausiblePrice(l.price, p.price)) patch.price = p.price;
     if (p.stock === "out") patch.sold_out = true;

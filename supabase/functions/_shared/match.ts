@@ -78,8 +78,20 @@ export function loose(a: string, b: string): boolean {
  *  "brand_nike jordan"). Store tags leaked into scouts' taste and into reasons like "Shares your brand_new balance details". */
 export function realTrait(t: string): boolean {
   const s = t.trim();
-  return s.length >= 2 && s.length <= 30 && !/[_:=|]/.test(s) && !/^\d+$/.test(s)
-    && !/^(dev|filter|seg|alttext|attribute|category|department|color|colour|brand|collection|drop|tag|type|size|gender|style|sku|season|swatch|[a-z])-/i.test(s);
+  return s.length >= 2 && s.length <= 30 && !/[_:=|/]/.test(s) && !/^\d+$/.test(s)
+    && !/^(dev|filter|seg|alttext|attribute|category|department|color|colour|brand|collection|drop|tag|type|size|gender|style|sku|season|swatch|[a-z])-/i.test(s)
+    // Store bookkeeping ("exclude", "in-stock-lexington", "raffles", "no-discount", "bfcm"), never a style.
+    && !STORE_TAG.test(s) && (s.match(/-/g) ?? []).length < 2;
+}
+const STORE_TAG = /^(exclude[ds]?|excluded?-.*|hidden|hide|hide-.*|raffles?|raffle-.*|in-?stock.*|instock.*|out-?of-?stock.*|sold-?out|pre-?order.*|backorder.*|restock.*|launch.*|release.*|online.*|in-?store.*|store-.*|clearance|final-?sale|no-?discount.*|nodiscount|no-?sale|sale|on-?sale|new|new-?arrivals?|bfcm|black-?friday|cyber-?monday|vip.*|wholesale.*|gift-?card.*|yotpo.*|badge.*|label-.*|promo.*|limit-.*|max-.*|qty.*|shipping.*|ships-.*|free-?shipping|oversized-?shipping|returns?.*|non-?returnable|meta.*|feed.*|google.*|facebook.*|klaviyo.*|searchanise.*|boost.*|algolia.*|judgeme.*|reviews?.*|pf-.*|spo-.*|__.*)$/i;
+
+/** Made for kids: youth, grade school (GS), preschool (PS), toddler (TD), infant, little/big kids, boys', girls'. */
+export function kidsItem(text: string): boolean {
+  return /\b(youth|grade ?school|pre-?school|toddlers?|infants?|little kids?|big kids?|kids'?|children'?s|boys'?|girls'?)\b|\((?:gs|ps|td|bp)\)|\b(?:gs|ps|td)\b(?= |$)/i.test(text);
+}
+/** A scout hunting for a child (or gifts for one), so kids' products are what it wants. */
+export function wantsKids(a: Agent): boolean {
+  return kidsItem([a.mission_custom ?? "", a.size ?? "", ...a.keywords, ...a.traits].join(" ")) || /\b(son|daughter|nephew|niece|grandkid|grandson|granddaughter|kid|child)\b/i.test(a.mission_custom ?? "");
 }
 
 export function traitMatch(scoutTrait: string, productTrait: string): boolean {
@@ -251,6 +263,8 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
   if (isAdultListing(l)) return null;   // never adult content, whatever the scout asked for
   if (!(opts.own && !a.mission_category) && !covers(a, l)) return null;
   if (wrongDept(`${l.title} ${l.traits.join(" ")}`, opts.dept ?? null, a.mission_category)) return null;
+  // Youth and grade-school pairs for a scout hunting adult sizes (a men's 10) are noise; kids' scouts still get them.
+  if (kidsItem(`${l.title} ${pagePath(l.url)}`) && !wantsKids(a)) return null;
   const fit = sizeFit(a, l);
   if (fit === false) return { score: 0, why: [`Not in stock in your size (${a.size})`], notInSize: true };
   // Their budget is a real limit: well over it is out; a little over (a standout deal) is allowed but ranks lower.

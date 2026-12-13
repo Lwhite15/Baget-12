@@ -1,7 +1,7 @@
 // "What are you hunting?" One sentence in, a ready agent out.
 // Claude turns the sentence into a brief (mission, brands, styles, keywords, size) and the agent is created for the person.
 import { ADULT_REFUSAL, isAdultText } from "../_shared/adult.ts";
-import { CATEGORIES, firstName, langCode, langOf } from "../_shared/match.ts";
+import { CATEGORIES, firstName, langCode, langOf, norm } from "../_shared/match.ts";
 import { HttpError, claude, db, handle, json, parseJSON, quota, requireUser, textOf } from "../_shared/platform.ts";
 
 export interface Plan {
@@ -19,6 +19,8 @@ export interface Plan {
   focus: "interest" | "specific";
   /** What they said they don't want ("nothing too sweet" -> "sweet"); seeded as passes so the scout steers clear. */
   avoid: string[];
+  /** The most they said they'd spend for this interest in their own words; beats the budget chip. */
+  budget: number | null;
 }
 
 export const cleanFocus = (v: unknown): "interest" | "specific" => v === "specific" ? "specific" : "interest";
@@ -41,6 +43,7 @@ export function cleanPlan(raw: unknown, text: string, size?: string, focus: "int
     size: (size?.trim() || (typeof r.size === "string" ? r.size.trim() : "")).slice(0, 40),
     voice, intro: (typeof r.intro === "string" ? r.intro.trim() : "").slice(0, 240),
     focus, avoid: strs(r.avoid, 6, true),
+    budget: typeof r.budget === "number" && r.budget >= 5 && r.budget <= 1_000_000 ? Math.round(r.budget) : null,
   };
 }
 
@@ -52,6 +55,7 @@ const BRIEF_FIELDS = `{"name": "a short fun agent name (2-3 words, e.g. Oud Hunt
  "traits": styles, materials, notes, colors, specs they want (0-8 short lowercase terms),
  "creators": designers, perfumers, artists, collaborators (0-4),
  "size": their size if they said one, else "",
+ "budget": the most they said they'd spend on one item for THIS interest in their own words (a number, e.g. "under $150 for sneakers" gives 150 on the sneaker brief only), else null,
  "voice": "hype" for streetwear and sneakers, "straight" for cars and big purchases, else "chill",
  "intro": one friendly sentence in the agent's voice saying what it will hunt, specific to their taste}`;
 
@@ -60,7 +64,8 @@ const IMG_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 async function insertAgent(userId: string, plan: Plan, budget: number | null = null): Promise<string> {
   const row: Record<string, unknown> = {
-    ...(budget && plan.category !== "cars" ? { price_note: budget } : {}),   // an item budget makes no sense for a car
+    // What they typed for this interest ("under $150 for sneakers") beats the budget chip; an item budget makes no sense for a car.
+    ...((plan.budget ?? budget) && plan.category !== "cars" ? { price_note: plan.budget ?? budget } : {}),
     user_id: userId, name: plan.name, keywords: plan.keywords, traits: plan.traits, makers: plan.makers,
     creators: plan.creators, size: plan.size, voice: plan.voice, mode: "ask", focus: plan.focus,
     ...(plan.avoid.length ? { learned: Object.fromEntries(plan.avoid.map((x) => [x, -2])) } : {}),
@@ -171,11 +176,11 @@ ${text ? `They also said: "${text}".` : ""}
 ${images.length ? `The ${images.length === 1 ? "photo shows" : `${images.length} photos show`} things they love. Read their taste from them (brands, styles, materials, colors, eras) and use it in the briefs where it fits.` : ""}
 ${liked.length ? `In a quick taste check they hearted: ${liked.join("; ")}. Use the makers, styles and materials these share.` : ""}
 ${passed.length ? `They passed on: ${passed.join("; ")}. Steer the briefs away from what these share.` : ""}
-${Object.keys(vibes).length ? `In plain words, the vibes they picked: ${Object.entries(vibes).map(([c, xs]) => `${c}: ${xs.join(", ")}`).join("; ")}.
+${Object.keys(vibes).length ? `The vibes they picked are the scout's main direction: don't add a style they didn't pick (if they picked "dive" for watches, a field watch they hearted doesn't make "field" a trait). In plain words, the vibes they picked: ${Object.entries(vibes).map(([c, xs]) => `${c}: ${xs.join(", ")}`).join("; ")}.
 Turn these vibes into concrete traits the scout can search for (for fragrance: the notes and
 scent families that give that vibe, e.g. "fresh & clean" → citrus, aquatic, musk; "sweet & cozy" → vanilla, tonka, amber).` : ""}
 ${Object.keys(brands).length ? `Brands they picked: ${Object.entries(brands).map(([c, xs]) => `${c}: ${xs.join(", ")}`).join("; ")}. Put these in that category's makers.` : ""}
-${budget ? `They usually spend up to $${budget} on one item.` : ""}
+${budget ? `They usually spend up to $${budget} on one item (the budget chip). If their own words give a different limit for one interest ("under $150 for sneakers"), put that in that brief's "budget"; their words win.` : ""}
 Make one agent brief per picked interest${text && !picked.length ? " (or one for what they said)" : ""}${text && picked.length ? ", plus one more if what they said is a separate hunt" : ""}.
 For an interest that isn't one of the categories, set category null and write it as "custom" (e.g. "Tech & gadgets" → custom "tech and gadgets").
 Each scout hunts a whole interest for weeks, not one item: make each brief wide (the makers, styles and kinds of things people
@@ -207,6 +212,8 @@ Use only what they said, picked or showed. Keep every list item short (1-4 words
     p.makers = [...new Set([...b, ...p.makers].map((x) => x.trim()))].slice(0, 10);
     // The size they tapped for this category beats anything guessed from their words.
     if (p.category && sizes[p.category]) p.size = sizes[p.category];
+    // Never "into" and "not into" the same thing (field watch listed under both): what they said no to wins.
+    if (p.avoid.length) p.traits = p.traits.filter((t) => !p.avoid.some((x) => norm(x) === norm(t) || norm(t).includes(norm(x)) || norm(x).includes(norm(t))));
     // Women's sizes: the scout hunts the women's department.
     if (/\bUS W\b|womenswear/i.test(p.size) && !p.traits.some((t) => /women/i.test(t))) p.traits = ["womens", ...p.traits].slice(0, 12);
   }

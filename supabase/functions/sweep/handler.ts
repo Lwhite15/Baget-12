@@ -1009,6 +1009,7 @@ export async function refreshFinds(limit: number, now = new Date(), fetchFn: typ
       if (p === "gone") {
         gone++;
         patch.sold_out = true;
+        patch.page_gone_at = now.toISOString();
         await db.update("finds", `listing_id=eq.${l.id}&status=eq.open`, { status: "removed" }).catch(() => {});
       } else if (p) {
         if (p.price && (!l.price || Math.abs(p.price - l.price) / l.price > 0.01) && plausiblePrice(l.price, p.price)) { patch.price = p.price; updated++; }

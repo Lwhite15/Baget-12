@@ -210,6 +210,18 @@ export function productFromHtml(html: string, pageUrl: string): PageProduct {
 }
 
 /** Reads a store page. "gone" when the store says the page no longer exists (404/410); null when it couldn't be read. */
+/** A product page that redirects to the store's homepage, a collection or a search page: the product is gone
+ *  (Oneness and many Shopify stores send removed products home instead of answering 404). */
+export function redirectedAway(fromUrl: string, toUrl: string): boolean {
+  try {
+    const a = new URL(fromUrl), b = new URL(toUrl);
+    const from = a.pathname.replace(/\/+$/, ""), to = b.pathname.replace(/\/+$/, "");
+    if (!from || from === to) return false;
+    if (!/\/(products?|p|item|itm|dp|shop)\//i.test(from + "/")) return false;   // only product pages
+    return to === "" || /^\/(collections?|search|shop|catalog|category|categories)(\/|$)/i.test(to) || /^\/(en|us|en-us)$/i.test(to);
+  } catch { return false; }
+}
+
 export async function pageProduct(pageUrl: string, fetchFn: FetchFn = fetch, timeoutMs = 8000): Promise<PageProduct | "gone" | null> {
   let url = safePublicUrl(pageUrl);
   for (let hop = 0; url && hop < 4; hop++) {
@@ -222,6 +234,7 @@ export async function pageProduct(pageUrl: string, fetchFn: FetchFn = fetch, tim
       const loc = res.headers.get("location");
       await res.body?.cancel();
       url = loc ? safePublicUrl(loc, url.toString()) : null;
+      if (url && redirectedAway(pageUrl, url.toString())) return "gone";
       continue;
     }
     if (res.status === 404 || res.status === 410) { await res.body?.cancel(); return "gone"; }

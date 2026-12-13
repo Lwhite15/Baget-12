@@ -2089,3 +2089,23 @@ await test("the website's found feed clamps its inputs and only answers GET", as
   const r = await fd.handler(new Request("https://proj.supabase.co/functions/v1/found", { method: "POST" }));
   assert.equal(r.status, 405);
 });
+
+await test("test report fixes: kids' pairs, store tags, gone pages, store search", async () => {
+  const m = await import("../functions/_shared/match.ts");
+  assert.equal(m.kidsItem("Vans x Supercross Old Skool (Youth)"), true);
+  assert.equal(m.kidsItem("Old Skool 36 Grade School"), true);
+  assert.equal(m.kidsItem("Air Jordan 1 Low (GS)"), true);
+  assert.equal(m.kidsItem("Nike Air Force 1 Low Protro Lenticular"), false);
+  assert.equal(m.realTrait("in-stock-lexington"), false);
+  assert.equal(m.realTrait("exclude"), false);
+  assert.equal(m.realTrait("raffles"), false);
+  assert.equal(m.realTrait("slip-on"), true);
+  const img = await import("../functions/_shared/images.ts");
+  assert.equal(img.redirectedAway("https://onenessboutique.com/products/nike-af1", "https://onenessboutique.com/"), true);
+  assert.equal(img.redirectedAway("https://store.com/products/a", "https://store.com/collections/sneakers"), true);
+  assert.equal(img.redirectedAway("https://store.com/products/a", "https://store.com/products/a-black"), false);
+  assert.equal(img.redirectedAway("http://store.com/products/a", "https://store.com/products/a"), false);
+  const go = await import("../functions/go/handler.ts");
+  assert.equal(go.storeSearchURL("https://onenessboutique.com/products/x", "Nike Air Force 1 \"Lenticular\""),
+    "https://onenessboutique.com/search?q=Nike%20Air%20Force%201%20Lenticular");
+});

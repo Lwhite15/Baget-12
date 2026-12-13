@@ -1,3 +1,4 @@
+import { realTrait } from "./match.ts";
 // The store map in action.
 //  * storeLeads: each hunt searches a rotating slice of its category's stores directly (site: searches), so every
 //    store on the map gets checked regularly, not only when Google happens to rank it.
@@ -196,7 +197,7 @@ export function shopifyListing(p: ShopifyProduct, domain: string, storeName: str
     ...(intl ? { orig_price: local, orig_currency: currency } : {}),
     url: `https://${domain}/products/${p.handle}`.slice(0, 1000), image_url: image.startsWith("//") ? `https:${image}` : image.slice(0, 500),
     drop_at: null, sold_out: false, creator: null,
-    traits: [...new Set([...(p.product_type ? [p.product_type.toLowerCase()] : []), ...tags])].slice(0, 10),
+    traits: [...new Set([...(p.product_type ? [p.product_type.toLowerCase()] : []), ...tags])].filter(realTrait).slice(0, 10),
     tags: intl ? ["catalog", "intl"] : ["catalog"], sizes_in_stock: sizes.length ? sizes : null, sku: "",
   };
 }

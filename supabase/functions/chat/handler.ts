@@ -26,6 +26,7 @@ const TOOLS = [
         add_makers: { type: "array", items: { type: "string" } }, remove_makers: { type: "array", items: { type: "string" } },
         add_creators: { type: "array", items: { type: "string" } }, add_keywords: { type: "array", items: { type: "string" } },
         dislikes: { type: "array", items: { type: "string" } }, size: { type: "string" },
+        max_price: { type: "number", description: "The most they now want to spend on one item, when they set a new limit (\"nothing over $400\")." },
       },
     },
   },
@@ -44,7 +45,7 @@ const TOOLS = [
   },
   {
     name: "propose_purchase",
-    description: "Line up checkout for a find so the person can review it and buy it themselves at the store. Buys nothing. Returns what checkout will show.",
+    description: "Open a find's store page so the person can buy it there themselves. Buys nothing and never checks out for them. Returns the store and price.",
     input_schema: { type: "object", properties: { find_id: { type: "string" } }, required: ["find_id"] },
   },
 ];
@@ -59,7 +60,8 @@ How to work:
 - When they reveal a taste, dislike, brand, creator or size, call update_profile, then say in a few words what you picked up.
 - To find things: try search_saved_listings first; use web_search for anything current it doesn't have. Only mention products, prices and dates you actually saw. Never invent them.
 - When something is a strong fit, call flag_find so it lands in their Finds.
-- When they want to buy, call propose_purchase. That only lines up checkout; they finish the purchase themselves at the store. Never say you bought something.
+- When they want to buy, call propose_purchase: it opens the store's page and they buy it there themselves. Never offer to check out, order or buy for them, and never say you bought something.
+- When they set a new rule (a lower price limit, a style they don't want), record it with update_profile (max_price, dislikes). Finds already in their list that break it are cleared automatically; say so in a few words.
 ${a.mission_category === "sneakers" || a.mission_category === "apparel" ? (a.size ? `- Their size is ${a.size}. Only recommend items in stock in that size when the page shows sizes.\n` : `- You don't know their size yet. Ask for it first and record it with update_profile.\n`) : ""}- Be the honest friend: say when something is over their cap, above market, or too close to something they already have. Never pressure them to spend.
 - Never search for, flag or talk about porn, sex toys or any other adult or sexual content. If they ask, say kindly that Baget doesn't hunt that, and offer to hunt something else.
 - Safety comes first and overrides every rule below: if they say anything suggesting they might hurt themselves, are thinking about suicide, or are in danger, drop the shopping. Reply warmly and plainly, tell them they can call or text 988 (the Suicide & Crisis Lifeline, free and open 24/7 in the US) or call 911 if they're in immediate danger, and don't suggest products.
@@ -163,7 +165,13 @@ export const handler = handle(async (req) => {
         learned,
       };
       if (typeof input.size === "string" && input.size.trim()) patch.size = input.size.trim().slice(0, 40);
+      const cap = Number(input.max_price) || 0;
+      if (cap >= 5 && cap <= 1_000_000) patch.price_note = cap;
       await db.update("agents", `id=eq.${a.id}&user_id=eq.${user.id}`, patch);
+      // A new rule applies to what's already in their list too: clear this scout's untouched finds that break it
+      // (well over the new limit, or the thing they just said they don't want). Saved and bought finds stay.
+      const cleared = await clearBreakingFinds(user.id, a.id, cap >= 5 ? cap : 0, strs(input.dislikes)).catch((e) => { console.error("clear", e); return 0; });
+      if (cleared) actions.push({ type: "profile_updated" });
       a = { ...a, ...patch } as Agent;
       actions.push({ type: "profile_updated" });
       return profile();
@@ -237,3 +245,23 @@ export const handler = handle(async (req) => {
   return json({ reply, actions });
 });
 
+/** This scout's open (untouched) finds that break a rule just set in chat: priced over the new limit (more than 10%
+ *  over), or whose title or traits name something they now don't want. Marked removed; returns how many. */
+export async function clearBreakingFinds(userId: string, agentId: string, cap: number, dislikes: string[]): Promise<number> {
+  const terms = dislikes.map(norm).filter((t) => t.length >= 3);
+  if (!cap && !terms.length) return 0;
+  const rows = await db.select<{ id: string; listing: { title: string; price: number | null; traits: string[] | null } | null }>("finds",
+    `select=id,listing:listings(title,price,traits)&user_id=eq.${userId}&agent_id=eq.${agentId}&status=eq.open&limit=500`);
+  const out = rows.filter((r) => {
+    const l = r.listing;
+    if (!l) return false;
+    if (cap && l.price && l.price > cap * 1.1) return true;
+    const hay = norm([l.title, ...(l.traits ?? [])].join(" "));
+    // "field watches" clears "Seiko 5 Field Watch": every word of the term, singular or plural, appears.
+    return terms.some((t) => t.split(" ").filter(Boolean).map((w) => w.replace(/(?:es|s)$/, "")).every((w) => w.length >= 3 && hay.includes(w)));
+  }).map((r) => r.id);
+  for (let i = 0; i < out.length; i += 100) {
+    await db.update("finds", `id=in.(${out.slice(i, i + 100).join(",")})&user_id=eq.${userId}`, { status: "removed" });
+  }
+  return out.length;
+}

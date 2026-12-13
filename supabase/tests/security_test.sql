@@ -1114,3 +1114,11 @@ update public.agents set sweep_claimed_at = now() - interval '22 hours' where us
 set role service_role;
 select t.ok(t.n($$select * from public.sweep_candidates(20, 30, '12121212-0000-0000-0000-000000000012', null)$$) = 2, 'finished hunts fall back to the usual cooldown');
 reset role;
+
+-- Test report fixes (Dec 13): settings saves keep keys they don't mention; store tags aren't traits.
+update public.profiles set settings = '{"department": "men", "sweepMinutes": 360}'::jsonb where id = 'eeeeeeee-0000-0000-0000-000000000005';
+update public.profiles set settings = '{"sweepMinutes": 1440, "avatar": {"style": "emoji"}}'::jsonb where id = 'eeeeeeee-0000-0000-0000-000000000005';
+select t.ok((select settings ->> 'department' = 'men' and settings ->> 'sweepMinutes' = '1440' and settings ? 'avatar'
+               from public.profiles where id = 'eeeeeeee-0000-0000-0000-000000000005'), 'a settings save keeps the department the server set and takes the new values');
+select t.ok(not public.real_trait('exclude') and not public.real_trait('in-stock-lexington') and not public.real_trait('raffles')
+            and public.real_trait('slip-on') and public.real_trait('kool grey'), 'store bookkeeping tags are not product traits');
