@@ -72,4 +72,9 @@ investments, flips or resale.
   (caption the reply time), then highlighted close-ups: the one it says to skip with its price, the best value with its
   price, its honest line quoted, and its offer to keep hunting. Crop out any line about restocks or resale.
 
+- **Build it for me**: a "build me a set of N under $X" chat (binder page, display shelf). Hook card "$50 / I asked my AI
+  scout to start my Pokémon binder", the ask up close, the thinking sped up (caption the real reply time), then one
+  still of its numbered list held with a tiny `speed`, with the `hl` box moving #1 → #2 → #3 (name + price as shown, or
+  its own words when it gave no price), its honest caveat highlighted, and one pick shown as a card on Today or Finds.
+
 New formats are welcome. Write them down here when one works.
