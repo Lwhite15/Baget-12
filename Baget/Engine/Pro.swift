@@ -33,7 +33,7 @@ private struct SubscriptionReply: Decodable { let applied: Bool?; let pro: Bool?
 
 extension AppStore {
     static let proProductIDs = ["baget.pro.monthly", "baget.pro.yearly"]
-    static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    static let termsURL = URL(string: "https://shopbaget.com/terms/")!
     static let privacyURL = URL(string: "https://shopbaget.com/privacy/")!
 
     var isPro: Bool { plan?.pro ?? false }

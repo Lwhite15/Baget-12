@@ -57,7 +57,7 @@ data class PlanInfo(
     }
 }
 
-const val TERMS_URL = "https://play.google.com/intl/en_us/about/play-terms/"
+const val TERMS_URL = "https://shopbaget.com/terms/"
 const val PRIVACY_URL = "https://shopbaget.com/privacy/"
 val PRO_PRODUCT_IDS = listOf("baget.pro.monthly", "baget.pro.yearly")
 
