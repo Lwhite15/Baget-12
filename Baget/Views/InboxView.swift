@@ -87,6 +87,7 @@ struct InboxView: View {
 /// How often agents search, quiet hours, what they text you about, and metrics.
 struct AlertSettingsForm: View {
     @Environment(AppStore.self) private var store
+    @Environment(Router.self) private var router
     var onSimulate: () -> Void = {}
     @State private var permission: UNAuthorizationStatus = .notDetermined
     @AppStorage("baget.analyticsEnabled") private var metricsOn = true
