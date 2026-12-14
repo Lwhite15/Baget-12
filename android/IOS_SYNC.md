@@ -3,7 +3,7 @@
 The Android app mirrors the iPhone app. Every Monday a scheduled task ports the iPhone changes made since the
 commit below, then moves this marker forward.
 
-last-synced-ios-commit: cc205d7ea420431f44efdd399b2c3caa05a39a31
+last-synced-ios-commit: 08c17c0f163e9374ee7ee702f6c00536fb5b8bab
 
 ## Not ported, on purpose
 
@@ -41,3 +41,9 @@ iOS widgets and the notification extension) are covered by their Android counter
   app's text lives in Baget/Localizable.xcstrings; Android's screens still use plain English strings and send
   "lang": "en" to the server. Porting means moving every screen's text into res/values*/strings.xml and adding
   Android's per-app language setting. Everything else up to the marker above is ported.
+- iPhone app translations (11 languages for the welcome, notification ask, swipe Today, taste setup and test-report
+  fixes): the Android app is English-only so far, so there is no strings catalog to add them to.
+- Rating/notification prompt "test run" guard (screenshot, demo and smoke-test launch flags, debug builds only):
+  iPhone QA plumbing; Android has none of those launch modes.
+- Duo open (Baget's own top bar, Duo layouts with the inner display sideways, Today card left of the fold with
+  why-it-fits right of it): built on the iPhone Duo fold layout, like the other Duo items above.

@@ -19,11 +19,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.automirrored.filled.ListAlt
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.material3.Text
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -243,15 +241,16 @@ fun Plate(item: Item, label: String, height: Dp = 120.dp, live: Boolean = false,
 
 /**
  * The brand on a product card: the name in the system font, semibold (same as product titles). The whole name always
- * shows (up to two lines). White with a soft shadow; dark on a white photo backdrop. Live drops get a solid hot badge.
+ * shows (up to two lines). White on a dark glass capsule (plain white text vanished on white product photos).
+ * Live drops get a solid hot badge.
  */
 @Composable
-fun BrandTag(text: String, live: Boolean = false, onWhite: Boolean = false) {
-    val style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
-        shadow = if (live || onWhite) null else Shadow(Color.Black.copy(alpha = 0.55f), Offset(0f, 2f), 12f))
-    if (live) Box(Modifier.clip(RoundedCornerShape(50)).background(T.hot).padding(horizontal = 9.dp, vertical = 4.dp)) {
+fun BrandTag(text: String, live: Boolean = false) {
+    val style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+    Box(Modifier.clip(RoundedCornerShape(50)).background(if (live) T.hot else Color.Black.copy(alpha = 0.45f))
+        .padding(horizontal = 9.dp, vertical = 4.dp)) {
         Text(text, style = style, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    } else Text(text, style = style, color = if (onWhite) Color.Black.copy(alpha = 0.85f) else Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
 }
 
 /** A product photo (or brand letters) in a small rounded square. */
