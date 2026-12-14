@@ -60,7 +60,11 @@ investments, flips or resale.
 - **Rarest thing my AI found**: open on the find's sheet up close ("My AI scout found a LEGO set they stopped making
   in 20XX" only if the sheet or chat says so), then why it's rare in the scout's own words, then the price as shown.
 - **First set / first pack**: a beginner chat ("my nephew just got into Pokémon") and the scout's real pick up close,
-  with what it said to skip.
+  with what it said to skip. Hook card "$60 / My nephew just got into Pokémon cards.", the ask up close, the thinking sped up
+  (caption the real reply time), the pick held up close (name + price as shown, then what's in it), then one highlighted
+  close-up per thing it said to skip, ending on its own price-check line. When the answer is only on screen for a frame
+  before the chat scrolls (long replies), hold that frame: append it as a still to a trimmed source and cut from that,
+  since a one-frame window with a tiny `speed` can pick up the next frame.
 
 - **If I could only own one**: hook card "ONE / If I could only ever buy one X…", the ask sent (phone, sped up, caption
   the real reply time), the scout's single pick up close with its price as shown, then its honest caveat highlighted
