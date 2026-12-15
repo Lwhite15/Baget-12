@@ -81,4 +81,10 @@ investments, flips or resale.
   still of its numbered list held with a tiny `speed`, with the `hl` box moving #1 → #2 → #3 (name + price as shown, or
   its own words when it gave no price), its honest caveat highlighted, and one pick shown as a card on Today or Finds.
 
+- **Discontinued, and what to wear instead**: open on the photo of a discontinued find the scout flagged, then its name,
+  price and why line, its honest caveat (auction, fill level), and its reaction to a silly price. Second act: ask what
+  still in stores smells close, the thinking sped up (caption the real reply time), then the closest one and its price as
+  the scout saw it, stock caveat included. Needs chats that ask it to find one and add it to Finds; launching the app
+  with `-baget.findsSort newest` puts the flagged find at the top of Finds, so it can be opened up close.
+
 New formats are welcome. Write them down here when one works.
