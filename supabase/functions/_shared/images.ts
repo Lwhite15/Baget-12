@@ -5,6 +5,7 @@
 // 3. Download a few and let Claude pick the one that shows this exact product, or none.
 // 4. Keep a copy in our own storage, so the app can always load it (stores also block apps from loading their images).
 // A wrong photo is worse than no photo, so anything uncertain stays empty and the app shows the brand tile.
+import { Buffer } from "node:buffer";
 import { SUPABASE_URL, alertOwner, claude, db, env } from "./platform.ts";
 
 const BLOCKED_HOST = /^(localhost|.+\.local|.+\.internal|.+\.localdomain|metadata\.google\.internal)$/i;
@@ -255,13 +256,26 @@ async function readBytes(res: Response, limit: number, stopAtHead = false): Prom
   const dec = new TextDecoder();
   let text = "";
   let bytes = 0;
+  // Only the new piece (plus a few characters of overlap) is searched each time: searching the whole page again on every
+  // chunk used up the server's CPU allowance and got hunts cut off.
+  let tail = "", head = false, ld = false, ldDone = false;
   while (bytes < limit) {
     const { done, value } = await reader.read();
     if (done) break;
     bytes += value.byteLength;
-    text += dec.decode(value, { stream: true });
+    const piece = dec.decode(value, { stream: true });
+    text += piece;
+    if (!stopAtHead) continue;
+    let fresh = tail + piece;
+    tail = fresh.slice(-20);
+    head ||= /<\/head>/i.test(fresh);
+    if (!ld) {
+      const at = fresh.search(/application\/ld\+json/i);
+      if (at >= 0) { ld = true; fresh = fresh.slice(at); }
+    }
+    if (ld && !ldDone) ldDone = /<\/script>/i.test(fresh);
     // Product JSON-LD often sits after </head>, so keep reading a little past it.
-    if (stopAtHead && /<\/head>/i.test(text) && /application\/ld\+json[\s\S]*?<\/script>/i.test(text) && bytes > 200_000) break;
+    if (head && ldDone && bytes > 200_000) break;
   }
   await reader.cancel().catch(() => {});
   return text;
@@ -277,9 +291,8 @@ export async function downloadImage(url: string, fetchFn: FetchFn = fetch, minBy
   if (!IMAGE_TYPES.includes(type)) { await got.res.body?.cancel(); return null; }
   const buf = new Uint8Array(await got.res.arrayBuffer());
   if (buf.byteLength < minBytes || buf.byteLength > 3_700_000) return null;
-  let bin = "";
-  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
-  return { media_type: type, data: btoa(bin) };
+  // Buffer, not btoa/atob: about 50x less CPU per photo, and all hunts in a worker share one 2-second CPU allowance.
+  return { media_type: type, data: Buffer.from(buf.buffer, buf.byteOffset, buf.byteLength).toString("base64") };
 }
 
 type Claude = typeof claude;
@@ -409,7 +422,7 @@ export async function smaller(bytes: Uint8Array, type: string): Promise<{ bytes:
 
 export async function storePhoto(key: string, img: ChosenImage): Promise<string> {
   try {
-    const raw = Uint8Array.from(atob(img.data), (c) => c.charCodeAt(0));
+    const raw = new Uint8Array(Buffer.from(img.data, "base64"));
     const { bytes, type } = await smaller(raw, img.media_type);
     const ext = type.split("/")[1].replace("jpeg", "jpg");
     const path = `${await sha(key)}.${ext}`;

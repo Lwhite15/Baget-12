@@ -188,7 +188,7 @@ await test("scheduled hunt (one scout, own worker): web search, continue a pause
 await test("scheduler claims due scouts and starts each hunt in its own worker", async () => {
   const started: any[] = [];
   reset([
-    [/rpc\/claim_sweeps/, (_u, _i, b) => { assert.equal(b.p_limit, 20); return ok([{ ...jumpman, id: "a1" }, { ...jumpman, id: "a2" }]); }],
+    [/rpc\/claim_sweeps/, (_u, _i, b) => { assert.equal(b.p_limit, 4, "a few at a time: hunts can share one worker's CPU allowance"); return ok([{ ...jumpman, id: "a1" }, { ...jumpman, id: "a2" }]); }],
     [/rpc\/send_release_reminders/, () => ok(2)],
     [/POST .*functions\/v1\/sweep/, (_u, init, b) => { started.push({ b, secret: (init.headers as any)["x-baget-secret"] }); return ok({ swept: 1, found: 0 }); }],
   ]);
@@ -1973,6 +1973,54 @@ await test("tandem: grounded Gemini while the free allowance lasts, then Flash-L
   assert.equal(logged.at(-1).searches, 1);
   delete process.env.GEMINI_API_KEY; delete process.env.SERPER_API_KEY;
   assert.equal(await G.geminiHunt("x"), null, "off without a key");
+});
+
+await test("Gemini out of credits: the owner is told once, and the hunt carries on without it", async () => {
+  const G = await import("../functions/_shared/gemini.ts");
+  process.env.GEMINI_API_KEY = "g-key";
+  const notes: any[] = [];
+  reset([
+    [/rpc\/gemini_grounded_month/, () => ok(0)],
+    [/generativelanguage\.googleapis\.com/, () => ok({ error: { code: 402, message: "Your prepayment credits are depleted." } }, 402)],
+    [/rest\/v1\/claude_usage/, () => ok([])],
+    [/GET .*rest\/v1\/notes/, () => ok(notes.length ? [{ id: "n1" }] : [])],
+    [/GET .*rest\/v1\/app_admins/, () => ok([{ user_id: "owner" }])],
+    [/POST .*rest\/v1\/notes/, (_u, _i, b) => { notes.push(...b); return new Response(null, { status: 201 }); }],
+  ]);
+  G.resetGrounded();
+  assert.equal(await G.geminiHunt("x"), null);
+  assert.equal(notes.length, 1, "one text, though both search modes were refused");
+  assert.equal(notes[0].user_id, "owner");
+  assert.match(notes[0].body, /^\[gemini\].*out of Google credits/);
+  G.resetGrounded();
+  delete process.env.GEMINI_API_KEY;
+});
+
+await test("photos: bytes survive the trip to base64 and back, and a 1.5 MB photo is cheap to convert", async () => {
+  const I = await import("../functions/_shared/images.ts");
+  const bytes = new Uint8Array(1_500_000).map((_, i) => (i * 31 + (i >> 8)) & 255);
+  const img = async () => new Response(bytes, { headers: { "content-type": "image/jpeg" } });
+  const got = (await I.downloadImage("https://cdn.shop.com/a.jpg", img as any))!;
+  assert.equal(got.data, btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join("")));
+  let stored: Uint8Array | null = null;
+  reset([[/storage\/v1\/object\/product-photos/, (_u, init) => { stored = init.body as Uint8Array; return ok({}); }]]);
+  await I.storePhoto("k", { source: "https://cdn.shop.com/a.jpg", ...got });
+  assert.ok(stored && Buffer.from(stored).equals(Buffer.from(bytes)), "the stored photo is byte for byte the original");
+  const t = process.cpuUsage();
+  for (let i = 0; i < 10; i++) await I.downloadImage("https://cdn.shop.com/a.jpg", img as any);
+  const ms = (process.cpuUsage(t).user + process.cpuUsage(t).system) / 1000;
+  assert.ok(ms < 300, `10 photos took ${Math.round(ms)} ms of CPU`);
+});
+
+await test("page photos: found even when the markers are split across chunks, and reading stops early", async () => {
+  const I = await import("../functions/_shared/images.ts");
+  const page = `<html><head><title>x</title></he|ad><body><script type="application/ld|+json">{"@type":"Product","name":"Shoe","image":"https://cdn.shop.com/shoe.jpg"}</scr|ipt>`;
+  let sent = 0;
+  const chunks = [...page.split("|"), ...Array(60).fill("<p>filler</p>".repeat(1200))].map((x) => new TextEncoder().encode(x));
+  const body = () => new ReadableStream({ pull(c) { if (sent < chunks.length) c.enqueue(chunks[sent++]); else c.close(); } });
+  const r = await I.pageImages("https://shop.com/products/shoe", (async () => new Response(body(), { headers: { "content-type": "text/html" } })) as any);
+  assert.deepEqual(r, ["https://cdn.shop.com/shoe.jpg"]);
+  assert.ok(sent < 25, `stopped soon after 200 KB (read ${sent} of ${chunks.length} chunks)`);
 });
 
 console.log(`\n${passed} passed${process.exitCode ? ", some FAILED" : ""}`);

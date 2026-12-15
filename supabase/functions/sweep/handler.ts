@@ -799,7 +799,8 @@ async function collectBatches() {
   return applied;
 }
 
-/** Starts one scheduled hunt in its own worker and waits for it (each worker has its own time and memory budget). */
+/** Starts one scheduled hunt as its own request and waits for it. Supabase may run several of these in one worker, and
+ *  they then share its 2-second CPU allowance: that's why only a few start at a time (SWEEP_BATCH). */
 async function dispatchOne(a: Candidate) {
   const r = await fetch(`${env("SUPABASE_URL")}/functions/v1/sweep`, {
     method: "POST",
@@ -1153,11 +1154,12 @@ export const handler = handle(async (req) => {
   let trigger: "scheduled" | "manual";
   if (isScheduler(req)) {
     trigger = "scheduled";
-    // Dispatcher: claim the next scouts due and start each hunt in its own worker, so one slow hunt can't hold up or
-    // crash the rest. Every 5 minutes × SWEEP_BATCH (20) = up to 5,760 hunts a day.
+    // Dispatcher: claim the next scouts due and start each hunt as its own request, so one slow hunt can't hold up the
+    // rest. Every 5 minutes × SWEEP_BATCH (4) = up to 1,152 hunts a day. With 20 at once, the 9 AM rush ran out of the
+    // CPU allowance its hunts share and up to 12 were cut off midway and had to start over (Dec 14, 2026).
     // Release reminders people set are due on the minute they picked, so they're checked every tick.
     const reminders = await db.rpc<number>("send_release_reminders", {}).catch((e) => { console.error("reminders", e); return 0; });
-    const due = await db.rpc<Candidate[]>("claim_sweeps", { p_limit: num("SWEEP_BATCH", 20), p_daily_cap: dailyCap });
+    const due = await db.rpc<Candidate[]>("claim_sweeps", { p_limit: num("SWEEP_BATCH", 4), p_daily_cap: dailyCap });
     const results = await Promise.allSettled(due.map((a) => dispatchOne(a)));
     const failed = results.filter((r) => r.status === "rejected").length;
     if (failed) console.error("dispatch", `${failed} of ${due.length} hunts didn't start`);

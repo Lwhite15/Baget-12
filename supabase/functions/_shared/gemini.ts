@@ -4,7 +4,7 @@
 //    Gemini with Google Search built in.
 //  * After that (or if grounding fails): the same model searching through Baget's own search (Serper, ~$0.001 each).
 // Google retires models for new accounts; each mode tries a short list and remembers the first one that answers.
-import { db, env, logUsage, parseJSON } from "./platform.ts";
+import { alertOwner, db, env, logUsage, parseJSON } from "./platform.ts";
 import { hitsText, serperSearch } from "./search.ts";
 
 type FetchFn = typeof fetch;
@@ -43,7 +43,15 @@ async function callOne(model: string, body: Record<string, unknown>, fetchFn: Fe
   if (r.status === 404) { console.error("gemini", model, "not available"); return "gone"; }
   // Busy or over quota on this model: try the next one.
   if (r.status === 429 || r.status >= 500) { console.error("gemini", model, r.status, (await r.text()).slice(0, 160)); return "busy"; }
-  if (!r.ok) { console.error("gemini", model, r.status, (await r.text()).slice(0, 200)); return null; }
+  if (!r.ok) {
+    const text = (await r.text()).slice(0, 200);
+    console.error("gemini", model, r.status, text);
+    if (r.status === 402 || /credit|billing/i.test(text)) {
+      await alertOwner("gemini", "The second scout (Gemini) stopped working: it's out of Google credits. Top up at aistudio.google.com. " +
+        "Until then hunts run on Claude alone and bring back fewer finds.");
+    }
+    return null;
+  }
   return await r.json() as Reply;
 }
 /** Calls the model that last worked, or tries the list until one answers. Returns the reply and the model used. */
