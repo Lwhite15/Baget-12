@@ -1996,6 +1996,27 @@ await test("Gemini out of credits: the owner is told once, and the hunt carries 
   delete process.env.GEMINI_API_KEY;
 });
 
+await test("Claude out of credits: the owner is told right away, once; an ordinary hiccup tells nobody", async () => {
+  const notes: any[] = [];
+  let reply = () => ok({ type: "error", error: { type: "invalid_request_error", message: "Your credit balance is too low to access the Anthropic API." } }, 400);
+  reset([
+    [/api\.anthropic\.com/, () => reply()],
+    [/GET .*rest\/v1\/notes/, () => ok(notes.length ? [{ id: "n1" }] : [])],
+    [/GET .*rest\/v1\/app_admins/, () => ok([{ user_id: "owner" }])],
+    [/POST .*rest\/v1\/notes/, (_u, _i, b) => { notes.push(...b); return new Response(null, { status: 201 }); }],
+  ]);
+  const ask = () => P.claude({ messages: [{ role: "user", content: "hi" }] });
+  await assert.rejects(ask, /out of Claude credit/);
+  await assert.rejects(ask, /out of Claude credit/);
+  assert.equal(notes.length, 1);
+  assert.equal(notes[0].kind, "feedback", "the kind that always texts, at any hour");
+  assert.match(notes[0].body, /^\[claude\].*out of credits/);
+  notes.length = 0;
+  reply = () => ok({ error: { message: "max_tokens: too large" } }, 400);
+  await assert.rejects(ask, /couldn't reach Claude/);
+  assert.equal(notes.length, 0);
+});
+
 await test("photos: bytes survive the trip to base64 and back, and a 1.5 MB photo is cheap to convert", async () => {
   const I = await import("../functions/_shared/images.ts");
   const bytes = new Uint8Array(1_500_000).map((_, i) => (i * 31 + (i >> 8)) & 255);

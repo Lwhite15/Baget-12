@@ -213,6 +213,11 @@ export async function claude(body: Record<string, unknown>): Promise<ClaudeRespo
     last = `${r.status} ${(await r.text()).slice(0, 600)}`;
     if (![408, 429, 500, 502, 503, 504, 529].includes(r.status)) break;   // a real request problem: retrying won't help
   }
+  // Out of credit (or at the account's spending limit): every hunt and chat stops, so the owner hears about it right away.
+  if (/credit balance|billing|usage limits/i.test(last)) {
+    await alertOwner("claude", "Claude stopped working: it's out of credits or at its spending limit. Add credit at console.anthropic.com. " +
+      "Until then scouts can't hunt, chat or check photos.");
+  }
   if (/^(429|529)/.test(last)) throw new HttpError(503, "Claude is busy right now. Try again in a minute.", `Claude ${last}`);
   if (/API key|authentication|401/.test(last)) throw new HttpError(503, "The agents can't reach Claude (API key problem).", `Claude ${last}`);
   if (/credit|billing|balance/i.test(last)) throw new HttpError(503, "The agents are out of Claude credit. Add credit at console.anthropic.com.", `Claude ${last}`);
