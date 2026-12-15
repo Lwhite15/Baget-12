@@ -1,0 +1,29 @@
+# Search traffic for shopbaget.com from Google Search Console and Bing Webmaster Tools (last 28 days vs the 28 before):
+# totals, top searches and top pages, in the run's summary and notices. Read-only. Mondays, and by hand.
+name: Search stats
+on:
+  schedule:
+    - cron: "41 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sign in to Google (keyless)
+        id: g
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/657519393653/locations/global/workloadIdentityPools/github/providers/baget-repo
+          service_account: baget-play-upload@rising-ethos-515002-f7.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+      - name: Pull Google and Bing
+        env:
+          GOOGLE_TOKEN: ${{ steps.g.outputs.access_token }}
+          BING_KEY: ${{ secrets.BING_WEBMASTER_KEY }}
+        run: python3 scripts/search_stats.py
