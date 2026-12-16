@@ -665,6 +665,7 @@ struct BirthdayRow: View {
     @State private var month = Calendar.current.component(.month, from: .now)
     @State private var day = Calendar.current.component(.day, from: .now)
     @State private var loaded = false
+    @State private var picking = false
     var showsCaption = true
 
     private static let months: [String] = {
@@ -686,17 +687,36 @@ struct BirthdayRow: View {
             }
             .disabled(!loaded)
             if on {
-                HStack(spacing: 10) {
-                    Picker("Month", selection: $month) {
-                        ForEach(1...12, id: \.self) { m in Text(Self.months[m - 1]).tag(m) }
+                // One "Date · May 4" row; tapping it opens a month and day wheel right below (option A, Dec 16).
+                Divider().overlay(Theme.line)
+                Button { withAnimation(.snappy) { picking.toggle() } } label: {
+                    HStack {
+                        Text("Date").foregroundStyle(Theme.ink)
+                        Spacer()
+                        Text(Birthday.label(String(format: "%02d-%02d", month, min(day, daysIn))) ?? "")
+                            .foregroundStyle(Theme.cyan)
+                        Image(systemName: "chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(Theme.cyan)
+                            .rotationEffect(.degrees(picking ? 180 : 0))
                     }
-                    Picker("Day", selection: $day) {
-                        ForEach(1...daysIn, id: \.self) { d in Text("\(d)").tag(d) }
-                    }
-                    Spacer()
+                    .contentShape(Rectangle())
                 }
-                .pickerStyle(.menu)
-                .tint(Theme.cyan)
+                .buttonStyle(.plain)
+                .accessibilityHint(Text("Change your birthday"))
+                if picking {
+                    HStack(spacing: 0) {
+                        Picker("Month", selection: $month) {
+                            ForEach(1...12, id: \.self) { m in Text(Self.months[m - 1]).tag(m) }
+                        }
+                        .frame(maxWidth: .infinity)
+                        Picker("Day", selection: $day) {
+                            ForEach(1...daysIn, id: \.self) { d in Text("\(d)").tag(d) }
+                        }
+                        .frame(width: 90)
+                    }
+                    .pickerStyle(.wheel)
+                    .frame(height: 150)
+                    .clipped()
+                }
             }
         }
         .task {

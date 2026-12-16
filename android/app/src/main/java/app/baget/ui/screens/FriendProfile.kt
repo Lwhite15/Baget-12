@@ -529,9 +529,52 @@ fun BirthdayRow(showsCaption: Boolean = true) {
         SwitchRow("My birthday", if (showsCaption) "Month and day only. Friends get a heads-up when it's coming up, with gift ideas for your taste." else null, on) {
             if (loaded) { on = it; save() }
         }
-        if (on) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            MenuPick(Birthday.monthNames, month - 1) { month = it + 1; if (day > Birthday.daysIn(month)) day = Birthday.daysIn(month); save() }
-            MenuPick((1..Birthday.daysIn(month)).map { "$it" }, day - 1) { day = it + 1; save() }
+        // One "Date · May 4" row; tapping it opens a sheet with month and day lists (option A, Dec 16).
+        if (on) {
+            var picking by remember { mutableStateOf(false) }
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { picking = true }.padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Txt("Date", modifier = Modifier.weight(1f))
+                Txt(Birthday.label("%02d-%02d".format(month, minOf(day, Birthday.daysIn(month)))) ?: "", color = T.accent, weight = FontWeight.SemiBold)
+                Icon(Icons.Filled.KeyboardArrowDown, null, tint = T.accent, modifier = Modifier.size(20.dp))
+            }
+            if (picking) BirthdaySheet(month, day, onDone = { m, d -> month = m; day = d; picking = false; save() }, onDismiss = { picking = false })
+        }
+    }
+}
+
+/** Month and day lists side by side in a bottom sheet, with Done. No year: Baget only keeps month and day. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BirthdaySheet(month0: Int, day0: Int, onDone: (Int, Int) -> Unit, onDismiss: () -> Unit) {
+    var m by remember { mutableIntStateOf(month0) }
+    var d by remember { mutableIntStateOf(day0) }
+    val days = Birthday.daysIn(m)
+    if (d > days) d = days
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = T.menu) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Txt("Your birthday", size = T.body, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                TextButton(onClick = { onDone(m, d) }) { Txt("Done", color = T.accent, weight = FontWeight.Bold) }
+            }
+            Row(Modifier.fillMaxWidth().height(260.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                PickList(Birthday.monthNames, m - 1, Modifier.weight(1f)) { m = it + 1 }
+                PickList((1..days).map { "$it" }, d - 1, Modifier.width(88.dp)) { d = it + 1 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PickList(options: List<String>, selected: Int, modifier: Modifier, onPick: (Int) -> Unit) {
+    val list = androidx.compose.foundation.lazy.rememberLazyListState(initialFirstVisibleItemIndex = (selected - 2).coerceAtLeast(0))
+    androidx.compose.foundation.lazy.LazyColumn(modifier.clip(RoundedCornerShape(14.dp)).background(T.panel), state = list) {
+        items(options.size) { i ->
+            val on = i == selected
+            Box(Modifier.fillMaxWidth().clickable { onPick(i) }.background(if (on) T.accent.copy(alpha = 0.18f) else Color.Transparent)
+                .padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Txt(options[i], color = if (on) T.accent else T.ink, weight = if (on) FontWeight.Bold else FontWeight.Normal)
+            }
         }
     }
 }
