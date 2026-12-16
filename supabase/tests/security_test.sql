@@ -1122,3 +1122,7 @@ select t.ok((select settings ->> 'department' = 'men' and settings ->> 'sweepMin
                from public.profiles where id = 'eeeeeeee-0000-0000-0000-000000000005'), 'a settings save keeps the department the server set and takes the new values');
 select t.ok(not public.real_trait('exclude') and not public.real_trait('in-stock-lexington') and not public.real_trait('raffles')
             and public.real_trait('slip-on') and public.real_trait('kool grey'), 'store bookkeeping tags are not product traits');
+
+-- Hardening (Dec 16): trigger functions aren't API endpoints.
+select t.ok(not has_function_privilege('anon', 'public.rehome_finds()', 'execute')
+            and not has_function_privilege('authenticated', 'public.notify_report()', 'execute'), 'trigger functions cannot be called through the API');
