@@ -221,7 +221,8 @@ export async function storeFeeds(limit: number, now = new Date(), fetchFn: Fetch
     if (decants.has(d.domain)) continue;
     const got = await shopifyProducts(d.domain, d.shopify === true ? currencies.get(d.domain) ?? null : null, fetchFn).catch(() => null);
     if (!got) {
-      if (d.shopify !== false) await db.update("stores", `domain=eq.${d.domain}`, { shopify: false }).catch(() => {});
+      // Every category's row: one left unmarked (a category learned later) put the store back in line every 3 hours.
+      await db.update("stores", `domain=eq.${d.domain}`, { shopify: false }).catch(() => {});
       continue;
     }
     // Stores outside the US: prices converted to dollars, the store's own price kept alongside.
@@ -242,12 +243,15 @@ export async function storeFeeds(limit: number, now = new Date(), fetchFn: Fetch
       for (const l of scored) if (!list.some((x) => x.fingerprint === l.fingerprint)) list.push(l);
       byUser.set(a.user_id, list);
     }
+    const priced = new Set<string>();   // the store's own price is the same for everyone: saved once per product
     for (const [user, list] of byUser) {
       const saved = await db.rpc<{ id: string; fingerprint: string }[]>("upsert_listings", { p_user: user, p_listings: list }).catch(() => []);
       if (!saved.length) continue;
       for (const s of saved) {
         const l = list.find((x) => x.fingerprint === s.fingerprint) as { orig_price?: number; orig_currency?: string; price: number } | undefined;
-        if (l?.orig_currency) await db.update("listings", `id=eq.${s.id}`, { orig_price: l.orig_price, orig_currency: l.orig_currency, price: l.price }).catch(() => {});
+        if (!l?.orig_currency || priced.has(s.id)) continue;
+        priced.add(s.id);
+        await db.update("listings", `id=eq.${s.id}`, { orig_price: l.orig_price, orig_currency: l.orig_currency, price: l.price }).catch(() => {});
       }
       kept += saved.length;
       await db.raw("/rest/v1/listing_seen", { method: "POST", headers: { Prefer: "return=minimal,resolution=merge-duplicates" },

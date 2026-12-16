@@ -1824,6 +1824,66 @@ await test("store map: catalogs feed matching scouts' For You; non-Shopify store
   assert.ok(patches.some((p) => p.q.includes("kith.com") && p.b.shopify === true));
 });
 
+await test("store map: a store that isn't Shopify is marked in every category, even when another category already was", async () => {
+  const St = await import("../functions/_shared/stores.ts");
+  const patches: any[] = [];
+  reset([
+    // The database answers false when one of the store's rows is marked and a later-learned one isn't.
+    [/rpc\/claim_feeds/, () => ok([{ domain: "nike.com", categories: ["sneakers", "apparel"], shopify: false }])],
+    [/rest\/v1\/stores\?select=domain,name/, () => ok([{ domain: "nike.com", name: "Nike" }])],
+    [/rpc\/feed_scouts/, () => ok([])],
+    [/nike\.com\/cart\.js/, () => new Response("<html>", { status: 404 })],
+    [/PATCH .*rest\/v1\/stores/, (u, _i, b) => { patches.push({ q: u.search, b }); return ok([]); }],
+  ]);
+  await St.storeFeeds(6);
+  assert.equal(patches.length, 1);
+  assert.ok(patches[0].q.includes("nike.com") && patches[0].b.shopify === false);
+});
+
+await test("store map: a store's own-currency price is saved once, however many people get the product", async () => {
+  const St = await import("../functions/_shared/stores.ts");
+  St.resetRates();
+  const patches: any[] = [], people: string[] = [];
+  const scout = { id: "a1", user_id: "u1", name: "Jumpman", mission_category: "sneakers", mission_custom: null, keywords: ["990"], traits: [],
+    makers: ["New Balance"], creators: [], size: "10", mode: "ask", voice: "chill", learned: {}, price_note: 0 };
+  reset([
+    [/rpc\/claim_feeds/, () => ok([{ domain: "uk.example", categories: ["sneakers"], shopify: true }])],
+    [/rest\/v1\/stores\?select=domain,name/, () => ok([{ domain: "uk.example", name: "UK", currency: "GBP" }])],
+    [/rpc\/feed_scouts/, () => ok([scout, { ...scout, id: "a2", user_id: "u2" }, { ...scout, id: "a3", user_id: "u3" }])],
+    [/rest\/v1\/fx_rates/, () => ok([{ usd: 1.25, updated_at: new Date().toISOString() }])],
+    [/uk\.example\/products\.json/, () => ok({ products: [{ title: "New Balance 990v6 Grey", handle: "nb-990", vendor: "New Balance", product_type: "Footwear",
+      tags: [], images: [{ src: "https://cdn.shopify.com/a.jpg" }], variants: [{ option1: "10", price: "100", available: true }] }] })],
+    [/PATCH .*rest\/v1\/stores/, () => ok([])],
+    [/PATCH .*rest\/v1\/listings/, (_u, _i, b) => { patches.push(b); return ok([]); }],
+    [/rpc\/upsert_listings/, (_u, _i, b) => { people.push(b.p_user); return ok(b.p_listings.map((l: any) => ({ id: "l1", fingerprint: l.fingerprint }))); }],
+    [/rest\/v1\/listing_seen/, () => ok([])],
+  ]);
+  await St.storeFeeds(6);
+  assert.deepEqual(people, ["u1", "u2", "u3"]);
+  assert.deepEqual(patches, [{ orig_price: 100, orig_currency: "GBP", price: 125 }]);
+  St.resetRates();
+});
+
+await test("matching 6 store catalogs against 14 scouts stays well inside a worker's CPU allowance", async () => {
+  const M = await import("../functions/_shared/match.ts");
+  // A store tags its products with the same couple of dozen words, plus a few of their own.
+  const tags = ["retro", "running", "filter-gender_men", "suede", "in-stock-x", "grey", "mens shoes", "chunky sole", "mesh upper", "heritage",
+    "made in usa", "low top", "lifestyle", "rubber outsole", "fall", "wide", "leather lining", "cushioned", "everyday", "og"];
+  const listings = Array.from({ length: 720 }, (_, i) => ({ title: `New Balance 99${i % 9}v${i} Made in USA Grey Suede`, brand: "New Balance", category: "sneakers",
+    price: 150, market: null, source: "K", url: `https://k.example/products/nb-${i}`, image_url: null, drop_at: null, sold_out: false, creator: null,
+    traits: [...tags, `drop ${i}`], tags: ["catalog"], sizes_in_stock: ["9", "10"], sku: "" })) as any[];
+  const scouts = Array.from({ length: 14 }, (_, i) => ({ id: `a${i}`, user_id: `u${i}`, name: "S", mission_category: "sneakers", mission_custom: null,
+    keywords: ["990", "retro runner"], traits: ["retro", "chunky", "suede", "running", "grey", "mesh", "vintage", "og colorway"], makers: ["New Balance"],
+    creators: [], size: "10", mode: "ask", voice: "chill", learned: { retro: 1 }, avoid: { black: 2 }, price_note: 0 })) as any[];
+  for (const a of scouts.slice(0, 3)) for (const l of listings) M.match(a, l);   // warm up, so this times the work and not the compiler
+  const t = process.cpuUsage();
+  let n = 0;
+  for (const a of scouts) for (const l of listings) if (M.match(a, l)) n++;
+  const used = process.cpuUsage(t), ms = (used.user + used.system) / 1000;
+  assert.equal(n, 14 * 720);
+  assert.ok(ms < 400, `matching took ${Math.round(ms)} ms of CPU`);
+});
+
 await test("listing_seen: one row per listing even when two fingerprints land on the same listing", async () => {
   const St = await import("../functions/_shared/stores.ts");
   const at = new Date("2026-12-09T00:00:00Z");

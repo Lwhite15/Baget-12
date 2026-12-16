@@ -95,8 +95,19 @@ export function wantsKids(a: Agent): boolean {
 }
 
 export function traitMatch(scoutTrait: string, productTrait: string): boolean {
-  const need = words(scoutTrait), have = new Set(words(productTrait));
-  return need.length > 0 && need.every((w) => have.has(w));
+  const need = traitWords(scoutTrait), have = traitWords(productTrait);
+  return need.size > 0 && [...need].every((w) => have.has(w));
+}
+/** A style tag's words, remembered: a store catalog compares the same few hundred tags with every scout, and splitting
+ *  them again for each pair was half the CPU of reading the catalogs. */
+const traitWordsSeen = new Map<string, Set<string>>();
+function traitWords(t: string): Set<string> {
+  let w = traitWordsSeen.get(t);
+  if (!w) {
+    if (traitWordsSeen.size >= 5000) traitWordsSeen.clear();
+    traitWordsSeen.set(t, w = new Set(words(t)));
+  }
+  return w;
 }
 export function words(q: string): string[] {
   return norm(q).split(/[\s,]+/).filter((w) => w.length > 1 && !STOP.has(w)).map((w) => (w.endsWith("s") && w.length > 2 ? w.slice(0, -1) : w));
@@ -234,9 +245,18 @@ export const STYLE_DETAILS: string[] = ["black", "white", "red", "blue", "green"
 
 /** The style details in a product's title and tags ("Black suede high-top" → black, high-top, suede). */
 export function styleDetails(title: string, traits: string[] = []): string[] {
-  const hay = ` ${`${title} ${traits.join(" ")}`.toLowerCase().replace(/[^a-z0-9-]+/g, " ")} `;
-  return [...new Set(STYLE_DETAILS.filter((w) => hay.includes(` ${w} `)).map((w) => w === "gray" ? "grey" : w))].sort();
+  const text = `${title} ${traits.join(" ")}`;
+  let d = detailsSeen.get(text);
+  if (!d) {
+    const hay = ` ${text.toLowerCase().replace(/[^a-z0-9-]+/g, " ")} `;
+    d = [...new Set(STYLE_DETAILS.filter((w) => hay.includes(` ${w} `)).map((w) => w === "gray" ? "grey" : w))].sort();
+    if (detailsSeen.size >= 2000) detailsSeen.clear();
+    detailsSeen.set(text, d);
+  }
+  return [...d];
 }
+/** Remembered per product for the same reason as traitWords: every scout that has passed on things asks about each one. */
+const detailsSeen = new Map<string, string[]>();
 
 /** Samples, decants, minis and travel sizes: not the product itself, unless that's what they're hunting. */
 const PARTIAL = /\b(samples?|decants?|decanted|vials?|minis?|miniatures?|travel[- ]size|travel spray|atomi[sz]ers?|sampler|discovery set|\d+\s?x\s?\d+(?:\.\d+)?\s?ml|[1-9](?:\.\d+)?\s?ml)\b/i;
@@ -283,7 +303,8 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
   if (hits.length) { pts += hits.length * 12; why.push(`Matches your keywords: ${hits.slice(0, 3).join(", ")}`); }
   if (a.makers.some((m) => loose(m, l.brand))) { pts += 20; why.push(`From ${l.brand}, a ${inf.makerNoun} you like`); }
   if (l.creator && a.creators.some((c) => loose(c, l.creator!))) { pts += 18; why.push(`${inf.creatorVerb} ${l.creator}, ${inf.creatorNoun} you follow`); }
-  const shared = a.traits.filter(realTrait).filter((t) => l.traits.some((x) => realTrait(x) && traitMatch(t, x)));
+  // The word check comes first: it's remembered, and it rules out nearly every pair.
+  const shared = a.traits.filter((t) => l.traits.some((x) => traitMatch(t, x) && realTrait(x)) && realTrait(t));
   if (shared.length) {
     pts += shared.length * 9;
     const photo = new Set(photoTags.map(norm));
@@ -293,15 +314,15 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
     if (fromPhotos.length) why.push(`Like your taste photos: ${fromPhotos.join(", ")}`);
   }
   if (a.mission_custom && why.length === 0) { pts += 14; why.push(`Fits your mission: ${a.mission_custom}`); }
-  const keys = [...l.traits, l.brand];
   const learned = a.learned ?? {};
-  const liked = keys.filter((k) => (learned[norm(k)] ?? 0) > 0);
-  const disliked = keys.filter((k) => (learned[norm(k)] ?? 0) < 0);
-  if (liked.length) { pts += liked.reduce((t, k) => t + Math.min(3, learned[norm(k)]) * 6, 0); why.push(`You've gone for ${liked.slice(0, 3).join(", ")} before`); }
-  if (disliked.length) { pts += disliked.reduce((t, k) => t + Math.max(-3, learned[norm(k)]) * 8, 0); why.push(`Heads up: you passed on ${disliked.slice(0, 2).join(", ")} before`); }
+  // Each tag is looked up once, and not at all for a scout that hasn't learned anything yet.
+  const keys = Object.keys(learned).length ? [...l.traits, l.brand].map((k) => ({ k, n: learned[norm(k)] ?? 0 })) : [];
+  const liked = keys.filter((x) => x.n > 0), disliked = keys.filter((x) => x.n < 0);
+  if (liked.length) { pts += liked.reduce((t, x) => t + Math.min(3, x.n) * 6, 0); why.push(`You've gone for ${liked.slice(0, 3).map((x) => x.k).join(", ")} before`); }
+  if (disliked.length) { pts += disliked.reduce((t, x) => t + Math.max(-3, x.n) * 8, 0); why.push(`Heads up: you passed on ${disliked.slice(0, 2).map((x) => x.k).join(", ")} before`); }
   // Details they've passed on more than once ("Not this product" on two black, suede things): steer away from them.
   const avoid = a.avoid ?? {};
-  const avoided = styleDetails(l.title, l.traits).filter((d) => (avoid[d] ?? 0) >= 2);
+  const avoided = Object.values(avoid).some((n) => n >= 2) ? styleDetails(l.title, l.traits).filter((d) => (avoid[d] ?? 0) >= 2) : [];
   if (avoided.length) pts -= avoided.reduce((t, d) => t + (Math.min(3, avoid[d]) - 1) * 10, 0);
   if (fit === true) why.push(`In stock in your size, ${a.size}`);
   if (cap && l.price && l.price > cap * 1.1) { pts -= 25; why.push(`A bit over your $${Math.round(cap).toLocaleString("en-US")} budget`); }
