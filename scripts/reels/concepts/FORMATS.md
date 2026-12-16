@@ -13,6 +13,11 @@ fragrance and furniture out unless he asks for them back. Let the finds carry th
 it is, what it costs, how fast it found it. Collectibles are shown as things to own, build or display, never as
 investments, flips or resale.
 
+**Larry, Dec 16 2026: lean more into fragrance, sneaker and fashion culture** (after the LEGO gift Reel: "pretty good,
+but..."). This replaces the "no sneakers" and "keep fragrance out" parts above. Most days: fits, sneakers, scents, and how they
+go together; LEGO and Pokémon now and then. Still no restocks, drops, resale or retail talk, no watches, no roast humor.
+He likes the photo-led style of the Dec 15 discontinued-fragrance Reel: open on a product photo, not a text card.
+
 ## How a day works
 
 1. The scheduled "Daily reel" run records the day's footage plan (features.json "concept_days") onto the `footage`
@@ -92,5 +97,10 @@ investments, flips or resale.
   reply time), the answer with the price lines blurred ("Guess the price"), the reveal, the pricier option, then its honest
   caveat and what it offers to do next. Works with no finds on screen. For bigger text, crop the answer bubble out of the
   footage and enlarge it to 1206 wide first, then cut from that clip.
+
+- **One sneaker, whole fit**: open on the sneaker's photo from Today ("I gave my AI one sneaker. It built the whole fit"),
+  then each piece the scouts picked around it, photo first with its price as shown (jacket, pants, scent), the scout's line on why
+  the scent goes with the shoe, then a 2x2 grid of the whole fit popping in piece by piece ("What would you swap?"). Needs
+  chats that ask for one piece each and say "Add it to my Finds and tell me the price", so each has a photo to show.
 
 New formats are welcome. Write them down here when one works.

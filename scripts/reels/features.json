@@ -339,8 +339,26 @@
       "Furniture Scout|I spent an hour looking for a coffee table and found nothing. Find me something one of a kind, mid-century or travertine, that actually fits my place."
     ]
   },
-  "concepts_how": "Daily Reels are new concepts cut by Claude from raw footage (Larry, Dec 5 2026: 'that's the type of videos I like'). Each day's run records the footage in the next \"concept_days\" plan (a scout's card, two chats read from the top, and up to five finds up close: 'Scout|#1' is that scout's first card in All, 'Scout|word' the first card whose title has the word) and puts it on the 'footage' branch. The 7:43am delivery task picks a format from scripts/reels/concepts/FORMATS.md, cuts it with scripts/reels/concepts/build.py and logs it in scripts/reels/concepts/LOG.md.",
+  "concepts_how": "Daily Reels are new concepts cut by Claude from raw footage (Larry, Dec 5 2026: 'that's the type of videos I like'). Each day's run records the footage in the next \"concept_days\" plan (a scout's card, two chats read from the top, the finds those chats added to Finds, up close, and up to five more from \"items\": 'Scout|#1' is that scout's first card in All, 'Scout|word' the first card whose title has the word) and puts it on the 'footage' branch. The 7:43am delivery task picks a format from scripts/reels/concepts/FORMATS.md, cuts it with scripts/reels/concepts/build.py and logs it in scripts/reels/concepts/LOG.md.",
   "concept_days": [
+    {
+      "card": "Sneaker Scout",
+      "items": [],
+      "chats": [
+        "Sneaker Scout|Find me one pair of New Balance that works with wide-leg trousers, and tell me why. Add it to my Finds and tell me the price.",
+        "Sneaker Scout|Now one pair of wide-leg trousers to wear with them, under $150. Add it to my Finds and tell me the price.",
+        "Scent Hunter|My look is wide-leg trousers and New Balance. Find one fragrance that fits it. Add it to my Finds and tell me the price."
+      ]
+    },
+    {
+      "card": "Scent Hunter",
+      "items": [],
+      "chats": [
+        "Scent Hunter|Find me one clean skin scent under $100 that smells far more expensive. Add it to my Finds and tell me the price.",
+        "Scent Hunter|Now the designer or niche scent it smells closest to. Add it to my Finds and tell me the price.",
+        "Sneaker Scout|Find one all-white or cream sneaker that matches a clean skin scent kind of day. Add it to my Finds and tell me the price."
+      ]
+    },
     {
       "card": "Brick Vault",
       "items": [
@@ -356,45 +374,12 @@
       ]
     },
     {
-      "card": "Card Vault",
-      "items": [
-        "Card Vault|#1",
-        "Card Vault|#2",
-        "Card Vault|#3",
-        "Card Vault|#4",
-        "Card Vault|#5"
-      ],
+      "card": "Scent Hunter",
+      "items": [],
       "chats": [
-        "Card Vault|If I only ever buy one Charizard card, which one should it be? Show me the one you found and its price.",
-        "Brick Vault|Which retired LEGO sets are hardest to find complete now, and which one did you find for me?"
-      ]
-    },
-    {
-      "card": "Brick Vault",
-      "items": [
-        "Card Vault|#1",
-        "Card Vault|#2",
-        "Card Vault|#3",
-        "Brick Vault|#1",
-        "Brick Vault|#2"
-      ],
-      "chats": [
-        "Brick Vault|My dad builds Technic. What's the best LEGO set for him under $150?",
-        "Card Vault|What should a Pokémon Elite Trainer Box cost right now, and what's the best one you found?"
-      ]
-    },
-    {
-      "card": "Card Vault",
-      "items": [
-        "Brick Vault|#1",
-        "Brick Vault|#2",
-        "Brick Vault|#3",
-        "Brick Vault|#4",
-        "Brick Vault|#5"
-      ],
-      "chats": [
-        "Card Vault|Build me a Pokémon binder starter: three cards under $50 each that look great together.",
-        "Brick Vault|What's the rarest LEGO set you've found for me so far, and what makes it rare?"
+        "Scent Hunter|Everyone I know wears Santal 33. Find me one woody scent nobody else at the party will have on. Add it to my Finds and tell me the price.",
+        "Sneaker Scout|I'm wearing all black to a party. Find the one sneaker that makes the outfit. Add it to my Finds and tell me the price.",
+        "Sneaker Scout|Now one jacket to go with all black and those sneakers, under $250. Add it to my Finds and tell me the price."
       ]
     }
   ]

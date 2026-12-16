@@ -586,6 +586,7 @@ final class QAWalkthrough: XCTestCase {
         }
         // Chats ("Scout|ask||Scout|ask"): ask the scout, read its answer from the top, then its section of Finds.
         let chats = (env["QA_CHATS"] ?? "").components(separatedBy: "||").map { $0.split(separator: "|", maxSplits: 1).map(String.init) }.filter { $0.count == 2 }
+        var flagged: [String] = []
         for (k, c) in chats.enumerated() {
             app.terminate(); launchDemoAccount()
             tap("Scouts"); Thread.sleep(forTimeInterval: 2)
@@ -611,6 +612,10 @@ final class QAWalkthrough: XCTestCase {
             if list.exists {
                 list.swipeDown(velocity: .slow); scene("readtop\(k)"); Thread.sleep(forTimeInterval: 6)
                 list.swipeUp(velocity: .slow); scene("readmore\(k)"); Thread.sleep(forTimeInterval: 5)
+            }
+            for l in app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Flagged ' AND label ENDSWITH 'in your Finds'")).allElementsBoundByIndex.map(\.label) {
+                let title = String(l.dropFirst(8).dropLast(14))
+                if !flagged.contains(title) { flagged.append(title); note("flagged\(k): \(title)") }
             }
             closeSheet(); Thread.sleep(forTimeInterval: 1)
             tap("Finds"); Thread.sleep(forTimeInterval: 2)
@@ -656,6 +661,23 @@ final class QAWalkthrough: XCTestCase {
             note("item\(k) text: " + lines.joined(separator: " | "))
             Thread.sleep(forTimeInterval: 3)
             app.swipeUp(velocity: .slow); scene("photo\(k)"); Thread.sleep(forTimeInterval: 4.5)
+            closeSheet(); Thread.sleep(forTimeInterval: 1)
+        }
+        // The flagged finds up close: Finds as one flat list, newest first, each opened from a fresh start.
+        for (k, title) in flagged.prefix(4).enumerated() {
+            app.terminate(); launchDemoAccount(extra: k == 0 ? ["-baget.findsSort", "newest"] : [])
+            tap("Finds"); Thread.sleep(forTimeInterval: 2)
+            var card: XCUIElement?
+            for _ in 0..<8 where card == nil {
+                let e = app.staticTexts.matching(NSPredicate(format: "label == %@", title)).firstMatch
+                if e.exists && e.isHittable && e.frame.minY > 140 && e.frame.maxY < app.frame.height - 140 { card = e; break }
+                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.7)
+            }
+            guard let card else { note("not found: \(title)"); continue }
+            scene("flaglist\(k)"); Thread.sleep(forTimeInterval: 4)
+            card.tap(); scene("flagitem\(k)"); Thread.sleep(forTimeInterval: 5)
+            note("flagitem\(k) text: " + app.staticTexts.allElementsBoundByIndex.prefix(14).map(\.label).joined(separator: " | "))
+            app.swipeUp(velocity: .slow); scene("flagphoto\(k)"); Thread.sleep(forTimeInterval: 5)
             closeSheet(); Thread.sleep(forTimeInterval: 1)
         }
         scene("end"); Thread.sleep(forTimeInterval: 2)
