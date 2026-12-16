@@ -165,12 +165,11 @@ struct EmailSignInView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Picker("", selection: $creating) {
-                    Text("Sign in").tag(false)
-                    Text("Create account").tag(true)
-                }
-                .pickerStyle(.segmented)
-                .listRowBackground(Color.clear)
+                // New accounts start with Apple or Google (Dec 16): email sign-ups couldn't prove the address was
+                // theirs. Existing email accounts still sign in here.
+                Text("New to Baget? Create your account with Apple or Google.")
+                    .font(.footnote).foregroundStyle(Theme.muted)
+                    .listRowBackground(Color.clear)
                 Section {
                     if creating {
                         TextField("Your name", text: $name).textContentType(.name)

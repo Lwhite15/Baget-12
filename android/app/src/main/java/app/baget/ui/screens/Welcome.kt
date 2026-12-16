@@ -175,14 +175,9 @@ private fun EmailSignIn(onClose: () -> Unit) {
         Box(Modifier.fillMaxSize().litBackground()) {
             SheetFrame(if (creating) "Create account" else "Sign in with email", leading = "Cancel", onLeading = onClose, trailing = null) {
                 Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(Modifier.fillMaxWidth().glass(RoundedCornerShape(12.dp)).padding(3.dp)) {
-                        listOf(false to "Sign in", true to "Create account").forEach { (v, label) ->
-                            Box(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (creating == v) T.accent.copy(alpha = 0.22f) else Color.Transparent)
-                                .clickable { creating = v; error = null }.padding(vertical = 9.dp), contentAlignment = Alignment.Center) {
-                                Txt(label, weight = FontWeight.SemiBold, color = if (creating == v) T.ink else T.muted)
-                            }
-                        }
-                    }
+                    // New accounts start with Google (Dec 16): email sign-ups couldn't prove the address was theirs.
+                    // Existing email accounts still sign in here.
+                    Txt("New to Baget? Create your account with Google.", size = T.footnote, color = T.muted)
                     if (creating) Field(name, { name = it }, "Your name", Modifier.fillMaxWidth())
                     Field(email, { email = it }, "Email", Modifier.fillMaxWidth(), keyboard = KeyboardOptions(keyboardType = KeyboardType.Email))
                     Field(password, { password = it }, if (creating) "Password (8 or more characters)" else "Password", Modifier.fillMaxWidth(),

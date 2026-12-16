@@ -1126,3 +1126,14 @@ select t.ok(not public.real_trait('exclude') and not public.real_trait('in-stock
 -- Hardening (Dec 16): trigger functions aren't API endpoints.
 select t.ok(not has_function_privilege('anon', 'public.rehome_finds()', 'execute')
             and not has_function_privilege('authenticated', 'public.notify_report()', 'execute'), 'trigger functions cannot be called through the API');
+
+-- New accounts: Apple or Google only (Dec 16). Test accounts at example.com still work.
+do $$ begin
+  insert into auth.users (id, email, raw_app_meta_data) values ('99999999-0000-0000-0000-000000000001', 'someone@gmail.com', '{"provider":"email"}');
+  raise exception 'email signup was allowed';
+exception when insufficient_privilege then null;
+end $$;
+insert into auth.users (id, email, raw_app_meta_data) values ('99999999-0000-0000-0000-000000000002', 'someone@gmail.com', '{"provider":"google"}');
+insert into auth.users (id, email, raw_app_meta_data) values ('99999999-0000-0000-0000-000000000003', 'qa-1@example.com', '{"provider":"email"}');
+select t.ok((select count(*) from auth.users where id in ('99999999-0000-0000-0000-000000000002', '99999999-0000-0000-0000-000000000003')) = 2
+            and not exists (select 1 from auth.users where id = '99999999-0000-0000-0000-000000000001'), 'new email sign-ups are refused; Google and example.com test accounts are not');

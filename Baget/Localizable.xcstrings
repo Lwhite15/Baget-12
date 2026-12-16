@@ -92732,6 +92732,76 @@
           }
         }
       }
+    },
+    "New to Baget? Create your account with Apple or Google.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Nuevo en Baget? Crea tu cuenta con Apple o Google."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bago sa Baget? Gumawa ng account gamit ang Apple o Google."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau sur Baget ? Créez votre compte avec Apple ou Google."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget पर नए हैं? Apple या Google से अपना अकाउंट बनाएँ।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baru di Baget? Buat akunmu dengan Apple atau Google."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagetは初めてですか？AppleまたはGoogleでアカウントを作成してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baget이 처음이신가요? Apple 또는 Google로 계정을 만드세요."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่งเคยใช้ Baget? สร้างบัญชีด้วย Apple หรือ Google"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mới dùng Baget? Tạo tài khoản bằng Apple hoặc Google."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一次使用 Baget？请用 Apple 或 Google 创建账户。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一次使用 Baget？請用 Apple 或 Google 建立帳號。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
