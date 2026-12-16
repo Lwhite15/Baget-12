@@ -87,4 +87,10 @@ investments, flips or resale.
   the scout saw it, stock caveat included. Needs chats that ask it to find one and add it to Finds; launching the app
   with `-baget.findsSort newest` puts the flagged find at the top of Finds, so it can be opened up close.
 
+- **Under budget**: a gift or "best X under $N" chat where the scout's pick costs well under the budget. Hook card "$150 / My
+  budget for Dad's LEGO. My AI scout went lower.", its Scouts card, the ask up close, the thinking sped up (caption the real
+  reply time), the answer with the price lines blurred ("Guess the price"), the reveal, the pricier option, then its honest
+  caveat and what it offers to do next. Works with no finds on screen. For bigger text, crop the answer bubble out of the
+  footage and enlarge it to 1206 wide first, then cut from that clip.
+
 New formats are welcome. Write them down here when one works.
