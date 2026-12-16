@@ -100,12 +100,13 @@ final class QAWalkthrough: XCTestCase {
         type(into: app.secureTextFields.firstMatch, password)
         app.staticTexts["Sign in with email"].firstMatch.tap()
         snap("email-filled", wait: 0.5)
-        // The form's button is the lowest "Sign in" on screen (the other is the segmented control at the top).
+        // The form's button is the lowest "Sign in" on screen.
         let submit = app.buttons.matching(NSPredicate(format: "label == 'Sign in'")).allElementsBoundByIndex
         if let b = submit.max(by: { $0.frame.minY < $1.frame.minY }), b.frame.minY > 300 {
             note("submit at y=\(Int(b.frame.minY)) enabled=\(b.isEnabled)")
             b.tap(); Thread.sleep(forTimeInterval: 1)
-            if app.buttons.matching(NSPredicate(format: "label == 'Sign in'")).count > 1 { b.tap(); note("tapped submit twice (first tap only closed the keyboard)") }
+            // Still on the email form (the first tap only closed the keyboard): tap again.
+            if app.textFields["Email"].exists, b.exists { b.tap(); note("tapped submit twice (first tap only closed the keyboard)") }
         } else { note("MISSING submit button: \(submit.map { Int($0.frame.minY) })") }
         Thread.sleep(forTimeInterval: 3)
         snap("after-submit", wait: 0)
@@ -369,7 +370,7 @@ final class QAWalkthrough: XCTestCase {
         let submit = app.buttons.matching(NSPredicate(format: "label == 'Sign in'")).allElementsBoundByIndex
         if let b = submit.max(by: { $0.frame.minY < $1.frame.minY }), b.frame.minY > 300 {
             b.tap(); Thread.sleep(forTimeInterval: 1)
-            if app.buttons.matching(NSPredicate(format: "label == 'Sign in'")).count > 1 { b.tap() }
+            if app.textFields["Email"].exists, b.exists { b.tap() }
         }
         _ = app.staticTexts["What should your scouts hunt?"].waitForExistence(timeout: 25)
 
