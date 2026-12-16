@@ -571,6 +571,15 @@ final class QAWalkthrough: XCTestCase {
         let env = ProcessInfo.processInfo.environment
         guard env["QA_FEATURE"] == "concepts" else { throw XCTSkip("no QA_FEATURE=concepts") }
         launchDemoAccount()
+        // The sneaker on Today, then its own sheet.
+        scene("today"); Thread.sleep(forTimeInterval: 6)
+        let shoe = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Dunk'")).firstMatch
+        if shoe.exists && shoe.isHittable {
+            note("shoe: \(shoe.label)"); shoe.tap(); scene("shoe"); Thread.sleep(forTimeInterval: 5)
+            note("shoe text: " + app.staticTexts.allElementsBoundByIndex.prefix(14).map(\.label).joined(separator: " | "))
+            app.swipeUp(velocity: .slow); scene("shoemore"); Thread.sleep(forTimeInterval: 5)
+            closeSheet(); Thread.sleep(forTimeInterval: 1)
+        }
         if let scout = env["QA_SCOUT"], !scout.isEmpty {
             tap("Scouts"); Thread.sleep(forTimeInterval: 1.5)
             let name = app.staticTexts.matching(NSPredicate(format: "label == %@", scout)).firstMatch
@@ -586,6 +595,7 @@ final class QAWalkthrough: XCTestCase {
         }
         // Chats ("Scout|ask||Scout|ask"): ask the scout, read its answer from the top, then its section of Finds.
         let chats = (env["QA_CHATS"] ?? "").components(separatedBy: "||").map { $0.split(separator: "|", maxSplits: 1).map(String.init) }.filter { $0.count == 2 }
+        var flagged: [String] = []
         for (k, c) in chats.enumerated() {
             app.terminate(); launchDemoAccount()
             tap("Scouts"); Thread.sleep(forTimeInterval: 2)
@@ -612,50 +622,28 @@ final class QAWalkthrough: XCTestCase {
                 list.swipeDown(velocity: .slow); scene("readtop\(k)"); Thread.sleep(forTimeInterval: 6)
                 list.swipeUp(velocity: .slow); scene("readmore\(k)"); Thread.sleep(forTimeInterval: 5)
             }
+            for l in app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Flagged ' AND label ENDSWITH 'in your Finds'")).allElementsBoundByIndex.map(\.label) {
+                let title = String(l.dropFirst(8).dropLast(14))
+                if !flagged.contains(title) { flagged.append(title); note("flagged\(k): \(title)") }
+            }
+            for t in app.staticTexts.allElementsBoundByIndex.map(\.label) where t.count > 60 { note("chat\(k) says: " + t.replacingOccurrences(of: "\n", with: " ")) }
             closeSheet(); Thread.sleep(forTimeInterval: 1)
-            tap("Finds"); Thread.sleep(forTimeInterval: 2)
-            if scrollToScoutFinds(c[0]) {
-                scene("finds\(k)"); Thread.sleep(forTimeInterval: 4)
-                app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 3)
-            }
         }
-        let items = (env["QA_ITEMS"] ?? "").split(separator: ";").map { $0.split(separator: "|").map(String.init) }.filter { $0.count == 2 }
-        for (k, it) in items.enumerated() {
-            app.terminate(); launchDemoAccount()
+        // The flagged finds up close: Finds as one flat list, newest first, each opened from a fresh start.
+        for (k, title) in flagged.prefix(4).enumerated() {
+            app.terminate(); launchDemoAccount(extra: k == 0 ? ["-baget.findsSort", "newest"] : [])
             tap("Finds"); Thread.sleep(forTimeInterval: 2)
-            // Every find, not just the new ones.
-            tap("All", timeout: 3); Thread.sleep(forTimeInterval: 1.5)
-            guard scrollToScoutFinds(it[0]) else { note("no section for \(it[0])"); continue }
             var card: XCUIElement?
-            if it[1].hasPrefix("#"), let pos = Int(it[1].dropFirst()) {
-                // The scout's k-th find: the k-th card below its section header (scrolling on for the later ones).
-                let header = app.staticTexts.matching(NSPredicate(format: "label == %@", it[0])).firstMatch
-                let top = header.exists && header.isHittable ? header.frame.maxY : 140
-                let bottom = app.frame.height - 140
-                var cards = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).allElementsBoundByIndex
-                    .filter { $0.isHittable && $0.frame.minY > top && $0.frame.maxY < bottom }.sorted { $0.frame.minY < $1.frame.minY }
-                var k = pos - 1
-                if k >= cards.count {
-                    k -= max(0, cards.count - 1)
-                    app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 1.5)
-                    cards = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).allElementsBoundByIndex
-                        .filter { $0.isHittable && $0.frame.minY > 140 && $0.frame.maxY < bottom }.sorted { $0.frame.minY < $1.frame.minY }
-                }
-                if !cards.isEmpty { card = cards[min(k, cards.count - 1)] }
-            }
-            for _ in 0..<30 where card == nil {
-                let hits = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", it[1])).allElementsBoundByIndex
-                if let c = hits.first(where: { $0.isHittable && $0.frame.minY > 140 && $0.frame.maxY < self.app.frame.height - 140 }) { card = c; break }
+            for _ in 0..<8 where card == nil {
+                let e = app.staticTexts.matching(NSPredicate(format: "label == %@", title)).firstMatch
+                if e.exists && e.isHittable && e.frame.minY > 140 && e.frame.maxY < app.frame.height - 140 { card = e; break }
                 app.swipeUp(velocity: .slow); Thread.sleep(forTimeInterval: 0.7)
             }
-            guard let card else { note("not found: \(it[1])"); continue }
-            note("open \(card.label)")
-            card.tap(); scene("item\(k)"); Thread.sleep(forTimeInterval: 1.5)
-            // What the find is (for the captions): its title and price line as the sheet shows them.
-            let lines = app.staticTexts.allElementsBoundByIndex.prefix(12).map(\.label).filter { $0.contains("$") || $0.count > 12 }.prefix(4)
-            note("item\(k) text: " + lines.joined(separator: " | "))
-            Thread.sleep(forTimeInterval: 3)
-            app.swipeUp(velocity: .slow); scene("photo\(k)"); Thread.sleep(forTimeInterval: 4.5)
+            guard let card else { note("not found: \(title)"); continue }
+            scene("list\(k)"); Thread.sleep(forTimeInterval: 4)
+            card.tap(); scene("item\(k)"); Thread.sleep(forTimeInterval: 5)
+            note("item\(k) text: " + app.staticTexts.allElementsBoundByIndex.prefix(14).map(\.label).joined(separator: " | "))
+            app.swipeUp(velocity: .slow); scene("photo\(k)"); Thread.sleep(forTimeInterval: 5)
             closeSheet(); Thread.sleep(forTimeInterval: 1)
         }
         scene("end"); Thread.sleep(forTimeInterval: 2)
