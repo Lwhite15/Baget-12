@@ -438,6 +438,38 @@ select t.ok((select count(*) from public.for_you(4) x where x ->> 'kind' = 'simi
 reset role;
 delete from public.listing_seen where listing_id = (select id from public.listings where fingerprint = 'fy|twin2');
 delete from public.listings where fingerprint = 'fy|twin2';
+-- Clearing a find hides the same product from another store, and only that product (the quick title checks that run
+-- before the full comparison never change the answer).
+insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price) values
+  ('fy|clr1', 'Harbor Deck Loafer Navy', 'Seedco', 'sneakers', 'https://seed.example/p/10', 'https://img.example/h1.jpg', '{suede}', 155),
+  ('fy|clr2', 'Harbor Deck Loafer Navy Suede', 'Seedco', 'sneakers', 'https://other.example/p/10', 'https://img.example/h2.jpg', '{suede}', 150),
+  ('fy|clr3', 'Harbor Ridge Boot Olive', 'Seedco', 'sneakers', 'https://other.example/p/11', 'https://img.example/h3.jpg', '{suede}', 152);
+insert into public.listing_seen (user_id, listing_id) select 'aaaaaaaa-0000-0000-0000-000000000001', id from public.listings where fingerprint in ('fy|clr2', 'fy|clr3');
+update public.listings set brand = 'Clearco' where fingerprint like 'fy|clr%';
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+create temp table fy_before as select x -> 'listing' ->> 'fingerprint' as fp from public.for_you(100) x;
+reset role;
+insert into public.finds (user_id, agent_id, listing_id, score, why, status)
+  select 'aaaaaaaa-0000-0000-0000-000000000001', (select id from public.agents where user_id = 'aaaaaaaa-0000-0000-0000-000000000001' and mission_category = 'sneakers' limit 1),
+         id, 80, '{}', 'removed' from public.listings where fingerprint = 'fy|clr1';
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+select t.ok(exists (select 1 from fy_before where fp like 'fy|clr%'), 'For You shows the product before it is cleared');
+select t.ok(not exists (select 1 from public.for_you(100) x where x -> 'listing' ->> 'fingerprint' = 'fy|clr2'), 'a product they cleared doesn''t come back from another store');
+select t.ok(exists (select 1 from public.for_you(100) x where x -> 'listing' ->> 'fingerprint' = 'fy|clr3'), 'but a different product of that brand still shows');
+reset role;
+drop table fy_before;
+delete from public.finds where listing_id in (select id from public.listings where fingerprint like 'fy|clr%');
+delete from public.listing_seen where listing_id in (select id from public.listings where fingerprint like 'fy|clr%');
+delete from public.listings where fingerprint like 'fy|clr%';
+select t.ok(not exists (
+  with w as (select array(select g from generate_series(1, 12) g where (n >> (g - 1)) & 1 = 1) as a from generate_series(0, 4095, 13) n)
+  select 1 from w x, w y
+   where public.same_hashes(x.a, '{}', y.a, '{}')
+     and not (least(cardinality(x.a), cardinality(y.a)) * 10 >= greatest(cardinality(x.a), cardinality(y.a)) * 7
+              and extensions.icount(extensions._int_inter(x.a, y.a)) * 10 >= greatest(cardinality(x.a), cardinality(y.a)) * 7)),
+  'the quick title checks never rule out a pair the full comparison would match');
 insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price)
   values ('fy|jacket', 'Suede Trucker Jacket', 'Newhouse', 'apparel', 'https://nh.example/p/1', 'https://img.example/j1.jpg', '{suede}', 300),
          ('fy|perfume', 'Mystery Oud', 'Scenthouse', 'fragrance', 'https://sh.example/p/1', 'https://img.example/p1.jpg', '{suede}', 200);
