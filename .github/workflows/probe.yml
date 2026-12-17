@@ -1,0 +1,13 @@
+name: Xcode probe
+on:
+  push:
+    branches: [xcode-probe]
+jobs:
+  probe:
+    strategy:
+      matrix:
+        os: [macos-26, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; ls -d /Applications/Xcode*; xcrun simctl list runtimes | head -20
