@@ -193,9 +193,13 @@ jobs:
           REC=$!
           sleep 3
           python3 -c "import time; print('REC_START %.2f' % time.time())" > "$OUT/qa/rec_start.txt"
+          # Watchdog: if the test or the simulator hangs, stop it after 42 minutes so the footage and steps still upload.
+          ( sleep 2520; echo "::warning::Watchdog stopped the demo test after 42 minutes"; pkill -INT -f "xcodebuild test-without-building" ) & WD=$!
           TEST_RUNNER_QA_OUT="$OUT" \
             xcodebuild test-without-building -only-testing:BagetUITests/QAWalkthrough/$TEST -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 2400 -maximum-test-execution-time-allowance 2400 \
             -destination "id=$UDID" -resultBundlePath "$RUNNER_TEMP/demo.xcresult" > test.log 2>&1 || echo "::warning::The demo script reported failures (see steps.txt)"
+          echo "::group::steps.txt (last 80 lines)"; tail -80 "$OUT/qa/steps.txt" 2>/dev/null || true; echo "::endgroup::"
           if [ "$FEATURE" = ask ]; then
             # Clean up: delete the test account the way a person would (the app's Delete account path).
             tok=$(curl -sS -X POST "https://${PROJECT_REF}.supabase.co/auth/v1/token?grant_type=password" -H "apikey: ${SUPABASE_ANON_KEY}" \
@@ -205,7 +209,9 @@ jobs:
                 -H "Authorization: Bearer $tok" -H "apikey: ${SUPABASE_ANON_KEY}" -H "Content-Type: application/json" -d '{}' || true
             fi
           fi
-          kill -INT $REC; wait $REC || true
+          kill $WD 2>/dev/null || true
+          kill -INT $REC; for i in $(seq 90); do kill -0 $REC 2>/dev/null || break; sleep 1; done
+          kill -0 $REC 2>/dev/null && { echo "::warning::recordVideo did not stop; killing it"; kill -9 $REC; }; wait $REC || true
           cat "$OUT/rec.log" | tail -3
           grep "QA: " test.log | sed 's/.*QA: //' | tail -80
           [ -f "$OUT/qa/steps.txt" ] || grep "QA: " test.log | sed 's/.*QA: //' > "$OUT/qa/steps.txt"
@@ -236,7 +242,7 @@ jobs:
           for f in $(find . -type f -size +95M); do split -b 90m "$f" "$f.part-" && rm "$f"; done
           git init -q && git checkout -q -b footage && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Footage $(jq -r .date prompt.json) (plan $(jq -r .plan prompt.json))"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:footage-scent-budget
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:footage-fresh
       - name: Tools
         if: env.SKIP_CUT != '1'
         run: |
