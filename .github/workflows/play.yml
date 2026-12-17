@@ -59,8 +59,21 @@ jobs:
           API=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/app.baget
           H="Authorization: Bearer $TOKEN"
           EDIT=$(curl -sf -X POST -H "$H" "$API/edits" | python3 -c "import sys,json; print(json.load(sys.stdin)['id'])")
-          BODY=$(python3 -c "import json,os; print(json.dumps({'track': os.environ['TRACK'], 'releases': [{'versionCodes': [os.environ['VERSION']], 'status': os.environ['STATUS'], 'name': os.environ['VERSION'] + ' (1.0)'}]}))")
-          curl -sf -X PUT -H "$H" -H "Content-Type: application/json" -d "$BODY" "$API/edits/$EDIT/tracks/$TRACK" > /dev/null || { echo "::error::Play refused the track update."; exit 1; }
+          # Release name "68 (1.6.4)"; release notes from the App Store What's New (Play allows 500 characters).
+          BODY=$(python3 - <<'PY'
+          import json, os, re
+          d = json.load(open("appstore/listing.json"))
+          ver = re.search(r'MARKETING_VERSION: "([^"]+)"', open("project.yml").read()).group(1)
+          notes = "\n".join(l for l in d.get("whatsNew", "").splitlines() if not l.lower().startswith("what's new"))[:500]
+          rel = {"versionCodes": [os.environ["VERSION"]], "status": os.environ["STATUS"], "name": f'{os.environ["VERSION"]} ({ver})'}
+          if notes.strip():
+              rel["releaseNotes"] = [{"language": "en-US", "text": notes.strip()}]
+          print(json.dumps({"track": os.environ["TRACK"], "releases": [rel]}))
+          PY
+          )
+          RES=$(curl -s -w '\n%{http_code}' -X PUT -H "$H" -H "Content-Type: application/json" -d "$BODY" "$API/edits/$EDIT/tracks/$TRACK")
+          CODE=$(echo "$RES" | tail -1)
+          [ "$CODE" = "200" ] || { echo "::error::Play refused the track update ($CODE): $(echo "$RES" | head -n -1 | tr '\n' ' ' | cut -c1-600)"; exit 1; }
           OUT=$(curl -s -X POST -H "$H" "$API/edits/$EDIT:commit")
           echo "$OUT" | grep -q '"id"' || { echo "::error::Play refused: $OUT"; exit 1; }
           echo "::notice::Build $VERSION is on the $TRACK track ($STATUS)."
