@@ -349,7 +349,15 @@
       "chats": [
         "Scent Hunter|My three favorite fragrances are Dior Sauvage Elixir, Tom Ford Ombré Leather and YSL Y. Find me a fourth I haven't tried that I'd love, under $150. Add it to my Finds and tell me the price.",
         "Sneaker Scout|My three favorite sneakers are grey New Balance 990v6, Salomon XT-6 and Adidas Samba. Find me a fourth pair I'd love, under $200. Add it to my Finds and tell me the price.",
-        "Scent Hunter|Creed Aventus is $495. Find me one fragrance under $100 that gives the same vibe. Add it to my Finds and tell me the price.",
+        "Scent Hunter|Creed Aventus is $495. Find me one fragrance under $100 that gives the same vibe. Add it to my Finds and tell me the price."
+      ]
+    },
+    {
+      "card": "Sneaker Scout",
+      "items": [
+        "flagged"
+      ],
+      "chats": [
         "Studio Fit|I wear grey New Balance and Sambas most days. Find me one jacket and one pair of pants that go with them, $300 total. Add them to my Finds and tell me the prices.",
         "Sneaker Scout|My three favorite sneakers are Jordan 4 Black Cat, Nike Air Max 1 and Asics Gel-Kayano 14. Find me a fourth pair I'd love, under $180. Add it to my Finds and tell me the price.",
         "Scent Hunter|My three favorite fragrances are Maison Margiela Replica By the Fireplace, Byredo Gypsy Water and Diptyque Tam Dao. Find me a fourth I haven't tried that I'd love, under $200. Add it to my Finds and tell me the price."
