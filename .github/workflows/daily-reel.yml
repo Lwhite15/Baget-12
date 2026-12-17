@@ -157,6 +157,19 @@ jobs:
           echo "::notice::Device: $(xcrun simctl list devices | grep "$UDID" | sed 's/^ *//')"
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b >/dev/null
+          # Typing into the scout chat stalled for 40+ minutes on Dec 17 (key by key, with predictions on). Turn off
+          # predictions, autocorrect and the keyboard tutorials, then restart the simulator so the keyboard reads them.
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
+          for k in KeyboardPrediction KeyboardShowPredictionBar KeyboardAutocorrection KeyboardAutocapitalization KeyboardCheckSpelling \
+                   KeyboardContinuousPathEnabled KeyboardInlinePredictionEnabled KeyboardInlinePredictions SmartQuotesEnabled SmartDashesEnabled; do
+            xcrun simctl spawn "$UDID" defaults write com.apple.Preferences "$k" -bool NO || true
+          done
+          for k in DidShowContinuousPathIntroduction KeyboardDidShowProductivityTutorial DidShowGestureKeyboardIntroduction; do
+            xcrun simctl spawn "$UDID" defaults write com.apple.Preferences "$k" -bool YES || true
+          done
+          xcrun simctl shutdown "$UDID" || true
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b >/dev/null
           xcrun simctl ui "$UDID" appearance dark
           xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
             --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
@@ -193,11 +206,11 @@ jobs:
           REC=$!
           sleep 3
           python3 -c "import time; print('REC_START %.2f' % time.time())" > "$OUT/qa/rec_start.txt"
-          # Watchdog: if the test or the simulator hangs, stop it after 42 minutes so the footage and steps still upload.
-          ( sleep 2520; echo "::warning::Watchdog stopped the demo test after 42 minutes"; pkill -INT -f "xcodebuild test-without-building" ) & WD=$!
+          # Watchdog: if the test or the simulator hangs, stop it after 35 minutes so the footage and steps still upload.
+          ( sleep 2100; echo "::warning::Watchdog stopped the demo test after 35 minutes"; pkill -INT -f "xcodebuild test-without-building"; sleep 45; pkill -KILL -f "xcodebuild test-without-building"; pkill -KILL -f "XCTRunner" ) & WD=$!
           TEST_RUNNER_QA_OUT="$OUT" \
             xcodebuild test-without-building -only-testing:BagetUITests/QAWalkthrough/$TEST -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 2400 -maximum-test-execution-time-allowance 2400 \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 2000 -maximum-test-execution-time-allowance 2000 \
             -destination "id=$UDID" -resultBundlePath "$RUNNER_TEMP/demo.xcresult" > test.log 2>&1 || echo "::warning::The demo script reported failures (see steps.txt)"
           echo "::group::steps.txt (last 80 lines)"; tail -80 "$OUT/qa/steps.txt" 2>/dev/null || true; echo "::endgroup::"
           if [ "$FEATURE" = ask ]; then
@@ -224,6 +237,8 @@ jobs:
           retention-days: 7
   cut:
     needs: record
+    # Cut even when the recording ran out of time, so whatever it caught (and steps.txt) still lands on footage-fresh.
+    if: always() && needs.record.result != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
