@@ -157,19 +157,7 @@ jobs:
           echo "::notice::Device: $(xcrun simctl list devices | grep "$UDID" | sed 's/^ *//')"
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b >/dev/null
-          # Typing into the scout chat stalled for 40+ minutes on Dec 17 (key by key, with predictions on). Turn off
-          # predictions, autocorrect and the keyboard tutorials, then restart the simulator so the keyboard reads them.
-          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
-          for k in KeyboardPrediction KeyboardShowPredictionBar KeyboardAutocorrection KeyboardAutocapitalization KeyboardCheckSpelling \
-                   KeyboardContinuousPathEnabled KeyboardInlinePredictionEnabled KeyboardInlinePredictions SmartQuotesEnabled SmartDashesEnabled; do
-            xcrun simctl spawn "$UDID" defaults write com.apple.Preferences "$k" -bool NO || true
-          done
-          for k in DidShowContinuousPathIntroduction KeyboardDidShowProductivityTutorial DidShowGestureKeyboardIntroduction; do
-            xcrun simctl spawn "$UDID" defaults write com.apple.Preferences "$k" -bool YES || true
-          done
-          xcrun simctl shutdown "$UDID" || true
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b >/dev/null
+          # Typing into the scout chat stalled for 40+ minutes on Dec 17; the concepts test now fills each message with a tap.
           xcrun simctl ui "$UDID" appearance dark
           xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
             --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100

@@ -341,16 +341,6 @@ final class QAWalkthrough: XCTestCase {
     /// Puts a whole message in the field at once. Typing it key by key stalls on the chat screen (each key waited
     /// minutes for the app to go idle, Dec 17), so paste it from the shared pasteboard, and type it in one go only
     /// if no Paste button shows.
-    private func pasteText(_ el: XCUIElement, _ text: String) {
-        UIPasteboard.general.string = text
-        for attempt in 0..<3 {
-            if attempt == 0 { el.tap() } else { el.press(forDuration: 1.2) }
-            let paste = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Paste'")).firstMatch
-            if paste.waitForExistence(timeout: 3) { paste.tap(); note("pasted message"); return }
-        }
-        note("no Paste button; typing in one go")
-        el.typeText(text)
-    }
 
     /// Types like a person: a few characters at a time.
     private func typeSlowly(_ el: XCUIElement, _ text: String) {
@@ -586,6 +576,9 @@ final class QAWalkthrough: XCTestCase {
     func testConceptsReel() throws {
         let env = ProcessInfo.processInfo.environment
         guard env["QA_FEATURE"] == "concepts" else { throw XCTSkip("no QA_FEATURE=concepts") }
+        // The chat messages, filled by a tap (typing them into the chat stalls in the simulator).
+        app.launchEnvironment["BAGET_QA_FILL"] = (env["QA_CHATS"] ?? "").components(separatedBy: "||")
+            .map { $0.split(separator: "|", maxSplits: 1).map(String.init) }.filter { $0.count == 2 }.map { $0[1] }.joined(separator: "||")
         launchDemoAccount()
         if let scout = env["QA_SCOUT"], !scout.isEmpty {
             tap("Scouts"); Thread.sleep(forTimeInterval: 1.5)
@@ -616,7 +609,9 @@ final class QAWalkthrough: XCTestCase {
             let field = app.textFields.firstMatch.exists ? app.textFields.firstMatch : app.textViews.firstMatch
             guard field.waitForExistence(timeout: 4) else { closeSheet(); continue }
             field.tap(); Thread.sleep(forTimeInterval: 0.6)
-            pasteText(field, c[1]); Thread.sleep(forTimeInterval: 1)
+            let fill = app.buttons["qaFill\(k)"]
+            if fill.waitForExistence(timeout: 3) { fill.tap(); note("filled message") } else { note("no fill button; typing"); field.typeText(c[1]) }
+            Thread.sleep(forTimeInterval: 1.5)
             let long = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "(?s).{61,}"))
             let before = long.count
             tap("Send", timeout: 3); scene("send\(k)")

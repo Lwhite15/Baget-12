@@ -307,6 +307,7 @@ struct ChatView: View {
                 }
                 HStack(spacing: 8) {
                     TextField("Tell me what you're into, or ask me to find something", text: $draft, axis: .vertical)
+                        .overlay(alignment: .topLeading) { QAFill.buttons { draft = $0 } }
                         .lineLimit(1...4)
                         .padding(10).background(Theme.bg.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
                         .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.line))
@@ -445,6 +446,22 @@ struct AccountSection: View {
                 withAnimation { if handleSave == .saved { handleSave = .idle } }
             } else {
                 withAnimation { handleSave = .idle }
+            }
+        }
+    }
+}
+
+/// Reel recordings only (BAGET_QA_FILL is set by the UI test, never in the shipped app): typing into the scout chat
+/// crawls key by key in the simulator, so the test fills the message with one tap on an invisible button instead.
+enum QAFill {
+    static let messages: [String] = ProcessInfo.processInfo.environment["BAGET_QA_FILL"].map { $0.components(separatedBy: "||") } ?? []
+    @ViewBuilder static func buttons(_ fill: @escaping (String) -> Void) -> some View {
+        if !messages.isEmpty {
+            HStack(spacing: 0) {
+                ForEach(Array(messages.enumerated()), id: \.offset) { i, m in
+                    Button { fill(m) } label: { Color.white.opacity(0.02).frame(width: 3, height: 3) }
+                        .buttonStyle(.plain).accessibilityIdentifier("qaFill\(i)").accessibilityLabel("qaFill\(i)")
+                }
             }
         }
     }
