@@ -18,6 +18,12 @@ but..."). This replaces the "no sneakers" and "keep fragrance out" parts above. 
 go together; LEGO and Pokémon now and then. Still no restocks, drops, resale or retail talk, no watches, no roast humor.
 He likes the photo-led style of the Dec 15 discontinued-fragrance Reel: open on a product photo, not a text card.
 
+**Larry, Dec 17 2026: rotate among the topics.** The footage plans (features.json "concept_days") take turns: fragrance,
+sneakers, fashion, then LEGO or Pokémon, and repeat. Cut the Reel on the day's topic (prompt.json has no topic field; the
+scouts and chats show it). He also turned down "guess the price" and any blurred-price guessing, "what grey Dunks smell like"
+and "$150 for pants": don't use those ideas, and don't reuse the Dec 16 outfit (grey Dunks, Denali jacket, Les Deux pants,
+Bergamote 22).
+
 ## How a day works
 
 1. The scheduled "Daily reel" run records the day's footage plan (features.json "concept_days") onto the `footage`
@@ -46,8 +52,7 @@ He likes the photo-led style of the Dec 15 discontinued-fragrance Reel: open on 
   or carry instead. Quote its best line as a caption.
 - **Day 1 vs. now**: a title card with what the scout knew on day 1 (only what's true), then "What I've learned about
   you" on its Scouts card, then picks whose "why" line shows it learned.
-- **Guess the price**: a find's sheet with the price blurred (`blur`), "Guess the price", then the reveal. Three finds,
-  rising price. Caption: "Comment your guess before the reveal."
+- ~~**Guess the price**~~ (retired Dec 17 2026): a find's sheet with the price blurred, then the reveal.
 - ~~**Dating profile / rate my taste / hype me up**~~ (retired Dec 10 2026): a playful chat (the footage plans have them), close-ups of the answer,
   then the find it named.
 - **The gift that isn't a guess**: a gift chat (dad, someone who has everything) and the scout's pick up close.
@@ -94,7 +99,7 @@ He likes the photo-led style of the Dec 15 discontinued-fragrance Reel: open on 
 
 - **Under budget**: a gift or "best X under $N" chat where the scout's pick costs well under the budget. Hook card "$150 / My
   budget for Dad's LEGO. My AI scout went lower.", its Scouts card, the ask up close, the thinking sped up (caption the real
-  reply time), the answer with the price lines blurred ("Guess the price"), the reveal, the pricier option, then its honest
+  reply time), the answer with its price, the pricier option, then its honest
   caveat and what it offers to do next. Works with no finds on screen. For bigger text, crop the answer bubble out of the
   footage and enlarge it to 1206 wide first, then cut from that clip.
 
