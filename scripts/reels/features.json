@@ -342,59 +342,14 @@
   "concepts_how": "Daily Reels are new concepts cut by Claude from raw footage (Larry, Dec 5 2026: 'that's the type of videos I like'). Each day's run records the footage in the next \"concept_days\" plan (a scout's card, two chats read from the top, and up to five finds up close: 'Scout|#1' is that scout's first card in All, 'Scout|word' the first card whose title has the word) and puts it on the 'footage' branch. The 7:43am delivery task picks a format from scripts/reels/concepts/FORMATS.md, cuts it with scripts/reels/concepts/build.py and logs it in scripts/reels/concepts/LOG.md.",
   "concept_days": [
     {
-      "card": "Brick Vault",
+      "card": "Scent Hunter",
       "items": [
-        "Brick Vault|#1",
-        "Brick Vault|#2",
-        "Brick Vault|#3",
-        "Brick Vault|#4",
-        "Brick Vault|#5"
+        "flagged"
       ],
       "chats": [
-        "Brick Vault|I want one LEGO set I'll still be proud to display in 10 years. Under $300. What should I get and why?",
-        "Card Vault|My nephew just got into Pokémon cards. What's a good first box under $60, and what should I skip?"
-      ]
-    },
-    {
-      "card": "Card Vault",
-      "items": [
-        "Card Vault|#1",
-        "Card Vault|#2",
-        "Card Vault|#3",
-        "Card Vault|#4",
-        "Card Vault|#5"
-      ],
-      "chats": [
-        "Card Vault|If I only ever buy one Charizard card, which one should it be? Show me the one you found and its price.",
-        "Brick Vault|Which retired LEGO sets are hardest to find complete now, and which one did you find for me?"
-      ]
-    },
-    {
-      "card": "Brick Vault",
-      "items": [
-        "Card Vault|#1",
-        "Card Vault|#2",
-        "Card Vault|#3",
-        "Brick Vault|#1",
-        "Brick Vault|#2"
-      ],
-      "chats": [
-        "Brick Vault|My dad builds Technic. What's the best LEGO set for him under $150?",
-        "Card Vault|What should a Pokémon Elite Trainer Box cost right now, and what's the best one you found?"
-      ]
-    },
-    {
-      "card": "Card Vault",
-      "items": [
-        "Brick Vault|#1",
-        "Brick Vault|#2",
-        "Brick Vault|#3",
-        "Brick Vault|#4",
-        "Brick Vault|#5"
-      ],
-      "chats": [
-        "Card Vault|Build me a Pokémon binder starter: three cards under $50 each that look great together.",
-        "Brick Vault|What's the rarest LEGO set you've found for me so far, and what makes it rare?"
+        "Scent Hunter|I'm wearing Jordan 1 Chicagos today. Find one fragrance that matches their energy. Add it to my Finds and tell me the price.",
+        "Scent Hunter|Now grey New Balance 990s, the clean dad-shoe look. Find one fragrance that matches. Add it to my Finds and tell me the price.",
+        "Scent Hunter|Last one: black Adidas Sambas. Find one fragrance that matches. Add it to my Finds and tell me the price."
       ]
     }
   ]
