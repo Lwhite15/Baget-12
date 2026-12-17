@@ -236,7 +236,7 @@ jobs:
           for f in $(find . -type f -size +95M); do split -b 90m "$f" "$f.part-" && rm "$f"; done
           git init -q && git checkout -q -b footage && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Footage $(jq -r .date prompt.json) (plan $(jq -r .plan prompt.json))"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:footage-sneaker-scents
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:footage-scent-budget
       - name: Tools
         if: env.SKIP_CUT != '1'
         run: |
