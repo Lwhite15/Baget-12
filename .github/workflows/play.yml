@@ -39,6 +39,7 @@ jobs:
   upload:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5   # for the release name and notes (project.yml, appstore/listing.json)
       - name: Sign in to Google for promoting (keyless)
         if: inputs.promote != ''
         id: gtoken
