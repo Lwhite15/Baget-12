@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 /// A new customer's first session, end to end, on the real backend. Run by the "QA walkthrough" workflow only.
 /// Creates a brand-new email account, goes through setup, waits for the first hunt, then tours every screen.
@@ -337,6 +338,20 @@ final class QAWalkthrough: XCTestCase {
     /// Marks where a scene starts, by wall clock, so the workflow can cut the screen recording into clips.
     private func scene(_ name: String) { note(String(format: "SCENE %@ %.2f", name, Date().timeIntervalSince1970)) }
 
+    /// Puts a whole message in the field at once. Typing it key by key stalls on the chat screen (each key waited
+    /// minutes for the app to go idle, Dec 17), so paste it from the shared pasteboard, and type it in one go only
+    /// if no Paste button shows.
+    private func pasteText(_ el: XCUIElement, _ text: String) {
+        UIPasteboard.general.string = text
+        for attempt in 0..<3 {
+            if attempt == 0 { el.tap() } else { el.press(forDuration: 1.2) }
+            let paste = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Paste'")).firstMatch
+            if paste.waitForExistence(timeout: 3) { paste.tap(); note("pasted message"); return }
+        }
+        note("no Paste button; typing in one go")
+        el.typeText(text)
+    }
+
     /// Types like a person: a few characters at a time.
     private func typeSlowly(_ el: XCUIElement, _ text: String) {
         var chunk = ""
@@ -601,7 +616,7 @@ final class QAWalkthrough: XCTestCase {
             let field = app.textFields.firstMatch.exists ? app.textFields.firstMatch : app.textViews.firstMatch
             guard field.waitForExistence(timeout: 4) else { closeSheet(); continue }
             field.tap(); Thread.sleep(forTimeInterval: 0.6)
-            typeSlowly(field, c[1]); Thread.sleep(forTimeInterval: 1)
+            pasteText(field, c[1]); Thread.sleep(forTimeInterval: 1)
             let long = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "(?s).{61,}"))
             let before = long.count
             tap("Send", timeout: 3); scene("send\(k)")
