@@ -197,9 +197,9 @@ jobs:
           sleep 3
           python3 -c "import time; print('REC_START %.2f' % time.time())" > "$OUT/qa/rec_start.txt"
           # Watchdog: if the test or the simulator hangs, stop it after 35 minutes so the footage and steps still upload.
-          ( sleep 1680; echo "::warning::Watchdog stopped the demo test after 28 minutes"; pkill -INT -f "xcodebuild test-without-building"; sleep 45; pkill -KILL -f "xcodebuild test-without-building"; pkill -KILL -f "XCTRunner" ) > "$OUT/bg.log" 2>&1 & WD=$!
+          ( sleep $( [ "$(jq -r .plan "$OUT/qa/prompt.json")" = 2 ] && echo 840 || echo 1680 ); echo "::warning::Watchdog stopped the demo test"; pkill -INT -f "xcodebuild test-without-building"; sleep 45; pkill -KILL -f "xcodebuild test-without-building"; pkill -KILL -f "XCTRunner" ) > "$OUT/bg.log" 2>&1 & WD=$!
           # Finish the video file even if the steps below hang, and show progress in the log every 3 minutes.
-          ( sleep 2280; kill -INT $REC 2>/dev/null ) > /dev/null 2>&1 & RW=$!
+          ( sleep $( [ "$(jq -r .plan "$OUT/qa/prompt.json")" = 2 ] && echo 960 || echo 2280 ); kill -INT $REC 2>/dev/null ) > /dev/null 2>&1 & RW=$!
           ( while sleep 180; do echo "progress: $(grep "QA: " test.log 2>/dev/null | sed 's/.*QA: //' | tail -3 | tr '\n' ' ')"; done ) >> "$OUT/bg.log" 2>&1 & HB=$!
           TEST_RUNNER_QA_OUT="$OUT" \
             xcodebuild test-without-building -only-testing:BagetUITests/QAWalkthrough/$TEST -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build \

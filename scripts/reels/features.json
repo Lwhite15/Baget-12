@@ -362,6 +362,15 @@
         "Scent Hunter|My three favorite fragrances are Maison Margiela Replica By the Fireplace, Byredo Gypsy Water and Diptyque Tam Dao. Find me a fourth I haven't tried that I'd love, under $200. Add it to my Finds and tell me the price.",
         "Sneaker Scout|The Loewe Ballet Runner is $890. Find me one pair under $150 with the same look. Add it to my Finds and tell me the price."
       ]
+    },
+    {
+      "card": "Scent Hunter",
+      "items": [
+        "flagged"
+      ],
+      "chats": [
+        "Scent Hunter|My three favorite fragrances are Dior Sauvage Elixir, Tom Ford Ombré Leather and YSL Y. Find me a fourth I haven't tried that I'd love, under $150. Add it to my Finds and tell me the price."
+      ]
     }
   ]
 }
