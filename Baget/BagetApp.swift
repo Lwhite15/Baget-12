@@ -48,7 +48,7 @@ struct BagetApp: App {
                     // QA's language check walks the sample tour; people always sign in now ("Take a look first" is gone).
                     if ProcessInfo.processInfo.arguments.contains("-BagetSampleTour") && !store.isCloud { store.exploreSamples() }
                     if StoreShots.enabled { await StoreShots.run(store: store, router: router); return }
-                    if StoreShots.demoSignedIn { await StoreShots.signInForDemo(store: store); return }
+                    if StoreShots.demoSignedIn { await StoreShots.signInForDemo(store: store); await StoreShots.runAutoplay(store: store, router: router); return }
                     if PaywallView.screenshotMode { router.sheet = .pro; return }
                     #endif
                     // New accounts are asked during setup, when it means something ("text me when they find something").

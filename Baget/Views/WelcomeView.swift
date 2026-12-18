@@ -253,6 +253,7 @@ struct ChatView: View {
     var aboutFindID: String? = nil
     @State private var draft = ""
     @State private var sentContext = false
+    @State private var topID: ChatTurn.ID?
 
     private var aboutItem: Item? {
         guard let id = aboutFindID, let f = store.state.finds.first(where: { $0.id == id }) else { return nil }
@@ -294,6 +295,12 @@ struct ChatView: View {
                     }
                     .onChange(of: turns.count) { _, _ in withAnimation { proxy.scrollTo("end") } }
                     .onChange(of: busy) { _, _ in withAnimation { proxy.scrollTo("end") } }
+                    .onChange(of: topID) { _, id in if let id { withAnimation { proxy.scrollTo(id, anchor: .top) } } }
+                    .task {
+                        #if DEBUG
+                        await autoplay()
+                        #endif
+                    }
                 }
                 if turns.isEmpty || (aboutItem != nil && !sentContext) {
                     ScrollView(.horizontal) {
@@ -333,6 +340,28 @@ struct ChatView: View {
         }
         return String(localized: "Hey, I'm \(a.name). Tell me what you've been into lately, what you can't stand, or what you're hunting for, and I'll remember it.")
     }
+
+    #if DEBUG
+    /// Demo footage (see StoreShots.runAutoplay): type the message like a person, send it, then show the answer from its top.
+    private func autoplay() async {
+        guard let text = StoreShots.autoplayText else { return }
+        StoreShots.autoplayText = nil
+        try? await Task.sleep(for: .seconds(2.5))
+        for ch in text { draft.append(ch); try? await Task.sleep(for: .milliseconds(38)) }
+        try? await Task.sleep(for: .seconds(0.9))
+        send(draft)
+        StoreShots.autoplayMark("autoplay-sent")
+        try? await Task.sleep(for: .seconds(1))
+        for _ in 0..<360 {
+            if store.chatBusy == nil, let last = store.state.chats[agentID]?.last, last.role != "user" { break }
+            try? await Task.sleep(for: .seconds(0.5))
+        }
+        try? await Task.sleep(for: .seconds(1.5))
+        topID = store.state.chats[agentID]?.last?.id
+        try? await Task.sleep(for: .seconds(9))
+        StoreShots.autoplayMark("autoplay-done", store.state.chats[agentID]?.last?.text ?? "")
+    }
+    #endif
 
     private func send(_ text: String) {
         var t = text.trimmingCharacters(in: .whitespacesAndNewlines)

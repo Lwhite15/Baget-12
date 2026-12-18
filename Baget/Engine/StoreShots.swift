@@ -31,6 +31,22 @@ enum StoreShots {
         await store.prefetchPhotos(limit: 60)
     }
 
+    /// Demo footage without UI tests (they hung for 40+ minutes on Dec 17): with BAGET_AUTOPLAY="Scout|message" the app
+    /// goes to Scouts, opens that scout's chat and types the message itself. Writes Documents/autoplay-done at the end.
+    static var autoplayText: String?
+    static func runAutoplay(store: AppStore, router: Router) async {
+        let parts = (ProcessInfo.processInfo.environment["BAGET_AUTOPLAY"] ?? "").split(separator: "|", maxSplits: 1).map(String.init)
+        guard parts.count == 2 else { return }
+        mark("autoplay-start")
+        try? await Task.sleep(for: .seconds(4))
+        router.tab = .squad
+        try? await Task.sleep(for: .seconds(4))
+        guard let a = store.state.agents.first(where: { $0.name == parts[0] }) else { mark("autoplay-done", "no scout named \(parts[0])"); return }
+        autoplayText = parts[1]
+        router.sheet = .chat(a.id)
+    }
+    static func autoplayMark(_ name: String, _ text: String = "") { mark(name, text) }
+
     private static var docs: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
     private static func mark(_ name: String, _ text: String = "") { FileManager.default.createFile(atPath: docs.appendingPathComponent(name).path, contents: Data(text.utf8)) }
     private static func exists(_ name: String) -> Bool { FileManager.default.fileExists(atPath: docs.appendingPathComponent(name).path) }
