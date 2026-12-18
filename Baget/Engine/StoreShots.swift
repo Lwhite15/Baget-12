@@ -51,11 +51,11 @@ enum StoreShots {
     /// The long-running scouts tour (BAGET_AUTOPLAY="tour|<words of the find to open>", BAGET_TOUR_NOTE=<words of the text
     /// to stop on>): Today, then Notifications scrolled from today back to the oldest text and to that one text, then
     /// Finds and the picked find up close. Real data only; it reads and shows, and changes nothing.
-    static var tourNote: String? { #if DEBUG
-        return ProcessInfo.processInfo.environment["BAGET_AUTOPLAY"]?.hasPrefix("tour|") == true ? (ProcessInfo.processInfo.environment["BAGET_TOUR_NOTE"] ?? "same family") : nil
-        #else
-        return nil
-        #endif }
+    static var tourNote: String? {
+        let env = ProcessInfo.processInfo.environment
+        guard env["BAGET_AUTOPLAY"]?.hasPrefix("tour|") == true else { return nil }
+        return env["BAGET_TOUR_NOTE"] ?? "same family"
+    }
     static var tourInboxDone = false
     static func runTour(store: AppStore, router: Router, pick: String) async {
         mark("tour-today")
