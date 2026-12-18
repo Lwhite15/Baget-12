@@ -8,7 +8,7 @@ on:
         default: latest
       what_to_test:
         description: "What to Test (shown to testers and reviewers)"
-        default: "New Today screen with personal For You picks, product photos in notifications, and remove or clear finds. To sign in: tap 'Continue with email', then 'Sign in' with the demo account in Beta App Review Information."
+        default: "New Today screen with personal For You picks, product photos in notifications, and remove or clear finds. To sign in: tap 'Have an email account? Sign in' at the bottom of the first screen, then sign in with the demo account in Beta App Review Information."
 jobs:
   submit:
     runs-on: ubuntu-latest

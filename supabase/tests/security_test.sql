@@ -1169,3 +1169,26 @@ insert into auth.users (id, email, raw_app_meta_data) values ('99999999-0000-000
 insert into auth.users (id, email, raw_app_meta_data) values ('99999999-0000-0000-0000-000000000003', 'qa-1@example.com', '{"provider":"email"}');
 select t.ok((select count(*) from auth.users where id in ('99999999-0000-0000-0000-000000000002', '99999999-0000-0000-0000-000000000003')) = 2
             and not exists (select 1 from auth.users where id = '99999999-0000-0000-0000-000000000001'), 'new email sign-ups are refused; Google and example.com test accounts are not');
+
+-- Welcome-screen covers: server-only, product facts only, nothing banned or kids', broad before sneakers.
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+select t.ok(public.is_banned_goods('Magpul UBR GEN2 Collapsible Stock') and public.is_banned_goods('SureFire X400 Ultra WeaponLight')
+            and not public.is_banned_goods('Seiko Prospex 1965 Heritage Diver''s'), 'gun accessories count as banned goods; watches don''t');
+insert into public.listings (fingerprint, title, brand, category, url, image_url, price, about) values
+  ('cov|1', 'Cover Test Eau de Parfum', 'Covertest Perfume', 'fragrance', 'https://cov.example/p/1', 'https://img.example/c1.jpg', 90, 'A woody scent.'),
+  ('cov|2', 'Cover Test Field Watch', 'Covertest Watch', 'watches', 'https://cov.example/p/2', 'https://img.example/c2.jpg', 300, 'A small field watch.'),
+  ('cov|3', 'Cover Test Runner', 'Covertest Shoe', 'sneakers', 'https://cov.example/p/3', 'https://img.example/c3.jpg', 120, 'A trail runner.'),
+  ('cov|4', 'Covertest Daniel Defense Vertical Grip', 'Covertest Grip', 'furniture', 'https://cov.example/p/4', 'https://img.example/c4.jpg', 60, 'A rail grip.'),
+  ('cov|5', 'Covertest Kids Cargo Pant', 'Covertest Kids', 'apparel', 'https://cov.example/p/5', 'https://img.example/c5.jpg', 60, 'Kids'' pants.');
+insert into public.finds (user_id, agent_id, listing_id, score, why, status)
+  select a.user_id, a.id, l.id, 80, '{}', 'liked'
+    from public.listings l cross join (select id, user_id from public.agents order by created_at limit 1) a where l.fingerprint like 'cov|%';
+set role anon;
+select t.err($$select public.cover_finds(8)$$, 'the app''s public role can''t read welcome covers directly');
+reset role;
+select t.ok((select count(*) from jsonb_array_elements(public.cover_finds(12) -> 'finds') f where f ->> 'title' like 'Cover Test%') = 3,
+            'welcome covers include liked finds with photos');
+select t.ok(not (public.cover_finds(12)::text ~* '(vertical grip|kids cargo|user_id|agent)'), 'welcome covers leave out banned and kids'' items, and never say who found them');
+select t.ok((select max(o) filter (where f ->> 'title' = 'Cover Test Runner') > max(o) filter (where f ->> 'title' like 'Cover Test %' and f ->> 'title' <> 'Cover Test Runner')
+               from jsonb_array_elements(public.cover_finds(12) -> 'finds') with ordinality as x(f, o)), 'sneakers come after the other covers');

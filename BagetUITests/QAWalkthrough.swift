@@ -94,7 +94,7 @@ final class QAWalkthrough: XCTestCase {
 
         // Sign in with email. The workflow made the account through the same sign-up API the app uses; the simulator's
         // strong-password sheet (invisible to screenshots) blocks the in-app Create account button under automation.
-        tap("Continue with email")
+        tap("Have an email account? Sign in")
         snap("email-sheet")
         type(into: app.textFields["Email"], email)
         type(into: app.secureTextFields.firstMatch, password)
@@ -363,7 +363,7 @@ final class QAWalkthrough: XCTestCase {
         let followUp = env["QA_FOLLOWUP"] ?? "Go deeper. Rarer houses, small batches, under $150."
         app.launch()
         scene("welcome"); Thread.sleep(forTimeInterval: 3)
-        tap("Continue with email")
+        tap("Have an email account? Sign in")
         type(into: app.textFields["Email"], email)
         type(into: app.secureTextFields.firstMatch, password)
         app.staticTexts["Sign in with email"].firstMatch.tap()

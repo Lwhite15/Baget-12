@@ -39,8 +39,24 @@ import app.baget.ui.*
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.launch
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 
-/** First screen when Baget is connected to a server: sign in, or look around with sample data. */
+/**
+ * First screen before sign-in (Dec 18 redesign): a magazine cover that cycles through recent finds like stories,
+ * one bold line, then Continue with Google. Existing email accounts sign in from the small link at the bottom.
+ */
 @Composable
 fun WelcomeScreen() {
     val context = LocalContext.current
@@ -48,68 +64,207 @@ fun WelcomeScreen() {
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var showEmail by remember { mutableStateOf(false) }
+    var covers by remember { mutableStateOf(WelcomeCover.builtIn) }
+    var photos by remember { mutableStateOf<Map<String, ProductPhoto>>(emptyMap()) }
+    var index by remember { mutableIntStateOf(0) }
+    val progress = remember { Animatable(0f) }
+    val dwell = 3500
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(24.dp))
-        AppIcon(84.dp)
-        Spacer(Modifier.height(14.dp))
-        BagetWordmark(48.sp)
-        Spacer(Modifier.height(10.dp))
-        Txt("Your AI personal shopper.", size = T.title2, weight = FontWeight.Bold, align = TextAlign.Center)
-        Spacer(Modifier.height(10.dp))
-        Txt("Baget gives you personal scouts that learn your taste and bring you things you'll love, including ones you didn't know to look for.",
-            size = T.body, color = T.muted, align = TextAlign.Center)
-        Spacer(Modifier.height(28.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Feature(Icons.Filled.TravelExplore, "Whatever you're into, they find it",
-                "Rare vinyl, a vintage chair, the perfect gift or your next car. Name it, and your scouts search stores, resale sites and small shops for you.")
-            Feature(Icons.Filled.FavoriteBorder, "They learn your taste", "Every like and pass makes their next picks sharper.")
-            Feature(Icons.Filled.AutoAwesome, "They show you something new", "Brands and pieces you'd never have searched for, picked for your taste, with why each one fits.")
-        }
-        Spacer(Modifier.height(28.dp))
-        if (working) {
-            Box(Modifier.height(52.dp), contentAlignment = Alignment.Center) { Spinner() }
-        } else {
-            if (BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotEmpty()) {
-                Row(Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(14.dp)).background(Color.White)
-                    .clickable {
-                        error = null
-                        scope.launch {
-                            working = true
-                            error = context.findActivity()?.let { signInWithGoogle(it) } ?: "Couldn't open Google sign-in. Try again."
-                            working = false
+    LaunchedEffect(Unit) {
+        val (live, loaded) = loadWelcomeCovers() ?: return@LaunchedEffect
+        photos = loaded
+        covers = live
+        index = 0
+    }
+    LaunchedEffect(index, covers) {
+        progress.snapTo(0f)
+        progress.animateTo(1f, tween(dwell, easing = LinearEasing))
+        if (!working && !showEmail && covers.size > 1) index = (index + 1) % covers.size
+    }
+
+    BoxWithConstraints(Modifier.fillMaxSize().background(T.bg)) {
+        val coverHeight = maxOf(300.dp, maxHeight * 0.56f)
+        Column(Modifier.fillMaxSize()) {
+            val c = covers[index % covers.size]
+            Box(Modifier.fillMaxWidth().height(coverHeight).background(c.tint).tap { if (covers.size > 1) index = (index + 1) % covers.size }) {
+                Crossfade(targetState = c, animationSpec = tween(450), label = "cover") { cover ->
+                    Box(Modifier.fillMaxSize().background(cover.tint), contentAlignment = Alignment.Center) {
+                        val photo = cover.image?.let { photos[it] }
+                        if (photo != null) {
+                            Image(photo.image, contentDescription = null, contentScale = ContentScale.Fit,
+                                modifier = Modifier.padding(start = 40.dp, end = 40.dp, top = 96.dp, bottom = 130.dp)
+                                    .clip(RoundedCornerShape(if (photo.lifted) 0.dp else 14.dp)))
+                        } else {
+                            Icon(cover.icon, null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(96.dp).padding(bottom = 8.dp))
                         }
-                    }, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                    Txt("G", size = 20.sp, weight = FontWeight.Black, color = Color(0xFF4285F4))
-                    Spacer(Modifier.width(10.dp))
-                    Txt("Continue with Google", size = T.body, weight = FontWeight.SemiBold, color = Color.Black)
+                    }
                 }
+                Column(Modifier.fillMaxSize().statusBarsPadding()) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        covers.indices.forEach { i ->
+                            val fill = when { i < index -> 1f; i == index -> progress.value; else -> 0f }
+                            Box(Modifier.weight(1f).height(3.dp).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = 0.28f))) {
+                                Box(Modifier.fillMaxHeight().fillMaxWidth(fill).background(Color.White))
+                            }
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Baget", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
+                        Text(".", color = T.cyan, fontSize = 20.sp, fontWeight = FontWeight.Black)
+                        Spacer(Modifier.weight(1f))
+                        Txt(c.categoryName, size = T.caption, weight = FontWeight.SemiBold, color = Color.White,
+                            modifier = Modifier.clip(RoundedCornerShape(50)).background(T.bg.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp))
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Column(Modifier.padding(14.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(T.bg.copy(alpha = 0.92f)).padding(12.dp)) {
+                        Txt(c.foundFor, size = T.caption, weight = FontWeight.SemiBold, color = T.cyan)
+                        Spacer(Modifier.height(2.dp))
+                        Txt(c.title, size = T.body, weight = FontWeight.SemiBold, maxLines = 2)
+                        Spacer(Modifier.height(2.dp))
+                        Txt(c.note, size = T.caption, color = T.muted, maxLines = 2)
+                        c.store?.let { Spacer(Modifier.height(3.dp)); Txt("Found on $it", size = T.caption, color = T.muted.copy(alpha = 0.8f)) }
+                    }
+                }
+            }
+            Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 24.dp, vertical = 20.dp)) {
+                Txt("Things you'll love. Including ones you didn't know to look for.", size = 28.sp, weight = FontWeight.Bold,
+                    color = Color.White, tracking = (-0.5).sp)
+                Spacer(Modifier.height(8.dp))
+                Txt("Your AI personal shopper.", size = T.subhead, color = T.muted)
+                Spacer(Modifier.height(20.dp))
+                if (working) {
+                    Box(Modifier.fillMaxWidth().height(52.dp), contentAlignment = Alignment.Center) { Spinner() }
+                } else if (BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotEmpty()) {
+                    Row(Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(14.dp)).background(Color.White)
+                        .clickable {
+                            error = null
+                            scope.launch {
+                                working = true
+                                error = context.findActivity()?.let { signInWithGoogle(it) } ?: "Couldn't open Google sign-in. Try again."
+                                working = false
+                            }
+                        }, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        Txt("G", size = 20.sp, weight = FontWeight.Black, color = Color(0xFF4285F4))
+                        Spacer(Modifier.width(10.dp))
+                        Txt("Continue with Google", size = T.body, weight = FontWeight.SemiBold, color = Color.Black)
+                    }
+                }
+                error?.let { Spacer(Modifier.height(10.dp)); Txt(it, size = T.footnote, color = T.hot, align = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
                 Spacer(Modifier.height(12.dp))
+                // AI notice before anything is shared with an outside AI (Apple 5.1.2(i), and the same on Android).
+                Txt("Your scouts run on AI from Anthropic and Google. They get what you share with your scouts, never your email.",
+                    size = T.caption, color = T.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                    Txt("By continuing, you agree to the ", size = T.caption, color = T.muted)
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                    Txt("Terms of Use", size = T.caption, color = T.accent, modifier = Modifier.clickable { open(context, TERMS_URL) })
+                    Txt(" and ", size = T.caption, color = T.muted)
+                    Txt("Privacy Policy", size = T.caption, color = T.accent, modifier = Modifier.clickable { open(context, PRIVACY_URL) })
+                    Txt(".", size = T.caption, color = T.muted)
+                }
+                Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).clickable { showEmail = true },
+                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                    Txt("Have an email account? ", size = T.footnote, color = T.muted)
+                    Txt("Sign in", size = T.footnote, weight = FontWeight.Bold, color = T.cyan)
+                }
             }
-            Row(Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(14.dp)).border(1.dp, T.ink.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
-                .clickable { showEmail = true }, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Email, null, tint = T.ink)
-                Spacer(Modifier.width(8.dp))
-                Txt("Continue with email", size = T.body, weight = FontWeight.SemiBold)
-            }
-        }
-        error?.let { Spacer(Modifier.height(10.dp)); Txt(it, size = T.footnote, color = T.hot, align = TextAlign.Center) }
-        Spacer(Modifier.height(12.dp))
-        // AI notice before anything is shared with an outside AI (Apple 5.1.2(i), and the same on Android).
-        Txt("Your scouts run on AI from Anthropic and Google. They get what you share with your scouts, never your email.",
-            size = T.caption, color = T.muted, align = TextAlign.Center)
-        Row(horizontalArrangement = Arrangement.Center) {
-            Txt("By continuing, you agree to the ", size = T.caption, color = T.muted)
-        }
-        Row(horizontalArrangement = Arrangement.Center) {
-            Txt("Terms of Use", size = T.caption, color = T.accent, modifier = Modifier.clickable { open(context, TERMS_URL) })
-            Txt(" and ", size = T.caption, color = T.muted)
-            Txt("Privacy Policy", size = T.caption, color = T.accent, modifier = Modifier.clickable { open(context, PRIVACY_URL) })
-            Txt(".", size = T.caption, color = T.muted)
         }
     }
     if (showEmail) EmailSignIn(onClose = { showEmail = false })
+}
+
+/**
+ * Recent finds from Baget's public cover feed, with their photos. Only finds whose photo loads are used; built-in
+ * category covers fill in what the live set doesn't have, so the screen always reads broad. Null: keep the built-ins.
+ */
+private suspend fun loadWelcomeCovers(): Pair<List<WelcomeCover>, Map<String, ProductPhoto>>? = runCatching {
+    val bytes = Backend.raw("GET", "/functions/v1/found", query = listOf("kind" to "cover", "per" to "8"), authorized = false)
+    val finds = plainJson.parseToJsonElement(bytes.decodeToString()).jsonObject["finds"]?.jsonArray ?: return null
+    val candidates = finds.mapNotNull { WelcomeCover.live(it.jsonObject) }
+    val loaded = coroutineScope { candidates.map { c -> async { c to ProductPhotos.load(c.image!!) } }.awaitAll() }
+    val live = loaded.filter { it.second != null }.map { it.first }
+    if (live.size < 3) return null
+    val have = live.map { it.category }.toSet()
+    val fill = WelcomeCover.builtIn.filter { it.category !in have }.take(maxOf(0, 7 - live.size)).toMutableList()
+    val mixed = mutableListOf<WelcomeCover>()
+    live.forEachIndexed { i, c -> mixed += c; if (i % 2 == 1 && fill.isNotEmpty()) mixed += fill.removeAt(0) }
+    mixed += fill
+    mixed to loaded.mapNotNull { (c, p) -> p?.let { c.image!! to it } }.toMap()
+}.getOrNull()
+
+/** One cover: a recent find (product facts only, never who found it) or a built-in category cover. */
+data class WelcomeCover(val id: String, val category: String, val title: String, val note: String,
+                        val store: String? = null, val image: String? = null) {
+    val isLive get() = image != null
+    val categoryName get() = names[category] ?: "Finds"
+    val foundFor: String get() = if (isLive) when (category) {
+        "fragrance" -> "Found for a fragrance lover"
+        "watches" -> "Found for a watch collector"
+        "apparel" -> "Found for someone with great style"
+        "furniture" -> "Found for a home with character"
+        "collectibles" -> "Found for a collector"
+        "accessories" -> "Found for someone who loves the details"
+        "cars" -> "Found for a car enthusiast"
+        "sneakers" -> "Found for a sneaker fan"
+        else -> "Found by a Baget scout"
+    } else when (category) {
+        "collectibles" -> "Scouts hunt for record collectors"
+        "furniture" -> "Scouts hunt for your space"
+        "fragrance" -> "Scouts hunt for fragrance lovers"
+        "watches" -> "Scouts hunt for watch collectors"
+        "cars" -> "Scouts hunt for car enthusiasts"
+        "apparel" -> "Scouts hunt for your style"
+        else -> "Scouts hunt for the people you love"
+    }
+    val icon: ImageVector get() = when (category) {
+        "collectibles" -> Icons.Filled.Album
+        "furniture" -> Icons.Filled.Chair
+        "fragrance" -> Icons.Filled.WaterDrop
+        "watches" -> Icons.Filled.Watch
+        "cars" -> Icons.Filled.DirectionsCar
+        "apparel" -> Icons.Filled.Checkroom
+        "accessories" -> Icons.Filled.Diamond
+        "sneakers" -> Icons.Filled.DirectionsRun
+        else -> Icons.Filled.CardGiftcard
+    }
+    val tint: Color get() = when (category) {
+        "collectibles" -> Color(0.24f, 0.20f, 0.31f)
+        "furniture" -> Color(0.36f, 0.23f, 0.16f)
+        "fragrance" -> Color(0.42f, 0.35f, 0.24f)
+        "watches" -> Color(0.17f, 0.21f, 0.31f)
+        "cars" -> Color(0.20f, 0.24f, 0.27f)
+        "apparel" -> Color(0.25f, 0.28f, 0.22f)
+        "accessories" -> Color(0.30f, 0.24f, 0.28f)
+        "sneakers" -> Color(0.23f, 0.29f, 0.23f)
+        else -> Color(0.29f, 0.18f, 0.27f)
+    }
+
+    companion object {
+        private val names = mapOf("fragrance" to "Fragrance", "watches" to "Watches", "apparel" to "Style", "furniture" to "Home",
+            "collectibles" to "Collectibles", "accessories" to "Accessories", "cars" to "Cars", "sneakers" to "Sneakers", "gifts" to "Gifts")
+
+        fun live(o: JsonObject): WelcomeCover? {
+            fun s(k: String) = (o[k] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            val image = s("image")?.takeIf { it.startsWith("https://") } ?: return null
+            val note = s("note")?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+            val category = s("category")?.takeIf { it in names } ?: return null
+            val raw = s("title")?.takeIf { it.isNotBlank() } ?: return null
+            val letters = raw.filter { it.isLetter() }
+            val title = if (letters.length > 3 && letters == letters.uppercase())
+                raw.lowercase().split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.titlecase() } } else raw
+            return WelcomeCover(s("id") ?: image, category, title, note, s("store")?.removePrefix("www."), image)
+        }
+
+        /** Shown until live finds load, if they don't, and to fill categories the live set doesn't have. */
+        val builtIn = listOf(
+            WelcomeCover("b-vinyl", "collectibles", "First pressings and rare records", "From record shops, Discogs and eBay, matched to what you play."),
+            WelcomeCover("b-home", "furniture", "Mid-century chairs, lamps and one-offs", "From vintage dealers and resale sites, picked for your space."),
+            WelcomeCover("b-scent", "fragrance", "Niche scents from small houses", "Matched to the notes you love, not what everyone else wears."),
+            WelcomeCover("b-watch", "watches", "Field watches, divers and vintage pieces", "The sizes and dials you like, new and pre-owned."),
+            WelcomeCover("b-gift", "gifts", "Gifts that fit who they are", "Tell your scouts about them, and they bring ideas you wouldn't have found."),
+        )
+    }
 }
 
 fun open(context: android.content.Context, url: String) {
@@ -135,27 +290,13 @@ suspend fun signInWithGoogle(activity: Activity): String? {
         // (a setup problem, e.g. "[16] Account reauth failed"): show those, with Google's reason.
         val why = e.message.orEmpty()
         if (why.isBlank() || why.contains("cancelled by the user", ignoreCase = true) || why.contains("canceled by the user", ignoreCase = true)) null
-        else "Google sign-in didn't finish ($why). Try again, or continue with email."
+        else "Google sign-in didn't finish ($why). Try again, or sign in with email."
     } catch (e: NoCredentialException) {
-        "No Google account on this phone. Add one in Settings, or continue with email."
+        "No Google account on this phone. Add one in Settings, then try again."
     } catch (e: BackendError) {
         e.message
     } catch (e: Exception) {
         "Google sign-in didn't finish (${e.message ?: e.javaClass.simpleName}). Try again."
-    }
-}
-
-@Composable
-private fun Feature(icon: ImageVector, title: String, detail: String) {
-    Row(Modifier.fillMaxWidth().glass().padding(14.dp), verticalAlignment = Alignment.Top) {
-        Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(T.cyan.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-            Icon(icon, null, tint = T.cyan, modifier = Modifier.size(20.dp))
-        }
-        Spacer(Modifier.width(14.dp))
-        Column {
-            Txt(title, weight = FontWeight.SemiBold)
-            Txt(detail, size = T.footnote, color = T.muted)
-        }
     }
 }
 

@@ -1,101 +1,140 @@
 import SwiftUI
 import AuthenticationServices
 
-/// First screen when Baget is connected to a server: sign in, or look around with sample data.
+/// First screen before sign-in (Dec 18 redesign): a magazine cover that cycles through recent finds like stories,
+/// one bold line, then Continue with Apple. Existing email accounts sign in from the small link at the bottom.
 struct WelcomeView: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var nonce = Backend.makeNonce()
     @State private var working = false
     @State private var error: String?
     @State private var showEmail = false
+    @State private var covers: [WelcomeCover] = WelcomeCover.builtIn
+    @State private var photos: [URL: ProductPhoto] = [:]
+    @State private var index = 0
+    @State private var progress: CGFloat = 0
+
+    private static let dwell: Double = 3.5
 
     var body: some View {
-        ZStack {
-            LitBackground()
-            GeometryReader { geo in
+        GeometryReader { geo in
+            VStack(spacing: 0) {
+                cover(covers[index % covers.count])
+                    .frame(height: max(300, geo.size.height * 0.56))
+                    .contentShape(Rectangle())
+                    .onTapGesture { next() }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityHint(Text("Shows the next find"))
                 ScrollView {
-                    VStack(spacing: 0) {
-                        Spacer(minLength: 24)
-                        brand
-                        Spacer(minLength: 28)
-                        features
-                        Spacer(minLength: 28)
-                        actions
-                    }
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 16)
-                    .frame(minHeight: geo.size.height)
+                    bottom.padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 12)
                 }
                 .scrollBounceBehavior(.basedOnSize)
             }
+            .ignoresSafeArea(edges: .top)
         }
+        .background(Theme.bg.ignoresSafeArea())
         .preferredColorScheme(.dark)
         .sheet(isPresented: $showEmail) { EmailSignInView().presentationDetents([.large]) }
+        .task { await loadLiveCovers() }
+        .task(id: index) {
+            restartBar()
+            try? await Task.sleep(for: .seconds(Self.dwell))
+            if !Task.isCancelled, !working, !showEmail { next() }
+        }
     }
 
-    private var brand: some View {
-        VStack(spacing: 14) {
-            AppIcon(size: 84)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .shadow(color: AppIcon.ground.opacity(0.45), radius: 22, y: 8)
-            HStack(spacing: 0) {
-                Text("Baget").foregroundStyle(Theme.ink)
-                Text(".").gradientText()
+    // MARK: Cover
+
+    private func cover(_ c: WelcomeCover) -> some View {
+        ZStack {
+            c.tint
+            if let url = c.image, let photo = photos[url] {
+                Image(uiImage: photo.image).resizable().interpolation(.high).scaledToFit()
+                    .clipShape(RoundedRectangle(cornerRadius: photo.lifted ? 0 : 14, style: .continuous))
+                    .padding(.horizontal, 40).padding(.top, 96).padding(.bottom, 130)
+                    .shadow(color: .black.opacity(photo.lifted ? 0.35 : 0), radius: 18, y: 10)
+                    .id(url)
+                    .transition(.opacity)
+            } else {
+                Image(systemName: c.symbol)
+                    .font(.system(size: 92, weight: .light)).foregroundStyle(.white.opacity(0.85))
+                    .padding(.bottom, 40)
+                    .id(c.id)
+                    .transition(.opacity)
             }
-            .font(.system(size: 48, weight: .heavy)).tracking(-1.5)
-            Text("Your AI personal shopper.")
-                .font(.title2.weight(.bold)).foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-            Text("Baget gives you personal scouts that learn your taste and bring you things you'll love, including ones you didn't know to look for.")
-                .font(.body).foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
+            VStack(spacing: 0) {
+                storyBars.padding(.top, 58).padding(.horizontal, 14)
+                HStack {
+                    HStack(spacing: 0) {
+                        Text("Baget").foregroundStyle(.white)
+                        Text(".").foregroundStyle(Theme.cyan)
+                    }
+                    .font(.system(size: 20, weight: .heavy)).tracking(-0.5)
+                    Spacer()
+                    Text(c.categoryName)
+                        .font(.caption.weight(.semibold)).foregroundStyle(.white)
+                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(Theme.bg.opacity(0.55), in: Capsule())
+                }
+                .padding(.horizontal, 18).padding(.top, 12)
+                Spacer()
+                caption(c).padding(14)
+            }
+        }
+        .clipped()
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: index)
+    }
+
+    private var storyBars: some View {
+        HStack(spacing: 4) {
+            ForEach(covers.indices, id: \.self) { i in
+                GeometryReader { g in
+                    Capsule().fill(.white.opacity(0.28))
+                        .overlay(alignment: .leading) {
+                            Capsule().fill(.white)
+                                .frame(width: g.size.width * (i < index ? 1 : i == index ? progress : 0))
+                        }
+                }
+                .frame(height: 3)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func caption(_ c: WelcomeCover) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(c.foundFor).font(.caption.weight(.semibold)).foregroundStyle(Theme.cyan)
+            Text(c.title).font(.headline).foregroundStyle(Theme.ink).lineLimit(2)
+            Text(c.note).font(.caption).foregroundStyle(Theme.muted).lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    private var features: some View {
-        VStack(spacing: 10) {
-            feature("sparkle.magnifyingglass", String(localized: "Whatever you're into, they find it"),
-                    String(localized: "Rare vinyl, a vintage chair, the perfect gift or your next car. Name it, and your scouts search stores, resale sites and small shops for you."))
-            feature("heart.text.square", String(localized: "They learn your taste"),
-                    String(localized: "Every like and pass makes their next picks sharper."))
-            feature("sparkles", String(localized: "They show you something new"),
-                    String(localized: "Brands and pieces you'd never have searched for, picked for your taste, with why each one fits."))
-        }
-    }
-
-    private func feature(_ icon: String, _ title: String, _ detail: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: icon)
-                .font(.body.weight(.semibold)).foregroundStyle(Theme.cyan)
-                .frame(width: 36, height: 36)
-                .background(Theme.cyan.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                Text(detail).font(.footnote).foregroundStyle(Theme.muted)
-                    .fixedSize(horizontal: false, vertical: true)
+            if let store = c.store {
+                Text("Found on \(store)").font(.caption2).foregroundStyle(Theme.muted.opacity(0.8)).padding(.top, 1)
             }
-            Spacer(minLength: 0)
         }
-        .padding(14)
-        .background(Theme.glass, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.line))
-        .accessibilityElement(children: .combine)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(Theme.bg.opacity(0.92), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
-    /// The AI notice, then "By continuing, you agree to the Terms of Use and Privacy Policy", both as links.
-    private static let legal: AttributedString = {
-        // AI notice first: what goes to an outside AI, before anything is shared (App Store guideline 5.1.2(i)).
-        let notice = AttributedString(String(localized: "Your scouts run on AI from Anthropic and Google. They get what you share with your scouts, never your email.") + " ")
-        let md = String(localized: "By continuing, you agree to the [Terms of Use](\(AppStore.termsURL.absoluteString)) and [Privacy Policy](\(AppStore.privacyURL.absoluteString)).")
-        return notice + ((try? AttributedString(markdown: md)) ?? AttributedString(String(localized: "By continuing, you agree to the Terms of Use and Privacy Policy.")))
-    }()
+    // MARK: Bottom
+
+    private var bottom: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Things you'll love. Including ones you didn't know to look for.")
+                .font(.system(size: 28, weight: .bold)).tracking(-0.5).foregroundStyle(.white)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Your AI personal shopper.")
+                .font(.subheadline).foregroundStyle(Theme.muted).padding(.top, 8)
+            actions.padding(.top, 20)
+        }
+    }
 
     private var actions: some View {
         VStack(spacing: 12) {
             if working {
-                ProgressView().tint(Theme.cyan).frame(height: 52)
+                ProgressView().tint(Theme.cyan).frame(height: 52).frame(maxWidth: .infinity)
             } else {
                 SignInWithAppleButton(.continue) { req in
                     nonce = Backend.makeNonce()
@@ -107,21 +146,75 @@ struct WelcomeView: View {
                 .signInWithAppleButtonStyle(.white)
                 .frame(height: 52)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                Button { showEmail = true } label: {
-                    Label("Continue with email", systemImage: "envelope.fill")
-                        .font(.body.weight(.semibold))
-                        .frame(maxWidth: .infinity).frame(height: 52)
-                        .foregroundStyle(Theme.ink)
-                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.ink.opacity(0.35), lineWidth: 1))
-                }
             }
             if let error { Text(error).font(.footnote).foregroundStyle(Theme.hot).multilineTextAlignment(.center) }
             Text(Self.legal)
-                .font(.caption).foregroundStyle(Theme.muted).tint(Theme.accent)
+                .font(.caption2).foregroundStyle(Theme.muted).tint(Theme.accent)
                 .multilineTextAlignment(.center)
-                .padding(.top, 4)
+            Button { showEmail = true } label: {
+                (Text("Have an email account? ").foregroundStyle(Theme.muted) + Text("Sign in").foregroundStyle(Theme.cyan).bold())
+                    .font(.footnote)
+                    .frame(maxWidth: .infinity).frame(minHeight: 36)
+            }
+            .accessibilityLabel(Text("Have an email account? Sign in"))
         }
     }
+
+    // MARK: Covers
+
+    private func next() {
+        guard covers.count > 1 else { restartBar(); return }
+        index = (index + 1) % covers.count
+    }
+
+    private func restartBar() {
+        var t = Transaction(); t.disablesAnimations = true
+        withTransaction(t) { progress = 0 }
+        if reduceMotion { progress = 1; return }
+        withAnimation(.linear(duration: Self.dwell)) { progress = 1 }
+    }
+
+    /// Recent finds from Baget's public cover feed. Only ones whose photo loads are used; built-in category covers
+    /// fill in categories the live set doesn't have, so the screen always reads broad.
+    private func loadLiveCovers() async {
+        guard !AppStore.testRun,
+              let data = try? await Backend.shared.raw("GET", "/functions/v1/found",
+                                                       query: [URLQueryItem(name: "kind", value: "cover"), URLQueryItem(name: "per", value: "8")],
+                                                       authorized: false),
+              let feed = try? JSONDecoder().decode(WelcomeCover.Feed.self, from: data) else { return }
+        var live: [WelcomeCover] = []
+        var loaded: [URL: ProductPhoto] = [:]
+        await withTaskGroup(of: (WelcomeCover, ProductPhoto?).self) { group in
+            for c in feed.finds.compactMap(WelcomeCover.init(live:)) {
+                group.addTask { @MainActor in (c, await ImageCache.shared.load(c.image!)) }
+            }
+            for await (c, photo) in group { if let photo { live.append(c); loaded[c.image!] = photo } }
+        }
+        guard live.count >= 3 else { return }
+        let order = feed.finds.map(\.id)
+        live.sort { (order.firstIndex(of: $0.id) ?? 0) < (order.firstIndex(of: $1.id) ?? 0) }
+        let have = Set(live.map(\.category))
+        let fill = WelcomeCover.builtIn.filter { !have.contains($0.category) }.prefix(max(0, 7 - live.count))
+        // Interleave: live finds, with a built-in category every third cover.
+        var mixed: [WelcomeCover] = []
+        var f = Array(fill)
+        for (i, c) in live.enumerated() {
+            mixed.append(c)
+            if i % 2 == 1, !f.isEmpty { mixed.append(f.removeFirst()) }
+        }
+        mixed += f
+        photos = loaded
+        covers = mixed
+        index = 0
+    }
+
+    /// The AI notice, then "By continuing, you agree to the Terms of Use and Privacy Policy", both as links.
+    private static let legal: AttributedString = {
+        // AI notice first: what goes to an outside AI, before anything is shared (App Store guideline 5.1.2(i)).
+        let notice = AttributedString(String(localized: "Your scouts run on AI from Anthropic and Google. They get what you share with your scouts, never your email.") + " ")
+        let md = String(localized: "By continuing, you agree to the [Terms of Use](\(AppStore.termsURL.absoluteString)) and [Privacy Policy](\(AppStore.privacyURL.absoluteString)).")
+        return notice + ((try? AttributedString(markdown: md)) ?? AttributedString(String(localized: "By continuing, you agree to the Terms of Use and Privacy Policy.")))
+    }()
 
     @MainActor private func handle(_ result: Result<ASAuthorization, Error>) async {
         error = nil
@@ -448,4 +541,118 @@ struct AccountSection: View {
             }
         }
     }
+}
+
+/// One cover on the welcome screen: a recent find from the public cover feed (product facts only, never who found
+/// it), or a built-in category cover that says what scouts hunt (used offline and to keep the mix broad).
+struct WelcomeCover: Identifiable, Equatable {
+    let id: String
+    let category: String
+    let title: String
+    let note: String
+    let store: String?
+    let image: URL?
+
+    struct Feed: Decodable { let finds: [Live] }
+    struct Live: Decodable {
+        let id: String
+        let title: String
+        let category: String
+        let store: String?
+        let image: String?
+        let note: String?
+    }
+
+    init(id: String, category: String, title: String, note: String, store: String? = nil, image: URL? = nil) {
+        self.id = id; self.category = category; self.title = title; self.note = note; self.store = store; self.image = image
+    }
+
+    init?(live f: Live) {
+        guard let s = f.image, s.hasPrefix("https://"), let url = URL(string: s),
+              let note = f.note?.trimmingCharacters(in: .whitespacesAndNewlines), !note.isEmpty,
+              Self.names[f.category] != nil else { return nil }
+        let letters = f.title.filter(\.isLetter)
+        let title = letters.count > 3 && letters == letters.uppercased() ? f.title.capitalized : f.title
+        var host = f.store
+        if let h = host, h.hasPrefix("www.") { host = String(h.dropFirst(4)) }
+        self.init(id: f.id, category: f.category, title: title, note: note, store: host, image: url)
+    }
+
+    var isLive: Bool { image != nil }
+
+    var categoryName: String { Self.names[category] ?? String(localized: "Finds") }
+
+    var foundFor: String {
+        if isLive {
+            switch category {
+            case "fragrance": return String(localized: "Found for a fragrance lover")
+            case "watches": return String(localized: "Found for a watch collector")
+            case "apparel": return String(localized: "Found for someone with great style")
+            case "furniture": return String(localized: "Found for a home with character")
+            case "collectibles": return String(localized: "Found for a collector")
+            case "accessories": return String(localized: "Found for someone who loves the details")
+            case "cars": return String(localized: "Found for a car enthusiast")
+            case "sneakers": return String(localized: "Found for a sneaker fan")
+            default: return String(localized: "Found by a Baget scout")
+            }
+        }
+        switch category {
+        case "collectibles": return String(localized: "Scouts hunt for record collectors")
+        case "furniture": return String(localized: "Scouts hunt for your space")
+        case "fragrance": return String(localized: "Scouts hunt for fragrance lovers")
+        case "watches": return String(localized: "Scouts hunt for watch collectors")
+        case "cars": return String(localized: "Scouts hunt for car enthusiasts")
+        case "apparel": return String(localized: "Scouts hunt for your style")
+        default: return String(localized: "Scouts hunt for the people you love")
+        }
+    }
+
+    var symbol: String {
+        switch category {
+        case "collectibles": return "opticaldisc"
+        case "furniture": return "chair.lounge"
+        case "fragrance": return "drop"
+        case "watches": return "watch.analog"
+        case "cars": return "car.side"
+        case "apparel": return "tshirt"
+        case "accessories": return "eyeglasses"
+        case "sneakers": return "shoe"
+        default: return "gift"
+        }
+    }
+
+    var tint: Color {
+        switch category {
+        case "collectibles": return Color(red: 0.24, green: 0.20, blue: 0.31)
+        case "furniture": return Color(red: 0.36, green: 0.23, blue: 0.16)
+        case "fragrance": return Color(red: 0.42, green: 0.35, blue: 0.24)
+        case "watches": return Color(red: 0.17, green: 0.21, blue: 0.31)
+        case "cars": return Color(red: 0.20, green: 0.24, blue: 0.27)
+        case "apparel": return Color(red: 0.25, green: 0.28, blue: 0.22)
+        case "accessories": return Color(red: 0.30, green: 0.24, blue: 0.28)
+        case "sneakers": return Color(red: 0.23, green: 0.29, blue: 0.23)
+        default: return Color(red: 0.29, green: 0.18, blue: 0.27)
+        }
+    }
+
+    private static let names: [String: String] = [
+        "fragrance": String(localized: "Fragrance"), "watches": String(localized: "Watches"),
+        "apparel": String(localized: "Style"), "furniture": String(localized: "Home"),
+        "collectibles": String(localized: "Collectibles"), "accessories": String(localized: "Accessories"),
+        "cars": String(localized: "Cars"), "sneakers": String(localized: "Sneakers"), "gifts": String(localized: "Gifts"),
+    ]
+
+    /// Shown until live finds load, if they don't, and to fill categories the live set doesn't have.
+    static let builtIn: [WelcomeCover] = [
+        WelcomeCover(id: "b-vinyl", category: "collectibles", title: String(localized: "First pressings and rare records"),
+                     note: String(localized: "From record shops, Discogs and eBay, matched to what you play.")),
+        WelcomeCover(id: "b-home", category: "furniture", title: String(localized: "Mid-century chairs, lamps and one-offs"),
+                     note: String(localized: "From vintage dealers and resale sites, picked for your space.")),
+        WelcomeCover(id: "b-scent", category: "fragrance", title: String(localized: "Niche scents from small houses"),
+                     note: String(localized: "Matched to the notes you love, not what everyone else wears.")),
+        WelcomeCover(id: "b-watch", category: "watches", title: String(localized: "Field watches, divers and vintage pieces"),
+                     note: String(localized: "The sizes and dials you like, new and pre-owned.")),
+        WelcomeCover(id: "b-gift", category: "gifts", title: String(localized: "Gifts that fit who they are"),
+                     note: String(localized: "Tell your scouts about them, and they bring ideas you wouldn't have found.")),
+    ]
 }
