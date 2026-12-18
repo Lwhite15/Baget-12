@@ -1,3 +1,4 @@
 SCENE scent-knows-me file=scenes/scent-knows-me.mp4 launch=1 today=12 scouts=26 chat_open=30 typing=31 sent=39.5 thinking=40 answer=49.6 end=51
 SCENE sneaker-fourth-pair file=scenes/sneaker-fourth-pair.mp4 today=10 scouts=14 chat_open=20 typing=21 sent=30 thinking=30 answer=38 end=50 note=weaker-grey-dunk
 SCENE dupe-loewe-ballet file=scenes/dupe-loewe-ballet.mp4 chat_open=1 sent=1 thinking=1 answer=20 end=61 note=strongest-price-gap
+SCENE sneaker-knows-me-asics file=scenes/sneaker-knows-me-asics.mp4 today=10 scouts=14 chat_open=18 typing=20 sent=30 thinking=30 answer=48 end=53
