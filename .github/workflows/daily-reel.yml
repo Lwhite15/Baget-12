@@ -58,7 +58,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 95
     env:
       PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
       BAGET_CRON_SECRET: ${{ secrets.BAGET_CRON_SECRET }}
@@ -192,7 +192,7 @@ jobs:
               concepts) export TEST_RUNNER_QA_ITEMS="$(jq -r '.items | join(";")' "$OUT/qa/prompt.json")" TEST_RUNNER_QA_CHATS="$(jq -r '.chats | join("||")' "$OUT/qa/prompt.json")"; TEST=testConceptsReel ;;
             esac
           fi
-          xcrun simctl io "$UDID" recordVideo --codec=h264 --force "$OUT/qa/demo.mp4" > "$OUT/rec.log" 2>&1 &
+          xcrun simctl io "$UDID" recordVideo --codec=$( [ "$FEATURE" = concepts ] && echo hevc || echo h264 ) --force "$OUT/qa/demo.mp4" > "$OUT/rec.log" 2>&1 &
           REC=$!
           sleep 3
           python3 -c "import time; print('REC_START %.2f' % time.time())" > "$OUT/qa/rec_start.txt"
@@ -225,10 +225,11 @@ jobs:
       - name: Save the footage (concepts)
         # The artifact upload hung for 25 minutes on Dec 17, so concepts footage goes straight to its branch from here.
         if: always() && inputs.feature == 'concepts'
-        timeout-minutes: 10
+        timeout-minutes: 30
         run: |
           cd "$RUNNER_TEMP/out/qa" && ls -la
           [ -f prompt.json ] || exit 0
+          # Uploads from this machine were slow on Dec 17 (a 38-minute video didn't finish in 10 minutes), so concepts record in HEVC.
           pl=$(jq -r .plan prompt.json); br=footage-fresh; [ "$pl" = 0 ] || br="footage-fresh-$pl"
           for f in $(find . -type f -size +95M); do split -b 90m "$f" "$f.part-" && rm "$f"; done
           rm -rf .git && git init -q && git checkout -q -b footage && git add -A
