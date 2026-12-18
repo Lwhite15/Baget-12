@@ -108,4 +108,11 @@ Bergamote 22).
   the scent goes with the shoe, then a 2x2 grid of the whole fit popping in piece by piece ("What would you swap?"). Needs
   chats that ask for one piece each and say "Add it to my Finds and tell me the price", so each has a photo to show.
 
+- **It already knows me (legacy scout)**: open on the long-running scout's own card up close (its taste chips),
+  "My AI scent scout already knows my taste", then "Taste profile 100%" and "What I've learned about you" highlighted,
+  then an ask that uses what the card shows (same favorites, same budget), the thinking sped up (caption the real reply
+  time), and the pick, why it fits and its honest caveat as highlighted close-ups. Footage from two recordings can be
+  joined into one `src` (re-encode both to 30 fps 1206x2622, then concat); a chat cropped to ~1130 wide and scaled back
+  up reads bigger without cutting off bubbles.
+
 New formats are welcome. Write them down here when one works.
