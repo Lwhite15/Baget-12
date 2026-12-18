@@ -1,0 +1,6 @@
+SCENE autoplay Sneaker Scout|My three favorite sneakers are Jordan 4 Black Cat, Nike Air Max 1 and Asics Gel-Kayano 14. Find me a fourth pair I'd love, under $180. Add it to my Finds and tell me the price. 1797585301
+app.baget.ios: 6749
+after 60s: autoplay-done autoplay-sent autoplay-start 
+ANSWER: I added the Asics GEL-1130 from Packer Shoes to your Finds at $110, and it's in stock in your size 10. It has the same retro-runner look as your Kayano 14, so it should fit with your other three. Honestly, it's pretty close to the Kayano. The listing didn't show a colorway, so check the page before you commit.
+
+I also saw the Gel-Kayano 12.1 in Magnet Grey/Charcoal at $180. That's exactly $180, not under it, and it's even closer to the Kayano 14, so I passed on it. I noted Asics and your $180 limit in your profile. If you'd like something less like the Kayano, like a Jordan or Nike silhouette, I can hunt for that.
