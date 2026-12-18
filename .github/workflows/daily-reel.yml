@@ -38,7 +38,7 @@ permissions:
 concurrency:
   # One at a time, test Reels included: every run sets a fresh password on the shared demo account, so two at once
   # lock each other out.
-  group: ${{ startsWith(inputs.name, 'auto') && 'reel-auto' || 'daily-reel' }}
+  group: ${{ startsWith(inputs.name, 'auto') && format('reel-{0}', inputs.name) || 'daily-reel' }}
   cancel-in-progress: false
 jobs:
   gate:
@@ -212,7 +212,7 @@ jobs:
             SIMCTL_CHILD_BAGET_SHOT_EMAIL="screenshots@example.com" SIMCTL_CHILD_BAGET_SHOT_PASSWORD="$SHOT_PW" SIMCTL_CHILD_BAGET_AUTOPLAY="$CHAT" \
               xcrun simctl launch "$UDID" "$BID" -BagetDemoSignedIn -AppleLanguages "(en)" -AppleLocale en_US >> "$OUT/qa/steps.txt" 2>&1
             D="$(xcrun simctl get_app_container "$UDID" "$BID" data)/Documents"
-            for i in $(seq 200); do [ -f "$D/autoplay-done" ] && break; sleep 3; done
+            for i in $(seq 100); do [ -f "$D/autoplay-done" ] && break; sleep 3; done
             echo "after $((i*3))s: $(ls "$D" | tr '\n' ' ')" >> "$OUT/qa/steps.txt"
             echo "ANSWER: $(cat "$D/autoplay-done" 2>/dev/null)" >> "$OUT/qa/steps.txt"
             cat "$OUT/qa/steps.txt"
