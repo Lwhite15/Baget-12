@@ -36,6 +36,7 @@ struct InboxView: View {
     }
 
     private var inbox: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             LazyVStack(spacing: 10) {
                 if store.state.notes.isEmpty {
@@ -62,6 +63,28 @@ struct InboxView: View {
                 }
             }
             .padding(.horizontal, 16).padding(.bottom, 24)
+        }
+        .task {
+            #if DEBUG
+            guard let stop = StoreShots.tourNote else { return }
+            // The tour: today's texts, a steady scroll back to the oldest, then the one text worth reading.
+            let notes = store.state.notes
+            try? await Task.sleep(for: .seconds(3))
+            let step = max(1, notes.count / 24)
+            for i in stride(from: step, to: notes.count, by: step) {
+                withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo(notes[i].id, anchor: .top) }
+                try? await Task.sleep(for: .milliseconds(330))
+            }
+            if let last = notes.last { withAnimation { proxy.scrollTo(last.id, anchor: .bottom) } }
+            try? await Task.sleep(for: .seconds(2.5))
+            let words = stop.lowercased().split(separator: " ").map(String.init)
+            if !words.isEmpty, let n = notes.first(where: { n in words.allSatisfy { n.body.lowercased().contains($0) } }) {
+                withAnimation(.easeInOut(duration: 0.6)) { proxy.scrollTo(n.id, anchor: .center) }
+                try? await Task.sleep(for: .seconds(6))
+            }
+            StoreShots.tourInboxDone = true
+            #endif
+        }
         }
     }
 

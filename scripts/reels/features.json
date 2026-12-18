@@ -416,6 +416,13 @@
       "chats": [
         "Sneaker Scout|The Loewe Ballet Runner is $890. Find me one pair under $150 with the same look. Add it to my Finds and tell me the price."
       ]
+    },
+    {
+      "card": "Sneaker Scout",
+      "items": [],
+      "chats": [
+        "tour|990v2 grey"
+      ]
     }
   ]
 }

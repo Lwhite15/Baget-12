@@ -41,11 +41,45 @@ enum StoreShots {
         try? await Task.sleep(for: .seconds(4))
         router.tab = .squad
         try? await Task.sleep(for: .seconds(4))
+        if parts[0] == "tour" { await runTour(store: store, router: router, pick: parts[1]); return }
         guard let a = store.state.agents.first(where: { $0.name == parts[0] }) else { mark("autoplay-done", "no scout named \(parts[0])"); return }
         autoplayText = parts[1]
         router.sheet = .chat(a.id)
     }
     static func autoplayMark(_ name: String, _ text: String = "") { mark(name, text) }
+
+    /// The long-running scouts tour (BAGET_AUTOPLAY="tour|<words of the find to open>", BAGET_TOUR_NOTE=<words of the text
+    /// to stop on>): Today, then Notifications scrolled from today back to the oldest text and to that one text, then
+    /// Finds and the picked find up close. Real data only; it reads and shows, and changes nothing.
+    static var tourNote: String? { #if DEBUG
+        return ProcessInfo.processInfo.environment["BAGET_AUTOPLAY"]?.hasPrefix("tour|") == true ? (ProcessInfo.processInfo.environment["BAGET_TOUR_NOTE"] ?? "same family") : nil
+        #else
+        return nil
+        #endif }
+    static var tourInboxDone = false
+    static func runTour(store: AppStore, router: Router, pick: String) async {
+        mark("tour-today")
+        try? await Task.sleep(for: .seconds(5))
+        mark("tour-inbox")
+        router.sheet = .inbox
+        for _ in 0..<120 where !tourInboxDone { try? await Task.sleep(for: .milliseconds(500)) }
+        router.sheet = nil
+        try? await Task.sleep(for: .seconds(1.2))
+        mark("tour-finds")
+        router.tab = .finds
+        try? await Task.sleep(for: .seconds(5))
+        let words = pick.lowercased().split(separator: " ").map(String.init)
+        let f = store.state.finds.first { f in
+            guard f.status == .open || f.status == .liked, let t = Catalog.item(f.itemID)?.title.lowercased() else { return false }
+            return words.allSatisfy { t.contains($0) }
+        }
+        if let f {
+            mark("tour-detail")
+            router.focusFind = f.id
+            try? await Task.sleep(for: .seconds(10))
+        }
+        mark("autoplay-done", "notes \(store.state.notes.count), finds \(store.state.finds.count), scouts \(store.state.agents.count), pick \(f == nil ? "not found" : "found")")
+    }
 
     private static var docs: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
     private static func mark(_ name: String, _ text: String = "") { FileManager.default.createFile(atPath: docs.appendingPathComponent(name).path, contents: Data(text.utf8)) }
