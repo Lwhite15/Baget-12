@@ -16,6 +16,8 @@ final class QAWalkthrough: XCTestCase {
         out = URL(fileURLWithPath: env["QA_OUT"] ?? NSTemporaryDirectory()).appendingPathComponent("qa")
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         app = XCUIApplication()
+        // Holds the welcome cover still: its story timer keeps the app busy, and UI tests wait for a still screen.
+        app.launchArguments += ["-BagetUITest"]
     }
 
     // MARK: helpers

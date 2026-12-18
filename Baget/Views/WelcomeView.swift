@@ -16,6 +16,8 @@ struct WelcomeView: View {
     @State private var progress: CGFloat = 0
 
     private static let dwell: Double = 3.5
+    /// UI tests wait for a still screen, so under test the cover doesn't cycle.
+    private static let still = ProcessInfo.processInfo.arguments.contains("-BagetUITest")
 
     var body: some View {
         GeometryReader { geo in
@@ -39,6 +41,7 @@ struct WelcomeView: View {
         .sheet(isPresented: $showEmail) { EmailSignInView().presentationDetents([.large]) }
         .task { await loadLiveCovers() }
         .task(id: index) {
+            guard !Self.still else { return }
             restartBar()
             try? await Task.sleep(for: .seconds(Self.dwell))
             if !Task.isCancelled, !working, !showEmail { next() }
@@ -84,7 +87,7 @@ struct WelcomeView: View {
             }
         }
         .clipped()
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: index)
+        .animation(reduceMotion || Self.still ? nil : .easeInOut(duration: 0.45), value: index)
     }
 
     private var storyBars: some View {
