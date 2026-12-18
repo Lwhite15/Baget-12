@@ -1,1 +1,2 @@
 SCENE scent-knows-me file=scenes/scent-knows-me.mp4 launch=1 today=12 scouts=26 chat_open=30 typing=31 sent=39.5 thinking=40 answer=49.6 end=51
+SCENE sneaker-fourth-pair file=scenes/sneaker-fourth-pair.mp4 today=10 scouts=14 chat_open=20 typing=21 sent=30 thinking=30 answer=38 end=50 note=weaker-grey-dunk
