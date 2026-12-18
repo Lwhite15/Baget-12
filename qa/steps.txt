@@ -1,0 +1,1 @@
+SCENE scent-knows-me file=scenes/scent-knows-me.mp4 launch=1 today=12 scouts=26 chat_open=30 typing=31 sent=39.5 thinking=40 answer=49.6 end=51

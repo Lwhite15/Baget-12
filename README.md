@@ -1,0 +1,8 @@
+# Fresh Reel footage (recorded Dec 18, 2026)
+
+Real screen recordings of the Baget app on the demo account. The app types each ask into a scout chat itself and the scout answers live, so every answer and price on screen is real.
+
+- One clip per scene in `scenes/`, each with a `.txt` beside it: the exact ask, the exact answer, and a timeline in seconds.
+- Clips are already trimmed, constant 30 fps, 1206x2622, no audio. Times match build.py's timeline.
+- `qa/steps.txt` has one SCENE line per clip with the key moments.
+- Never reuse a scene that is in the run logs (scripts/reels/concepts/LOG.md and /mnt/project-files/baget-reels/LOG.md).
