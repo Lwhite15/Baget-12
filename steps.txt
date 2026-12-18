@@ -1,0 +1,4 @@
+SCENE autoplay tour|990v2 grey 1797600201
+app.baget.ios: 6577
+after 54s: autoplay-done autoplay-start tour-detail tour-finds tour-inbox tour-today 
+ANSWER: notes 100, finds 300, scouts 5, pick found
