@@ -222,8 +222,23 @@ jobs:
           grep "QA: " test.log | sed 's/.*QA: //' | tail -80
           [ -f "$OUT/qa/steps.txt" ] || grep "QA: " test.log | sed 's/.*QA: //' > "$OUT/qa/steps.txt"
           ls -la "$OUT/qa"
+      - name: Save the footage (concepts)
+        # The artifact upload hung for 25 minutes on Dec 17, so concepts footage goes straight to its branch from here.
+        if: always() && inputs.feature == 'concepts'
+        timeout-minutes: 10
+        run: |
+          cd "$RUNNER_TEMP/out/qa" && ls -la
+          [ -f prompt.json ] || exit 0
+          pl=$(jq -r .plan prompt.json); br=footage-fresh; [ "$pl" = 0 ] || br="footage-fresh-$pl"
+          for f in $(find . -type f -size +95M); do split -b 90m "$f" "$f.part-" && rm "$f"; done
+          rm -rf .git && git init -q && git checkout -q -b footage && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Footage $(jq -r .date prompt.json) (plan $pl)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:$br
+          echo "::notice::Footage saved to $br"
       - uses: actions/upload-artifact@v4
         if: always()
+        timeout-minutes: 6
+        continue-on-error: true
         with:
           name: demo
           path: ${{ runner.temp }}/out/qa
