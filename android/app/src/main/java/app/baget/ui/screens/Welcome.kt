@@ -168,6 +168,7 @@ fun WelcomeScreen() {
                     Txt("Have an email account? ", size = T.footnote, color = T.muted)
                     Txt("Sign in", size = T.footnote, weight = FontWeight.Bold, color = T.cyan)
                 }
+                Spacer(Modifier.height(16.dp))
             }
         }
     }
