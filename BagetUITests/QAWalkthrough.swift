@@ -1,5 +1,6 @@
 import XCTest
 import UIKit
+import ObjectiveC
 
 /// A new customer's first session, end to end, on the real backend. Run by the "QA walkthrough" workflow only.
 /// Creates a brand-new email account, goes through setup, waits for the first hunt, then tours every screen.
@@ -17,6 +18,25 @@ final class QAWalkthrough: XCTestCase {
         out = URL(fileURLWithPath: env["QA_OUT"] ?? NSTemporaryDirectory()).appendingPathComponent("qa")
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         app = XCUIApplication()
+        if env["QA_FEATURE"] == "concepts" { Self.skipIdleWaits() }
+    }
+
+    /// Dec 17: every query and keystroke in the demo account waited minutes for the app to go idle (it never quite does),
+    /// so a 3-chat recording took over 40 minutes. For the concepts Reel, don't wait for idle; the test sleeps on its own.
+    private static var idleWaitsSkipped = false
+    private static func skipIdleWaits() {
+        guard !idleWaitsSkipped, let cls = NSClassFromString("XCUIApplicationProcess") else { return }
+        idleWaitsSkipped = true
+        if let m = class_getInstanceMethod(cls, NSSelectorFromString("waitForQuiescenceIncludingAnimationsIdle:isPreEvent:")) {
+            let block: @convention(block) (AnyObject, Bool, Bool) -> Void = { _, _, _ in }
+            method_setImplementation(m, imp_implementationWithBlock(block))
+            print("QA: [--] idle waits off (2-arg)")
+        }
+        if let m = class_getInstanceMethod(cls, NSSelectorFromString("waitForQuiescenceIncludingAnimationsIdle:")) {
+            let block: @convention(block) (AnyObject, Bool) -> Void = { _, _ in }
+            method_setImplementation(m, imp_implementationWithBlock(block))
+            print("QA: [--] idle waits off (1-arg)")
+        }
     }
 
     // MARK: helpers
