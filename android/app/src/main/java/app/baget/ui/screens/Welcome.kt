@@ -117,8 +117,10 @@ fun WelcomeScreen() {
                         Text("Baget", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
                         Text(".", color = T.cyan, fontSize = 20.sp, fontWeight = FontWeight.Black)
                         Spacer(Modifier.weight(1f))
-                        Txt(c.categoryName, size = T.caption, weight = FontWeight.SemiBold, color = Color.White,
-                            modifier = Modifier.clip(RoundedCornerShape(50)).background(T.bg.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp))
+                        Crossfade(targetState = c, animationSpec = tween(450), label = "pill") { cc ->
+                            Txt(cc.categoryName, size = T.caption, weight = FontWeight.SemiBold, color = Color.White,
+                                modifier = Modifier.clip(RoundedCornerShape(50)).background(T.bg.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp))
+                        }
                     }
                     Spacer(Modifier.weight(1f))
                     // Fades with the photo, so a caption never sits on the previous cover.
