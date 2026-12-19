@@ -1,0 +1,281 @@
+Optional(Attributes: Application, 0x112098b40, pid: 17352, label: 'Baget'
+Element subtree:
+ →Application, 0x112098b40, pid: 17352, label: 'Baget'
+    Window (Main), 0x112099f40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x112099e00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x112099b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11209a300, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11209a440, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11209a580, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11209a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11209a080, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11209aa80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11209abc0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11209a940, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x11209a800, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11209a6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x112099a40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x11209b5c0, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x11209b700, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x11209b980, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x11209bac0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x11209bc00, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x11209bd40, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x11209b340, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x11209b840, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x11209be80, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x11209b480, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x11209b200, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x11209b0c0, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 6 unread'
+                                    Image, 0x11209af80, {{349.3, 66.0}, {29.3, 36.0}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x11209ae40, {{376.3, 65.7}, {6.3, 11.0}}, label: '6'
+                            Other, 0x11209ad00, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x112099900, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1120997c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x112099680, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x112099540, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x112099400, {{0.0, -4674.0}, {402.0, 31399.0}}
+                                        Other, 0x1120992c0, {{16.0, -3843.0}, {370.0, 30543.3}}
+                                          StaticText, 0x112099180, {{16.0, -3843.0}, {122.3, 24.0}}, label: 'More for you'
+                                          StaticText, 0x112099040, {{16.0, -3807.0}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x112098f00, {{16.0, -3780.7}, {370.0, 29.7}}
+                                            Other, 0x1120988c0, {{16.0, -3780.7}, {398.7, 29.7}}
+                                              Button, 0x112098dc0, {{16.0, -3780.7}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x112098c80, {{61.3, -3780.7}, {75.3, 29.7}}, label: 'Clothing'
+                                              Button, 0x112098a00, {{143.7, -3780.7}, {96.7, 29.7}}, label: 'Collectibles'
+                                              Button, 0x108d82e40, {{247.3, -3780.7}, {80.0, 29.7}}, label: 'Furniture'
+                                              Button, 0x108d80280, {{334.3, -3780.7}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x108d82d00, {{16.0, -922.0}, {370.0, 2492.0}}
+                                            Button, 0x108d82bc0, {{16.0, -922.0}, {179.0, 150.0}}, label: 'XT-6, Salomon, LG4239 · Salomon US'
+                                              StaticText, 0x108d826c0, {{37.0, -906.0}, {69.3, 20.3}}, label: 'Salomon'
+                                              Image, 0x108d82800, {{67.7, -872.0}, {76.0, 76.0}}, label: 'XT-6'
+                                              StaticText, 0x108d80640, {{28.0, -796.0}, {106.3, 12.0}}, label: 'LG4239 · Salomon US'
+                                            Button, 0x108d80780, {{207.0, -922.0}, {179.0, 150.0}}, label: 'LDCX: Pokémon - Pokepeace - Rowlet Standing Plush Pendant, Pokemon China, PokeUnlimited'
+                                              StaticText, 0x108d81680, {{228.0, -906.0}, {123.7, 20.3}}, label: 'Pokemon China'
+                                              Image, 0x108d817c0, {{262.7, -872.0}, {67.7, 76.0}}, label: 'LDCX: Pokémon - Pokepeace - Rowlet Standing Plush Pendant'
+                                              StaticText, 0x108d81cc0, {{219.0, -796.0}, {69.3, 12.0}}, label: 'PokeUnlimited'
+                                            StaticText, 0x108d80500, {{16.0, -766.0}, {31.7, 15.7}}, label: 'XT-6'
+                                            StaticText, 0x108d81b80, {{207.0, -766.0}, {177.0, 33.7}}, label: 'LDCX: Pokémon - Pokepeace - Rowlet Standing Plush Pendant'
+                                            StaticText, 0x108d81f40, {{16.0, -726.0}, {64.0, 13.3}}, label: 'Salomon US'
+                                            StaticText, 0x108d82080, {{207.0, -726.0}, {102.7, 13.3}}, label: '$11 · PokeUnlimited'
+                                            StaticText, 0x108d81900, {{16.0, -706.7}, {172.0, 26.3}}, label: 'The Salomon XT-6 unisex sneaker, with a 10mm drop and EVA cushioning, built for trail but worn as a sneaker.'
+                                            StaticText, 0x108d81540, {{207.0, -706.7}, {175.3, 26.3}}, label: 'A small, soft plush of Rowlet, the grass-type owl Pokémon. It can stand on a shelf or hang from a bag or keychain as a pendant.'
+                                            Image, 0x108d80a00, {{17.0, -671.7}, {10.7, 8.0}}, identifier: 'tray.full', label: 'Inbox Full'
+                                            StaticText, 0x108d81e00, {{32.7, -674.3}, {93.3, 13.3}}, label: 'From your scouts'
+                                            Image, 0x108d812c0, {{207.7, -672.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x108d81400, {{222.3, -674.3}, {139.7, 13.3}}, label: 'For your collectibles taste'
+                                            Button, 0x108d81040, {{16.0, -655.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x108d81180, {{109.7, -655.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x108d80dc0, {{207.0, -655.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x108d80f00, {{300.7, -655.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x108d80b40, {{16.0, -609.0}, {179.0, 150.0}}, label: 'AIR FOAMPOSITE PRO "DR DOOM", NIKE, Packer Shoes'
+                                              StaticText, 0x108d80c80, {{37.0, -593.0}, {38.7, 20.3}}, label: 'NIKE'
+                                              Image, 0x108d808c0, {{43.3, -559.0}, {124.3, 76.0}}, label: 'AIR FOAMPOSITE PRO "DR DOOM"'
+                                              StaticText, 0x108d82580, {{28.0, -483.0}, {65.3, 12.0}}, label: 'Packer Shoes'
+                                            Button, 0x108d80000, {{207.0, -609.0}, {179.0, 150.0}}, label: 'HOKA One One Tor Summit LTR TP - Black, HOKA, Kith'
+                                              StaticText, 0x108d80140, {{228.0, -593.0}, {48.7, 20.3}}, label: 'HOKA'
+                                              Image, 0x108d81a40, {{225.0, -557.3}, {143.0, 72.7}}, label: 'HOKA One One Tor Summit LTR TP - Black'
+                                              StaticText, 0x108d82300, {{219.0, -483.0}, {19.3, 12.0}}, label: 'Kith'
+                                            StaticText, 0x108d82a80, {{16.0, -453.0}, {144.7, 33.7}}, label: 'AIR FOAMPOSITE PRO "DR DOOM"'
+                                            StaticText, 0x108d82940, {{207.0, -453.0}, {175.0, 33.7}}, label: 'HOKA One One Tor Summit LTR TP - Black'
+                                            StaticText, 0x108d82440, {{16.0, -413.0}, {108.7, 13.3}}, label: '$240 · Packer Shoes'
+                                            StaticText, 0x108d821c0, {{207.0, -413.0}, {58.3, 13.3}}, label: '$200 · Kith'
+                                            StaticText, 0x108d803c0, {{16.0, -393.7}, {169.3, 26.3}}, label: 'A Nike sneaker from the Air Foamposite Pro line, in the "Dr Doom" colorway, with a sculpted, molded upper.'
+                                            StaticText, 0x108da7700, {{207.0, -393.7}, {177.3, 26.3}}, label: 'A black HOKA hiking shoe with thick cushioning, made for walking on trails.'
+                                            Image, 0x108da57c0, {{17.0, -360.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x108da4000, {{30.7, -361.3}, {95.7, 13.3}}, label: 'New to you · NIKE'
+                                            Image, 0x108da6d00, {{207.7, -359.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x108da4f00, {{222.3, -361.3}, {163.3, 13.3}}, label: 'Like your New Balance Made in USA 992 - Sport Gree…'
+                                            Button, 0x108da7340, {{16.0, -342.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x108da7d40, {{109.7, -342.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x108da5540, {{207.0, -342.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x108da6300, {{300.7, -342.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x108da4140, {{16.0, -296.0}, {179.0, 150.0}}, label: 'Pokémon TCG: Unova Heavy Hitters Premium Collection Case (6 Collections) – English, Sealed, Pokémon, WD Card Shop'
+                                              StaticText, 0x108da6580, {{37.0, -280.0}, {74.0, 20.3}}, label: 'Pokémon'
+                                              Image, 0x108da4280, {{34.0, -242.3}, {143.0, 68.7}}, label: 'Pokémon TCG: Unova Heavy Hitters Premium Collection Case (6 Collections) – English, Sealed'
+                                              StaticText, 0x108da4b40, {{28.0, -170.0}, {71.0, 12.0}}, label: 'WD Card Shop'
+                                            Button, 0x108da4c80, {{207.0, -296.0}, {179.0, 150.0}}, label: 'MM6 Maison Margiela x Salomon ACS Pro - Cosmic Sky / Heron / Violet Tulip, MM6 Maison Margiela, Kith'
+                                              StaticText, 0x108da61c0, {{228.0, -280.0}, {106.0, 40.7}}, label: 'MM6 Maison Margiela'
+                                              Image, 0x108da5e00, {{225.0, -245.0}, {143.0, 74.0}}, label: 'MM6 Maison Margiela x Salomon ACS Pro - Cosmic Sky / Heron / Violet Tulip'
+                                              StaticText, 0x108da5180, {{219.0, -170.0}, {19.3, 12.0}}, label: 'Kith'
+                                            StaticText, 0x108da5a40, {{16.0, -140.0}, {179.0, 33.7}}, label: 'Pokémon TCG: Unova Heavy Hitters Premium Collection Case (6 Collections) – English, Sealed'
+                                            StaticText, 0x108da5400, {{207.0, -140.0}, {174.0, 33.7}}, label: 'MM6 Maison Margiela x Salomon ACS Pro - Cosmic Sky / Heron / Violet Tulip'
+                                            StaticText, 0x108da5900, {{16.0, -100.0}, {114.0, 13.3}}, label: '$750 · WD Card Shop'
+                                            StaticText, 0x108da5cc0, {{207.0, -100.0}, {58.3, 13.3}}, label: '$385 · Kith'
+                                            StaticText, 0x108da6440, {{16.0, -80.7}, {176.7, 26.3}}, label: 'A sealed case holding six English Pokémon trading card Premium Collections from the Unova Heavy Hitters line, tied to the Black & White Flare sets. It suits collectors who want several boxes at once.'
+                                            StaticText, 0x108da43c0, {{207.0, -80.7}, {178.0, 26.3}}, label: 'A low-top sneaker from MM6 Maison Margiela and Salomon in soft sky blue, light grey and violet. It pairs a fashion look with the sturdy build of an outdoor shoe.'
+                                            Image, 0x108da7200, {{16.7, -46.3}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x108da5680, {{31.3, -48.3}, {139.7, 13.3}}, label: 'For your collectibles taste'
+                                            Image, 0x108da7480, {{208.0, -47.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x108da52c0, {{221.7, -48.3}, {160.7, 13.3}}, label: 'New to you · MM6 Maison Margiela'
+                                            Button, 0x108da7ac0, {{16.0, -29.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x108da6940, {{109.7, -29.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x108da6f80, {{207.0, -29.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x108da48c0, {{300.7, -29.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x108da4640, {{16.0, 17.0}, {179.0, 150.0}}, label: 'ASICS x SNEAKER POLITICS GEL-KAYANO 12.1, ASICS, Social Status'
+                                              StaticText, 0x108da6080, {{37.0, 33.0}, {50.0, 20.3}}, label: 'ASICS'
+                                              Image, 0x108da5b80, {{34.0, 71.3}, {143.0, 67.3}}, label: 'ASICS x SNEAKER POLITICS GEL-KAYANO 12.1'
+                                              StaticText, 0x108da4780, {{28.0, 143.0}, {63.0, 12.0}}, label: 'Social Status'
+                                            Button, 0x108da7980, {{207.0, 17.0}, {179.0, 150.0}}, label: 'PUMA Speedcat Croco Texture - Chocolate Fondue / PUMA Black, PUMA, Kith'
+                                              StaticText, 0x108da70c0, {{228.0, 33.0}, {49.7, 20.3}}, label: 'PUMA'
+                                              Image, 0x108da5040, {{225.0, 69.0}, {143.0, 72.0}}, label: 'PUMA Speedcat Croco Texture - Chocolate Fondue / PUMA Black'
+                                              StaticText, 0x108da6800, {{219.0, 143.0}, {19.3, 12.0}}, label: 'Kith'
+                                            StaticText, 0x108da6bc0, {{16.0, 173.0}, {179.0, 33.7}}, label: 'ASICS x SNEAKER POLITICS GEL-KAYANO 12.1'
+                                            StaticText, 0x108da5f40, {{207.0, 173.0}, {179.0, 33.7}}, label: 'PUMA Speedcat Croco Texture - Chocolate Fondue / PUMA Black'
+                                            StaticText, 0x108da7e80, {{16.0, 213.0}, {104.3, 13.3}}, label: '$190 · Social Status'
+                                            StaticText, 0x108da66c0, {{207.0, 213.0}, {54.7, 13.3}}, label: '$110 · Kith'
+                                            StaticText, 0x108da4dc0, {{16.0, 232.3}, {176.7, 26.3}}, label: 'A men's sneaker from a collaboration between ASICS and Sneaker Politics, based on the Gel-Kayano 12. 1 running shoe. It comes in a black and purple colorway.'
+                                            StaticText, 0x108da6e40, {{207.0, 232.3}, {178.0, 26.3}}, label: 'A low-top men's sneaker with a crocodile-look textured upper in chocolate brown with black details. Its sleek, simple style makes it easy to wear with everyday casual clothes.'
+                                            Image, 0x108da7840, {{16.7, 266.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x108da7c00, {{31.3, 264.7}, {163.3, 13.3}}, label: 'Like your NEW BALANCE MADE IN USA 992V1'
+                                            Image, 0x108da75c0, {{208.0, 266.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x108da4500, {{221.7, 264.7}, {103.0, 13.3}}, label: 'New to you · PUMA'
+                                            Button, 0x108da6a80, {{16.0, 284.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x11232d180, {{109.7, 284.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11232cc80, {{207.0, 284.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x11232df40, {{300.7, 284.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11232c8c0, {{16.0, 330.0}, {179.0, 150.0}}, label: 'Air Jordan 4 Retro OG Bred Grade School Lifestyle Shoe - Black/Cement Grey/Summit White/Multi-Color Free Shipping, JORDAN, Nice Kicks'
+                                              StaticText, 0x11232de00, {{37.0, 346.0}, {69.3, 20.3}}, label: 'JORDAN'
+                                              Image, 0x11232e800, {{44.7, 380.0}, {121.7, 76.0}}, label: 'Air Jordan 4 Retro OG Bred Grade School Lifestyle Shoe - Black/Cement Grey/Summit White/Multi-Color Free Shipping'
+                                              StaticText, 0x11232f480, {{28.0, 456.0}, {50.3, 12.0}}, label: 'Nice Kicks'
+                                            Button, 0x11232ca00, {{207.0, 330.0}, {179.0, 150.0}}, label: 'Timberland x Denim Tears Vibram Field Boot - Dark Blue, Timberland, Kith'
+                                              StaticText, 0x11232cb40, {{228.0, 346.0}, {90.7, 20.3}}, label: 'Timberland'
+                                              Image, 0x11232e6c0, {{235.0, 380.0}, {123.0, 76.0}}, label: 'Timberland x Denim Tears Vibram Field Boot - Dark Blue'
+                                              StaticText, 0x11232f840, {{219.0, 456.0}, {19.3, 12.0}}, label: 'Kith'
+                                            StaticText, 0x11232ed00, {{16.0, 486.0}, {174.7, 33.7}}, label: 'Air Jordan 4 Retro OG Bred Grade School Lifestyle Shoe - Black/Cement Grey/Summit White/Multi-Color Free Shipping'
+                                            StaticText, 0x11232fc00, {{207.0, 486.0}, {178.3, 33.7}}, label: 'Timberland x Denim Tears Vibram Field Boot - Dark Blue'
+                                            StaticText, 0x11232f5c0, {{16.0, 526.0}, {90.7, 13.3}}, label: '$165 · Nice Kicks'
+                                            StaticText, 0x11232e580, {{207.0, 526.0}, {57.7, 13.3}}, label: '$225 · Kith'
+                                            StaticText, 0x11232e080, {{16.0, 545.3}, {179.0, 26.3}}, label: 'A retro Air Jordan 4 sneaker sized for school-age kids, in black, cement grey and white. It has the classic basketball-shoe look and is meant for everyday wear.'
+                                            StaticText, 0x11232f0c0, {{207.0, 545.3}, {177.7, 26.3}}, label: 'A dark blue boot from a Timberland and Denim Tears collaboration, with a Vibram outsole. It's a sturdy boot for everyday wear.'
+                                            Image, 0x11232d680, {{16.7, 579.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x11232fac0, {{31.3, 577.7}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Image, 0x11232ee40, {{208.0, 579.0}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x11232e440, {{221.7, 577.7}, {130.7, 13.3}}, label: 'New to you · Timberland'
+                                            Button, 0x11232f200, {{16.0, 597.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x11232fe80, {{109.7, 597.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11232c500, {{207.0, 597.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x11232d7c0, {{300.7, 597.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11232c140, {{16.0, 643.0}, {179.0, 150.0}}, label: 'JORDAN AJ  12 RETRO - LIGHT OREWOOD BROWN/ CACAO WOW, JORDAN, Undefeated'
+                                              StaticText, 0x11232d400, {{37.0, 659.0}, {69.3, 20.3}}, label: 'JORDAN'
+                                              Image, 0x11232f340, {{39.0, 693.0}, {133.0, 76.0}}, label: 'JORDAN AJ  12 RETRO - LIGHT OREWOOD BROWN/ CACAO WOW'
+                                              StaticText, 0x11232e1c0, {{28.0, 769.0}, {56.3, 12.0}}, label: 'Undefeated'
+                                            Button, 0x11232c780, {{207.0, 643.0}, {179.0, 150.0}}, label: 'AIR JORDAN 11 RETRO "SPACE JAM", JORDAN, Packer Shoes'
+                                              StaticText, 0x11232f700, {{228.0, 659.0}, {69.3, 20.3}}, label: 'JORDAN'
+                                              Image, 0x11232d040, {{232.0, 693.0}, {129.0, 76.0}}, label: 'AIR JORDAN 11 RETRO "SPACE JAM"'
+                                              StaticText, 0x11232d2c0, {{219.0, 769.0}, {65.3, 12.0}}, label: 'Packer Shoes'
+                                            StaticText, 0x11232e940, {{16.0, 799.0}, {176.7, 33.7}}, label: 'JORDAN AJ  12 RETRO - LIGHT OREWOOD BROWN/ CACAO WOW'
+                                            StaticText, 0x11232ea80, {{207.0, 799.0}, {146.3, 33.7}}, label: 'AIR JORDAN 11 RETRO "SPACE JAM"'
+                                            StaticText, 0x11232fd40, {{16.0, 839.0}, {96.7, 13.3}}, label: '$215 · Undefeated'
+                                            StaticText, 0x11232f980, {{207.0, 839.0}, {108.3, 13.3}}, label: '$235 · Packer Shoes'
+                                            StaticText, 0x11232ebc0, {{16.0, 858.3}, {177.0, 26.3}}, label: 'A high-top basketball sneaker in light brown and chocolate tones. It's a re-release of the Air Jordan 12, a classic basketball shoe first made in 1996.'
+                                            StaticText, 0x11232ef80, {{207.0, 858.3}, {178.7, 26.3}}, label: 'A retro basketball sneaker from Jordan in the black and white colors of the 1996 movie "Space Jam. " It has the shiny patent leather look of the original 1995 shoe, for fans of classic sneakers.'
+                                            Image, 0x104e17480, {{16.7, 892.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x104e17840, {{31.3, 890.7}, {160.3, 13.3}}, label: 'Like your NEW BALANCE 992 'MADE IN USA' - BLACK'
+                                            Image, 0x104e16bc0, {{207.7, 892.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x104e16940, {{222.3, 890.7}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Button, 0x104e166c0, {{16.0, 910.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x104e16800, {{109.7, 910.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x104e16d00, {{207.0, 910.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x104e175c0, {{300.7, 910.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x104e16580, {{16.0, 956.0}, {179.0, 150.0}}, label: 'Pennon Concho Duck Boot - Rodeo, Pennon, Kith'
+                                              StaticText, 0x104e15040, {{37.0, 972.0}, {60.0, 20.3}}, label: 'Pennon'
+                                              Image, 0x104e170c0, {{34.0, 1008.3}, {143.0, 71.3}}, label: 'Pennon Concho Duck Boot - Rodeo'
+                                              StaticText, 0x104e16e40, {{28.0, 1082.0}, {19.3, 12.0}}, label: 'Kith'
+                                            Button, 0x104e16a80, {{207.0, 956.0}, {179.0, 150.0}}, label: 'Saucony ProGrid Triumph 4 - Silver / Glove, Saucony, Kith'
+                                              StaticText, 0x104e17700, {{228.0, 972.0}, {68.7, 20.3}}, label: 'Saucony'
+                                              Image, 0x104e16440, {{226.3, 1006.0}, {140.3, 76.0}}, label: 'Saucony ProGrid Triumph 4 - Silver / Glove'
+                                              StaticText, 0x104e14f00, {{219.0, 1082.0}, {19.3, 12.0}}, label: 'Kith'
+                                            StaticText, 0x104e16f80, {{16.0, 1112.0}, {171.3, 33.7}}, label: 'Pennon Concho Duck Boot - Rodeo'
+                                            StaticText, 0x104e17340, {{207.0, 1112.0}, {176.7, 33.7}}, label: 'Saucony ProGrid Triumph 4 - Silver / Glove'
+                                            StaticText, 0x107c53200, {{16.0, 1152.0}, {58.7, 13.3}}, label: '$495 · Kith'
+                                            StaticText, 0x107c52d00, {{207.0, 1152.0}, {56.7, 13.3}}, label: '$185 · Kith'
+                                            StaticText, 0x107c52080, {{16.0, 1171.3}, {175.0, 26.3}}, label: 'A men's derby-style boot from Pennon's Concho Duck Boot design, in the Rodeo colorway. It's a casual shoe for everyday wear.'
+                                            StaticText, 0x107c53480, {{207.0, 1171.3}, {177.0, 26.3}}, label: 'A men's low-top running shoe in silver and a soft tan shade. A cushioned everyday shoe that works for running or casual wear.'
+                                            Image, 0x107c50dc0, {{17.0, 1205.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x107c51540, {{30.7, 1203.7}, {110.0, 13.3}}, label: 'New to you · Pennon'
+                                            Image, 0x107c521c0, {{207.7, 1205.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x107c53340, {{222.3, 1203.7}, {163.3, 13.3}}, label: 'Like your New Balance Made in USA 992 - Sport Gree…'
+                                            Button, 0x107c53ac0, {{16.0, 1223.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x107c51cc0, {{109.7, 1223.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x107c53840, {{207.0, 1223.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x107c517c0, {{300.7, 1223.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x107c51e00, {{16.0, 1269.0}, {179.0, 150.0}}, label: 'adidas x AVIREX BW Army - Crystal White / Core Black / Silver Metallic, adidas, Kith'
+                                              StaticText, 0x107c52440, {{37.0, 1285.0}, {52.7, 20.3}}, label: 'adidas'
+                                              Image, 0x107c51a40, {{34.0, 1325.0}, {143.0, 64.0}}, label: 'adidas x AVIREX BW Army - Crystal White / Core Black / Silver Metallic'
+                                              StaticText, 0x107c53c00, {{28.0, 1395.0}, {19.3, 12.0}}, label: 'Kith'
+                                            Button, 0x107c530c0, {{207.0, 1269.0}, {179.0, 150.0}}, label: '2811 Clear Sky / Limelight Low Top Sneakers, New Balance x Action Bronson, Sneakinpeace'
+                                              StaticText, 0x107c50c80, {{228.0, 1285.0}, {121.3, 40.7}}, label: 'New Balance x Action Bronson'
+                                              Image, 0x107c50f00, {{225.0, 1319.3}, {143.0, 75.3}}, label: '2811 Clear Sky / Limelight Low Top Sneakers'
+                                              StaticText, 0x107c50000, {{219.0, 1395.0}, {67.3, 12.0}}, label: 'Sneakinpeace'
+                                            StaticText, 0x107c50280, {{16.0, 1425.0}, {177.7, 33.7}}, label: 'adidas x AVIREX BW Army - Crystal White / Core Black / Silver Metallic'
+                                            StaticText, 0x107c51f40, {{207.0, 1425.0}, {166.0, 33.7}}, label: '2811 Clear Sky / Limelight Low Top Sneakers'
+                                            StaticText, 0x107c52580, {{16.0, 1465.0}, {56.7, 13.3}}, label: '$140 · Kith'
+                                            StaticText, 0x107c51040, {{207.0, 1465.0}, {119.7, 13.3}}, label: '≈ $194 · Sneakinpeace'
+                                            StaticText, 0x107c508c0, {{16.0, 1484.3}, {178.7, 26.3}}, label: 'Low-top sneakers from an adidas and AVIREX collaboration, in white, black and silver tones. A simple, casual pair for everyday wear.'
+                                            StaticText, 0x107c52a80, {{207.0, 1484.3}, {174.7, 26.3}}, label: 'Sporty low-top sneakers for men in the Clear Sky and Limelight colorway, made with New Balance and Action Bronson. A bright pair for casual, active days.'
+                                            Image, 0x107c50b40, {{16.7, 1518.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x107c52940, {{31.3, 1516.7}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            Image, 0x107c535c0, {{208.0, 1518.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x107c526c0, {{221.7, 1516.7}, {157.7, 13.3}}, label: 'New to you · New Balance x Action Bronson'
+                                            Button, 0x107c51680, {{16.0, 1536.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x107c51900, {{109.7, 1536.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x107c52800, {{207.0, 1536.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x107c53e80, {{300.7, 1536.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x107c51b80, {{16.0, 26628.0}, {370.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x107c52e40, {{117.7, 26644.0}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x107c50a00, {{138.2, 26642.0}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x107c53980, {{127.5, 26686.0}, {147.0, 14.3}}, label: 'That's everything for now.'
+                                      Other, 0x107c52bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x107c52f80, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x108d98500, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x108d9a940, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x108d98640, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x108d9aa80, {{0.0, 741.0}, {402.0, 133.0}}
+                                    Button, 0x108d9b480, {{338.0, 731.0}, {46.0, 46.0}}, identifier: 'arrow.up', label: 'Back to top'
+                            Toolbar, 0x108d99f40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x108d9a080, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108d9a6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108d9be80, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x108d99e00, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x108d98280, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x108d9a1c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x108d98b40, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x108d99180, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x108d992c0, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                              Image, 0x108d9abc0, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x108d98a00, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 26 items
+                              Image, 0x108d98000, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x108d9b980, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x108d9a580, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x108d9b0c0, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x108d9bac0, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x108d9b200, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x108d98dc0, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x108d98780, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x108d983c0, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x108d988c0, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x108d98140, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1126a4000, {{25.0, 795.0}, {98.0, 54.0}}
+                                    Other, 0x1126a4140, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1126a4280, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x1126a43c0, {{25.0, 795.0}, {98.0, 54.0}}
+                    Other, 0x1126a4500, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1126a4640, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1126a4780, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1126a48c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1126a4a00, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x1126a4b40, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1126a4c80, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1126a4dc0, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1126a4f00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1126a5040, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1126a5180, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x112098b40, pid: 17352, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1126a52c0, pid: 17352, label: 'Baget'
+  }
+)

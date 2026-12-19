@@ -1,0 +1,130 @@
+Optional(Attributes: Application, 0x108d7de00, pid: 17352, label: 'Baget'
+Element subtree:
+ →Application, 0x108d7de00, pid: 17352, label: 'Baget'
+    Window (Main), 0x108d7cc80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108da6d00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108da75c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108da6a80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108da4280, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108da6e40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108da7e80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108da7c00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108da70c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x108da5680, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108da6080, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x108da4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x108da6f80, {{0.0, 0.0}, {402.0, 874.0}}, value: 26
+                            NavigationBar, 0x108da48c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x108da7200, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x108da4640, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x108da4500, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x108da7840, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x108da5cc0, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x108da7480, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x108da5040, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x108da5f40, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x108da4000, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x104e16d00, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x104e175c0, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x104e15040, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 6 unread'
+                                    Image, 0x104e16e40, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x104e16580, {{376.3, 65.7}, {6.3, 11.0}}, label: '6'
+                            Other, 0x11209bac0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x112099e00, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11209b340, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11209b980, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x112099f40, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x11209bc00, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x11209b840, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x11209b5c0, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x11209b700, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x11209b0c0, {{0.0, 116.0}, {402.0, 503.0}}
+                                        Other, 0x11209aa80, {{16.0, 120.0}, {370.0, 474.7}}
+                                          StaticText, 0x11209a6c0, {{16.0, 120.0}, {75.7, 36.0}}, label: 'Finds'
+                                          Button, 0x11209a800, {{298.0, 127.0}, {40.0, 40.0}}, identifier: 'arrow.clockwise', label: 'Hunt now'
+                                          Button, 0x11209ae40, {{346.0, 127.0}, {40.0, 40.0}}, label: 'More'
+                                            Button, 0x11209abc0, {{346.0, 127.0}, {40.0, 40.0}}
+                                              Image, 0x11209ad00, {{358.0, 145.0}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                                          StaticText, 0x11209b200, {{16.0, 158.0}, {156.0, 15.7}}, label: '22 new · 2 scouts hunting'
+                                          ScrollView, 0x11209be80, {{16.0, 187.7}, {370.0, 29.7}}
+                                            Other, 0x11209bd40, {{16.0, 187.7}, {334.0, 29.7}}
+                                              Button, 0x11209a580, {{16.0, 187.7}, {77.3, 29.7}}, label: 'New · 22'
+                                              Button, 0x11209a1c0, {{99.3, 187.7}, {76.7, 29.7}}, label: '♥ Saved'
+                                              Button, 0x11209a080, {{182.0, 187.7}, {123.7, 29.7}}, label: 'Coming soon · 2', Selected
+                                              Button, 0x11209a940, {{311.7, 187.7}, {38.3, 29.7}}, label: 'All'
+                                          Button, 0x112098b40, {{16.0, 238.7}, {121.7, 15.3}}, label: 'Sort:, Best match'
+                                            Button, 0x11209a300, {{16.0, 238.7}, {121.7, 15.3}}
+                                              StaticText, 0x11209a440, {{16.0, 238.5}, {29.3, 15.7}}, label: 'Sort:'
+                                              StaticText, 0x112099cc0, {{49.3, 238.5}, {71.7, 15.7}}, label: 'Best match'
+                                              Image, 0x11209af80, {{126.3, 243.3}, {10.0, 6.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Button, 0x11232fe80, {{314.0, 231.3}, {36.0, 30.0}}, identifier: 'list.bullet', label: 'List', Selected
+                                          Button, 0x11232ebc0, {{362.0, 240.3}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x11232ef80, {{50.3, 284.3}, {233.0, 33.7}}, label: 'Tap the heart (or swipe right) to teach your scout'
+                                          Image, 0x11232f980, {{29.3, 295.7}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                          Button, 0x11232e940, {{362.7, 296.3}, {10.0, 10.0}}, identifier: 'xmark', label: 'Dismiss tip'
+                                          Button, 0x11232f340, {{16.0, 347.0}, {370.0, 35.7}}, label: 'Trading Card Scout, 2 finds, 2 new'
+                                            StaticText, 0x11232fac0, {{16.0, 350.0}, {30.0, 30.0}}, label: '🃏'
+                                            StaticText, 0x11232f0c0, {{56.0, 347.0}, {153.3, 20.3}}, label: 'Trading Card Scout'
+                                            StaticText, 0x11232d680, {{320.0, 358.2}, {33.0, 13.3}}, label: '2 new'
+                                            StaticText, 0x11232d040, {{56.0, 368.3}, {66.3, 14.3}}, label: 'Collectibles'
+                                            Image, 0x11232fd40, {{372.7, 361.3}, {11.7, 7.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Other, 0x11232c500, {{16.0, 390.7}, {370.0, 98.0}}
+                                            Image, 0x11232d7c0, {{26.0, 406.7}, {66.0, 66.0}}
+                                            StaticText, 0x11232e1c0, {{103.0, 403.3}, {191.0, 38.0}}, label: '2027 Topps Collector Kit - 1st Edition'
+                                            Button, 0x11232f700, {{340.0, 400.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x11232c140, {{103.0, 444.3}, {191.7, 14.3}}, label: 'Topps · $40 · 61% match · IN 19D'
+                                            Button, 0x108d82d00, {{340.0, 442.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x108d80dc0, {{103.0, 461.7}, {224.0, 14.3}}, label: 'Claude, you like Topps and sealed product, and this is a first-edition kit with an exclusive parallel card in every box.'
+                                          Other, 0x108d81a40, {{16.0, 496.7}, {370.0, 98.0}}
+                                            Image, 0x108d808c0, {{26.0, 512.7}, {66.0, 66.0}}
+                                            StaticText, 0x108d80c80, {{103.0, 509.3}, {176.3, 38.0}}, label: 'Disney Lorcana: Into the Inkdark Booster Box'
+                                            Button, 0x108d82580, {{340.0, 506.7}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            StaticText, 0x108d82300, {{103.0, 550.3}, {226.0, 14.3}}, label: 'Steel City Collectibles · $144 · 50% match · IN 55D'
+                                            Button, 0x108d80780, {{340.0, 548.7}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            StaticText, 0x108d81540, {{103.0, 567.7}, {223.0, 14.3}}, label: 'Since you're into sealed products and limited releases, this upcoming Lorcana set is a must-watch for its new premium collector boosters and serialized rarities'
+                            Toolbar, 0x108d80f00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x108d82080, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108d81b80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108d81cc0, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x108d81180, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x108d80a00, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x108d81900, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x108d82bc0, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x108d80640, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x108d81e00, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today'
+                              Image, 0x108d81f40, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x108d80280, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 26 items, Selected
+                              Image, 0x108d81680, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x108d82800, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x108d817c0, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x108d80b40, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x107c51540, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x107c53200, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x107c52d00, {{109.7, 795.0}, {98.0, 54.0}}
+                            Other, 0x107c52080, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x107c53ac0, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x107c521c0, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x107c53340, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x107c50dc0, {{109.7, 795.0}, {98.0, 54.0}}
+                                    Other, 0x107c51cc0, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x107c53840, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x107c53480, {{109.7, 795.0}, {98.0, 54.0}}
+                    Other, 0x107c51f40, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x107c52440, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x107c50c80, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x107c50280, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x107c51a40, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x107c53c00, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x107c517c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x107c52a80, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x107c50f00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107c50000, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x107c530c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x108d7de00, pid: 17352, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x107c52580, pid: 17352, label: 'Baget'
+  }
+)

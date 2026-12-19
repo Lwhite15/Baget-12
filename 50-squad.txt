@@ -1,0 +1,217 @@
+Optional(Attributes: Application, 0x107c51680, pid: 17352, label: 'Baget'
+Element subtree:
+ →Application, 0x107c51680, pid: 17352, label: 'Baget'
+    Window (Main), 0x107c50000, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107c51cc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107c53ac0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x107c50b40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x107c52940, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x107c50f00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x107c530c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x107c51f40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x107c51540, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x107c53200, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x107c53340, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x107c517c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x107c50c80, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x107c526c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x107c508c0, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x107c52e40, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x107c52bc0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x107c535c0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'CT'
+                              Other, 0x107c50a00, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x107c53e80, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x107c51e00, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x107c51900, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x107c51040, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x107c53980, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x107c52d00, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x107c52440, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 6 unread'
+                                    Image, 0x107c50dc0, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x107c53840, {{376.3, 65.7}, {6.3, 11.0}}, label: '6'
+                            Other, 0x107c51b80, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x107c521c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x107c53480, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x107c52800, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x107c53c00, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x107c52080, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x107c50280, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x107c52580, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x107c51a40, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x107c52f80, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x108d7d540, {{0.0, 116.0}, {402.0, 1577.3}}
+                                        StaticText, 0x108d7d680, {{16.0, 116.0}, {111.0, 24.0}}, label: 'Your scouts'
+                                        Button, 0x108d7f0c0, {{16.0, 154.0}, {370.0, 70.0}}, label: 'New scout'
+                                          Image, 0x108d7ed00, {{42.3, 180.3}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                          StaticText, 0x108d7e800, {{84.0, 178.8}, {84.3, 20.3}}, label: 'New scout'
+                                          Image, 0x108d7d400, {{362.7, 181.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                        Button, 0x108d7ca00, {{16.0, 238.0}, {181.0, 38.0}}, label: 'What Baget knows'
+                                          Image, 0x108d7cc80, {{31.3, 250.0}, {12.0, 14.3}}, identifier: 'brain.head.profile', label: 'Head Profile Showing The Brain'
+                                          StaticText, 0x108d7c500, {{49.7, 248.0}, {133.3, 18.0}}, label: 'What Baget knows'
+                                        Button, 0x108d7d2c0, {{205.0, 238.0}, {181.0, 38.0}}, label: 'Detailed hunt setup'
+                                          Image, 0x108d7d040, {{217.0, 251.7}, {12.3, 10.7}}, identifier: 'slider.horizontal.3', label: 'Edit'
+                                          StaticText, 0x108d7df40, {{235.5, 248.0}, {140.0, 18.0}}, label: 'Detailed hunt setup'
+                                        Button, 0x108d7d180, {{32.0, 306.0}, {46.0, 46.0}}, label: 'Change Earth Tone Runner's icon'
+                                          StaticText, 0x108d7f980, {{32.0, 306.0}, {46.0, 46.0}}, label: '👟'
+                                        StaticText, 0x108d7f200, {{90.0, 306.0}, {108.3, 49.0}}, label: 'Earth Tone Runner'
+                                        Button, 0x108d7f480, {{263.0, 306.0}, {34.0, 34.0}}, label: 'Change or delete Earth Tone Runner'
+                                          Button, 0x108d7fd40, {{263.0, 306.0}, {34.0, 34.0}}
+                                            Image, 0x108d7fac0, {{263.0, 306.0}, {34.0, 34.0}}, identifier: 'ellipsis', label: 'More'
+                                        Switch, 0x108d7f5c0, {{309.0, 306.0}, {61.0, 28.0}}, label: 'Turn Earth Tone Runner off', value: 1
+                                          Switch, 0x108d7e940, {{309.0, 306.0}, {63.0, 28.0}}, value: 1
+                                        StaticText, 0x108d7e300, {{353.7, 336.0}, {16.3, 11.0}}, label: 'ON'
+                                        StaticText, 0x108d7ebc0, {{96.0, 360.0}, {52.7, 11.0}}, label: 'INTEREST'
+                                        StaticText, 0x108d7c640, {{160.7, 358.3}, {68.7, 14.3}}, label: 'Sneakers · 10 finds'
+                                        StaticText, 0x108d7d7c0, {{41.0, 390.0}, {38.0, 14.3}}, label: '990v4'
+                                        StaticText, 0x108d7de00, {{103.0, 390.0}, {38.0, 14.3}}, label: '990v3'
+                                        StaticText, 0x108d808c0, {{165.0, 390.0}, {24.7, 14.3}}, label: 'xt-6'
+                                        StaticText, 0x108d82080, {{213.7, 390.0}, {37.3, 14.3}}, label: 'xt-evo'
+                                        StaticText, 0x108d81e00, {{275.0, 390.0}, {69.7, 14.3}}, label: 'made in usa'
+                                        StaticText, 0x108d82580, {{41.0, 418.3}, {35.3, 14.3}}, label: '2002r'
+                                        StaticText, 0x108d82800, {{41.0, 452.7}, {87.7, 14.3}}, label: 'running & retro'
+                                        StaticText, 0x108d817c0, {{152.7, 452.7}, {44.3, 14.3}}, label: 'running'
+                                        StaticText, 0x108d81a40, {{221.0, 452.7}, {28.3, 14.3}}, label: 'retro'
+                                        StaticText, 0x108d81400, {{273.3, 452.7}, {66.3, 14.3}}, label: 'earth tones'
+                                        StaticText, 0x108d826c0, {{41.0, 481.0}, {74.0, 14.3}}, label: 'dusty mauve'
+                                        StaticText, 0x108d81cc0, {{139.0, 481.0}, {26.0, 14.3}}, label: 'peat'
+                                        StaticText, 0x108d80a00, {{189.0, 481.0}, {58.3, 14.3}}, label: 'grape leaf'
+                                        StaticText, 0x108d81900, {{271.3, 481.0}, {57.3, 14.3}}, label: 'dark slate'
+                                        StaticText, 0x108d81180, {{41.0, 509.3}, {70.0, 14.3}}, label: 'suede mesh'
+                                        StaticText, 0x108d81b80, {{135.0, 509.3}, {50.3, 14.3}}, label: 'Salomon'
+                                        StaticText, 0x108d81f40, {{209.3, 509.3}, {75.0, 14.3}}, label: 'New Balance'
+                                        StaticText, 0x108d81680, {{308.3, 509.3}, {23.3, 14.3}}, label: 'Kith'
+                                        StaticText, 0x108d80280, {{44.0, 551.7}, {97.0, 14.3}}, label: 'TASTE BOARD'
+                                        Button, 0x108d80780, {{266.0, 551.7}, {92.0, 14.3}}, label: 'Add a photo'
+                                          StaticText, 0x108d80f00, {{266.0, 551.7}, {92.0, 14.3}}, label: 'Add a photo'
+                                          Image, 0x108d803c0, {{267.3, 553.7}, {10.0, 10.0}}, identifier: 'plus', label: 'Add'
+                                        StaticText, 0x108d80b40, {{44.0, 576.0}, {312.3, 51.7}}, label: 'Show me photos of things you love, like a fit, a shelf, a car or a room. I'll pick up the style and hunt for more of it.'
+                                        Button, 0x108d80dc0, {{32.0, 651.7}, {338.0, 43.3}}, label: 'Talk to Earth Tone Runner'
+                                          Image, 0x108d82d00, {{92.3, 664.0}, {23.7, 18.7}}, identifier: 'bubble.left.and.text.bubble.right.fill', label: 'Left Speech Bubble And Right Text Bubble, Filled'
+                                          StaticText, 0x108d80c80, {{92.3, 663.6}, {219.3, 19.0}}, label: 'Talk to Earth Tone Runner'
+                                        StaticText, 0x108d82bc0, {{32.0, 707.0}, {58.7, 11.0}}, label: 'SHOE SIZE'
+                                        StaticText, 0x108d81040, {{205.0, 707.0}, {154.0, 11.0}}, label: 'WHEN IT FINDS SOMETHING'
+                                        StaticText, 0x108d80500, {{32.0, 720.0}, {33.7, 18.0}}, label: '10.5'
+                                        StaticText, 0x108d80140, {{205.0, 720.0}, {83.3, 18.0}}, label: 'Asks to buy'
+                                        StaticText, 0x108d80640, {{32.0, 750.0}, {161.0, 14.3}}, label: 'Taste profile 100% complete'
+                                        StaticText, 0x108d821c0, {{32.0, 788.3}, {338.0, 33.7}}, label: 'Nothing learned yet. Buy, watch or pass on finds and I'll pick up your taste.'
+                                        Button, 0x108d82300, {{32.0, 834.0}, {107.3, 36.0}}, label: 'Hype friend'
+                                          Button, 0x108d81540, {{32.0, 834.0}, {107.3, 36.0}}
+                                            StaticText, 0x108d80000, {{37.0, 844.4}, {98.3, 15.7}}, label: 'Hype friend'
+                                            Image, 0x108d82a80, {{37.0, 845.0}, {15.3, 13.0}}, identifier: 'message.fill', label: 'Message'
+                                        Button, 0x108d82e40, {{147.3, 834.3}, {107.3, 35.7}}, label: 'Asks to buy'
+                                          Button, 0x108d82940, {{147.3, 834.3}, {107.3, 35.7}}
+                                            Image, 0x108d82440, {{152.7, 845.7}, {15.0, 13.0}}, identifier: 'cart.fill', label: 'Shopping Cart'
+                                            StaticText, 0x108d812c0, {{152.7, 844.2}, {98.2, 15.7}}, label: 'Asks to buy'
+                                        Button, 0x11232fd40, {{262.7, 834.3}, {107.3, 35.7}}, label: 'Texts'
+                                          Button, 0x11232d040, {{262.7, 834.3}, {107.3, 35.7}}
+                                            Image, 0x11232d680, {{289.0, 845.3}, {12.7, 13.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                            StaticText, 0x11232ebc0, {{289.0, 844.2}, {56.0, 15.7}}, label: 'Texts'
+                                        Button, 0x11232f700, {{110.3, 885.0}, {182.5, 16.2}}, label: 'Delete Earth Tone Runner'
+                                          Image, 0x11232ca00, {{110.3, 885.0}, {13.0, 14.7}}, identifier: 'trash', label: 'Trash'
+                                          StaticText, 0x11232f340, {{110.3, 885.0}, {182.5, 16.2}}, label: 'Delete Earth Tone Runner'
+                                        Button, 0x11232c140, {{32.0, 947.0}, {46.0, 46.0}}, label: 'Change Trading Card Scout's icon'
+                                          StaticText, 0x11232c500, {{32.0, 947.0}, {46.0, 46.0}}, label: '🃏'
+                                        StaticText, 0x11232cb40, {{90.0, 947.2}, {108.7, 49.0}}, label: 'Trading Card Scout'
+                                        Button, 0x11232f0c0, {{263.0, 947.0}, {34.0, 34.0}}, label: 'Change or delete Trading Card Scout'
+                                          Button, 0x11232e940, {{263.0, 947.0}, {34.0, 34.0}}
+                                            Image, 0x11232ee40, {{263.0, 947.0}, {34.0, 34.0}}, identifier: 'ellipsis', label: 'More'
+                                        Switch, 0x11232f840, {{309.0, 947.0}, {61.0, 28.0}}, label: 'Turn Trading Card Scout off', value: 1
+                                          Switch, 0x11232fac0, {{309.0, 947.0}, {63.0, 28.0}}, value: 1
+                                        StaticText, 0x11232e1c0, {{353.7, 977.2}, {16.3, 11.0}}, label: 'ON'
+                                        StaticText, 0x11232df40, {{96.0, 1001.2}, {52.7, 11.0}}, label: 'INTEREST'
+                                        StaticText, 0x11232de00, {{160.7, 999.5}, {70.0, 14.3}}, label: 'Collectibles · 16 finds'
+                                        StaticText, 0x11232cc80, {{41.0, 1031.2}, {77.3, 14.3}}, label: 'trading cards'
+                                        StaticText, 0x11232d7c0, {{142.3, 1031.2}, {76.7, 14.3}}, label: 'graded cards'
+                                        StaticText, 0x11232f980, {{243.0, 1031.2}, {71.7, 14.3}}, label: 'rookie cards'
+                                        StaticText, 0x11232f5c0, {{41.0, 1059.5}, {75.7, 14.3}}, label: 'sealed packs'
+                                        StaticText, 0x11232fc00, {{140.7, 1059.5}, {78.7, 14.3}}, label: 'vintage cards'
+                                        StaticText, 0x11232fe80, {{41.0, 1093.8}, {41.3, 14.3}}, label: 'graded'
+                                        StaticText, 0x11232e800, {{106.3, 1093.8}, {36.0, 14.3}}, label: 'rookie'
+                                        StaticText, 0x11232c8c0, {{166.3, 1093.8}, {38.0, 14.3}}, label: 'sealed'
+                                        StaticText, 0x11232f200, {{228.3, 1093.8}, {43.0, 14.3}}, label: 'vintage'
+                                        StaticText, 0x11232f480, {{295.3, 1093.8}, {25.0, 14.3}}, label: 'holo'
+                                        StaticText, 0x11232d2c0, {{41.0, 1122.2}, {70.0, 14.3}}, label: 'limited print'
+                                        StaticText, 0x11232ef80, {{135.0, 1122.2}, {35.3, 14.3}}, label: 'Topps'
+                                        StaticText, 0x11232e080, {{194.3, 1122.2}, {35.3, 14.3}}, label: 'Panini'
+                                        StaticText, 0x11232e6c0, {{253.7, 1122.2}, {68.7, 14.3}}, label: 'Upper Deck'
+                                        StaticText, 0x11232e580, {{41.0, 1150.5}, {53.7, 14.3}}, label: 'Pokemon'
+                                        StaticText, 0x11232ea80, {{44.0, 1192.8}, {97.0, 14.3}}, label: 'TASTE BOARD'
+                                        Button, 0x11232d180, {{266.0, 1192.7}, {92.0, 14.3}}, label: 'Add a photo'
+                                          StaticText, 0x11232c780, {{266.0, 1192.7}, {92.0, 14.3}}, label: 'Add a photo'
+                                          Image, 0x11232d400, {{267.3, 1194.7}, {10.0, 10.0}}, identifier: 'plus', label: 'Add'
+                                        StaticText, 0x11232ed00, {{44.0, 1217.2}, {312.3, 51.7}}, label: 'Show me photos of things you love, like a fit, a shelf, a car or a room. I'll pick up the style and hunt for more of it.'
+                                        Button, 0x11209ad00, {{32.0, 1292.7}, {338.0, 43.3}}, label: 'Talk to Trading Card Scout'
+                                          Image, 0x11209b200, {{89.3, 1305.0}, {23.7, 18.7}}, identifier: 'bubble.left.and.text.bubble.right.fill', label: 'Left Speech Bubble And Right Text Bubble, Filled'
+                                          StaticText, 0x11209ae40, {{89.3, 1304.8}, {225.3, 18.9}}, label: 'Talk to Trading Card Scout'
+                                        StaticText, 0x11209a800, {{32.0, 1348.2}, {47.7, 11.0}}, label: 'MISSION'
+                                        StaticText, 0x11209a6c0, {{205.0, 1348.2}, {154.0, 11.0}}, label: 'WHEN IT FINDS SOMETHING'
+                                        StaticText, 0x11209b700, {{32.0, 1361.2}, {84.3, 18.0}}, label: 'Collectibles'
+                                        StaticText, 0x11209bc00, {{205.0, 1361.2}, {83.3, 18.0}}, label: 'Asks to buy'
+                                        StaticText, 0x112098b40, {{32.0, 1391.2}, {161.0, 14.3}}, label: 'Taste profile 100% complete'
+                                        StaticText, 0x11209b840, {{32.0, 1429.5}, {158.3, 14.3}}, label: 'What I've learned about you'
+                                        StaticText, 0x11209b5c0, {{41.0, 1453.8}, {121.7, 14.3}}, label: 'Prefers under $1,555'
+                                        Button, 0x11209abc0, {{166.7, 1456.3}, {9.7, 9.0}}, identifier: 'xmark', label: 'Forget Prefers under $1,555'
+                                        Button, 0x11209b980, {{32.0, 1484.0}, {107.3, 36.3}}, label: 'Chill friend'
+                                          Button, 0x11209a1c0, {{32.0, 1484.0}, {107.3, 36.3}}
+                                            Image, 0x11209a300, {{39.7, 1495.0}, {15.3, 13.0}}, identifier: 'message.fill', label: 'Message'
+                                            StaticText, 0x11209aa80, {{39.7, 1494.6}, {93.2, 15.7}}, label: 'Chill friend'
+                                        Button, 0x11209b340, {{147.3, 1484.3}, {107.3, 35.7}}, label: 'Asks to buy'
+                                          Button, 0x112099f40, {{147.3, 1484.3}, {107.3, 35.7}}
+                                            Image, 0x112099cc0, {{152.7, 1496.0}, {15.0, 13.0}}, identifier: 'cart.fill', label: 'Shopping Cart'
+                                            StaticText, 0x11209a080, {{152.7, 1494.4}, {98.2, 15.7}}, label: 'Asks to buy'
+                                        Button, 0x112099e00, {{262.7, 1484.3}, {107.3, 35.7}}, label: 'Texts'
+                                          Button, 0x11209b0c0, {{262.7, 1484.3}, {107.3, 35.7}}
+                                            Image, 0x11209a580, {{289.0, 1495.3}, {12.7, 13.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                            StaticText, 0x11209a940, {{289.0, 1494.4}, {56.0, 15.7}}, label: 'Texts'
+                                        Button, 0x11209bd40, {{107.7, 1535.3}, {187.8, 16.0}}, label: 'Delete Trading Card Scout'
+                                          StaticText, 0x11209be80, {{107.7, 1535.3}, {187.8, 16.0}}, label: 'Delete Trading Card Scout'
+                                          Image, 0x11209bac0, {{107.7, 1535.3}, {13.0, 14.7}}, identifier: 'trash', label: 'Trash'
+                                        StaticText, 0x11209a440, {{32.0, 1597.3}, {118.3, 14.3}}, label: 'SCOUT ACTIVITY'
+                                        StaticText, 0x11209af80, {{32.0, 1621.7}, {21.7, 13.3}}, label: 'now'
+                                        StaticText, 0x104e16580, {{106.0, 1619.7}, {264.0, 33.7}}, label: 'Trading Card Scout noted you prefer things under $1,555'
+                            Toolbar, 0x104e17700, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x104e15040, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x104e16d00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x104e14f00, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x104e175c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x104e17340, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x104e16e40, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x104e16bc0, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x104e16800, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x104e16940, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today'
+                              Image, 0x104e170c0, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x104e16f80, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 25 items
+                              Image, 0x104e16a80, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x104e16440, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts', Selected
+                              Image, 0x104e17480, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x104e166c0, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x104e17840, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x108d98dc0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x108d9b980, {{194.3, 795.0}, {98.0, 54.0}}
+                            Other, 0x108d992c0, {{194.3, 795.0}, {98.0, 54.0}}
+                              Other, 0x108d99e00, {{194.3, 795.0}, {98.0, 54.0}}
+                              Other, 0x108d9a580, {{194.3, 795.0}, {98.0, 54.0}}
+                                Other, 0x108d99180, {{194.3, 795.0}, {98.0, 54.0}}
+                                  Other, 0x108d9b200, {{194.3, 795.0}, {98.0, 54.0}}
+                                    Other, 0x108d9b0c0, {{194.3, 795.0}, {98.0, 54.0}}
+                                  Other, 0x108d9bac0, {{194.3, 795.0}, {98.0, 54.0}}
+                                Other, 0x108d9a1c0, {{194.3, 795.0}, {98.0, 54.0}}
+                    Other, 0x108d9aa80, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x108d9abc0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x108d98a00, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x108d9a6c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x108d98b40, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x108d98140, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x108d98500, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x108d99f40, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x108d988c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108d98640, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108d9a080, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x107c51680, pid: 17352, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x108d98000, pid: 17352, label: 'Baget'
+  }
+)

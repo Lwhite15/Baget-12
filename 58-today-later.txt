@@ -1,0 +1,180 @@
+Optional(Attributes: Application, 0x108d988c0, pid: 17352, label: 'Baget'
+Element subtree:
+ →Application, 0x108d988c0, pid: 17352, label: 'Baget'
+    Window (Main), 0x108d9aa80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108d98280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108d9b480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108d98a00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108d9bac0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108d9b200, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108d9a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108d98500, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108d9a6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x108d9b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108d98140, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x108d98dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x108d98640, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x108d98780, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x108d9abc0, {{20.0, 66.0}, {42.0, 36.0}}
+                                Other, 0x108d99f40, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x108d9a080, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    Image, 0x108d992c0, {{20.0, 66.0}, {42.0, 36.0}}, identifier: 'shoe.fill', label: 'Shoe, Filled'
+                              Other, 0x108d98000, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x108d9be80, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x108d983c0, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x108d98b40, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x108d9b980, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x108d9a580, {{346.0, 66.0}, {36.0, 36.0}}
+                                Other, 0x108d9a940, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x108d99180, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 6 unread'
+                                    Image, 0x11209ae40, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x112099cc0, {{376.3, 65.7}, {6.3, 11.0}}, label: '6'
+                            Other, 0x11209b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x11209a580, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11209b840, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11209a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x11209bc00, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x11209b200, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x11209af80, {{0.0, 0.0}, {402.0, 156.0}}
+                                        Other, 0x112099f40, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x11209be80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x11209bd40, {{0.0, 741.0}, {402.0, 133.0}}
+                                      Other, 0x11209bac0, {{0.0, 116.0}, {402.0, 4481.0}}
+                                        Other, 0x11209ad00, {{16.0, 120.0}, {370.0, 4452.3}}
+                                          StaticText, 0x112098b40, {{16.0, 120.0}, {288.3, 33.7}}, label: 'Good morning, Claude'
+                                          Button, 0x11209a6c0, {{314.0, 140.3}, {36.0, 30.0}}, identifier: 'rectangle.portrait', label: 'Swipe cards', Selected
+                                          StaticText, 0x11209b700, {{16.0, 156.7}, {259.7, 15.7}}, label: '2 scouts hunting for you · Saturday, Dec 19'
+                                          Button, 0x112099e00, {{362.0, 149.3}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x11209a080, {{16.0, 192.3}, {130.3, 20.3}}, label: 'Today's 12 picks'
+                                          Button, 0x11209b340, {{313.3, 194.3}, {72.7, 18.0}}, label: 'See as list'
+                                          Other, 0x11209b980, {{16.0, 220.7}, {370.0, 4.0}}
+                                          StaticText, 0x11209aa80, {{16.0, 236.7}, {370.0, 424.0}}, label: '1963 Topps Football #96 Ray Nitschke Rookie PSA 8 (NM-MT), Topps, eBay, 71% match, 1 of 12, from Trading Card Scout, 1963 Topps Football #96 Ray Nitschke Rookie PSA 8 (NM-MT), $1,829 · eBay, Since you appreciate vintage and graded cards, this Nitschke rookie is an incredible piece of football history in excellent preserved condition.'
+                                            StaticText, 0x11209a800, {{37.0, 252.7}, {48.7, 20.3}}, label: 'Topps'
+                                            StaticText, 0x11209abc0, {{295.0, 251.7}, {72.0, 14.3}}, label: '71% match'
+                                            Image, 0x11209a440, {{119.0, 286.7}, {164.0, 226.0}}, label: '1963 Topps Football #96 Ray Nitschke Rookie PSA 8 (NM-MT)'
+                                            StaticText, 0x11209a300, {{28.0, 512.7}, {23.7, 12.0}}, label: 'eBay'
+                                            StaticText, 0x11209b0c0, {{30.0, 548.7}, {39.7, 13.3}}, label: '1 of 12'
+                                            StaticText, 0x11209a940, {{238.0, 548.7}, {134.0, 13.3}}, label: 'from Trading Card Scout'
+                                            StaticText, 0x104e17480, {{30.0, 566.0}, {309.7, 42.3}}, label: '1963 Topps Football #96 Ray Nitschke Rookie PSA 8 (NM-MT)'
+                                            StaticText, 0x104e16a80, {{30.0, 612.3}, {92.7, 18.0}}, label: '$1,829 · eBay'
+                                            Image, 0x104e16940, {{31.3, 636.0}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                            StaticText, 0x104e15040, {{31.3, 634.3}, {339.7, 14.3}}, label: 'Since you appreciate vintage and graded cards, this Nitschke rookie is an incredible piece of football history in excellent preserved condition.'
+                                          Other, 0x104e166c0, {{25.2, 259.3}, {351.5, 402.8}}
+                                          Button, 0x104e17840, {{78.3, 676.7}, {52.0, 52.0}}, identifier: 'xmark', label: 'Pass'
+                                          Button, 0x104e14f00, {{146.3, 672.7}, {60.0, 60.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x104e16e40, {{222.3, 676.7}, {101.7, 52.0}}, label: 'Check'
+                                            Image, 0x104e16d00, {{240.0, 697.0}, {11.7, 11.7}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                            StaticText, 0x104e16f80, {{240.0, 693.7}, {67.8, 18.0}}, label: 'Check'
+                                          StaticText, 0x104e16580, {{66.7, 744.7}, {268.7, 14.3}}, label: 'Swipe right to save, left to pass. Tap for details.'
+                                          Button, 0x104e16bc0, {{16.0, 779.0}, {370.0, 70.0}}, label: 'New scout'
+                                            Image, 0x104e17700, {{42.3, 805.3}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x104e175c0, {{84.0, 803.8}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x104e16800, {{362.7, 806.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x104e17340, {{16.0, 869.0}, {370.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            StaticText, 0x104e170c0, {{95.3, 880.8}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            Image, 0x104e16440, {{31.0, 889.7}, {32.0, 16.7}}, label: 'New Balance x Action Bronson Baklava 2811 - Clear Sky / Limelight'
+                                            Image, 0x107c51900, {{79.0, 883.3}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            Image, 0x107c50dc0, {{366.7, 892.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x107c52080, {{78.0, 900.8}, {258.3, 14.3}}, label: 'New Balance x Action Bronson Baklava 2811 - Clear Sky / Limelight · Spotted by 3 scouts'
+                                          StaticText, 0x107c51680, {{16.0, 947.0}, {122.3, 24.0}}, label: 'More for you'
+                                          StaticText, 0x107c50000, {{16.0, 983.0}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x107c52940, {{16.0, 1009.3}, {370.0, 29.7}}
+                                            Other, 0x107c53200, {{16.0, 1009.3}, {229.3, 29.7}}
+                                              Button, 0x107c50b40, {{16.0, 1009.3}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x107c50f00, {{61.3, 1009.3}, {96.7, 29.7}}, label: 'Collectibles'
+                                              Button, 0x107c51e00, {{165.0, 1009.3}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x107c530c0, {{16.0, 1051.0}, {370.0, 614.0}}
+                                            Button, 0x107c52bc0, {{16.0, 1051.0}, {179.0, 150.0}}, label: 'Salomon XT-6 'Alloy / Black / Lava', Salomon, L47863900 · Instagram / Kith'
+                                              StaticText, 0x107c51f40, {{37.0, 1067.0}, {69.3, 20.3}}, label: 'Salomon'
+                                              Image, 0x107c51540, {{34.0, 1104.3}, {143.0, 69.3}}, label: 'Salomon XT-6 'Alloy / Black / Lava''
+                                              StaticText, 0x107c50280, {{28.0, 1177.0}, {142.3, 12.0}}, label: 'L47863900 · Instagram / Kith'
+                                            Button, 0x107c51cc0, {{207.0, 1051.0}, {179.0, 150.0}}, label: 'New Balance x Action Bronson Baklava 2811 - Clear Sky / Limelight, New Balance, Kith'
+                                              StaticText, 0x107c526c0, {{228.0, 1067.0}, {103.0, 20.3}}, label: 'New Balance'
+                                              Image, 0x107c521c0, {{225.0, 1101.7}, {143.0, 74.7}}, label: 'New Balance x Action Bronson Baklava 2811 - Clear Sky / Limelight'
+                                              StaticText, 0x107c51040, {{219.0, 1177.0}, {19.3, 12.0}}, label: 'Kith'
+                                            StaticText, 0x107c53e80, {{16.0, 1207.0}, {138.7, 33.7}}, label: 'Salomon XT-6 'Alloy / Black / Lava''
+                                            StaticText, 0x107c53980, {{207.0, 1207.0}, {175.3, 33.7}}, label: 'New Balance x Action Bronson Baklava 2811 - Clear Sky / Limelight'
+                                            StaticText, 0x107c52e40, {{16.0, 1247.0}, {82.7, 13.3}}, label: 'Instagram / Kith'
+                                            StaticText, 0x107c52800, {{207.0, 1247.0}, {56.7, 13.3}}, label: '$185 · Kith'
+                                            StaticText, 0x107c53480, {{16.0, 1266.3}, {172.3, 26.3}}, label: 'The iconic XT-6 silhouette in a sleek 'Alloy' grey, black, and subtle 'Lava' orange accent colorway.'
+                                            StaticText, 0x107c51a40, {{207.0, 1266.3}, {177.7, 26.3}}, label: 'A low-top sneaker made with rapper Action Bronson, in pale blue and bright lime green.'
+                                            Image, 0x107c508c0, {{17.0, 1301.3}, {10.7, 8.0}}, identifier: 'tray.full', label: 'Inbox Full'
+                                            StaticText, 0x107c535c0, {{32.7, 1298.7}, {93.3, 13.3}}, label: 'From your scouts'
+                                            Image, 0x107c517c0, {{207.7, 1300.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x107c52d00, {{222.3, 1298.7}, {163.3, 13.3}}, label: 'Like your New Balance Made in USA 992 - Sport Gree…'
+                                            Button, 0x107c53ac0, {{16.0, 1318.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x107c52f80, {{109.7, 1318.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x107c52580, {{207.0, 1318.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x107c50a00, {{300.7, 1318.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x107c51b80, {{16.0, 1364.0}, {179.0, 150.0}}, label: 'XT-6 PROTECTIVE - CASTLEROCK / BLACK, SALOMON, Lapstone & Hammer'
+                                              StaticText, 0x107c53c00, {{37.0, 1380.0}, {84.7, 20.3}}, label: 'SALOMON'
+                                              Image, 0x107c52440, {{34.0, 1416.7}, {143.0, 70.7}}, label: 'XT-6 PROTECTIVE - CASTLEROCK / BLACK'
+                                              StaticText, 0x107c53340, {{28.0, 1490.0}, {98.3, 12.0}}, label: 'Lapstone & Hammer'
+                                            Button, 0x107c52a80, {{207.0, 1364.0}, {179.0, 150.0}}, label: 'Kith, United Arrows & Sons, & New Balance Made in USA 990v3 - Oyster Mushroom, Kith x United Arrows & Sons x New Balance, NBU990TI3 · Kith'
+                                              StaticText, 0x107c53840, {{228.0, 1380.0}, {137.0, 32.3}}, label: 'Kith x United Arrows & Sons x New Balance'
+                                              Image, 0x107c50c80, {{225.0, 1416.3}, {143.0, 71.3}}, label: 'Kith, United Arrows & Sons, & New Balance Made in USA 990v3 - Oyster Mushroom'
+                                              StaticText, 0x108da5f40, {{219.0, 1490.0}, {84.7, 12.0}}, label: 'NBU990TI3 · Kith'
+                                            StaticText, 0x108da4780, {{16.0, 1520.0}, {142.3, 33.7}}, label: 'XT-6 PROTECTIVE - CASTLEROCK / BLACK'
+                                            StaticText, 0x108da7700, {{207.0, 1520.0}, {178.3, 33.7}}, label: 'Kith, United Arrows & Sons, & New Balance Made in USA 990v3 - Oyster Mushroom'
+                                            StaticText, 0x108da7e80, {{16.0, 1560.0}, {143.0, 13.3}}, label: '$190 · Lapstone & Hammer'
+                                            StaticText, 0x108da6a80, {{207.0, 1560.0}, {58.0, 13.3}}, label: '$220 · Kith'
+                                            StaticText, 0x108da5540, {{16.0, 1579.3}, {179.0, 26.3}}, label: 'A chunky, sporty sneaker in castlerock grey and black. Its dark, understated colours suit anyone who wants a rugged look for everyday wear.'
+                                            StaticText, 0x108da4640, {{207.0, 1579.3}, {170.3, 26.3}}, label: 'A Made in USA New Balance 990v3 co-branded by Kith and United Arrows & Sons, in a soft oyster grey-brown. Pigskin suede overlays sit over mesh, with a commemorative Kith 15th anniversary crest.'
+                                            Image, 0x108da57c0, {{16.7, 1613.7}, {9.3, 9.3}}, identifier: 'wand.and.stars', label: 'Magic Wand With Stars'
+                                            StaticText, 0x108da6f80, {{31.3, 1611.7}, {83.0, 13.3}}, label: 'Matches "xt-6"'
+                                            Image, 0x108da5040, {{208.0, 1613.3}, {8.7, 10.3}}, identifier: 'sparkles', label: 'Sparkle'
+                                            StaticText, 0x108da6e40, {{221.7, 1611.7}, {163.7, 13.3}}, label: 'New to you · Kith x United Arrows & Sons x New Balance'
+                                            Button, 0x108da4dc0, {{16.0, 1631.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x108da6080, {{109.7, 1631.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x108da66c0, {{207.0, 1631.0}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x108da5cc0, {{300.7, 1631.0}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x108da4c80, {{16.0, 4500.0}, {370.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x108da4280, {{117.7, 4516.0}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x108da6940, {{138.2, 4514.0}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x108da7480, {{127.5, 4558.0}, {147.0, 14.3}}, label: 'That's everything for now.'
+                            Toolbar, 0x108da6580, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x108da7d40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108da7ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x108da4f00, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x108da70c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      TabBar, 0x108da5180, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x108da7340, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x108da5e00, {{21.0, 791.0}, {98.0, 54.0}}
+                          Other, 0x108da4b40, {{21.0, 791.0}, {360.0, 62.0}}
+                            Button, 0x108da5b80, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                              Image, 0x108da7980, {{59.7, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                            Button, 0x108da5a40, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'sparkles', label: 'Finds', value: 25 items
+                              Image, 0x108d7ed00, {{145.7, 799.0}, {26.0, 30.0}}, identifier: 'sparkles', label: 'sparkle'
+                            Button, 0x108d7d7c0, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                              Image, 0x108d7e940, {{225.7, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                            Button, 0x108d7e800, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                              Image, 0x108d7f980, {{314.3, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                          Other, 0x108d7c500, {{21.0, 791.0}, {360.0, 62.0}}
+                          Other, 0x108d7d540, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x108d7fd40, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x108d7ca00, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x108d7f200, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x108d7d040, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x108d7c640, {{25.0, 795.0}, {98.0, 54.0}}
+                                    Other, 0x108d7f5c0, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x108d7d180, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x108d7de00, {{25.0, 795.0}, {98.0, 54.0}}
+                    Other, 0x108d7e300, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x108d7fac0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x108d7cc80, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x108d7d680, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x108d7d2c0, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x108d7f480, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x108d7ebc0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x108d7df40, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x108d7d400, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108d7f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108d81540, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x108d988c0, pid: 17352, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x108d80000, pid: 17352, label: 'Baget'
+  }
+)
