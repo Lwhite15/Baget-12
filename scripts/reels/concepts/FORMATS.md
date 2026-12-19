@@ -115,4 +115,10 @@ Bergamote 22).
   joined into one `src` (re-encode both to 30 fps 1206x2622, then concat); a chat cropped to ~1130 wide and scaled back
   up reads bigger without cutting off bubbles.
 
+- **The $X look for $Y**: a "this costs $890, find me the same look under $150" chat. Hook card "$890 / The X is $890. My AI
+  scout found the look for $120.", the ask up close, the thinking sped up, then highlighted close-ups: the pick with its
+  price and the gap it named, why the look matches (shape, materials) in its words, the too-cheap fakes it skipped, and
+  its plan B with price. Crop out lines about sell-outs or resale prices. For bigger chat text, re-encode the answer part
+  cropped to ~1000 wide and scaled back to 1206x2622, and concat it after the uncropped ask part so the ask bubble isn't cut.
+
 New formats are welcome. Write them down here when one works.
