@@ -86,7 +86,8 @@ fun WelcomeScreen() {
     }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(T.bg)) {
-        val coverHeight = maxOf(300.dp, maxHeight * 0.56f)
+        // Shorter on short phones, so the sign-in button and link stay on screen.
+        val coverHeight = if (maxHeight < 760.dp) maxOf(260.dp, maxHeight * 0.48f) else maxOf(300.dp, maxHeight * 0.56f)
         Column(Modifier.fillMaxSize()) {
             val c = covers[index % covers.size]
             Box(Modifier.fillMaxWidth().height(coverHeight).background(c.tint).tap { if (covers.size > 1) index = (index + 1) % covers.size }) {
@@ -120,17 +121,20 @@ fun WelcomeScreen() {
                             modifier = Modifier.clip(RoundedCornerShape(50)).background(T.bg.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp))
                     }
                     Spacer(Modifier.weight(1f))
-                    Column(Modifier.padding(14.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(T.bg.copy(alpha = 0.92f)).padding(12.dp)) {
-                        Txt(c.foundFor, size = T.caption, weight = FontWeight.SemiBold, color = T.cyan)
-                        Spacer(Modifier.height(2.dp))
-                        Txt(c.title, size = T.body, weight = FontWeight.SemiBold, maxLines = 2)
-                        Spacer(Modifier.height(2.dp))
-                        Txt(c.note, size = T.caption, color = T.muted, maxLines = 2)
-                        c.store?.let { Spacer(Modifier.height(3.dp)); Txt("Found on $it", size = T.caption, color = T.muted.copy(alpha = 0.8f)) }
+                    // Fades with the photo, so a caption never sits on the previous cover.
+                    Crossfade(targetState = c, animationSpec = tween(450), label = "caption") { cc ->
+                        Column(Modifier.padding(14.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(T.bg.copy(alpha = 0.92f)).padding(12.dp)) {
+                            Txt(cc.foundFor, size = T.caption, weight = FontWeight.SemiBold, color = T.cyan)
+                            Spacer(Modifier.height(2.dp))
+                            Txt(cc.title, size = T.body, weight = FontWeight.SemiBold, maxLines = 2)
+                            Spacer(Modifier.height(2.dp))
+                            Txt(cc.note, size = T.caption, color = T.muted, maxLines = 2)
+                            cc.store?.let { Spacer(Modifier.height(3.dp)); Txt("Found on $it", size = T.caption, color = T.muted.copy(alpha = 0.8f)) }
+                        }
                     }
                 }
             }
-            Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 24.dp, vertical = 20.dp)) {
+            Column(Modifier.fillMaxWidth().weight(1f).navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 20.dp)) {
                 Txt("Things you'll love. Including ones you didn't know to look for.", size = 28.sp, weight = FontWeight.Bold,
                     color = Color.White, tracking = (-0.5).sp)
                 Spacer(Modifier.height(8.dp))
