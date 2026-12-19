@@ -1,5 +1,6 @@
 import SwiftUI
 import AuthenticationServices
+import ImageIO
 
 /// First screen before sign-in (Dec 18 redesign): a magazine cover that cycles through recent finds like stories,
 /// one bold line, then Continue with Apple. Existing email accounts sign in from the small link at the bottom.
@@ -11,7 +12,7 @@ struct WelcomeView: View {
     @State private var error: String?
     @State private var showEmail = false
     @State private var covers: [WelcomeCover] = WelcomeCover.builtIn
-    @State private var photos: [URL: ProductPhoto] = [:]
+    @State private var photos: [URL: UIImage] = [:]
     @State private var index = 0
     @State private var progress: CGFloat = 0
 
@@ -54,10 +55,11 @@ struct WelcomeView: View {
         ZStack {
             c.tint
             if let url = c.image, let photo = photos[url] {
-                Image(uiImage: photo.image).resizable().interpolation(.high).scaledToFit()
-                    .clipShape(RoundedRectangle(cornerRadius: photo.lifted ? 0 : 14, style: .continuous))
-                    .padding(.horizontal, 40).padding(.top, 96).padding(.bottom, 130)
-                    .shadow(color: .black.opacity(photo.lifted ? 0.35 : 0), radius: 18, y: 10)
+                // The store's own photo, framed: the background cut-out used elsewhere leaves scraps on some photos.
+                Image(uiImage: photo).resizable().interpolation(.high).scaledToFit()
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .shadow(color: .black.opacity(0.3), radius: 18, y: 10)
+                    .padding(.horizontal, 48).padding(.top, 104).padding(.bottom, 138)
                     .id(url)
                     .transition(.opacity)
             } else {
@@ -186,10 +188,10 @@ struct WelcomeView: View {
                                                        authorized: false),
               let feed = try? JSONDecoder().decode(WelcomeCover.Feed.self, from: data) else { return }
         var live: [WelcomeCover] = []
-        var loaded: [URL: ProductPhoto] = [:]
-        await withTaskGroup(of: (WelcomeCover, ProductPhoto?).self) { group in
+        var loaded: [URL: UIImage] = [:]
+        await withTaskGroup(of: (WelcomeCover, UIImage?).self) { group in
             for c in feed.finds.compactMap(WelcomeCover.init(live:)) {
-                group.addTask { @MainActor in (c, await ImageCache.shared.load(c.image!)) }
+                group.addTask { (c, await Self.photo(c.image!)) }
             }
             for await (c, photo) in group { if let photo { live.append(c); loaded[c.image!] = photo } }
         }
@@ -209,6 +211,20 @@ struct WelcomeView: View {
         photos = loaded
         covers = mixed
         index = 0
+    }
+
+    /// A cover photo as the store shows it, downsized for the screen.
+    nonisolated private static func photo(_ url: URL) async -> UIImage? {
+        var req = URLRequest(url: url, timeoutInterval: 12)
+        req.setValue("image/jpeg,image/png,image/webp,image/*;q=0.8", forHTTPHeaderField: "Accept")
+        guard let (data, resp) = try? await URLSession.shared.data(for: req),
+              (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? false,
+              let src = CGImageSourceCreateWithData(data as CFData, nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true,
+                                                                   kCGImageSourceThumbnailMaxPixelSize: 1200,
+                                                                   kCGImageSourceCreateThumbnailWithTransform: true] as CFDictionary)
+        else { return nil }
+        return UIImage(cgImage: cg)
     }
 
     /// The AI notice, then "By continuing, you agree to the Terms of Use and Privacy Policy", both as links.

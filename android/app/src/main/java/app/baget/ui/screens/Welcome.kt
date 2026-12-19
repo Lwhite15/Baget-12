@@ -46,6 +46,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import kotlinx.coroutines.async
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.json.JsonObject
@@ -65,7 +68,7 @@ fun WelcomeScreen() {
     var error by remember { mutableStateOf<String?>(null) }
     var showEmail by remember { mutableStateOf(false) }
     var covers by remember { mutableStateOf(WelcomeCover.builtIn) }
-    var photos by remember { mutableStateOf<Map<String, ProductPhoto>>(emptyMap()) }
+    var photos by remember { mutableStateOf<Map<String, ImageBitmap>>(emptyMap()) }
     var index by remember { mutableIntStateOf(0) }
     val progress = remember { Animatable(0f) }
     val dwell = 3500
@@ -91,9 +94,10 @@ fun WelcomeScreen() {
                     Box(Modifier.fillMaxSize().background(cover.tint), contentAlignment = Alignment.Center) {
                         val photo = cover.image?.let { photos[it] }
                         if (photo != null) {
-                            Image(photo.image, contentDescription = null, contentScale = ContentScale.Fit,
-                                modifier = Modifier.padding(start = 40.dp, end = 40.dp, top = 96.dp, bottom = 130.dp)
-                                    .clip(RoundedCornerShape(if (photo.lifted) 0.dp else 14.dp)))
+                            // The store's own photo, framed: the background cut-out used elsewhere leaves scraps on some photos.
+                            Image(photo, contentDescription = null, contentScale = ContentScale.Fit,
+                                modifier = Modifier.padding(start = 48.dp, end = 48.dp, top = 104.dp, bottom = 138.dp)
+                                    .clip(RoundedCornerShape(16.dp)))
                         } else {
                             Icon(cover.icon, null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(96.dp).padding(bottom = 8.dp))
                         }
@@ -179,11 +183,11 @@ fun WelcomeScreen() {
  * Recent finds from Baget's public cover feed, with their photos. Only finds whose photo loads are used; built-in
  * category covers fill in what the live set doesn't have, so the screen always reads broad. Null: keep the built-ins.
  */
-private suspend fun loadWelcomeCovers(): Pair<List<WelcomeCover>, Map<String, ProductPhoto>>? = runCatching {
+private suspend fun loadWelcomeCovers(): Pair<List<WelcomeCover>, Map<String, ImageBitmap>>? = runCatching {
     val bytes = Backend.raw("GET", "/functions/v1/found", query = listOf("kind" to "cover", "per" to "8"), authorized = false)
     val finds = plainJson.parseToJsonElement(bytes.decodeToString()).jsonObject["finds"]?.jsonArray ?: return null
     val candidates = finds.mapNotNull { WelcomeCover.live(it.jsonObject) }
-    val loaded = coroutineScope { candidates.map { c -> async { c to ProductPhotos.load(c.image!!) } }.awaitAll() }
+    val loaded = coroutineScope { candidates.map { c -> async(Dispatchers.IO) { c to coverPhoto(c.image!!) } }.awaitAll() }
     val live = loaded.filter { it.second != null }.map { it.first }
     if (live.size < 3) return null
     val have = live.map { it.category }.toSet()
@@ -192,6 +196,19 @@ private suspend fun loadWelcomeCovers(): Pair<List<WelcomeCover>, Map<String, Pr
     live.forEachIndexed { i, c -> mixed += c; if (i % 2 == 1 && fill.isNotEmpty()) mixed += fill.removeAt(0) }
     mixed += fill
     mixed to loaded.mapNotNull { (c, p) -> p?.let { c.image!! to it } }.toMap()
+}.getOrNull()
+
+private val coverHttp = okhttp3.OkHttpClient.Builder().callTimeout(12, java.util.concurrent.TimeUnit.SECONDS).build()
+
+/** A cover photo as the store shows it, downsized for the screen. */
+private fun coverPhoto(url: String): ImageBitmap? = runCatching {
+    val bytes = coverHttp.newCall(okhttp3.Request.Builder().url(url).header("Accept", "image/jpeg,image/png,image/webp,image/*;q=0.8").build())
+        .execute().use { if (it.isSuccessful) it.body?.bytes() else null } ?: return null
+    val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    var sample = 1
+    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 1200) sample *= 2
+    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()
 }.getOrNull()
 
 /** One cover: a recent find (product facts only, never who found it) or a built-in category cover. */
