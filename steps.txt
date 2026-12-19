@@ -1,0 +1,33 @@
+[00] tap Scouts
+[00] SCENE card 1797697452.50
+[00] tap Scouts
+[00] tap ~Talk to Sneaker Scout
+[00] SCENE chat0 1797697495.27
+[00] tap Send
+[00] SCENE send0 1797697590.24
+[00] SCENE answer0 1797697599.53
+[00] SCENE readtop0 1797697604.17
+[00] SCENE readmore0 1797697611.32
+[00] flagged0: New Balance 990v6 Made in USA
+[00] close via Done
+[00] tap Finds
+[00] finds of Sneaker Scout
+[00] SCENE finds0 1797697688.36
+[00] tap Scouts
+[00] tap ~Talk to Sneaker Scout
+[00] SCENE chat1 1797697762.84
+[00] tap Send
+[00] SCENE send1 1797699673.76
+[00] SCENE answer1 1797699675.67
+[00] SCENE readtop1 1797699679.99
+[00] SCENE readmore1 1797699687.57
+[00] flagged1: GYAKUSOU X NIKE VOMERO PLUS
+[00] close via Done
+[00] tap Finds
+[00] finds of Sneaker Scout
+[00] SCENE finds1 1797699726.58
+[00] tap Finds
+[00] not found: New Balance 990v6 Made in USA
+[00] tap Finds
+[00] not found: GYAKUSOU X NIKE VOMERO PLUS
+[00] SCENE end 1797699854.64
