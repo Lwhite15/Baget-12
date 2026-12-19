@@ -115,10 +115,16 @@ Bergamote 22).
   joined into one `src` (re-encode both to 30 fps 1206x2622, then concat); a chat cropped to ~1130 wide and scaled back
   up reads bigger without cutting off bubbles.
 
-- **The $X look for $Y**: a "this costs $890, find me the same look under $150" chat. Hook card "$890 / The X is $890. My AI
+- ~~**The $X look for $Y**~~ (turned down Dec 19 2026: Larry, "Baget is not a budget app and that video positions it so"; no dupe/cheaper-than framing): a "this costs $890, find me the same look under $150" chat. Hook card "$890 / The X is $890. My AI
   scout found the look for $120.", the ask up close, the thinking sped up, then highlighted close-ups: the pick with its
   price and the gap it named, why the look matches (shape, materials) in its words, the too-cheap fakes it skipped, and
   its plan B with price. Crop out lines about sell-outs or resale prices. For bigger chat text, re-encode the answer part
   cropped to ~1000 wide and scaled back to 1206x2622, and concat it after the uncropped ask part so the ask bubble isn't cut.
+
+- **Two style problems**: open on a Today pick's photo with its match and "You mentioned…" line ("My AI scout knows my
+  sneaker taste"), its taste chips ("It learned what I wear"), then two style asks (what works with wide-leg trousers;
+  a pair nobody else will be wearing), each answer as highlighted close-ups of the pick and its why in its own words.
+  Lead with taste and fit, never the budget: crop any "cap" or "under your $X" line. A sent ask that is on screen for
+  only a few frames can be held: export one frame as a 3 s still and concat it into the src.
 
 New formats are welcome. Write them down here when one works.
