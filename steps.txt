@@ -1,0 +1,10 @@
+SCENE autoplay Sneaker Scout|I just got the adidas Samba OG in white and green. Build me a whole outfit around them: pants, a top and a jacket, each under $100. Add them to my Finds and tell me each price. 1797758152
+app.baget.ios: 7250
+after 3s: autoplay-done autoplay-sent autoplay-start 
+ANSWER: Two of the three are in your Finds, and the tee didn't go through.
+
+- **Pants:** Tiglio Rosso 100% wool wide-leg pants in grey, $79 at Clothing Connection. They're listed at $79 down from $159. That link is a category page, so pick the grey pair. Grey keeps the outfit neutral so the green on the Sambas stands out.
+- **Jacket:** adidas Originals Firebird track jacket in green, $80 on adidas.com. It's a retro match for the Sambas. I haven't checked stock by size, so check that on the page.
+- **Top:** My pick is the Abercrombie Premium Heavyweight Cropped Tee in white, $35. A review rates it best overall at $35. The only link I had was a review article, not a product page, so Baget wouldn't save it. Want me to find a proper product page for it or a similar white heavyweight tee?
+
+The three come to $194 and each is under your $100 limit. I also noted the Samba OG white and green in your profile.
