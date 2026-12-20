@@ -215,6 +215,8 @@ jobs:
             for i in $(seq 100); do [ -f "$D/autoplay-done" ] && break; sleep 3; done
             echo "after $((i*3))s: $(ls "$D" | tr '\n' ' ')" >> "$OUT/qa/steps.txt"
             echo "ANSWER: $(cat "$D/autoplay-done" 2>/dev/null)" >> "$OUT/qa/steps.txt"
+            # Hold on the answer so the recorder has it on screen before it stops (Dec 20: the gift answer never showed).
+            sleep 12
             cat "$OUT/qa/steps.txt"
           else
           TEST_RUNNER_QA_OUT="$OUT" \
