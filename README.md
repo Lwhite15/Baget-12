@@ -10,3 +10,4 @@ Real screen recordings of the Baget app on the demo account. The app types each 
 ## Reserved scenes
 - gift-scent-cozy: the Christmas-week gift post (Mon Dec 21 or Tue Dec 22). Not before Dec 21.
 - sneaker-knows-me-asics: the Mon Dec 28 post in the weekly plan.
+- dupe-aventus: the Sat Dec 26 dupe post. Not before Dec 26.
