@@ -42,6 +42,8 @@ enum StoreShots {
         router.tab = .squad
         try? await Task.sleep(for: .seconds(4))
         if parts[0] == "tour" { await runTour(store: store, router: router, pick: parts[1]); return }
+        // The scouts can load a few seconds after sign-in (Dec 20: "no scout named Scent Hunter" twice), so wait for them.
+        for _ in 0..<40 where !store.state.agents.contains(where: { $0.name == parts[0] }) { try? await Task.sleep(for: .milliseconds(500)) }
         guard let a = store.state.agents.first(where: { $0.name == parts[0] }) else { mark("autoplay-done", "no scout named \(parts[0])"); return }
         autoplayText = parts[1]
         router.sheet = .chat(a.id)
