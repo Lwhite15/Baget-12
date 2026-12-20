@@ -186,6 +186,8 @@
   "reply_how": "Real follower comments for the reply Reels, oldest first: {\"handle\": \"@their_handle\", \"comment\": \"their words\", \"scout\": \"Scent Hunter\", \"prompt\": \"what to ask the scout\", \"key\": \"a few words from the prompt\"}. Mark one \"used\": true after its Reel posts. Scouts: Card Vault, Bag Check, Watch Desk, Scent Hunter, Furniture Scout, Rookie Room, Console Watch, Tech Drop, Kit Room, Studio Fit, Toy Run.",
   "reply": [],
   "demo_scouts": [
+    "Sneaker Scout",
+    "Brick Vault",
     "Card Vault",
     "Bag Check",
     "Watch Desk",
