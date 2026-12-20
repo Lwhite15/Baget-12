@@ -1,0 +1,19 @@
+name: Is Baget live on Google Play?
+# Checks the public Play Store page for app.baget (US), so we can tell when a production release has gone live.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          code=$(curl -s -o page.html -w '%{http_code}' -A 'Mozilla/5.0' 'https://play.google.com/store/apps/details?id=app.baget&hl=en_US&gl=US')
+          echo "::notice::Play page HTTP $code"
+          if [ "$code" = 200 ]; then
+            title=$(grep -o '<title[^>]*>[^<]*' page.html | head -1 | sed 's/<[^>]*>//')
+            echo "::notice::LIVE: $title"
+            grep -o '"1\.[0-9]\+\.[0-9]\+"' page.html | sort -u | head -3 | sed 's/^/::notice::Version seen: /'
+          else
+            echo "::notice::NOT LIVE YET (Google still reviewing, or not published)"
+          fi
