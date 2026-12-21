@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
@@ -81,7 +82,10 @@ fun WelcomeScreen() {
     }
     LaunchedEffect(index, covers) {
         progress.snapTo(0f)
-        progress.animateTo(1f, tween(dwell, easing = LinearEasing))
+        // Timed separately from the bar: with the phone's animations off, the bar fills instantly and would otherwise
+        // flip through the covers nonstop. Like the iPhone's Reduce Motion, each cover still holds its full time.
+        launch { progress.animateTo(1f, tween(dwell, easing = LinearEasing)) }
+        delay(dwell.toLong())
         if (!working && !showEmail && covers.size > 1) index = (index + 1) % covers.size
     }
 
