@@ -11,7 +11,7 @@ struct WelcomeView: View {
     @State private var working = false
     @State private var error: String?
     @State private var showEmail = false
-    @State private var covers: [WelcomeCover] = WelcomeCover.builtIn
+    @State private var covers: [WelcomeCover] = [WelcomeCover.loading]
     @State private var photos: [URL: UIImage] = [:]
     @State private var index = 0
     @State private var progress: CGFloat = 0
@@ -40,7 +40,7 @@ struct WelcomeView: View {
         .background(Theme.bg.ignoresSafeArea())
         .preferredColorScheme(.dark)
         .sheet(isPresented: $showEmail) { EmailSignInView().presentationDetents([.large]) }
-        .task { await loadLiveCovers() }
+        .task { showCached(); await loadLiveCovers() }
         .task(id: index) {
             guard !Self.still else { return }
             restartBar()
@@ -62,6 +62,9 @@ struct WelcomeView: View {
                     .padding(.horizontal, 48).padding(.top, 104).padding(.bottom, 138)
                     .id(url)
                     .transition(.opacity)
+            } else if c.id == WelcomeCover.loading.id {
+                // First launch, finds still on their way: a quiet spinner, never an empty icon.
+                ProgressView().tint(.white).controlSize(.large).padding(.bottom, 40)
             } else {
                 Image(systemName: c.symbol)
                     .font(.system(size: 92, weight: .light)).foregroundStyle(.white.opacity(0.85))
@@ -78,14 +81,14 @@ struct WelcomeView: View {
                     }
                     .font(.system(size: 20, weight: .heavy)).tracking(-0.5)
                     Spacer()
-                    Text(c.categoryName)
+                    if c.id != WelcomeCover.loading.id { Text(c.categoryName)
                         .font(.caption.weight(.semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 10).padding(.vertical, 4)
-                        .background(Theme.bg.opacity(0.55), in: Capsule())
+                        .background(Theme.bg.opacity(0.55), in: Capsule()) }
                 }
                 .padding(.horizontal, 18).padding(.top, 12)
                 Spacer()
-                caption(c).padding(14)
+                if c.id != WelcomeCover.loading.id { caption(c).padding(14) }
             }
         }
         .clipped()
@@ -179,37 +182,46 @@ struct WelcomeView: View {
         withAnimation(.linear(duration: Self.dwell)) { progress = 1 }
     }
 
-    /// Recent finds from Baget's public cover feed. Only ones whose photo loads are used; built-in category covers
-    /// fill in categories the live set doesn't have, so the screen always reads broad.
+    /// Recent finds from Baget's public cover feed, with their photos. Only finds whose photo loads are shown, and only
+    /// real finds: the built-in category covers (an icon, no photo) appear only offline on a phone that has never
+    /// loaded any. The last set is kept on the phone, so the next launch opens on real photos straight away.
     private func loadLiveCovers() async {
-        guard !AppStore.testRun,
-              let data = try? await Backend.shared.raw("GET", "/functions/v1/found",
-                                                       query: [URLQueryItem(name: "kind", value: "cover"), URLQueryItem(name: "per", value: "8")],
-                                                       authorized: false),
-              let feed = try? JSONDecoder().decode(WelcomeCover.Feed.self, from: data) else { return }
+        guard !AppStore.testRun else { covers = WelcomeCover.builtIn; return }
+        let feed: WelcomeCover.Feed? = await {
+            guard let data = try? await Backend.shared.raw("GET", "/functions/v1/found",
+                                                          query: [URLQueryItem(name: "kind", value: "cover"), URLQueryItem(name: "per", value: "8")],
+                                                          authorized: false) else { return nil }
+            return try? JSONDecoder().decode(WelcomeCover.Feed.self, from: data)
+        }()
         var live: [WelcomeCover] = []
         var loaded: [URL: UIImage] = [:]
-        await withTaskGroup(of: (WelcomeCover, UIImage?).self) { group in
-            for c in feed.finds.compactMap(WelcomeCover.init(live:)) {
-                group.addTask { (c, await Self.photo(c.image!)) }
+        if let feed {
+            await withTaskGroup(of: (WelcomeCover, UIImage?).self) { group in
+                for c in feed.finds.compactMap(WelcomeCover.init(live:)) {
+                    group.addTask { (c, await Self.photo(c.image!)) }
+                }
+                for await (c, photo) in group { if let photo { live.append(c); loaded[c.image!] = photo } }
             }
-            for await (c, photo) in group { if let photo { live.append(c); loaded[c.image!] = photo } }
+            let order = feed.finds.map(\.id)
+            live.sort { (order.firstIndex(of: $0.id) ?? 0) < (order.firstIndex(of: $1.id) ?? 0) }
         }
-        guard live.count >= 3 else { return }
-        let order = feed.finds.map(\.id)
-        live.sort { (order.firstIndex(of: $0.id) ?? 0) < (order.firstIndex(of: $1.id) ?? 0) }
-        let have = Set(live.map(\.category))
-        let fill = WelcomeCover.builtIn.filter { !have.contains($0.category) }.prefix(max(0, 7 - live.count))
-        // Interleave: live finds, with a built-in category every third cover.
-        var mixed: [WelcomeCover] = []
-        var f = Array(fill)
-        for (i, c) in live.enumerated() {
-            mixed.append(c)
-            if i % 2 == 1, !f.isEmpty { mixed.append(f.removeFirst()) }
+        guard !live.isEmpty else {
+            // Nothing loaded: keep what's showing if it's real (cached), otherwise the built-in covers.
+            if covers.first?.isLive != true { covers = WelcomeCover.builtIn; index = 0 }
+            return
         }
-        mixed += f
-        photos = loaded
-        covers = mixed
+        let wasLive = covers.first?.isLive == true
+        photos.merge(loaded) { _, new in new }
+        covers = live
+        if !wasLive { index = 0 } else { index = index % live.count }
+        WelcomeCoverCache.save(live, loaded)
+    }
+
+    /// The covers from last time, if any, so the screen opens on real photos while fresh ones load.
+    private func showCached() {
+        guard !AppStore.testRun, covers.first?.isLive != true, let (cached, images) = WelcomeCoverCache.load(), !cached.isEmpty else { return }
+        photos = images
+        covers = cached
         index = 0
     }
 
@@ -565,7 +577,7 @@ struct AccountSection: View {
 
 /// One cover on the welcome screen: a recent find from the public cover feed (product facts only, never who found
 /// it), or a built-in category cover that says what scouts hunt (used offline and to keep the mix broad).
-struct WelcomeCover: Identifiable, Equatable {
+struct WelcomeCover: Identifiable, Equatable, Codable {
     let id: String
     let category: String
     let title: String
@@ -662,7 +674,10 @@ struct WelcomeCover: Identifiable, Equatable {
         "cars": String(localized: "Cars"), "sneakers": String(localized: "Sneakers"), "gifts": String(localized: "Gifts"),
     ]
 
-    /// Shown until live finds load, if they don't, and to fill categories the live set doesn't have.
+    /// Shown for a moment on a first launch, until the finds arrive.
+    static let loading = WelcomeCover(id: "loading", category: "gifts", title: "", note: "")
+
+    /// Shown only offline on a phone that has never loaded the finds.
     static let builtIn: [WelcomeCover] = [
         WelcomeCover(id: "b-vinyl", category: "collectibles", title: String(localized: "First pressings and rare records"),
                      note: String(localized: "From record shops, Discogs and eBay, matched to what you play.")),
@@ -675,4 +690,35 @@ struct WelcomeCover: Identifiable, Equatable {
         WelcomeCover(id: "b-gift", category: "gifts", title: String(localized: "Gifts that fit who they are"),
                      note: String(localized: "Tell your scouts about them, and they bring ideas you wouldn't have found.")),
     ]
+}
+
+/// The last welcome covers and their photos, kept in Caches so the next launch opens on real finds.
+enum WelcomeCoverCache {
+    private static var dir: URL {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("welcome-covers", isDirectory: true)
+    }
+
+    static func save(_ covers: [WelcomeCover], _ images: [URL: UIImage]) {
+        let fm = FileManager.default
+        try? fm.removeItem(at: dir)
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        var kept: [WelcomeCover] = []
+        for (i, c) in covers.enumerated() {
+            guard let url = c.image, let jpg = images[url]?.jpegData(compressionQuality: 0.82) else { continue }
+            if (try? jpg.write(to: dir.appendingPathComponent("\(i).jpg"))) != nil { kept.append(c) }
+        }
+        if let data = try? JSONEncoder().encode(kept) { try? data.write(to: dir.appendingPathComponent("covers.json")) }
+    }
+
+    static func load() -> ([WelcomeCover], [URL: UIImage])? {
+        guard let data = try? Data(contentsOf: dir.appendingPathComponent("covers.json")),
+              let covers = try? JSONDecoder().decode([WelcomeCover].self, from: data) else { return nil }
+        var images: [URL: UIImage] = [:]
+        var kept: [WelcomeCover] = []
+        for (i, c) in covers.enumerated() {
+            guard let url = c.image, let img = UIImage(contentsOfFile: dir.appendingPathComponent("\(i).jpg").path) else { continue }
+            images[url] = img; kept.append(c)
+        }
+        return kept.isEmpty ? nil : (kept, images)
+    }
 }

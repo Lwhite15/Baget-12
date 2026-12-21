@@ -49,6 +49,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -68,17 +69,27 @@ fun WelcomeScreen() {
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var showEmail by remember { mutableStateOf(false) }
-    var covers by remember { mutableStateOf(WelcomeCover.builtIn) }
+    var covers by remember { mutableStateOf(listOf(WelcomeCover.loading)) }
     var photos by remember { mutableStateOf<Map<String, ImageBitmap>>(emptyMap()) }
     var index by remember { mutableIntStateOf(0) }
     val progress = remember { Animatable(0f) }
     val dwell = 3500
 
     LaunchedEffect(Unit) {
-        val (live, loaded) = loadWelcomeCovers() ?: return@LaunchedEffect
-        photos = loaded
+        // Last time's covers first, so the screen opens on real photos while fresh ones load.
+        kotlinx.coroutines.withContext(Dispatchers.IO) { WelcomeCoverCache.load(context) }?.let { (cached, images) -> photos = images; covers = cached; index = 0 }
+        val fresh = loadWelcomeCovers()
+        if (fresh == null) {
+            // Nothing loaded: keep real cached covers; otherwise (offline, never loaded) the built-in ones.
+            if (covers.firstOrNull()?.isLive != true) { covers = WelcomeCover.builtIn; index = 0 }
+            return@LaunchedEffect
+        }
+        val (live, loaded) = fresh
+        val wasLive = covers.firstOrNull()?.isLive == true
+        photos = photos + loaded
         covers = live
-        index = 0
+        index = if (wasLive) index % live.size else 0
+        kotlinx.coroutines.withContext(Dispatchers.IO) { WelcomeCoverCache.save(context, live, loaded) }
     }
     LaunchedEffect(index, covers) {
         progress.snapTo(0f)
@@ -103,6 +114,9 @@ fun WelcomeScreen() {
                             Image(photo, contentDescription = null, contentScale = ContentScale.Fit,
                                 modifier = Modifier.padding(start = 48.dp, end = 48.dp, top = 90.dp, bottom = 154.dp)
                                     .clip(RoundedCornerShape(16.dp)))
+                        } else if (cover.id == WelcomeCover.loading.id) {
+                            // First launch, finds still on their way: a quiet spinner, never an empty icon.
+                            Spinner()
                         } else {
                             Icon(cover.icon, null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(96.dp).padding(bottom = 8.dp))
                         }
@@ -122,13 +136,14 @@ fun WelcomeScreen() {
                         Text(".", color = T.cyan, fontSize = 20.sp, fontWeight = FontWeight.Black)
                         Spacer(Modifier.weight(1f))
                         Crossfade(targetState = c, animationSpec = tween(450), label = "pill") { cc ->
-                            Txt(cc.categoryName, size = T.caption, weight = FontWeight.SemiBold, color = Color.White,
+                            if (cc.id != WelcomeCover.loading.id) Txt(cc.categoryName, size = T.caption, weight = FontWeight.SemiBold, color = Color.White,
                                 modifier = Modifier.clip(RoundedCornerShape(50)).background(T.bg.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp))
                         }
                     }
                     Spacer(Modifier.weight(1f))
                     // Fades with the photo, so a caption never sits on the previous cover.
                     Crossfade(targetState = c, animationSpec = tween(450), label = "caption") { cc ->
+                        if (cc.id != WelcomeCover.loading.id)
                         Column(Modifier.padding(14.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(T.bg.copy(alpha = 0.92f)).padding(12.dp)) {
                             Txt(cc.foundFor, size = T.caption, weight = FontWeight.SemiBold, color = T.cyan)
                             Spacer(Modifier.height(2.dp))
@@ -190,8 +205,8 @@ fun WelcomeScreen() {
 }
 
 /**
- * Recent finds from Baget's public cover feed, with their photos. Only finds whose photo loads are used; built-in
- * category covers fill in what the live set doesn't have, so the screen always reads broad. Null: keep the built-ins.
+ * Recent finds from Baget's public cover feed, with their photos. Only finds whose photo loads are used, and only real
+ * finds: the built-in covers (an icon, no photo) appear only offline on a phone that has never loaded any. Null: none loaded.
  */
 private suspend fun loadWelcomeCovers(): Pair<List<WelcomeCover>, Map<String, ImageBitmap>>? = runCatching {
     val bytes = Backend.raw("GET", "/functions/v1/found", query = listOf("kind" to "cover", "per" to "8"), authorized = false)
@@ -199,13 +214,8 @@ private suspend fun loadWelcomeCovers(): Pair<List<WelcomeCover>, Map<String, Im
     val candidates = finds.mapNotNull { WelcomeCover.live(it.jsonObject) }
     val loaded = coroutineScope { candidates.map { c -> async(Dispatchers.IO) { c to coverPhoto(c.image!!) } }.awaitAll() }
     val live = loaded.filter { it.second != null }.map { it.first }
-    if (live.size < 3) return null
-    val have = live.map { it.category }.toSet()
-    val fill = WelcomeCover.builtIn.filter { it.category !in have }.take(maxOf(0, 7 - live.size)).toMutableList()
-    val mixed = mutableListOf<WelcomeCover>()
-    live.forEachIndexed { i, c -> mixed += c; if (i % 2 == 1 && fill.isNotEmpty()) mixed += fill.removeAt(0) }
-    mixed += fill
-    mixed to loaded.mapNotNull { (c, p) -> p?.let { c.image!! to it } }.toMap()
+    if (live.isEmpty()) return null
+    live to loaded.mapNotNull { (c, p) -> p?.let { c.image!! to it } }.toMap()
 }.getOrNull()
 
 private val coverHttp = okhttp3.OkHttpClient.Builder().callTimeout(12, java.util.concurrent.TimeUnit.SECONDS).build()
@@ -284,7 +294,10 @@ data class WelcomeCover(val id: String, val category: String, val title: String,
             return WelcomeCover(s("id") ?: image, category, title, note, s("store")?.removePrefix("www."), image)
         }
 
-        /** Shown until live finds load, if they don't, and to fill categories the live set doesn't have. */
+        /** Shown for a moment on a first launch, until the finds arrive. */
+        val loading = WelcomeCover("loading", "gifts", "", "")
+
+        /** Shown only offline on a phone that has never loaded the finds. */
         val builtIn = listOf(
             WelcomeCover("b-vinyl", "collectibles", "First pressings and rare records", "From record shops, Discogs and eBay, matched to what you play."),
             WelcomeCover("b-home", "furniture", "Mid-century chairs, lamps and one-offs", "From vintage dealers and resale sites, picked for your space."),
@@ -377,4 +390,38 @@ private fun EmailSignIn(onClose: () -> Unit) {
             }
         }
     }
+}
+
+/** The last welcome covers and their photos, kept in the cache folder so the next launch opens on real finds. */
+private object WelcomeCoverCache {
+    private fun dir(context: android.content.Context) = java.io.File(context.cacheDir, "welcome-covers")
+
+    fun save(context: android.content.Context, covers: List<WelcomeCover>, images: Map<String, ImageBitmap>) = runCatching {
+        val d = dir(context); d.deleteRecursively(); d.mkdirs()
+        val kept = kotlinx.serialization.json.JsonArray(covers.mapIndexedNotNull { i, c ->
+            val img = c.image?.let { images[it] } ?: return@mapIndexedNotNull null
+            java.io.File(d, "$i.jpg").outputStream().use { img.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, it) }
+            kotlinx.serialization.json.buildJsonObject {
+                put("i", JsonPrimitive(i)); put("id", JsonPrimitive(c.id)); put("category", JsonPrimitive(c.category))
+                put("title", JsonPrimitive(c.title)); put("note", JsonPrimitive(c.note)); put("image", JsonPrimitive(c.image))
+                c.store?.let { put("store", JsonPrimitive(it)) }
+            }
+        })
+        java.io.File(d, "covers.json").writeText(kept.toString())
+    }
+
+    fun load(context: android.content.Context): Pair<List<WelcomeCover>, Map<String, ImageBitmap>>? = runCatching {
+        val d = dir(context)
+        val arr = plainJson.parseToJsonElement(java.io.File(d, "covers.json").readText()).jsonArray
+        val images = mutableMapOf<String, ImageBitmap>()
+        val covers = arr.mapNotNull { e ->
+            val o = e.jsonObject
+            fun str(k: String) = (o[k] as? JsonPrimitive)?.content
+            val image = str("image") ?: return@mapNotNull null
+            val bmp = android.graphics.BitmapFactory.decodeFile(java.io.File(d, "${str("i")}.jpg").path) ?: return@mapNotNull null
+            images[image] = bmp.asImageBitmap()
+            WelcomeCover(str("id") ?: image, str("category") ?: "gifts", str("title") ?: "", str("note") ?: "", str("store"), image)
+        }
+        if (covers.isEmpty()) null else covers to images
+    }.getOrNull()
 }
