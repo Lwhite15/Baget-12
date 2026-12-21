@@ -437,6 +437,27 @@
       "chats": [
         "Sneaker Scout|I just got the adidas Samba OG in white and green. Build me a whole outfit around them: pants, a top and a jacket, each under $100. Add them to my Finds and tell me each price."
       ]
+    },
+    {
+      "card": "Sneaker Scout",
+      "items": [],
+      "chats": [
+        "Sneaker Scout|I need a gift for a friend whose three favorite sneakers are New Balance 550, Nike Cortez and Onitsuka Tiger Mexico 66. Find one pair they'd love that they probably don't own, under $150. Add it to my Finds and tell me the price."
+      ]
+    },
+    {
+      "card": "Sneaker Scout",
+      "items": [],
+      "chats": [
+        "Sneaker Scout|My three favorite pieces are a Carhartt WIP Detroit jacket, Levi's 501 jeans and an Arc'teryx Beta shell. Find me a fourth piece of clothing I'd love, under $200. Add it to my Finds and tell me the price."
+      ]
+    },
+    {
+      "card": "Sneaker Scout",
+      "items": [],
+      "chats": [
+        "Sneaker Scout|My three favorite sneakers are white Nike Air Force 1 Lows, Converse Chuck 70s and Vans Old Skools. Find me a fourth pair I'd love, under $150. Add it to my Finds and tell me the price."
+      ]
     }
   ]
 }
