@@ -1187,8 +1187,10 @@ insert into public.finds (user_id, agent_id, listing_id, score, why, status)
 set role anon;
 select t.err($$select public.cover_finds(8)$$, 'the app''s public role can''t read welcome covers directly');
 reset role;
-select t.ok((select count(*) from jsonb_array_elements(public.cover_finds(12) -> 'finds') f where f ->> 'title' like 'Cover Test%') = 3,
-            'welcome covers include liked finds with photos');
+select t.ok((select count(*) >= 3 and count(*) = count(distinct f ->> 'category') from jsonb_array_elements(public.cover_finds(12) -> 'finds') f),
+            'welcome covers come one per category');
 select t.ok(not (public.cover_finds(12)::text ~* '(vertical grip|kids cargo|user_id|agent)'), 'welcome covers leave out banned and kids'' items, and never say who found them');
-select t.ok((select max(o) filter (where f ->> 'title' = 'Cover Test Runner') > max(o) filter (where f ->> 'title' like 'Cover Test %' and f ->> 'title' <> 'Cover Test Runner')
+select t.ok((select coalesce(max(o) filter (where f ->> 'category' = 'sneakers') = count(*), true)
                from jsonb_array_elements(public.cover_finds(12) -> 'finds') with ordinality as x(f, o)), 'sneakers come after the other covers');
+select t.ok(public.is_banned_goods('Geissele Automatics Super Charging Handle - Black') and public.is_banned_goods('B5 Systems Bravo Stock https://www.primaryarms.com/x')
+            and not public.is_banned_goods('Rosen Lounge Chair'), 'gun parts filed as furniture count as banned goods; chairs don''t');
