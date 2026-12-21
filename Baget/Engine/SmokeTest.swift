@@ -51,6 +51,13 @@ enum SmokeTest {
         if let p = store.forYou.first { store.reactForYou(p, .like) }
         if let p = store.forYou.first { store.reactForYou(p, .dismiss) }
         _ = store.ownFindsFeed(limit: 4)
+        // Signing in or out clears the tour's feeds, so its sample picks never show to a signed-in person; then they load again.
+        await store.loadTrending()
+        precondition(!store.trending.isEmpty, "the tour's Trending is empty")
+        store.clearFeeds()
+        precondition(store.forYou.isEmpty && store.trending.isEmpty && store.forYouLoadedAt == nil && store.trendingLoadedAt == nil, "feeds outlived an account change")
+        await store.loadForYou()
+        await store.loadTrending()
         let quiz = await store.tasteQuiz([.sneakers, .fragrance])
         if let q = quiz.first { store.rateInQuiz(q, liked: true) }
         _ = BuyLink.tracked(item, from: "smoke")

@@ -228,6 +228,7 @@ extension AppStore {
     func didSignIn(fullName: String?) async {
         guard let uid = api.userID else { return }
         state = AppState()
+        clearFeeds()
         state.accountID = uid
         Catalog.cloud = [:]
         Catalog.useCloud = true
@@ -268,13 +269,28 @@ extension AppStore {
         // Signed out or deleted: the next account on this phone starts with setup.
         UserDefaults.standard.set(false, forKey: "baget.onboarded")
         state = AppState()
+        clearFeeds()
         Catalog.cloud = [:]
         Catalog.useCloud = false
         save()
     }
 
+    /// For You and Trending belong to whoever was using the app: the sample tour or the last account. Cleared whenever that
+    /// changes, so tour picks (ids like "s9", which the server refuses) never show to someone signed in. The views load
+    /// fresh ones; their own reload isn't enough, because Today is lazy and a section scrolled off screen misses it.
+    func clearFeeds() {
+        forYou = []
+        tasteTop = []
+        forYouLoadedAt = nil
+        forYouDismissed = []
+        trending = []
+        trendingLoadedAt = nil
+        trendingFromCloud = false
+    }
+
     func exploreSamples() {
         state = AppState()
+        clearFeeds()
         state.exploringSamples = true
         Catalog.useCloud = false
         seed()
@@ -320,6 +336,7 @@ extension AppStore {
             for s in suggestions { if let l = s.listing { catalog[l.id] = l.item } }
             for s in shares { if let l = s.listing { catalog[l.id] = l.item } }
             for p in forYou { if catalog[p.id] == nil, let it = Catalog.cloud[p.id] { catalog[p.id] = it } }
+            for t in trending { if catalog[t.id] == nil, let it = Catalog.cloud[t.id] { catalog[t.id] = it } }
             Catalog.cloud = catalog
             Catalog.useCloud = true
             state.listings = Array(catalog.values)

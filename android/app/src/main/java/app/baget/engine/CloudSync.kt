@@ -146,6 +146,7 @@ fun AppStore.push(work: suspend (Backend) -> Unit) {
 suspend fun AppStore.didSignIn(fullName: String?) {
     val uid = Backend.userID ?: return
     state = AppState().also { it.accountID = uid }
+    clearFeeds()
     Catalog.cloud = mutableMapOf()
     Catalog.useCloud = true
     // The blank settings above are only a placeholder until pull() loads the account's own; never send them to the
@@ -186,13 +187,30 @@ fun AppStore.resetToWelcome() {
     // Signed out or deleted: the next account on this phone starts with setup.
     setOnboarded(false)
     state = AppState()
+    clearFeeds()
     Catalog.cloud = mutableMapOf()
     Catalog.useCloud = false
     save()
 }
 
+/**
+ * For You and Trending belong to whoever was using the app: the sample tour or the last account. Cleared whenever that
+ * changes, so tour picks (ids like "s9", which the server refuses) never show to someone signed in. The screens load
+ * fresh ones; their own reload isn't enough, because a section scrolled off screen misses it.
+ */
+fun AppStore.clearFeeds() {
+    forYou = emptyList()
+    tasteTop = emptyList()
+    forYouLoadedAt = null
+    forYouDismissed.clear()
+    trending = emptyList()
+    trendingLoadedAt = null
+    trendingFromCloud = false
+}
+
 fun AppStore.exploreSamples() {
     state = AppState().also { it.exploringSamples = true }
+    clearFeeds()
     Catalog.useCloud = false
     seed()
     save()
@@ -234,6 +252,7 @@ suspend fun AppStore.pull() {
             for (s in suggestions) s.listing?.let { catalog[it.id] = it.item }
             for (s in shares) s.listing?.let { catalog[it.id] = it.item }
             for (p in forYou) if (catalog[p.id] == null) Catalog.cloud[p.id]?.let { catalog[p.id] = it }
+            for (t in trending) if (catalog[t.id] == null) Catalog.cloud[t.id]?.let { catalog[t.id] = it }
             Catalog.cloud = catalog
             Catalog.useCloud = true
             state.listings = catalog.values.toMutableList()
