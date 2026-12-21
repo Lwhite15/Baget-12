@@ -548,7 +548,8 @@ final class QAWalkthrough: XCTestCase {
         let header = app.staticTexts.matching(NSPredicate(format: "label == %@", scout)).firstMatch
         let top = header.exists && header.isHittable ? header.frame.maxY : 100
         var card: XCUIElement?
-        for _ in 0..<4 where card == nil && !picks.isEmpty {
+        // Up to 20 slow swipes: niche picks can sit well below the scout's top matches.
+        for _ in 0..<20 where card == nil && !picks.isEmpty {
             for w in picks {
                 let hits = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", w)).allElementsBoundByIndex
                 if let c = hits.first(where: { $0.isHittable && $0.frame.minY > top && $0.frame.maxY < self.app.frame.height - 120 }) { card = c; break }
