@@ -1,0 +1,4 @@
+SCENE autoplay Sneaker Scout|My three favorite sneakers are white Nike Air Force 1 Lows, Converse Chuck 70s and Vans Old Skools. Find me a fourth pair I'd love, under $150. Add it to my Finds and tell me the price. 1797841272
+app.baget.ios: 8773
+after 57s: autoplay-done autoplay-sent autoplay-start 
+ANSWER: I picked up that you love clean, classic low-tops from Nike, Converse and Vans. I added the Asics Gel-1130 in white and clay to your Finds, and it's $110 at Todd Snyder, in stock in your size 10. It's a retro runner, so it feels fresh next to your other three while still going with everything, and it's well under your $150 cap. I skipped the Air Force 1 '01 Triple White at $149.86 because it's too close to the pair you already own. Want me to open the store page?
