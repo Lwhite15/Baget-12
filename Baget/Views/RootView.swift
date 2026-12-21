@@ -180,9 +180,6 @@ struct RootView: View {
             FeedbackCapture.pending = FeedbackCapture.snapshot()
             router.sheet = .feedback
         }
-        // Signed out (or account deleted): close whatever sheet is open, so the sign-in screen shows straight away
-        // instead of waiting behind Settings.
-        .onChange(of: store.needsWelcome) { _, needs in if needs { router.sheet = nil } }
         .fullScreenCover(isPresented: Binding(get: { store.needsWelcome }, set: { _ in })) {
             WelcomeView().environment(store)
         }

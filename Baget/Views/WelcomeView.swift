@@ -519,7 +519,8 @@ struct AccountSection: View {
             }
             .onAppear { handle = store.state.profile?.handle ?? "" }
             .confirmationDialog("Sign out of Baget?", isPresented: $confirmSignOut, titleVisibility: .visible) {
-                Button("Sign out", role: .destructive) { Task { await store.signOut() } }
+                // Close Settings first, so the sign-in screen shows straight away instead of waiting behind it.
+                Button("Sign out", role: .destructive) { router.sheet = nil; Task { await store.signOut() } }
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("Your scouts keep hunting and everything stays in your account. Sign back in any time to pick up where you left off.")
@@ -528,7 +529,7 @@ struct AccountSection: View {
                 Button("Delete everything", role: .destructive) {
                     deleting = true
                     Task { @MainActor in
-                        do { try await store.deleteAccount() } catch {
+                        do { try await store.deleteAccount(); router.sheet = nil } catch {
                             router.say((error as? LocalizedError)?.errorDescription ?? String(localized: "Couldn't delete your account. Try again."))
                         }
                         deleting = false
@@ -537,7 +538,7 @@ struct AccountSection: View {
             } message: { Text("Everything goes for good: your scouts, finds, photos, friends and messages. This can't be undone. Deleting doesn't cancel Baget Pro: cancel it in Settings → Apple Account → Subscriptions.") }
         } else if Backend.shared.isConfigured {
             Section {
-                Button("Sign in to start hunting for real") { store.resetToWelcome() }
+                Button("Sign in to start hunting for real") { router.sheet = nil; store.resetToWelcome() }
             } header: { Text("Account") } footer: {
                 Text("You're looking at sample data. Signing in lets your scouts search the real web, sync across your devices and connect with friends.")
             }
