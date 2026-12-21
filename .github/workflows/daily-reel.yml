@@ -195,12 +195,14 @@ jobs:
           python3 -c "import time; print('REC_START %.2f' % time.time())" > "$OUT/qa/rec_start.txt"
           # Watchdog: a stuck demo script used to run into the job's 1-hour limit, which threw away the whole recording.
           # Stop it after 30 minutes instead, so whatever was recorded still uploads.
-          ( sleep 1800; pkill -f "xcodebuild test-without-building" && echo "::warning::Stopped the demo script after 30 minutes (it was stuck)" ) &
+          # (Its output goes to a file: a background job that holds the step's output open keeps the step from finishing.)
+          ( sleep 1800; pkill -f "xcodebuild test-without-building" && echo "::warning::Stopped the demo script after 30 minutes (it was stuck)" > "$RUNNER_TEMP/watchdog.txt" ) > /dev/null 2>&1 &
           WD=$!
           TEST_RUNNER_QA_OUT="$OUT" \
             xcodebuild test-without-building -only-testing:BagetUITests/QAWalkthrough/$TEST -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build \
             -destination "id=$UDID" -resultBundlePath "$RUNNER_TEMP/demo.xcresult" > test.log 2>&1 || echo "::warning::The demo script reported failures (see steps.txt)"
-          kill $WD 2>/dev/null || true
+          pkill -P $WD 2>/dev/null || true; kill $WD 2>/dev/null || true
+          cat "$RUNNER_TEMP/watchdog.txt" 2>/dev/null || true
           tail -15 test.log | sed 's/^/test.log: /'
           if [ "$FEATURE" = ask ]; then
             # Clean up: delete the test account the way a person would (the app's Delete account path).
@@ -211,7 +213,11 @@ jobs:
                 -H "Authorization: Bearer $tok" -H "apikey: ${SUPABASE_ANON_KEY}" -H "Content-Type: application/json" -d '{}' || true
             fi
           fi
-          kill -INT $REC; wait $REC || true
+          # Give the screen recorder a minute to finish writing the video, then stop it for good (it can hang on exit).
+          kill -INT $REC
+          for _ in $(seq 1 60); do kill -0 $REC 2>/dev/null || break; sleep 1; done
+          kill -0 $REC 2>/dev/null && { echo "::warning::Screen recorder didn't exit; stopped it"; kill -9 $REC; }
+          wait $REC 2>/dev/null || true
           cat "$OUT/rec.log" | tail -3
           grep "QA: " test.log | sed 's/.*QA: //' | tail -80
           [ -f "$OUT/qa/steps.txt" ] || grep "QA: " test.log | sed 's/.*QA: //' > "$OUT/qa/steps.txt"
