@@ -101,7 +101,7 @@ fun WelcomeScreen() {
                         if (photo != null) {
                             // The store's own photo, framed: the background cut-out used elsewhere leaves scraps on some photos.
                             Image(photo, contentDescription = null, contentScale = ContentScale.Fit,
-                                modifier = Modifier.padding(start = 48.dp, end = 48.dp, top = 104.dp, bottom = 138.dp)
+                                modifier = Modifier.padding(start = 48.dp, end = 48.dp, top = 90.dp, bottom = 154.dp)
                                     .clip(RoundedCornerShape(16.dp)))
                         } else {
                             Icon(cover.icon, null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(96.dp).padding(bottom = 8.dp))
