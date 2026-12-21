@@ -1,0 +1,4 @@
+SCENE autoplay Sneaker Scout|My three favorite pieces are a Carhartt WIP Detroit jacket, Levi's 501 jeans and an Arc'teryx Beta shell. Find me a fourth piece of clothing I'd love, under $200. Add it to my Finds and tell me the price. 1797841159
+app.baget.ios: 6389
+after 18s: autoplay-done autoplay-start 
+ANSWER: no scout named Sneaker Scout
