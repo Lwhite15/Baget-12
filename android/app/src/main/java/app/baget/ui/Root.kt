@@ -81,6 +81,9 @@ fun RootScreen() {
         val uri = Router.pendingLink
         if (linkReady && uri != null) { kotlinx.coroutines.delay(800); Router.openLink(uri, true) }
     }
+    // Signed out (or account deleted): close any open sheet, so the sign-in screen shows straight away.
+    val needsWelcome = store.needsWelcome
+    LaunchedEffect(needsWelcome) { if (needsWelcome) router.closeAll() }
     Box(Modifier.fillMaxSize().litBackground()) {
         when {
             store.needsWelcome -> WelcomeScreen()
