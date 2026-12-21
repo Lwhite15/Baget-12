@@ -3,7 +3,7 @@
 The Android app mirrors the iPhone app. Every Monday a scheduled task ports the iPhone changes made since the
 commit below, then moves this marker forward.
 
-last-synced-ios-commit: 08c17c0f163e9374ee7ee702f6c00536fb5b8bab
+last-synced-ios-commit: 647de8928464b4a7efd7de24b7086d2a8ea4f635
 
 ## Not ported, on purpose
 
@@ -23,7 +23,7 @@ iOS widgets and the notification extension) are covered by their Android counter
   behavior change.
 - Demo-account sign-in for Reels, the friend preview using the demo account's real finds, App Store panels/title
   (StoreShots, FriendPreview, listing scripts): iPhone-only marketing/QA plumbing, no app behavior change.
-- Version 1.1-1.4 bumps and What's New text: App Store versioning. Android's version is set by the Play build.
+- Version bumps (1.1 on) and What's New text: App Store versioning. Android's version is set by the Play build.
 - Photos showing before the background cut-out finishes: Android never ran a cut-out; its photos already show the moment
   they download, so there was nothing to change.
 - Friend invite link: the iPhone invite links to the App Store; Android's links to the Google Play listing instead
@@ -33,6 +33,7 @@ iOS widgets and the notification extension) are covered by their Android counter
 - Setup's notification-setting check moved off the path to 'Your scouts are hunting': on iPhone that check could stall;
   Android's check is instant, so setup already moves straight on.
 - Trending line loading while empty: an iPhone SwiftUI fix; Android's strip already loads before it has anything to show.
+- Welcome cover holding still under UI tests, and the feed-clearing check in SmokeTest: iPhone test plumbing.
 - Settings "Language" row: it opens iOS's per-app language picker; see "Still to do" below.
 
 ## Still to do
@@ -42,7 +43,7 @@ iOS widgets and the notification extension) are covered by their Android counter
   "lang": "en" to the server. Porting means moving every screen's text into res/values*/strings.xml and adding
   Android's per-app language setting. Everything else up to the marker above is ported.
 - iPhone app translations (11 languages for the welcome, notification ask, swipe Today, taste setup and test-report
-  fixes): the Android app is English-only so far, so there is no strings catalog to add them to.
+  fixes, and the magazine-cover first screen): the Android app is English-only so far, so there is no strings catalog to add them to.
 - Rating/notification prompt "test run" guard (screenshot, demo and smoke-test launch flags, debug builds only):
   iPhone QA plumbing; Android has none of those launch modes.
 - Duo open (Baget's own top bar, Duo layouts with the inner display sideways, Today card left of the fold with
