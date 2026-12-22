@@ -141,7 +141,8 @@ final class QAWalkthrough: XCTestCase {
         tap("Tune my taste first")
         snap("setup-2-vibe")
         // Pick a couple of whatever pills are on screen.
-        for l in ["New Balance", "Salomon", "Size 10.5", "Running & retro", "Up to $250"] { _ = tap(l, timeout: 1) }
+        // Only brands at the top of the sheet: a forced tap on a pill further down can land on Back and close the sheet.
+        for l in ["New Balance", "Salomon"] { _ = tap(l, timeout: 2) }
         snap("setup-2-picked", wait: 0.5)
         if !tap("Next", timeout: 2) { tap("Skip") }
         let quizStart = Date()
