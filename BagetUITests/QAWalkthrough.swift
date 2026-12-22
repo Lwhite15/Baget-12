@@ -150,9 +150,15 @@ final class QAWalkthrough: XCTestCase {
         for i in 0..<6 { if !tap(i % 3 == 2 ? "Not for me" : "Love it", timeout: 4) { break }; if i == 1 { snap("setup-3-mid", wait: 1) } }
         snap("setup-3-after")
         if !tap("Next", timeout: 3) { tap("Done", timeout: 3) }
+        // Still on the first setup screen (the taste steps didn't open or closed): take the quick path, "Start hunting · N scouts".
+        if app.staticTexts["What should your scouts hunt?"].exists {
+            note("still on interests after the taste steps; tapping Start hunting")
+            _ = tapContaining("Start hunting")
+        }
         snap("setup-4-photos")
         let build = Date()
         if !tap("Skip and build my scouts", timeout: 4) { tap("Build without photos") }
+        if app.staticTexts["What should your scouts hunt?"].exists { note("STUCK on interests: setup never started the hunt") }
         snap("setup-5-building", wait: 1)
         _ = app.staticTexts["Your scouts are hunting"].waitForExistence(timeout: 60) || app.staticTexts["First finds are in"].exists
         timed("build squad", build)
