@@ -449,7 +449,7 @@
       "card": "Sneaker Scout",
       "items": [],
       "chats": [
-        "Sneaker Scout|My three favorite pieces are a Carhartt WIP Detroit jacket, Levi's 501 jeans and an Arc'teryx Beta shell. Find me a fourth piece of clothing I'd love, under $200. Add it to my Finds and tell me the price."
+        "Sneaker Scout|My three favorite pieces are a Carhartt WIP Detroit jacket, Levi's 501 jeans and an Arc'teryx Beta shell. Find me a fourth piece from a brand I probably haven't heard of. Add it to my Finds and tell me why it fits."
       ]
     },
     {
@@ -464,6 +464,27 @@
       "items": [],
       "chats": [
         "Sneaker Scout|I have a $100 gift card. I love Samba OGs and Le Labo. Find me something I'd love that isn't another pair of Sambas. Add it to my Finds and tell me the price."
+      ]
+    },
+    {
+      "card": "Scent Hunter",
+      "items": [],
+      "chats": [
+        "Scent Hunter|My three favorite fragrances are Tom Ford Tobacco Vanille, Byredo Mojave Ghost and Le Labo Another 13. Find me a fourth from a house I've probably never heard of. Add it to my Finds and tell me why it fits."
+      ]
+    },
+    {
+      "card": "Sneaker Scout",
+      "items": [],
+      "chats": [
+        "Sneaker Scout|I just got the New Balance 1906R in silver. Build me a whole outfit around them with brands I probably don't know yet: pants, a top and a jacket. Add them to my Finds and tell me why each fits."
+      ]
+    },
+    {
+      "card": "Sneaker Scout",
+      "items": [],
+      "chats": [
+        "Sneaker Scout|My three favorite sneakers are Salomon XT-6, Hoka Mafate Speed 2 and New Balance 2002R. Find me a fourth pair from a brand I wouldn't think to look at. Add it to my Finds and tell me why it fits."
       ]
     }
   ]
