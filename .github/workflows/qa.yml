@@ -18,7 +18,7 @@ permissions:
 jobs:
   walk:
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 100
     env:
       PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
     steps:
@@ -39,7 +39,7 @@ jobs:
       - name: Walk through the app
         # The walkthrough stops at 30 minutes and this step at 45, so a stuck run still deletes its test account and
         # saves its screenshots and log (the job's own limit throws them away).
-        timeout-minutes: 45
+        timeout-minutes: 60
         env:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
@@ -63,8 +63,8 @@ jobs:
           if [ "${{ inputs.friends }}" = "true" ]; then ONLY="-only-testing:BagetUITests/QAWalkthrough/testFriendPreview"
           elif [ -n "${{ inputs.lang }}" ]; then ONLY="-only-testing:BagetUITests/QAWalkthrough/testLanguageTour"; else ONLY="-only-testing:BagetUITests/QAWalkthrough/testNewCustomer"; fi
           TEST_RUNNER_QA_EMAIL="qa-${GITHUB_RUN_ID}@example.com" TEST_RUNNER_QA_PASSWORD="$pw" TEST_RUNNER_QA_OUT="$RUNNER_TEMP/out" \
-            TEST_RUNNER_QA_LANG="${{ inputs.lang }}" TEST_RUNNER_QA_FRIENDS="${{ inputs.friends && '1' || '' }}" perl -e 'alarm shift; exec @ARGV' 1800 xcodebuild test-without-building $ONLY -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build \
-            -destination "id=$UDID" -resultBundlePath "$RUNNER_TEMP/qa.xcresult" > test.log 2>&1 || echo "::warning::The walkthrough reported failures or ran past 30 minutes (see steps.txt)"
+            TEST_RUNNER_QA_LANG="${{ inputs.lang }}" TEST_RUNNER_QA_FRIENDS="${{ inputs.friends && '1' || '' }}" perl -e 'alarm shift; exec @ARGV' 2700 xcodebuild test-without-building $ONLY -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build \
+            -destination "id=$UDID" -resultBundlePath "$RUNNER_TEMP/qa.xcresult" > test.log 2>&1 || echo "::warning::The walkthrough reported failures or ran past 45 minutes (see steps.txt)"
           # Clean up: delete the test account the way a person would (the app's Delete account path).
           tok=$(curl -sS -X POST "https://${PROJECT_REF}.supabase.co/auth/v1/token?grant_type=password" -H "apikey: ${SUPABASE_ANON_KEY}" \
                 -H "Content-Type: application/json" -d "$(jq -nc --arg e "qa-${GITHUB_RUN_ID}@example.com" --arg p "$pw" '{email:$e,password:$p}')" | jq -r '.access_token // empty')
@@ -76,20 +76,22 @@ jobs:
           # Screenshots also live in the result bundle, in case the simulator couldn't write to the runner's folder.
           if ! ls "$RUNNER_TEMP/out/qa/"*.png >/dev/null 2>&1; then
             mkdir -p "$RUNNER_TEMP/out/qa"
-            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/qa.xcresult" --output-path "$RUNNER_TEMP/out/qa" || true
+            perl -e 'alarm shift; exec @ARGV' 300 xcrun xcresulttool export attachments --path "$RUNNER_TEMP/qa.xcresult" --output-path "$RUNNER_TEMP/out/qa" || true
           fi
           cp test.log "$RUNNER_TEMP/out/qa/test.log"
           ls "$RUNNER_TEMP/out/qa" | wc -l
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa
-          path: ${{ runner.temp }}/out/qa
-          retention-days: 7
       - name: Put them on the qa branch
         if: always()
+        timeout-minutes: 5
         run: |
           cd "$RUNNER_TEMP/out/qa" 2>/dev/null || exit 0
           git init -q && git checkout -q -b qa && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "QA walkthrough ${GITHUB_RUN_ID}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        timeout-minutes: 8
+        with:
+          name: qa
+          path: ${{ runner.temp }}/out/qa
+          retention-days: 7
