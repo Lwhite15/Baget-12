@@ -12,7 +12,7 @@
   "build": "291",
   "reviewNotes": "Sign in: tap 'Have an email account? Sign in' at the bottom of the first screen, then use the demo account below. The account has three scouts with real finds. Baget Pro is an auto-renewing subscription (monthly or yearly) on the Pro screen, reachable from Settings > Go Pro.",
   "demoAccountName": "appreview@example.com",
-  "version": "1.6.5",
-  "whatsNew": "What's new in 1.6.5\n• A brand-new first screen: see real finds Baget's scouts brought people this week, before you even sign in.\n• Sharper product photos on the welcome screen.\n• Fixes and improvements behind the scenes.",
+  "version": "1.6.6",
+  "whatsNew": "What's new in 1.6.6\n• The welcome screen now always opens on real finds, with real product photos.\n• Signing out takes you straight back to the sign-in screen.\n• Fixes and improvements behind the scenes.",
   "name": "Baget: AI Personal Shopper"
 }
