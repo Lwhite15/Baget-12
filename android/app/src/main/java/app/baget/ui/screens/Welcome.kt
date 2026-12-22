@@ -39,6 +39,19 @@ import app.baget.ui.*
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.launch
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -341,50 +354,124 @@ suspend fun signInWithGoogle(activity: Activity): String? {
     }
 }
 
-/** Sign in or create an account with an email address and password. */
+/** Sign in for accounts made with an email and password before Dec 16. New accounts start with Google: email sign-ups
+ * couldn't prove the address was theirs. */
 @Composable
 private fun EmailSignIn(onClose: () -> Unit) {
     val scope = rememberCoroutineScope()
-    var creating by remember { mutableStateOf(false) }
-    var name by remember { mutableStateOf("") }
+    val context = LocalContext.current
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var showPassword by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    val valid = email.contains("@") && email.contains(".") && password.length >= (if (creating) 8 else 1)
+    var focused by remember { mutableStateOf("") }
+    val valid = email.contains("@") && email.contains(".") && password.isNotEmpty()
+    val ink = Color(0xFF06202A)
+
+    fun submit() {
+        if (!valid || working) return
+        scope.launch {
+            error = null; working = true
+            try {
+                Backend.signInWithEmail(email.trim().lowercase(), password)
+                AppStore.scope.launch { AppStore.didSignIn(null) }
+                onClose()
+            } catch (e: BackendError) {
+                error = if (e.message.contains("invalid login", true)) "That email and password don't match. Check them and try again." else e.message
+            }
+            working = false
+        }
+    }
+
+    @Composable
+    fun Label(text: String) = Txt(text, size = T.footnote, weight = FontWeight.Medium, color = T.muted,
+        modifier = Modifier.padding(top = 18.dp, bottom = 6.dp))
+
+    @Composable
+    fun Box2(key: String, icon: androidx.compose.ui.graphics.vector.ImageVector, content: @Composable RowScope.() -> Unit) {
+        val on = focused == key
+        Row(Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.06f))
+            .border(if (on) 1.5.dp else 0.5.dp, if (on) T.cyan else Color.White.copy(alpha = 0.12f), RoundedCornerShape(14.dp))
+            .padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(icon, null, tint = if (on) T.cyan else T.muted, modifier = Modifier.size(20.dp))
+            content()
+        }
+    }
+
+    @Composable
+    fun RowScope.Input(key: String, value: String, onChange: (String) -> Unit, hint: String, secret: Boolean, type: KeyboardType, ime: androidx.compose.ui.text.input.ImeAction, onIme: () -> Unit) {
+        androidx.compose.foundation.text.BasicTextField(value, onChange, singleLine = true,
+            textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = T.body),
+            cursorBrush = androidx.compose.ui.graphics.SolidColor(T.cyan),
+            visualTransformation = if (secret) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
+            keyboardOptions = KeyboardOptions(keyboardType = type, imeAction = ime, autoCorrectEnabled = false),
+            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onAny = { onIme() }),
+            modifier = Modifier.weight(1f).onFocusChanged { if (it.isFocused) focused = key else if (focused == key) focused = "" }
+                .semantics { contentDescription = if (key == "email") "Email" else "Password" },
+            decorationBox = { inner -> Box { if (value.isEmpty()) Txt(hint, size = T.body, color = T.muted.copy(alpha = 0.7f)); inner() } })
+    }
 
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        Box(Modifier.fillMaxSize().litBackground()) {
-            SheetFrame(if (creating) "Create account" else "Sign in with email", leading = "Cancel", onLeading = onClose, trailing = null) {
-                Column(Modifier.padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    // New accounts start with Google (Dec 16): email sign-ups couldn't prove the address was theirs.
-                    // Existing email accounts still sign in here.
-                    Txt("New to Baget? Create your account with Google.", size = T.footnote, color = T.muted)
-                    if (creating) Field(name, { name = it }, "Your name", Modifier.fillMaxWidth())
-                    Field(email, { email = it }, "Email", Modifier.fillMaxWidth(), keyboard = KeyboardOptions(keyboardType = KeyboardType.Email))
-                    Field(password, { password = it }, if (creating) "Password (8 or more characters)" else "Password", Modifier.fillMaxWidth(),
-                        password = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Password))
-                    error?.let { Txt(it, size = T.footnote, color = T.hot) }
-                    PrimaryButton(if (creating) "Create account" else "Sign in", Modifier.fillMaxWidth(), enabled = valid, busy = working) {
-                        scope.launch {
-                            error = null; working = true
-                            val address = email.trim().lowercase()
-                            val fullName = name.trim()
-                            try {
-                                if (creating) Backend.signUpWithEmail(address, password, fullName) else Backend.signInWithEmail(address, password)
-                                val n = if (creating && fullName.isNotEmpty()) fullName else null
-                                AppStore.scope.launch { AppStore.didSignIn(n) }
-                                onClose()
-                            } catch (e: BackendError) {
-                                val m = e.message
-                                error = when {
-                                    m.contains("invalid login", true) -> "That email and password don't match. Check them, or switch to Create account."
-                                    m.contains("already registered", true) -> "There's already an account with that email. Switch to Sign in."
-                                    else -> m
-                                }
+        Box(Modifier.fillMaxSize().background(T.bg)) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 16.dp)) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "Baget" }) {
+                        Image(androidx.compose.ui.res.painterResource(app.baget.R.drawable.baget_mark), null,
+                            modifier = Modifier.size(28.dp).clip(RoundedCornerShape(7.dp)))
+                        Text("Baget", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
+                        Text(".", color = T.cyan, fontSize = 20.sp, fontWeight = FontWeight.Black, modifier = Modifier.offset(x = (-8).dp))
+                    }
+                    Box(Modifier.align(Alignment.CenterStart).size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.08f))
+                        .clickable { onClose() }.semantics { contentDescription = "Close" }, contentAlignment = Alignment.Center) {
+                        Icon(Icons.Filled.Close, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                    }
+                }
+                Spacer(Modifier.height(32.dp))
+                Txt("Welcome back.", size = 30.sp, weight = FontWeight.Bold, color = Color.White, tracking = (-0.5).sp)
+                Spacer(Modifier.height(6.dp))
+                Txt("Sign in to the account you made with your email. Your scouts and finds are right where you left them.", size = T.subhead, color = T.muted)
+
+                Label("Email")
+                Box2("email", Icons.Filled.Email) {
+                    Input("email", email, { email = it }, "you@example.com", false, KeyboardType.Email, androidx.compose.ui.text.input.ImeAction.Next) {}
+                }
+                Label("Password")
+                Box2("password", Icons.Filled.Lock) {
+                    Input("password", password, { password = it }, "Your password", !showPassword, KeyboardType.Password, androidx.compose.ui.text.input.ImeAction.Go) { submit() }
+                    Icon(if (showPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility, if (showPassword) "Hide password" else "Show password",
+                        tint = T.muted, modifier = Modifier.size(20.dp).clickable { showPassword = !showPassword })
+                }
+                error?.let { Spacer(Modifier.height(10.dp)); Txt(it, size = T.footnote, color = T.hot) }
+
+                Box(Modifier.padding(top = 22.dp).fillMaxWidth().height(52.dp).clip(RoundedCornerShape(14.dp))
+                    .background(if (valid) T.cyan else T.cyan.copy(alpha = 0.18f)).clickable(enabled = valid && !working) { submit() }
+                    .semantics { role = androidx.compose.ui.semantics.Role.Button }, contentAlignment = Alignment.Center) {
+                    if (working) Spinner() else Txt("Sign in", size = T.body, weight = FontWeight.SemiBold, color = if (valid) ink else T.muted)
+                }
+
+                Row(Modifier.padding(top = 30.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Box(Modifier.weight(1f).height(0.5.dp).background(T.muted.copy(alpha = 0.3f)))
+                    Txt("New to Baget?", size = T.caption, color = T.muted)
+                    Box(Modifier.weight(1f).height(0.5.dp).background(T.muted.copy(alpha = 0.3f)))
+                }
+                if (BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotEmpty()) {
+                    Row(Modifier.padding(top = 16.dp).fillMaxWidth().height(50.dp).clip(RoundedCornerShape(14.dp)).background(Color.White)
+                        .clickable(enabled = !working) {
+                            error = null
+                            scope.launch {
+                                working = true
+                                val act = context.findActivity()
+                                val err = if (act == null) "Couldn't open Google sign-in. Try again." else signInWithGoogle(act)
+                                working = false
+                                if (err == null) onClose() else error = err
                             }
-                            working = false
-                        }
+                        }, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        Txt("G", size = 20.sp, weight = FontWeight.Black, color = Color(0xFF4285F4))
+                        Spacer(Modifier.width(10.dp))
+                        Txt("Create an account with Google", size = T.body, weight = FontWeight.SemiBold, color = Color.Black)
                     }
                 }
             }

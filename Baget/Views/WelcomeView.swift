@@ -279,48 +279,162 @@ struct EmailSignInView: View {
     @State private var name = ""
     @State private var email = ""
     @State private var password = ""
+    @State private var showPassword = false
     @State private var working = false
     @State private var error: String?
+    @State private var nonce = Backend.makeNonce()
+    @FocusState private var focus: Field?
+
+    private enum Field { case email, password }
 
     private var valid: Bool {
         email.contains("@") && email.contains(".") && password.count >= (creating ? 8 : 1)
     }
 
+    /// For accounts made with an email and password before Dec 16. New accounts start with Apple or Google: email
+    /// sign-ups couldn't prove the address was theirs.
     var body: some View {
-        NavigationStack {
-            Form {
-                // New accounts start with Apple or Google (Dec 16): email sign-ups couldn't prove the address was
-                // theirs. Existing email accounts still sign in here.
-                Text("New to Baget? Create your account with Apple or Google.")
-                    .font(.footnote).foregroundStyle(Theme.muted)
-                    .listRowBackground(Color.clear)
-                Section {
-                    if creating {
-                        TextField("Your name", text: $name).textContentType(.name)
-                    }
-                    TextField("Email", text: $email)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                header
+                Text("Welcome back.")
+                    .font(.system(size: 30, weight: .bold)).tracking(-0.5).foregroundStyle(.white)
+                    .padding(.top, 32)
+                Text("Sign in to the account you made with your email. Your scouts and finds are right where you left them.")
+                    .font(.subheadline).foregroundStyle(Theme.muted).padding(.top, 6)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                label("Email")
+                field(icon: "envelope", focused: focus == .email) {
+                    TextField("", text: $email, prompt: Text("you@example.com").foregroundStyle(Theme.muted.opacity(0.7)))
                         .textContentType(.emailAddress).keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    SecureField(creating ? String(localized: "Password (8 or more characters)") : String(localized: "Password"), text: $password)
-                        .textContentType(creating ? .newPassword : .password)
-                } footer: {
-                    if let error { Text(error).foregroundStyle(Theme.hot) }
+                        .focused($focus, equals: .email).submitLabel(.next)
+                        .onSubmit { focus = .password }
+                        .accessibilityLabel(Text("Email")).accessibilityIdentifier("Email")
                 }
-                Section {
-                    Button { Task { await submit() } } label: {
-                        HStack {
-                            Spacer()
-                            if working { ProgressView() } else { Text(creating ? String(localized: "Create account") : String(localized: "Sign in")).bold() }
-                            Spacer()
+
+                label("Password")
+                field(icon: "lock", focused: focus == .password) {
+                    Group {
+                        if showPassword {
+                            TextField("", text: $password, prompt: Text("Your password").foregroundStyle(Theme.muted.opacity(0.7)))
+                                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        } else {
+                            SecureField("", text: $password, prompt: Text("Your password").foregroundStyle(Theme.muted.opacity(0.7)))
                         }
                     }
-                    .disabled(!valid || working)
+                    .textContentType(.password)
+                    .focused($focus, equals: .password).submitLabel(.go)
+                    .onSubmit { if valid { Task { await submit() } } }
+                    .accessibilityLabel(Text("Password"))
+                    Button { showPassword.toggle() } label: {
+                        Image(systemName: showPassword ? "eye.slash" : "eye").foregroundStyle(Theme.muted)
+                    }
+                    .accessibilityLabel(showPassword ? Text("Hide password") : Text("Show password"))
                 }
+
+                if let error {
+                    Text(error).font(.footnote).foregroundStyle(Theme.hot).padding(.top, 10)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Button { Task { await submit() } } label: {
+                    ZStack {
+                        if working { ProgressView().tint(Color(red: 0.02, green: 0.13, blue: 0.16)) }
+                        else { Text("Sign in").font(.headline) }
+                    }
+                    .frame(maxWidth: .infinity).frame(height: 52)
+                    .foregroundStyle(valid ? Color(red: 0.02, green: 0.13, blue: 0.16) : Theme.muted)
+                    .background(valid ? Theme.cyan : Theme.cyan.opacity(0.18), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .disabled(!valid || working)
+                .padding(.top, 22)
+
+                HStack(spacing: 10) {
+                    Rectangle().fill(Theme.muted.opacity(0.3)).frame(height: 0.5)
+                    Text("New to Baget?").font(.caption).foregroundStyle(Theme.muted).fixedSize()
+                    Rectangle().fill(Theme.muted.opacity(0.3)).frame(height: 0.5)
+                }
+                .padding(.top, 30)
+
+                SignInWithAppleButton(.signUp) { req in
+                    nonce = Backend.makeNonce()
+                    req.requestedScopes = [.fullName]
+                    req.nonce = Backend.sha256(nonce)
+                } onCompletion: { result in
+                    Task { await apple(result) }
+                }
+                .signInWithAppleButtonStyle(.white)
+                .frame(height: 50)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .padding(.top, 16)
             }
-            .navigationTitle(creating ? String(localized: "Create account") : String(localized: "Sign in with email"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel", systemImage: "xmark") { dismiss() }.labelStyle(DuoBarLabel()) } }
-            .onChange(of: creating) { error = nil }
+            .padding(.horizontal, 24).padding(.bottom, 32)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollDismissesKeyboard(.interactively)
+        .background(Theme.bg.ignoresSafeArea())
+        .preferredColorScheme(.dark)
+        .onAppear { focus = .email }
+    }
+
+    private var header: some View {
+        ZStack {
+            HStack(spacing: 8) {
+                Image("BagetMark").resizable().frame(width: 28, height: 28)
+                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                HStack(spacing: 0) {
+                    Text("Baget").foregroundStyle(.white)
+                    Text(".").foregroundStyle(Theme.cyan)
+                }
+                .font(.system(size: 20, weight: .heavy)).tracking(-0.5)
+            }
+            .accessibilityElement(children: .ignore).accessibilityLabel(Text("Baget"))
+            HStack {
+                CloseButton { dismiss() }
+                Spacer()
+            }
+        }
+        .padding(.top, 16)
+    }
+
+    private func label(_ text: LocalizedStringKey) -> some View {
+        Text(text).font(.footnote.weight(.medium)).foregroundStyle(Theme.muted).padding(.top, 18).padding(.bottom, 6)
+            .accessibilityHidden(true)
+    }
+
+    private func field<Content: View>(icon: String, focused: Bool, @ViewBuilder content: () -> Content) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon).foregroundStyle(focused ? Theme.cyan : Theme.muted).frame(width: 20)
+                .accessibilityHidden(true)
+            content()
+        }
+        .font(.body).foregroundStyle(.white)
+        .padding(.horizontal, 14).frame(height: 52)
+        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .strokeBorder(focused ? Theme.cyan : Color.white.opacity(0.12), lineWidth: focused ? 1.5 : 0.5))
+    }
+
+    /// New here: create the account with Apple from this screen too.
+    @MainActor private func apple(_ result: Result<ASAuthorization, Error>) async {
+        guard case .success(let auth) = result,
+              let cred = auth.credential as? ASAuthorizationAppleIDCredential,
+              let tokenData = cred.identityToken, let token = String(data: tokenData, encoding: .utf8) else {
+            if case .failure(let e) = result, (e as? ASAuthorizationError)?.code == .canceled { return }
+            error = String(localized: "Couldn't sign in with Apple. Try again.")
+            return
+        }
+        working = true
+        defer { working = false }
+        do {
+            try await Backend.shared.signInWithApple(idToken: token, nonce: nonce)
+            let full = [cred.fullName?.givenName, cred.fullName?.familyName].compactMap { $0 }.joined(separator: " ")
+            dismiss()
+            await store.didSignIn(fullName: full.isEmpty ? nil : full)
+        } catch {
+            self.error = (error as? LocalizedError)?.errorDescription ?? String(localized: "Couldn't sign in with Apple. Try again.")
         }
     }
 
