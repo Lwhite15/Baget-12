@@ -1,0 +1,6 @@
+SCENE autoplay Sneaker Scout|I have a $100 gift card. I love Samba OGs and Le Labo. Find me something I'd actually love with it. Add it to my Finds and tell me the price. 1797927614
+app.baget.ios: 8304
+after 3s: autoplay-done autoplay-sent autoplay-start 
+ANSWER: I added the Adidas Samba Classic in dark blue, white and gold to your Finds. It's $94.99 at Shop WSS, so it fits under your $100 card with a few dollars left over. Samba plus a muted, understated colorway seemed like the closest match to your Le Labo taste.
+
+Two caveats. It's the Classic rather than the OG, so the shape and materials may differ a bit. The page didn't show sizes, so check that a 10 is in stock before you commit. If you'd rather hold out for a true OG in white and green, I can keep hunting.
