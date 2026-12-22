@@ -222,9 +222,9 @@ private fun DeckCard(f: Find, item: Item, index: Int, total: Int) {
     Column(Modifier.fillMaxWidth().shadow(16.dp, shape).clip(shape).background(T.panel).border(1.dp, T.line, shape)) {
         Box {
             Plate(item, item.brand.ifEmpty { item.category.info.label }, height = 300.dp, lead = true)
-            Box(Modifier.align(Alignment.TopEnd).padding(10.dp).clip(CircleShape).background(T.bg.copy(alpha = 0.85f))
+            if (f.score >= 80) Box(Modifier.align(Alignment.TopEnd).padding(10.dp).clip(CircleShape).background(T.bg.copy(alpha = 0.85f))
                 .padding(horizontal = 9.dp, vertical = 5.dp)) {
-                Txt("${f.score}% match", size = T.caption, weight = FontWeight.Black, mono = true, color = if (f.score >= 80) T.green else T.accent)
+                Txt("Top pick", size = T.caption, weight = FontWeight.Black, color = T.green)
             }
         }
         Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

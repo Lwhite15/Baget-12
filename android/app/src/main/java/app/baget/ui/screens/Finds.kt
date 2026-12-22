@@ -406,10 +406,9 @@ private fun FindMeta(find: Find, item: Item) {
     val store = AppStore
     val known = item.priceKnown && item.price > 0
     val text = buildAnnotatedString {
-        withStyle(SpanStyle(color = T.muted)) { append(listOfNotNull(item.source, if (known) item.priceLabel else null).joinToString(" · ")); append(" · ") }
-        withStyle(SpanStyle(color = if (find.score >= 80) T.green else if (find.score >= 60) T.accent else T.muted, fontWeight = FontWeight.SemiBold)) {
-            append("${find.score}% match")
-        }
+        withStyle(SpanStyle(color = T.muted)) { append(listOfNotNull(item.source, if (known) item.priceLabel else null).joinToString(" · ")) }
+        // No "61% match": a middling number undersold good picks. The reason line says why it fits; strong ones say so.
+        if (find.score >= 80) { withStyle(SpanStyle(color = T.muted)) { append(" · ") }; withStyle(SpanStyle(color = T.green, fontWeight = FontWeight.SemiBold)) { append("Top pick") } }
         if (store.isSoldOut(item)) { withStyle(SpanStyle(color = T.muted)) { append(" · ") }; withStyle(SpanStyle(color = T.warn)) { append("Sold out") } }
         else if (!store.isLive(item)) { withStyle(SpanStyle(color = T.muted)) { append(" · ") }; withStyle(SpanStyle(color = T.blue)) { append(store.whenLabel(item)) } }
     }
@@ -531,8 +530,8 @@ fun FindTile(find: Find, alsoAt: Int = 0, open: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.clip(RoundedCornerShape(18.dp)).clickable(onClick = open)) {
             Plate(item, item.brand.ifEmpty { item.category.info.label }, height = 140.dp)
-            Box(Modifier.align(Alignment.TopEnd).padding(7.dp).clip(CircleShape).background(T.bg.copy(alpha = 0.85f)).padding(horizontal = 6.dp, vertical = 3.dp)) {
-                Txt("${find.score}%", size = T.caption2, weight = FontWeight.Black, mono = true, color = if (find.score >= 80) T.green else T.accent)
+            if (find.score >= 80) Box(Modifier.align(Alignment.TopEnd).padding(7.dp).clip(CircleShape).background(T.bg.copy(alpha = 0.85f)).padding(5.dp)) {
+                Icon(Icons.Filled.Star, "Top pick", tint = T.green, modifier = Modifier.size(12.dp))
             }
         }
         Txt(item.title, size = T.footnote, weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.fillMaxWidth().heightIn(min = 34.dp))
@@ -612,8 +611,8 @@ private fun FindDetail(findID: String, close: () -> Unit) {
             Box {
                 Plate(item, item.brand.ifEmpty { item.category.info.label }, height = 290.dp)
                 // Top right, clear of the brand name.
-                Box(Modifier.align(Alignment.TopEnd).padding(10.dp).clip(CircleShape).background(T.bg.copy(alpha = 0.85f)).padding(horizontal = 8.dp, vertical = 4.dp)) {
-                    Txt("${find.score}% MATCH", size = T.caption2, weight = FontWeight.Black, tracking = 0.6.sp, color = if (find.score >= 80) T.green else T.accent)
+                if (find.score >= 80) Box(Modifier.align(Alignment.TopEnd).padding(10.dp).clip(CircleShape).background(T.bg.copy(alpha = 0.85f)).padding(horizontal = 8.dp, vertical = 4.dp)) {
+                    Txt("TOP PICK", size = T.caption2, weight = FontWeight.Black, tracking = 0.6.sp, color = T.green)
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -784,8 +783,11 @@ private fun DetailFacts(find: Find, item: Item, agent: Agent?) {
             Hairline()
             Row {
                 Stat("Price", if (known) item.priceLabel else "See store", modifier = Modifier.weight(1f))
-                Stat("Market", if (known && item.market > 0) Fmt.money(item.market) else "—", modifier = Modifier.weight(1f))
-                Stat("Spread", if (known && item.market > 0) "${if (diff > 0) "+" else ""}$pct%" else "—", if (diff > 0) T.green else if (diff < 0) T.hot else null, Modifier.weight(1f))
+                // Market and spread only when there's a market price that differs: "$1,829 · $1,829 · 0%" said nothing.
+                if (known && item.market > 0 && kotlin.math.abs(item.market - item.price) >= maxOf(1.0, item.price * 0.01)) {
+                    Stat("Market", Fmt.money(item.market), modifier = Modifier.weight(1f))
+                    Stat("Spread", "${if (diff > 0) "+" else ""}$pct%", if (diff > 0) T.green else if (diff < 0) T.hot else null, Modifier.weight(1f))
+                }
             }
             Hairline()
         }

@@ -95,7 +95,7 @@ struct SwipeDeckView: View {
             HStack(spacing: 6) {
                 if let a = agent { AgentAvatarView(agent: a, size: 22); Text(a.name).font(.caption.weight(.semibold)).foregroundStyle(Theme.muted) }
                 Spacer()
-                Text("\(f.score)% match").font(.caption.monospacedDigit().weight(.bold)).foregroundStyle(f.score >= 80 ? Theme.green : Theme.accent)
+                if f.score >= 80 { Text("Top pick").font(.caption.weight(.bold)).foregroundStyle(Theme.green) }
             }
             Text(item.title).font(.title3.weight(.heavy)).foregroundStyle(Theme.ink).lineLimit(3)
             Text([item.source, item.priceKnown && item.price > 0 ? item.priceLabel : String(localized: "Price at store")].joined(separator: " · "))

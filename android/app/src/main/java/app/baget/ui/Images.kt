@@ -228,12 +228,17 @@ fun Plate(item: Item, label: String, height: Dp = 120.dp, live: Boolean = false,
                     modifier = if (p.lifted || compact) Modifier.fillMaxSize() else Modifier.clip(RoundedCornerShape(12.dp)))
             }
         }
+        // A thumbnail still waiting on (or without) its photo shows the brand's initials, never an empty tile.
+        if (compact && photo == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Txt(brandInitials(item.brand, 3), size = 18.sp, weight = FontWeight.Black, color = T.muted, tracking = (-1).sp, maxLines = 1)
+        }
         if (!compact) Column(Modifier.fillMaxSize().padding(12.dp)) {
             BrandTag(label, live = live)
             Spacer(Modifier.weight(1f))
             if (photo == null) Txt(brandInitials(item.brand, 3), size = if (lead) 84.sp else 40.sp, weight = FontWeight.Black,
                 color = if (lead) T.accentInk else T.ink, tracking = (-2).sp, maxLines = 1)
-            Txt(if (item.sku.isEmpty()) item.source else "${item.sku} · ${item.source}", size = 10.sp, mono = true, maxLines = 1,
+            // The store only: model codes ("NBU990TK4") read like debug text.
+            Txt(item.source, size = 10.sp, mono = true, maxLines = 1,
                 color = if (photo != null) T.muted else if (lead) T.accentInk.copy(alpha = 0.7f) else T.muted)
         }
     }

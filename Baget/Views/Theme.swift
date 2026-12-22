@@ -203,6 +203,11 @@ struct Plate: View {
                     .accessibilityLabel(item.title)
                     .transition(.opacity)
             }
+            if compact && photo == nil {
+                // A thumbnail still waiting on (or without) its photo shows the brand's initials, never an empty tile.
+                Text(initials).font(.system(size: 18, weight: .heavy)).tracking(-1).foregroundStyle(Theme.muted)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
             if !compact { VStack(alignment: .leading) {
                 BrandTag(text: label, live: live)
                 Spacer()
@@ -212,7 +217,8 @@ struct Plate: View {
                         .tracking(-2)
                         .foregroundStyle(lead ? Theme.accentInk : Theme.ink)
                 }
-                Text(item.sku.isEmpty ? item.source : "\(item.sku) · \(item.source)")
+                // The store only: model codes ("NBU990TK4") read like debug text.
+                Text(item.source)
                     .font(.system(size: 10).monospacedDigit())
                     .foregroundStyle(onWhite ? Color.black.opacity(0.5) : (photo != nil ? Theme.muted : (lead ? Theme.accentInk.opacity(0.7) : Theme.muted)))
                     .lineLimit(1)

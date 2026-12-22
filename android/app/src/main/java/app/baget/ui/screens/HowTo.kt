@@ -28,24 +28,16 @@ import kotlinx.coroutines.launch
 
 private class HowToPage(val icon: ImageVector, val tint: Color, val title: String, val body: String, val tips: List<String>)
 
+// Two pages (Dec 22): five came straight after a five-step setup, before anyone saw a find.
 private val howToPages = listOf(
     HowToPage(Icons.Filled.WbSunny, T.warn, "Today is your daily feed",
         "Every day your scouts' best finds land at the top, with more picks for you below.",
-        listOf("Tap ♥ on what you love, ✕ on what you don't", "Every tap teaches your scouts your taste", "Pull down any time to check for new finds")),
-    HowToPage(Icons.Filled.AutoAwesome, T.cyan, "Finds is everything they found",
-        "Each find shows the price, the store and why your scout picked it.",
-        listOf("Like it, or Pass and say why", "Watch it and get a text when the price drops or it restocks", "Buy takes you straight to the store's page")),
+        listOf("Tap ♥ on what you love, ✕ on what you don't", "Every tap teaches your scouts your taste",
+            "Watch it and get a text when the price drops or it restocks", "Buy takes you straight to the store's page")),
     HowToPage(Icons.Filled.Groups, T.green, "Your scouts do the hunting",
         "Each scout hunts one thing for you, and every one is yours to shape. Change what it hunts, its brands, styles, size and budget, or how often it texts you, any time.",
-        listOf("Talk to a scout or open Detailed hunt setup to fine-tune it", "Pause a scout, or delete it from its card in Scouts",
-            "Send a new scout any time from Today, and it starts hunting right away", "Tap Hunt now in Finds when you can't wait")),
-    HowToPage(Icons.Filled.NotificationsActive, T.hot, "They text you like a friend",
-        "When something great turns up, your scout texts you a photo and why it's worth a look.",
-        listOf("Only the best ones, a few a day at most", "Change how often in Settings, under Notifications", "Your icon at the top left opens Settings")),
-    HowToPage(Icons.Filled.Favorite, T.accent, "Hunt with friends",
-        "Add friends and see how your taste compares.",
-        listOf("Tap Add in Your circle and type their @username. Set yours in Settings", "Share your taste to see your taste match and swap Taste Cards",
-            "Add your birthday in Settings, and friends get gift ideas for your taste", "Send a friend a find, and tap what they send you to see it at the store")),
+        listOf("Talk to a scout or open Detailed hunt setup to fine-tune it", "Send a new scout any time from Today, and it starts hunting right away",
+            "Tap Add in Your circle and type their @username. Set yours in Settings")),
 )
 
 /** "How Baget works": a short swipe-through shown once, right after setup and before Today. Also in Settings. */

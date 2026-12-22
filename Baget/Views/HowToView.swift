@@ -14,23 +14,16 @@ struct HowToView: View {
         let tips: [LocalizedStringKey]
     }
 
+    // Two pages (Dec 22): five came straight after a five-step setup, before anyone saw a find.
     private let pages: [Page] = [
         Page(id: 0, icon: "sun.max.fill", tint: Theme.warn, title: "Today is your daily feed",
              body: "Every day your scouts' best finds land at the top, with more picks for you below.",
-             tips: ["Tap ♥ on what you love, ✕ on what you don't", "Every tap teaches your scouts your taste", "Pull down any time to check for new finds"]),
-        Page(id: 1, icon: "sparkles", tint: Theme.cyan, title: "Finds is everything they found",
-             body: "Each find shows the price, the store and why your scout picked it.",
-             tips: ["Like it, or Pass and say why", "Watch it and get a text when the price drops or it restocks", "Buy takes you straight to the store's page"]),
-        Page(id: 2, icon: "person.3.fill", tint: Theme.green, title: "Your scouts do the hunting",
+             tips: ["Tap ♥ on what you love, ✕ on what you don't", "Every tap teaches your scouts your taste",
+                    "Watch it and get a text when the price drops or it restocks", "Buy takes you straight to the store's page"]),
+        Page(id: 1, icon: "person.3.fill", tint: Theme.green, title: "Your scouts do the hunting",
              body: "Each scout hunts one thing for you, and every one is yours to shape. Change what it hunts, its brands, styles, size and budget, or how often it texts you, any time.",
-             tips: ["Talk to a scout or open Detailed hunt setup to fine-tune it", "Pause a scout, or delete it from its card in Scouts", "Send a new scout any time from Today, and it starts hunting right away", "Tap Hunt now in Finds when you can't wait"]),
-        Page(id: 3, icon: "bell.badge.fill", tint: Theme.hot, title: "They text you like a friend",
-             body: "When something great turns up, your scout texts you a photo and why it's worth a look.",
-             tips: ["Only the best ones, a few a day at most", "Change how often in Settings, under Notifications", "Your icon at the top left opens Settings"]),
-        Page(id: 4, icon: "heart.circle.fill", tint: Theme.accent, title: "Hunt with friends",
-             body: "Add friends and see how your taste compares.",
-             tips: ["Tap Add in Your circle and type their @username. Set yours in Settings", "Share your taste to see your taste match and swap Taste Cards",
-                    "Add your birthday in Settings, and friends get gift ideas for your taste", "Send a friend a find, and tap what they send you to see it at the store"]),
+             tips: ["Talk to a scout or open Detailed hunt setup to fine-tune it", "Send a new scout any time from Today, and it starts hunting right away",
+                    "Tap Add in Your circle and type their @username. Set yours in Settings"]),
     ]
 
     var body: some View {

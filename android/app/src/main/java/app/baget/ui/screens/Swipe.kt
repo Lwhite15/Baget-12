@@ -171,7 +171,7 @@ private fun SwipeCard(f: Find, item: Item) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (agent != null) { AgentAvatar(agent, 22.dp); Spacer(Modifier.width(6.dp)); Txt(agent.name, size = T.caption, weight = FontWeight.SemiBold, color = T.muted) }
             Spacer(Modifier.weight(1f))
-            Txt("${f.score}% match", size = T.caption, weight = FontWeight.Bold, mono = true, color = if (f.score >= 80) T.green else T.accent)
+            if (f.score >= 80) Txt("Top pick", size = T.caption, weight = FontWeight.Bold, color = T.green)
         }
         Txt(item.title, size = T.title3, weight = FontWeight.Black, maxLines = 3)
         Txt(listOf(item.source, if (item.priceKnown && item.price > 0) item.priceLabel else "Price at store").joinToString(" · "), color = T.muted)

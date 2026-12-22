@@ -407,8 +407,8 @@ private struct IdentifiedFind: Identifiable { let id: String }
     var parts: [String] = [item.source]
     if known { parts.append(item.priceLabel) }
     var t = Text(parts.joined(separator: " · ")).foregroundColor(Theme.muted)
-    t = t + Text(" · ").foregroundColor(Theme.muted)
-        + Text("\(find.score)% match").foregroundColor(find.score >= 80 ? Theme.green : find.score >= 60 ? Theme.accent : Theme.muted).fontWeight(.semibold)
+    // No "61% match": a middling number undersold good picks. The reason line says why it fits; strong ones say so.
+    if find.score >= 80 { t = t + Text(" · ").foregroundColor(Theme.muted) + Text("Top pick").foregroundColor(Theme.green).fontWeight(.semibold) }
     if store.isSoldOut(item) { t = t + Text(" · ") .foregroundColor(Theme.muted) + Text("Sold out").foregroundColor(Theme.warn) }
     else if !store.isLive(item) { t = t + Text(" · ").foregroundColor(Theme.muted) + Text(store.whenLabel(item)).foregroundColor(Theme.blue) }
     return t
@@ -552,8 +552,11 @@ struct FindTile: View {
                 Button(action: open) {
                     Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: 140)
                         .overlay(alignment: .topTrailing) {
-                            Text("\(find.score)%").font(.caption2.weight(.heavy).monospacedDigit()).foregroundStyle(find.score >= 80 ? Theme.green : Theme.accent)
-                                .padding(.horizontal, 6).padding(.vertical, 3).background(Theme.bg.opacity(0.85), in: Capsule()).padding(7)
+                            if find.score >= 80 {
+                                Image(systemName: "star.fill").font(.caption2.weight(.heavy)).foregroundStyle(Theme.green)
+                                    .padding(5).background(Theme.bg.opacity(0.85), in: Circle()).padding(7)
+                                    .accessibilityLabel(Text("Top pick"))
+                            }
                         }
                 }
                 .buttonStyle(.plain)
@@ -667,9 +670,10 @@ struct FindDetailView: View {
                     Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: 290)
                         .task(id: item.id) { await store.recheck(item) }   // fresh stock and price from the store's page
                         .overlay(alignment: .topTrailing) {
-                            Text("\(find.score)% MATCH").font(.caption2.weight(.heavy)).tracking(0.6)
-                                .foregroundStyle(find.score >= 80 ? Theme.green : Theme.accent)
-                                .padding(.horizontal, 8).padding(.vertical, 4).background(Theme.bg.opacity(0.85), in: Capsule()).padding(10)
+                            if find.score >= 80 {
+                                Text("Top pick").textCase(.uppercase).font(.caption2.weight(.heavy)).tracking(0.6).foregroundStyle(Theme.green)
+                                    .padding(.horizontal, 8).padding(.vertical, 4).background(Theme.bg.opacity(0.85), in: Capsule()).padding(10)
+                            }
                         }
                     VStack(alignment: .leading, spacing: 5) {
                         Text(item.title).font(.title3.weight(.heavy)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
@@ -792,10 +796,14 @@ struct FindDetailView: View {
                     .font(.caption).foregroundStyle(Theme.muted)
             }
             if item.isProduct {
+            // Market and spread only when there's a market price that differs: "$1,829 · $1,829 · 0%" said nothing.
+            let hasMarket = known && item.market > 0 && abs(item.market - item.price) >= max(1, item.price * 0.01)
             HStack {
                 priceCell("PRICE", known ? item.priceLabel : String(localized: "See store"), nil)
-                priceCell("MARKET", known && item.market > 0 ? Fmt.money(item.market) : "—", nil)
-                priceCell("SPREAD", known && item.market > 0 ? "\(diff > 0 ? "+" : "")\(pct)%" : "—", diff > 0 ? Theme.green : diff < 0 ? Theme.hot : nil)
+                if hasMarket {
+                    priceCell("MARKET", Fmt.money(item.market), nil)
+                    priceCell("SPREAD", "\(diff > 0 ? "+" : "")\(pct)%", diff > 0 ? Theme.green : diff < 0 ? Theme.hot : nil)
+                }
             }
             .padding(.vertical, 8)
             .overlay(alignment: .top) { Divider().overlay(Theme.line) }

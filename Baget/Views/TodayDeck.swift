@@ -198,9 +198,11 @@ struct TodayDeck: View {
         return VStack(alignment: .leading, spacing: 0) {
             Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: wide ? 190 : 300, lead: true)
                 .overlay(alignment: .topTrailing) {
-                    Text("\(f.score)% match").font(.caption.weight(.heavy).monospacedDigit())
-                        .foregroundStyle(f.score >= 80 ? Theme.green : Theme.accent)
-                        .padding(.horizontal, 9).padding(.vertical, 5).background(Theme.bg.opacity(0.85), in: Capsule()).padding(10)
+                    if f.score >= 80 {
+                        Text("Top pick").font(.caption.weight(.heavy))
+                            .foregroundStyle(Theme.green)
+                            .padding(.horizontal, 9).padding(.vertical, 5).background(Theme.bg.opacity(0.85), in: Capsule()).padding(10)
+                    }
                 }
             VStack(alignment: .leading, spacing: 4) {
                 HStack {

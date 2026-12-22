@@ -166,7 +166,7 @@ final class QAWalkthrough: XCTestCase {
 
         // How Baget works, right after setup.
         if app.staticTexts["How Baget works"].waitForExistence(timeout: 6) {
-            for i in 1...5 { snap("howto-\(i)", wait: 1.2); if i < 5 { tap("Next", timeout: 2) } }
+            for i in 1...2 { snap("howto-\(i)", wait: 1.2); if i < 2 { tap("Next", timeout: 2) } }
             tap("Start exploring", timeout: 3)
         } else { note("MISSING how-to after setup") }
 
