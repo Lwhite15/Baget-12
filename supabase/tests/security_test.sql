@@ -1211,3 +1211,12 @@ select t.ok((select orig_currency is null and price = 120 and source = 'Intltest
 update public.listings set price = 90 where fingerprint = 'intl|1';
 select t.ok((select price = 90 and orig_currency = 'GBP' from public.listings where fingerprint = 'intl|1'),
             'a later dollar price on a converted listing is kept, not converted twice');
+
+-- Kids' items and title case.
+reset role;
+select t.ok(public.kids_item('Air Jordan 4 Retro OG Bred Grade School') and public.kids_item('Nike Dunk Low (GS)')
+            and not public.kids_item('New Balance 990v4 Grey'), 'kids'' items are recognised');
+select t.ok(public.nice_title('AIR FOAMPOSITE PRO "DR DOOM"') = 'Air Foamposite Pro "Dr Doom"', 'all-caps titles become title case');
+select t.ok(public.nice_title('NEW BALANCE 990V4 OG GTX') = 'New Balance 990V4 OG GTX', 'model and short codes keep their capitals');
+select t.ok(public.nice_title('MEN''S CANVAS JACKET') = 'Men''s Canvas Jacket', 'apostrophes stay lowercase');
+select t.ok(public.nice_title('Converse Chuck 70 FADED CANVAS') = 'Converse Chuck 70 FADED CANVAS', 'mixed-case titles are left alone');
