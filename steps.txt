@@ -1,0 +1,4 @@
+SCENE autoplay Sneaker Scout|I need a gift for a friend whose three favorite sneakers are New Balance 550, Nike Cortez and Onitsuka Tiger Mexico 66. Find one pair they'd love that they probably don't own, under $150. Add it to my Finds and tell me the price. 1797928458
+app.baget.ios: 6897
+after 3s: autoplay-done autoplay-sent autoplay-start 
+ANSWER: I went with the adidas Originals Samba OG from afew, and it's now in your Finds at $128.44, which is under your $150 cap. It's a slim, retro, low-profile shoe in the same family as the Cortez and Mexico 66, so it should suit their taste. They also didn't list it among their favorites. Two caveats: Sambas are everywhere right now, so it's worth a quiet check that they don't already own a pair. The listing showed it in stock in a size 10, but I don't know your friend's size, so confirm that before you buy.
