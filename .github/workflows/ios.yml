@@ -91,7 +91,8 @@ jobs:
           xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/paywall.png" && echo "::notice::Paywall screenshot taken"
       - name: iPhone Duo launch test and screenshots
         # Runs Baget's launch test on the iPhone Duo simulator (when the runner has one) and takes a screenshot of
-        # each display. Informational: it never blocks the build.
+        # each display. Informational: it never blocks the build. Skipped on TestFlight uploads (it has hung the runner).
+        if: ${{ inputs.upload != true }}
         continue-on-error: true
         timeout-minutes: 15
         run: |
