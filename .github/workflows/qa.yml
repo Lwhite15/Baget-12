@@ -90,6 +90,11 @@ jobs:
         timeout-minutes: 5
         run: |
           cd "$RUNNER_TEMP/out/qa" 2>/dev/null || exit 0
+          # Smaller copies, so the push doesn't time out (full-size PNGs stay in the artifact).
+          mkdir -p "$RUNNER_TEMP/qa-small" && cp -R . "$RUNNER_TEMP/qa-small/" && cd "$RUNNER_TEMP/qa-small"
+          for f in *.png; do [ -e "$f" ] || continue; sips -s format jpeg -s formatOptions 70 -Z 1100 "$f" --out "${f%.png}.jpg" >/dev/null 2>&1 && rm "$f"; done
+          rm -f *.xcresult 2>/dev/null; du -sh . || true
+          git config --global http.postBuffer 524288000
           git init -q && git checkout -q -b qa && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "QA walkthrough ${GITHUB_RUN_ID}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:qa
