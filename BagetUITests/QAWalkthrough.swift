@@ -236,7 +236,13 @@ final class QAWalkthrough: XCTestCase {
                 row.tap(); snap("trending-detail", wait: 3)
                 if tap("Send a scout after it", timeout: 3) { snap("trending-sent", wait: 2) } else { note("MISSING Send a scout after it") }
             } else { note("MISSING Trending row") }
-            closeSheet()
+            // The row's detail sits on top of the Trending list: close both (up to 3 sheets) until Today shows again.
+            for _ in 0..<3 {
+                Thread.sleep(forTimeInterval: 1)
+                if !app.staticTexts["Trending in your world"].exists && !app.staticTexts["Hot in your world"].exists { break }
+                closeSheet()
+            }
+            if app.staticTexts["Trending in your world"].exists { note("PROBLEM: Trending wouldn't close") }
         } else { note("trending: no door on Today (nothing trending in this account's world)") }
         tap("Today", timeout: 2)
         if tap("See all", timeout: 2) { snap("for-you-all", wait: 3); tap("Done", timeout: 2) }
