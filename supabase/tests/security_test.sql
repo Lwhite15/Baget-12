@@ -1220,3 +1220,19 @@ select t.ok(public.nice_title('AIR FOAMPOSITE PRO "DR DOOM"') = 'Air Foamposite 
 select t.ok(public.nice_title('NEW BALANCE 990V4 OG GTX') = 'New Balance 990V4 OG GTX', 'model and short codes keep their capitals');
 select t.ok(public.nice_title('MEN''S CANVAS JACKET') = 'Men''s Canvas Jacket', 'apostrophes stay lowercase');
 select t.ok(public.nice_title('Converse Chuck 70 FADED CANVAS') = 'Converse Chuck 70 FADED CANVAS', 'mixed-case titles are left alone');
+
+-- "Other" finds sorted into known categories.
+reset role;
+select t.ok(public.guess_category('LEGO Architecture 21054 The White House', 'LEGO') = 'collectibles'
+            and public.guess_category('Mega Gengar ex 284/217 PSA 10', 'Pokémon') = 'collectibles'
+            and public.guess_category('12-Ounce Waxed-Canvas Trucker Jacket', 'Line of Trade') = 'apparel'
+            and public.guess_category('Indy Bag', 'Campcraft') = 'accessories', 'clear "other" finds get a known category');
+select t.ok(public.guess_category('SilencerCo Sparrow 22 suppressor', 'SilencerCo') is null
+            and public.guess_category('Snow Peak UL Stove', 'Snow Peak') is null, 'weapons and unclear finds stay "other"');
+
+-- Same product codes.
+reset role;
+select t.ok(public.product_codes('LEGO Icons 10325 Alpine Lodge – Retired') = array['10325']
+            and public.product_codes('New Balance 990 - U990TW4 (black suede)') = array['U990TW4']
+            and public.product_codes('New Balance 990v6 Made in USA Gray') = '{}'
+            and public.product_codes('2025 Chevrolet Corvette Z06') = '{}', 'product codes: set numbers and style codes, not models or years');

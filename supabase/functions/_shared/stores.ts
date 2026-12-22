@@ -212,7 +212,15 @@ export function shopifyListing(p: ShopifyProduct, domain: string, storeName: str
 type Scout = Agent & { pro?: boolean };
 
 /** Reads up to `limit` Shopify catalogs and puts each scout's strongest matches into its person's For You. */
+/** Prices from overseas sites in a currency with no stored rate yet: look the rates up, then fill the prices in. */
+export async function fillIntlPrices(fetchFn: FetchFn = fetch): Promise<number> {
+  const missing = await db.rpc<string[]>("intl_missing_rates", {}).catch(() => [] as string[]);
+  for (const cur of (Array.isArray(missing) ? missing : []).slice(0, 6)) await usdRate(cur, fetchFn).catch(() => null);
+  return await db.rpc<number>("fill_intl_prices", {}).catch(() => 0);
+}
+
 export async function storeFeeds(limit: number, now = new Date(), fetchFn: FetchFn = fetch) {
+  await fillIntlPrices(fetchFn).catch(() => 0);
   const due = await db.rpc<{ domain: string; categories: string[]; shopify: boolean | null }[]>("claim_feeds", { p_n: limit });
   if (!due.length) return { stores: 0, read: 0, kept: 0 };
   const storeRows = await db.select<{ domain: string; name: string; currency: string | null; kind?: string }>("stores",
