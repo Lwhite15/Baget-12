@@ -1,0 +1,24 @@
+name: Check store currencies
+# Reads what currency Shopify stores price their catalog in (meta.json), to catch overseas stores recorded as USD.
+on:
+  workflow_dispatch:
+    inputs:
+      domains: { description: "Space-separated domains", required: true }
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { DOMAINS: "${{ inputs.domains }}" }
+        run: |
+          for d in $DOMAINS; do
+            meta=$(curl -s -m 15 -A 'Mozilla/5.0' "https://$d/meta.json" | python3 -c 'import sys,json
+          try:
+            j=json.load(sys.stdin); print(j.get("currency"), j.get("country"), j.get("money_format"))
+          except Exception as e: print("none")')
+            cart=$(curl -s -m 15 -A 'Mozilla/5.0' "https://$d/cart.js" | python3 -c 'import sys,json
+          try: print(json.load(sys.stdin).get("currency"))
+          except Exception: print("none")')
+            echo "::notice::$d meta=[$meta] cart=$cart"
+          done
