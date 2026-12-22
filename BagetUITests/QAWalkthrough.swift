@@ -102,7 +102,7 @@ final class QAWalkthrough: XCTestCase {
         type(into: app.secureTextFields.firstMatch, password)
         // Close the keyboard by tapping the heading (the redesigned sheet says "Welcome back.").
         let heading = app.staticTexts["Welcome back."].firstMatch
-        if heading.waitForExistence(timeout: 3) { heading.tap() } else { note("MISSING heading Welcome back."); app.swipeDown(velocity: .slow) }
+        if heading.waitForExistence(timeout: 3) { heading.tap() } else { note("MISSING heading Welcome back."); app.staticTexts["Password"].firstMatch.tap() }
         snap("email-filled", wait: 0.5)
         // The form's button is the lowest "Sign in" on screen.
         let submit = app.buttons.matching(NSPredicate(format: "label == 'Sign in'")).allElementsBoundByIndex
@@ -372,7 +372,7 @@ final class QAWalkthrough: XCTestCase {
         type(into: app.secureTextFields.firstMatch, password)
         // Close the keyboard by tapping the heading (the redesigned sheet says "Welcome back.").
         let heading = app.staticTexts["Welcome back."].firstMatch
-        if heading.waitForExistence(timeout: 3) { heading.tap() } else { note("MISSING heading Welcome back."); app.swipeDown(velocity: .slow) }
+        if heading.waitForExistence(timeout: 3) { heading.tap() } else { note("MISSING heading Welcome back."); app.staticTexts["Password"].firstMatch.tap() }
         let submit = app.buttons.matching(NSPredicate(format: "label == 'Sign in'")).allElementsBoundByIndex
         if let b = submit.max(by: { $0.frame.minY < $1.frame.minY }), b.frame.minY > 300 {
             b.tap(); Thread.sleep(forTimeInterval: 1)
