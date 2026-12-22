@@ -986,7 +986,7 @@ await test("the daily drop goes out once, at each person's drop time (9am unless
   assert.deepEqual(made, [{ p_user: "u1", p_date: "2026-10-09" }], "only u1 is at their drop time");
   assert.equal(notes[0].kind, "digest");
   assert.equal(notes[0].find_id, "f9");
-  assert.equal(notes[0].body, "Morning Larry! Today's top pick: 2023 Porsche 911 Carrera T (matches your keywords: carrera t). Plus 2 more in today's drop. And the Goldwin Terry Zip Hoodie you're watching dropped in price.");
+  assert.equal(notes[0].body, "Morning Larry! Porsche Boy found 2023 Porsche 911 Carrera T. Matches your keywords: carrera t. And the Goldwin Terry Zip Hoodie you're watching dropped in price.");
   assert.equal(marked.last_digest_on, "2026-10-09");
   notes = []; made = [];
   route([{ id: "u1", tz: "America/New_York", last_digest_on: "2026-10-09" }]);
@@ -1113,10 +1113,12 @@ await test("personal texts: the agent writes them, with your name and taste; tem
   assert.equal(daily.digestText("Larry", 9, 3, undefined, { found: 9 }), "Morning Larry! Your drop is in: 9 picks from 3 scouts.");
   assert.equal(daily.digestText("", 1, 1, { kind: "restock", title: "Seiko SPB143" }), "Morning! Your drop is in: 1 pick for you. Plus the Seiko SPB143 you're watching is back in stock.");
   // With the top pick: lead with it, by name, and why.
-  assert.equal(daily.digestText("Larry", 9, 3, undefined, undefined, { title: "Salomon XT-6 GTX", why: "Shares your gore-tex traits." }),
-    "Morning Larry! Today's top pick: Salomon XT-6 GTX (shares your gore-tex traits). Plus 8 more in today's drop.");
-  assert.equal(daily.digestText("", 1, 1, undefined, { found: 30 }, { title: "Seiko SPB143" }),
-    "Morning! Your scout hunted overnight. Today's top pick: Seiko SPB143.");
+  // With the top pick: one find, who found it, where, for how much, and why. No count.
+  assert.equal(daily.digestText("Larry", 9, 3, undefined, undefined, { title: "Salomon XT-6 GTX", why: "Shares your gore-tex traits.",
+    scout: "Trail Scout", store: "END. (ships from UK)", price: 210 }),
+    "Morning Larry! Trail Scout found Salomon XT-6 GTX at END. for $210. Shares your gore-tex traits.");
+  assert.equal(daily.digestText("", 1, 1, { kind: "restock", title: "Seiko SPB143" }, { found: 30 }, { title: "Seiko SPB143 Diver" }),
+    "Morning! Your scouts found Seiko SPB143 Diver. And the Seiko SPB143 you're watching is back in stock.");
   // Leaving tomorrow.
   assert.equal(daily.leavingText("Larry", 3, "Salomon XT-6 GTX", "Earth Tone Strider"),
     "Larry, 3 picks leave Finds tomorrow, including the Salomon XT-6 GTX from Earth Tone Strider. Save the ones you want to keep.");
