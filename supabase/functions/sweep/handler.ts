@@ -542,7 +542,16 @@ export async function sweepAgent(a: Candidate, trigger: "scheduled" | "manual", 
       .then((r) => r.find((x) => x.fingerprint === l.fingerprint && x.image_url?.includes("/product-photos/"))?.image_url ?? null)
       .catch(() => null)));
     listings.forEach((l, i) => { if (known[i]) l.image_url = known[i]; });
-    const needPhotos = listings.filter((_, i) => !known[i]);
+    // Photos are checked (an AI call per product) only for what will become a find: the ones that clear the bar,
+    // best first, at most 12 a sweep. The rest are kept without a photo and never shown.
+    const tastePhotos = await db.select<{ tags: string[] }>("taste_photos", `select=tags&agent_id=eq.${a.id}`).catch(() => []);
+    const bar = (l: typeof listings[number]) => {
+      const info = l.tags.includes("intel") || l.tags.includes("search");
+      const m = match(a, l, tastePhotos.flatMap((p) => p.tags), { own: true, dept: deptOf(a.settings) });
+      return !m || (!info && m.notInSize) || m.score < (l.discovery || info ? 35 : 45) ? -1 : m.score;
+    };
+    const needPhotos = listings.filter((_, i) => !known[i])
+      .map((l) => ({ l, s: bar(l) })).filter((x) => x.s >= 0).sort((x, y) => y.s - x.s).slice(0, 12).map((x) => x.l);
     if (needPhotos.length) await addImages(needPhotos);
     // eBay listings come straight from eBay with their own item page and photo, so they skip both checks.
     const ebay = cleanListings({ listings: ebayRaw }, a.mission_category ?? "other");  // eBay sizes come from the listing itself: one pair, one size
@@ -616,8 +625,11 @@ const ago = (days: number) => new Date(Date.now() - days * 86400_000).toISOStrin
 
 /** Listings saved before photos were looked up (or whose page didn't answer): tried again, less often over time. */
 export async function backfillImages(limit: number) {
+  // Only products someone has as an open find from the last week: a photo nobody will see isn't worth checking.
+  const wanted = await db.rpc<string[]>("listings_needing_photos", { p_limit: limit * 4 });
+  if (!Array.isArray(wanted) || !wanted.length) return { checked: 0, found: 0 };
   const rows = await db.select<{ id: string; url: string; title: string; brand: string; category: string }>("listings",
-    `select=id,url,title,brand,category&image_url=is.null&url=not.is.null` +
+    `select=id,url,title,brand,category&id=in.(${wanted.join(",")})&image_url=is.null&url=not.is.null` +
     // Retries back off: daily for a product's first 3 days, then weekly, and never after a month (most never get one).
     `&or=(image_checked_at.is.null,and(first_seen_at.gt.${ago(3)},image_checked_at.lt.${ago(1)}),and(first_seen_at.gt.${ago(30)},image_checked_at.lt.${ago(7)}))` +
     `&order=image_checked_at.asc.nullsfirst,last_seen_at.desc&limit=${limit}`);
