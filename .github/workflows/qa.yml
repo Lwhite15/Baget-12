@@ -46,7 +46,10 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
           d=json.load(sys.stdin)["devices"]
-          devs=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          # Newest iOS runtime only: an older one (some runners carry several) makes xcodebuild find no destination.
+          ver=lambda k: tuple(int(n) for n in k.rsplit("iOS-",1)[1].split("-") if n.isdigit())
+          keys=sorted((k for k in d if "iOS-" in k and any(x["name"].startswith("iPhone") for x in d[k])), key=ver, reverse=True)
+          devs=[x for x in d[keys[0]] if x["name"].startswith("iPhone")]
           pick=next((x for x in devs if x["name"].endswith("Pro")), None) or devs[0]
           print(pick["udid"])')
           echo "::notice::Device: $(xcrun simctl list devices | grep "$UDID" | sed 's/^ *//')"
@@ -73,6 +76,7 @@ jobs:
               -H "Authorization: Bearer $tok" -H "apikey: ${SUPABASE_ANON_KEY}" -H "Content-Type: application/json" -d '{}' || true
           fi
           grep "QA: " test.log | sed 's/.*QA: //' | tail -150
+          if grep -q "Unable to find a device matching" test.log; then echo "::error::No simulator matched this Xcode; the walkthrough did not run"; fail=1; fi
           # Screenshots also live in the result bundle, in case the simulator couldn't write to the runner's folder.
           if ! ls "$RUNNER_TEMP/out/qa/"*.png >/dev/null 2>&1; then
             mkdir -p "$RUNNER_TEMP/out/qa"
@@ -80,6 +84,7 @@ jobs:
           fi
           cp test.log "$RUNNER_TEMP/out/qa/test.log"
           ls "$RUNNER_TEMP/out/qa" | wc -l
+          [ -z "${fail:-}" ]
       - name: Put them on the qa branch
         if: always()
         timeout-minutes: 5
