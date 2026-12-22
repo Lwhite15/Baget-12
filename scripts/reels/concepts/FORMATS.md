@@ -24,6 +24,15 @@ scouts and chats show it). He also turned down "guess the price" and any blurred
 and "$150 for pants": don't use those ideas, and don't reuse the Dec 16 outfit (grey Dunks, Denali jacket, Les Deux pants,
 Bergamote 22).
 
+**Larry, Dec 22 2026: Baget is for tastemaking, not budgets or dupes.** His words: "Stop making videos like Baget is a
+budget app. This is an app for tastemaking." "Introducing people to items they didn't know existed." "Not for finding
+dupes." So no budget, deal, dupe, "for less", "under $X", "went lower", "$X less", price-gap or look-for-less framing
+anywhere: not in the hook, on screen, in the caption, the hashtags or the end question. Never compare two prices; a find's
+price may show once as a plain fact. Every Reel leads with discovery: the scout learning your taste and finding things you
+didn't know existed, makers you'd never have searched for. If an ask on screen names a budget, don't zoom in on it,
+highlight it or repeat it. Retired for this reason: Under budget, My AI wouldn't let me settle, Same vibe for less, Dream
+vs. budget, Skip this, buy that, The $X look for $Y, and any "$N" budget hook card.
+
 ## How a day works
 
 1. The scheduled "Daily reel" run records the day's footage plan (features.json "concept_days") onto the `footage`
@@ -56,13 +65,13 @@ Bergamote 22).
 - ~~**Dating profile / rate my taste / hype me up**~~ (retired Dec 10 2026): a playful chat (the footage plans have them), close-ups of the answer,
   then the find it named.
 - **The gift that isn't a guess**: a gift chat (dad, someone who has everything) and the scout's pick up close.
-- **Same vibe for less**: two finds with the same notes or look at very different prices, side by side in sequence.
-- **Dream vs. budget**: open on the scout's own call-out line (a roast or chat that names the dream piece vs. the budget),
+- ~~**Same vibe for less**~~ (retired Dec 22 2026: budget/dupe framing; Baget is for tastemaking): two finds with the same notes or look at very different prices, side by side in sequence.
+- ~~**Dream vs. budget**~~ (retired Dec 22 2026: budget/dupe framing; Baget is for tastemaking): open on the scout's own call-out line (a roast or chat that names the dream piece vs. the budget),
   then the dream find up close with its price (plus "Cheaper elsewhere" if the sheet shows it), then the in-budget find,
   its "Watch Desk:" style verdict, and what the chat said to buy instead. Every price as shown on screen.
 - **POV texting my scout**: the chat as a story, quick cuts of the ask, the answer, the find.
 
-- **My AI wouldn't let me settle**: a budget chat where the scout answers honestly (the real thing costs more, the cheap
+- ~~**My AI wouldn't let me settle**~~ (retired Dec 22 2026: budget/dupe framing; Baget is for tastemaking): a budget chat where the scout answers honestly (the real thing costs more, the cheap
   one is only "-style"). Hook card "$500 / I gave my AI a budget. It told me the truth.", the ask up close, the answer in
   three highlighted close-ups (the reality check, the knockoff it passed on, its best line quoted), then the real finds
   with their prices as shown. End on a question ("Worth saving up for?").
@@ -81,7 +90,7 @@ Bergamote 22).
   (reprint vs. original, condition). Second act: the other scout's "the one I'd chase first" pick. Short-lived sheet
   views can be held as a still with a tiny `speed` (e.g. a 0.04 s window at speed 0.0133 = 3 s).
 
-- **Skip this, buy that**: a price-check chat ("what should X cost, and what's the best one you found?"). Hook card
+- ~~**Skip this, buy that**~~ (retired Dec 22 2026: budget/dupe framing; Baget is for tastemaking): a price-check chat ("what should X cost, and what's the best one you found?"). Hook card
   "$68 vs $100 / Same kind of box. My AI scout told me which one to skip.", the ask up close, the thinking sped up
   (caption the reply time), then highlighted close-ups: the one it says to skip with its price, the best value with its
   price, its honest line quoted, and its offer to keep hunting. Crop out any line about restocks or resale.
@@ -97,7 +106,7 @@ Bergamote 22).
   the scout saw it, stock caveat included. Needs chats that ask it to find one and add it to Finds; launching the app
   with `-baget.findsSort newest` puts the flagged find at the top of Finds, so it can be opened up close.
 
-- **Under budget**: a gift or "best X under $N" chat where the scout's pick costs well under the budget. Hook card "$150 / My
+- ~~**Under budget**~~ (retired Dec 22 2026: budget/dupe framing; Baget is for tastemaking): a gift or "best X under $N" chat where the scout's pick costs well under the budget. Hook card "$150 / My
   budget for Dad's LEGO. My AI scout went lower.", its Scouts card, the ask up close, the thinking sped up (caption the real
   reply time), the answer with its price, the pricier option, then its honest
   caveat and what it offers to do next. Works with no finds on screen. For bigger text, crop the answer bubble out of the
