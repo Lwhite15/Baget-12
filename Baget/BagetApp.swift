@@ -221,7 +221,14 @@ final class Router {
             else { say(String(localized: "Passed. \(name) will stick to size \(a.size)")) }
             return
         }
-        say(r == .later ? String(localized: "Passed") : String(localized: "Passed. \(name) is learning from that"))
+        switch r {
+        case .price: say(String(localized: "Got it. \(name) will keep to lower prices"))
+        case .style: say(String(localized: "Got it. \(name) will send fewer like this"))
+        case .have: say(String(localized: "Got it. You won't see this one again"))
+        case .brand: say(String(localized: "Got it. \(name) will steer clear of that brand"))
+        case .product: say(String(localized: "Got it. \(name) will stay closer to what you asked for"))
+        case .size, .later: say(String(localized: "Passed"))
+        }
     }
 
     /// Opens an item in Finds. If it isn't there yet, its agent adds it first.

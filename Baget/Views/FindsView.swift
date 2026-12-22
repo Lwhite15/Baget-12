@@ -36,6 +36,8 @@ struct FindsView: View {
     @Environment(Router.self) private var router
     @State private var show: FindsShow = .new
     @State private var collapsed: Set<String> = []
+    /// Scouts whose whole list is showing (each shows its best 5 until "See more").
+    @State private var expanded: Set<String> = []
     @State private var highlighted: String?
     @State private var opened: String?
     @State private var sweeping = false
@@ -156,10 +158,12 @@ struct FindsView: View {
                         ForEach(groups) { g in
                             sectionHeader(g)
                             if !collapsed.contains(g.id) {
-                                ForEach(g.finds) { f in
+                                let all = expanded.contains(g.id)
+                                ForEach(all ? g.finds : Array(g.finds.prefix(Self.perScout))) { f in
                                     FindListRow(find: f, agent: g.agent, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }
                                         .id(f.id).padding(.top, -6)
                                 }
+                                if g.finds.count > Self.perScout { seeMore(g, all: all) }
                             }
                         }
                     } else {
@@ -201,7 +205,7 @@ struct FindsView: View {
                 guard let id else { return }
                 // Show it: everything, its section open, scrolled to and opened.
                 show = .all
-                if let g = self.groups.first(where: { $0.finds.contains { $0.id == id } }) { collapsed.remove(g.id) }
+                if let g = self.groups.first(where: { $0.finds.contains { $0.id == id } }) { collapsed.remove(g.id); expanded.insert(g.id) }
                 router.focusFind = nil
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(250))
@@ -362,6 +366,24 @@ struct FindsView: View {
         .padding(.top, 4)
     }
 
+    /// How many finds each scout shows before "See more": its best, so the list stays short enough to look through.
+    static let perScout = 5
+
+    private func seeMore(_ g: FindGroup, all: Bool) -> some View {
+        Button {
+            withAnimation(.snappy) { if all { expanded.remove(g.id) } else { expanded.insert(g.id) } }
+        } label: {
+            HStack(spacing: 5) {
+                Text(all ? String(localized: "Show fewer") : String(localized: "See \(g.finds.count - Self.perScout) more from this scout"))
+                Image(systemName: all ? "chevron.up" : "chevron.down").font(.caption2.weight(.bold))
+            }
+            .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent)
+            .frame(maxWidth: .infinity).padding(.vertical, 6).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.top, -6)
+    }
+
     private func sectionHeader(_ g: FindGroup) -> some View {
         let isCollapsed = collapsed.contains(g.id)
         return Button {
@@ -446,6 +468,7 @@ struct FindListRow: View {
                     if let reason = find.why.first(where: { !$0.hasPrefix("Discovery") && !$0.isEmpty }) ?? find.why.first {
                         Text(reason).font(.caption).foregroundStyle(Theme.green.opacity(0.9)).lineLimit(1)
                     }
+                    StoreButton(item: item, findID: find.id, from: "finds_row").padding(.top, 3)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 VStack(spacing: 6) {
@@ -990,6 +1013,42 @@ struct IconText: View {
             if !trailing { Image(systemName: icon).imageScale(.small) }
             Text(text).fixedSize()
             if trailing { Image(systemName: icon).imageScale(.small) }
+        }
+    }
+}
+
+/// One tap to the store's page, named after the store ("eBay ↗"), on every find in the list. Nothing for samples,
+/// search pages or things not out yet (those open the find instead).
+struct StoreButton: View {
+    @Environment(Router.self) private var router
+    @Environment(\.openURL) private var openURL
+    let item: Item
+    let findID: String
+    let from: String
+
+    /// "Kith (ships from UK)" → "Kith"; long names cut short.
+    static func name(_ source: String) -> String {
+        let s = source.components(separatedBy: " (ships").first?.trimmingCharacters(in: .whitespaces) ?? source
+        return s.count > 16 ? String(s.prefix(15)) + "…" : s
+    }
+
+    var body: some View {
+        if let link = BuyLink.url(item), !ReminderSheet.upcoming(item), !item.source.isEmpty {
+            Button {
+                Analytics.track(.checkoutOpened, ["category": item.category.rawValue, "toStore": true, "from": from])
+                router.buyOpened = findID
+                openURL(BuyLink.tracked(item, from: from) ?? link)
+            } label: {
+                HStack(spacing: 3) {
+                    Text(Self.name(item.source)).lineLimit(1)
+                    Image(systemName: "arrow.up.right").font(.caption2.weight(.bold))
+                }
+                .font(.caption.weight(.semibold)).foregroundStyle(Theme.accentInk)
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(Capsule().fill(Theme.gradient))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(String(localized: "Open at \(Self.name(item.source))"))
         }
     }
 }

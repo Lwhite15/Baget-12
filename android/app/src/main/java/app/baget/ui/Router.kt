@@ -116,7 +116,14 @@ object Router {
             if (agent.size.isBlank()) askSize = agent.id else say("Passed. $name will stick to size ${agent.size}")
             return
         }
-        say(if (r == PassReason.LATER) "Passed" else "Passed. $name is learning from that")
+        say(when (r) {
+            PassReason.PRICE -> "Got it. $name will keep to lower prices"
+            PassReason.STYLE -> "Got it. $name will send fewer like this"
+            PassReason.HAVE -> "Got it. You won't see this one again"
+            PassReason.BRAND -> "Got it. $name will steer clear of that brand"
+            PassReason.PRODUCT -> "Got it. $name will stay closer to what you asked for"
+            PassReason.SIZE, PassReason.LATER -> "Passed"
+        })
     }
 
     val sheet: Sheet? get() = sheets.lastOrNull()

@@ -36,23 +36,29 @@ data class Story(
 
 data class FriendTake(val text: String, val caution: Boolean)
 
-/** Why you passed on a find. Each teaches the scout something different. (`raw` is what the server stores.) */
+/** Why you passed on a find. Each teaches the scout something different. (`raw` is what the server stores: "style" and
+ *  "product" teach it the details, "brand" steers off the brand, "size" and "have" say nothing about taste.) */
 enum class PassReason(val raw: String) {
-    BRAND("Not into the brand"), SIZE("Wrong size"), PRODUCT("Not this product"), PRICE("Too pricey"), LATER("Just not now");
+    PRICE("Too pricey"), SIZE("Wrong size"), STYLE("Not my style"), HAVE("Already have it"),
+    BRAND("Not into the brand"), PRODUCT("Not this product"), LATER("Just not now");
 
     /** What the button says, naming the brand when there is one. */
     fun label(item: Item): String = when (this) {
+        PRICE -> "Too pricey"
+        SIZE -> "Wrong size"
+        STYLE -> "Not my style"
+        HAVE -> "Already have it"
         BRAND -> if (item.brand.isEmpty()) "Not into this brand" else "Not into ${item.brand}"
-        SIZE -> "Not my size"
-        PRODUCT -> "Not this product"
-        PRICE -> "Too expensive"
+        PRODUCT -> "Not what I hunt"
         LATER -> "Just not right now"
     }
 
     companion object {
-        /** The reasons that make sense for this item ("Not my size" only for things that come in sizes). */
-        fun options(item: Item): List<PassReason> =
-            if (item.category == Category.SNEAKERS || item.category == Category.APPAREL) entries else entries.filter { it != SIZE }
+        /** The reasons offered, in this order ("Wrong size" only for things that come in sizes; "Just not now" is no longer offered). */
+        fun options(item: Item): List<PassReason> {
+            val sized = item.category == Category.SNEAKERS || item.category == Category.APPAREL
+            return listOf(PRICE, SIZE, STYLE, HAVE, BRAND, PRODUCT).filter { it != SIZE || sized }
+        }
     }
 }
 
@@ -678,7 +684,7 @@ object AppStore {
                     pushAgent(aid)
                 }
             }
-            PassReason.PRODUCT -> learn(aid, item, -1, "you passed on ${item.title}")
+            PassReason.PRODUCT, PassReason.STYLE -> learn(aid, item, -1, "you passed on ${item.title}")
             PassReason.PRICE -> {
                 // Only a real price can set a price preference ("under $0" is nonsense).
                 val i = agentIndex(aid)
@@ -690,7 +696,7 @@ object AppStore {
                     pushAgent(aid)
                 }
             }
-            PassReason.SIZE, PassReason.LATER -> {}   // a size miss says nothing about their taste
+            PassReason.SIZE, PassReason.HAVE, PassReason.LATER -> {}   // a size miss, or one they own, says nothing about their taste
         }
         save()
     }

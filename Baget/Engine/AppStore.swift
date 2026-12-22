@@ -617,21 +617,26 @@ final class AppStore {
         save()
     }
 
-    /// Why you passed on a find. Each teaches the scout something different. (The raw value is what the server stores.)
+    /// Why you passed on a find. Each teaches the scout something different. (The raw value is what the server stores:
+    /// "style" and "product" teach it the details, "brand" steers off the brand, "size" and "have" say nothing about taste.)
     enum PassReason: String, CaseIterable, Identifiable {
-        case brand = "Not into the brand", size = "Wrong size", product = "Not this product", price = "Too pricey", later = "Just not now"
+        case price = "Too pricey", size = "Wrong size", style = "Not my style", have = "Already have it",
+             brand = "Not into the brand", product = "Not this product", later = "Just not now"
         var id: String { rawValue }
-        /// The reasons that make sense for this item ("Not my size" only for things that come in sizes).
+        /// The reasons offered, in this order ("Wrong size" only for things that come in sizes; "Just not now" is no longer offered).
         static func options(for item: Item) -> [PassReason] {
-            [.sneakers, .apparel].contains(item.category) ? allCases : allCases.filter { $0 != .size }
+            let sized = [.sneakers, .apparel].contains(item.category)
+            return [.price, .size, .style, .have, .brand, .product].filter { $0 != .size || sized }
         }
         /// What the button says, in the app's language, naming the brand when there is one.
         func label(for item: Item) -> String {
             switch self {
+            case .price: return String(localized: "Too pricey")
+            case .size: return String(localized: "Wrong size")
+            case .style: return String(localized: "Not my style")
+            case .have: return String(localized: "Already have it")
             case .brand: return item.brand.isEmpty ? String(localized: "Not into this brand") : String(localized: "Not into \(item.brand)")
-            case .size: return String(localized: "Not my size")
-            case .product: return String(localized: "Not this product")
-            case .price: return String(localized: "Too expensive")
+            case .product: return String(localized: "Not what I hunt")
             case .later: return String(localized: "Just not right now")
             }
         }
@@ -659,7 +664,7 @@ final class AppStore {
                 log("\(state.agents[i].name) will steer clear of \(item.brand)")
                 pushAgent(aid)
             }
-        case .product: learn(aid, from: item, delta: -1, note: "you passed on \(item.title)")
+        case .product, .style: learn(aid, from: item, delta: -1, note: "you passed on \(item.title)")
         case .price:
             // Only a real price can set a price preference ("under $0" is nonsense).
             if item.priceKnown, item.price > 0, let i = agentIndex(aid) {
@@ -668,7 +673,7 @@ final class AppStore {
                 log("\(state.agents[i].name) noted you prefer things under \(Fmt.money(state.agents[i].priceNote))")
                 pushAgent(aid)
             }
-        case .size, .later: break   // a size miss says nothing about their taste
+        case .size, .have, .later: break   // a size miss, or one they already own, says nothing about their taste
         }
         save()
     }

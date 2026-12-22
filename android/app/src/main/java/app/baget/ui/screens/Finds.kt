@@ -134,7 +134,11 @@ private sealed class FindsEntry(val key: String) {
     class Header(val g: FindGroup) : FindsEntry("g-" + g.id)
     class One(val f: Find, val agent: Agent?) : FindsEntry(f.id)
     class Tiles(val finds: List<Find>) : FindsEntry("t-" + finds.first().id)
+    class More(val g: FindGroup, val all: Boolean) : FindsEntry("m-" + g.id)
 }
+
+/** How many finds each scout shows before "See more": its best, so the list stays short enough to look through. */
+private const val PER_SCOUT = 5
 
 @Composable
 fun FindsScreen() {
@@ -147,6 +151,8 @@ fun FindsScreen() {
     // The one-line tip: shown until dismissed (any value of 3 or more means done).
     var tipStep by remember { mutableIntStateOf(prefs.getInt("findsTips", 0)) }
     val collapsed = remember { mutableStateListOf<String>() }
+    // Scouts whose whole list is showing (each shows its best 5 until "See more").
+    val expanded = remember { mutableStateListOf<String>() }
     var highlighted by remember { mutableStateOf<String?>(null) }
     var opened by remember { mutableStateOf<String?>(null) }
     var sweeping by remember { mutableStateOf(false) }
@@ -176,7 +182,11 @@ fun FindsScreen() {
             grid -> flat.chunked(2).forEach { add(FindsEntry.Tiles(it)) }
             grouped -> groups.forEach { g ->
                 add(FindsEntry.Header(g))
-                if (g.id !in collapsed) g.finds.forEach { add(FindsEntry.One(it, g.agent)) }
+                if (g.id !in collapsed) {
+                    val all = g.id in expanded
+                    (if (all) g.finds else g.finds.take(PER_SCOUT)).forEach { add(FindsEntry.One(it, g.agent)) }
+                    if (g.finds.size > PER_SCOUT) add(FindsEntry.More(g, all))
+                }
             }
             else -> flat.forEach { add(FindsEntry.One(it, null)) }
         }
@@ -200,14 +210,20 @@ fun FindsScreen() {
         show = FindsShow.ALL
         Router.focusFind = null
         groupFinds(ProductMatch.group(filterFinds(store.state.finds, FindsShow.ALL)).map { it.lead }, store.state.agents, sort)
-            .firstOrNull { g -> g.finds.any { it.id == id } }?.let { collapsed.remove(it.id) }
+            .firstOrNull { g -> g.finds.any { it.id == id } }?.let { collapsed.remove(it.id); if (it.id !in expanded) expanded.add(it.id) }
         delay(250)
         // Recomputed after the filter change has been applied.
         val all = ProductMatch.group(filterFinds(store.state.finds, FindsShow.ALL)).map { it.lead }
         val keys = buildList<List<String>> {
             when {
                 grid -> sortFinds(all, sort).chunked(2).forEach { row -> add(row.map { it.id }) }
-                grouped -> groupFinds(all, store.state.agents, sort).forEach { g -> add(emptyList()); if (g.id !in collapsed) g.finds.forEach { add(listOf(it.id)) } }
+                grouped -> groupFinds(all, store.state.agents, sort).forEach { g ->
+                    add(emptyList())
+                    if (g.id !in collapsed) {
+                        (if (g.id in expanded) g.finds else g.finds.take(PER_SCOUT)).forEach { add(listOf(it.id)) }
+                        if (g.finds.size > PER_SCOUT) add(emptyList())
+                    }
+                }
                 else -> sortFinds(all, sort).forEach { add(listOf(it.id)) }
             }
         }
@@ -250,6 +266,12 @@ fun FindsScreen() {
                 is FindsEntry.Header -> {
                     val isCollapsed = e.g.id in collapsed
                     SectionHeader(e.g, isCollapsed) { if (isCollapsed) collapsed.remove(e.g.id) else collapsed.add(e.g.id) }
+                }
+                is FindsEntry.More -> Row(Modifier.fillMaxWidth().clickable { if (e.all) expanded.remove(e.g.id) else expanded.add(e.g.id) }
+                    .padding(vertical = 6.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                    Txt(if (e.all) "Show fewer" else "See ${e.g.finds.size - PER_SCOUT} more from this scout", size = T.caption, color = T.accent, weight = FontWeight.SemiBold)
+                    Spacer(Modifier.width(4.dp))
+                    Icon(if (e.all) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = T.accent, modifier = Modifier.size(16.dp))
                 }
                 is FindsEntry.One -> FindListRow(e.f, e.agent, highlighted == e.f.id, alsoAt[e.f.id] ?: 0) { opened = e.f.id }
                 is FindsEntry.Tiles -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -506,6 +528,7 @@ private fun FindListRow(find: Find, groupAgent: Agent?, highlighted: Boolean, al
             (find.why.firstOrNull { !it.startsWith("Discovery") && it.isNotEmpty() } ?: find.why.firstOrNull())?.let {
                 Txt(it, size = T.caption, color = T.green.copy(alpha = 0.9f), maxLines = 1)
             }
+            StoreButton(item, find.id, "finds_row", Modifier.padding(top = 3.dp))
         }
         Spacer(Modifier.width(8.dp))
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -518,6 +541,31 @@ private fun FindListRow(find: Find, groupAgent: Agent?, highlighted: Boolean, al
         }
     }
     if (askingWhy) PassDialog(find, item, agent, onDone = {}, onDismiss = { askingWhy = false })
+}
+
+/** One tap to the store's page, named after the store ("eBay ↗"), on every find in the list. Nothing for samples,
+ *  search pages or things not out yet (those open the find instead). */
+@Composable
+private fun StoreButton(item: Item, findID: String, from: String, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val link = BuyLink.url(item) ?: return
+    if (isUpcoming(item) || item.source.isBlank()) return
+    val name = storeShortName(item.source)
+    Row(modifier.clip(CircleShape).background(T.gradient).clickable {
+        Analytics.track(AnalyticsEvent.CHECKOUT_OPENED, mapOf("category" to item.category.raw, "toStore" to true, "from" to from))
+        Router.buyOpened = findID
+        openUrl(context, BuyLink.tracked(item, from) ?: link)
+    }.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+        Txt(name, size = T.caption, weight = FontWeight.SemiBold, color = T.accentInk, maxLines = 1)
+        Spacer(Modifier.width(3.dp))
+        Icon(Icons.Filled.ArrowOutward, "Open at $name", tint = T.accentInk, modifier = Modifier.size(12.dp))
+    }
+}
+
+/** "Kith (ships from UK)" → "Kith"; long names cut short. */
+private fun storeShortName(source: String): String {
+    val s = source.substringBefore(" (ships").trim()
+    return if (s.length > 16) s.take(15) + "…" else s
 }
 
 /** One find in the grid: a big photo with its match, title, store · price, ✕ and ♥. */
