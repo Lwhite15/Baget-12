@@ -349,8 +349,8 @@
       "card": "Scent Hunter",
       "items": [],
       "chats": [
-        "Scent Hunter|Find me one clean skin scent under $100 that smells far more expensive. Add it to my Finds and tell me the price.",
-        "Scent Hunter|Now the designer or niche scent it smells closest to. Add it to my Finds and tell me the price."
+        "Scent Hunter|Find me one clean skin scent from a house I've probably never heard of. Add it to my Finds and tell me the price.",
+        "Scent Hunter|Now one more from a different niche house that takes the same idea somewhere new. Add it to my Finds and tell me the price."
       ]
     },
     {
@@ -359,7 +359,7 @@
       "items": [],
       "chats": [
         "Sneaker Scout|Find me one pair of New Balance that works with wide-leg trousers, and tell me why. Add it to my Finds and tell me the price.",
-        "Sneaker Scout|Now one pair nobody else in the room will be wearing, under $200. Add it to my Finds and tell me the price."
+        "Sneaker Scout|Now one pair nobody else in the room will be wearing. Add it to my Finds and tell me the price."
       ]
     },
     {
@@ -367,8 +367,8 @@
       "card": "Sneaker Scout",
       "items": [],
       "chats": [
-        "Sneaker Scout|Build me a winter outfit. Start with one jacket under $250. Add it to my Finds and tell me the price.",
-        "Sneaker Scout|Now one pair of wide-leg trousers to wear with it, under $150. Add it to my Finds and tell me the price.",
+        "Sneaker Scout|Build me a winter outfit. Start with one jacket from a brand I wouldn't have found myself. Add it to my Finds and tell me the price.",
+        "Sneaker Scout|Now one pair of wide-leg trousers to wear with it. Add it to my Finds and tell me the price.",
         "Scent Hunter|My look is a winter jacket and wide-leg trousers. Find one fragrance that fits it. Add it to my Finds and tell me the price."
       ]
     },
@@ -380,7 +380,7 @@
         "Brick Vault|#2"
       ],
       "chats": [
-        "Brick Vault|I want one LEGO set I'll still be proud to display in 10 years. Under $300. What should I get and why? Add it to my Finds and tell me the price.",
+        "Brick Vault|I want one LEGO set I'll still be proud to display in 10 years, one most people don't know about. What should I get and why? Add it to my Finds and tell me the price.",
         "Brick Vault|What's the rarest LEGO set you've found for me so far, and what makes it rare?"
       ]
     },
@@ -407,8 +407,8 @@
       "card": "Sneaker Scout",
       "items": [],
       "chats": [
-        "Sneaker Scout|I'm wearing all black to a party. Find one jacket that makes the outfit, under $250. Add it to my Finds and tell me the price.",
-        "Sneaker Scout|Now one knit or shirt to wear under it, under $120. Add it to my Finds and tell me the price.",
+        "Sneaker Scout|I'm wearing all black to a party. Find one jacket that makes the outfit. Add it to my Finds and tell me the price.",
+        "Sneaker Scout|Now one knit or shirt to wear under it, from a label I've never heard of. Add it to my Finds and tell me the price.",
         "Scent Hunter|I'm wearing all black to a party. Find one fragrance that fits the outfit. Add it to my Finds and tell me the price."
       ]
     },
@@ -420,7 +420,7 @@
         "Card Vault|#2"
       ],
       "chats": [
-        "Card Vault|Find me the one Pokémon card with the best artwork under $50. Add it to my Finds and tell me the price.",
+        "Card Vault|Find me the one Pokémon card with artwork most people have never seen. Add it to my Finds and tell me the price.",
         "Card Vault|What's the rarest Pokémon card you've found for me so far, and what makes it rare?"
       ]
     }
