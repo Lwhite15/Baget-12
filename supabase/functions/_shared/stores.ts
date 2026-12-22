@@ -120,6 +120,13 @@ export async function shopifyProducts(domain: string, knownCurrency: string | nu
   const headers = { "User-Agent": "Mozilla/5.0 (compatible; BagetBot/1.0; +https://shopbaget.com/)", Accept: "application/json" };
   let currency = knownCurrency;
   if (!currency) {
+    // meta.json gives the store's own currency, the one products.json prices in. cart.js answers in the visitor's
+    // currency, so a UK store reached from the US says USD while listing pounds: only a fallback.
+    const m = await fetchFn(`https://${domain}/meta.json`, { headers, signal: AbortSignal.timeout(8000) }).catch(() => null);
+    const meta = m?.ok ? await m.json().catch(() => null) as { currency?: string } | null : null;
+    if (meta?.currency && /^[A-Z]{3}$/.test(meta.currency)) currency = meta.currency;
+  }
+  if (!currency) {
     const c = await fetchFn(`https://${domain}/cart.js`, { headers, signal: AbortSignal.timeout(8000) }).catch(() => null);
     if (!c?.ok) return null;
     const cart = await c.json().catch(() => null) as { currency?: string } | null;

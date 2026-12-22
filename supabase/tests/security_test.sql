@@ -1194,3 +1194,20 @@ select t.ok((select coalesce(max(o) filter (where f ->> 'category' = 'sneakers')
                from jsonb_array_elements(public.cover_finds(12) -> 'finds') with ordinality as x(f, o)), 'sneakers come after the other covers');
 select t.ok(public.is_banned_goods('Geissele Automatics Super Charging Handle - Black') and public.is_banned_goods('B5 Systems Bravo Stock https://www.primaryarms.com/x')
             and not public.is_banned_goods('Rosen Lounge Chair'), 'gun parts filed as furniture count as banned goods; chairs don''t');
+
+-- Overseas stores: local prices converted to dollars, and the card says where it ships from.
+reset role;
+insert into public.fx_rates (currency, usd, updated_at) values ('GBP', 1.25, now()) on conflict (currency) do update set usd = 1.25;
+insert into public.listings (fingerprint, title, brand, category, url, image_url, price, source) values
+  ('intl|1', 'Intl Test Stan Smith', 'adidas', 'sneakers', 'https://uk.intltest.com/products/stan', 'https://img.example/i1.jpg', 80, 'Intltest'),
+  ('intl|2', 'Intl Test Watch', 'Sinn', 'watches', 'https://intltest.de/356', 'https://img.example/i2.jpg', 1000, 'Sinn'),
+  ('intl|3', 'Intl Test US Shoe', 'Nike', 'sneakers', 'https://intltest.com/p/1', 'https://img.example/i3.jpg', 120, 'Intltest US');
+select t.ok((select price = 100 and orig_price = 80 and orig_currency = 'GBP' and source = 'Intltest (ships from UK)' from public.listings where fingerprint = 'intl|1'),
+            'a UK store''s price is converted to dollars and labelled');
+select t.ok((select orig_currency = 'EUR' and orig_price = 1000 and source like '%ships from Europe%' from public.listings where fingerprint = 'intl|2'),
+            'a .de store is marked as euros and labelled, priced in dollars only with a known rate');
+select t.ok((select orig_currency is null and price = 120 and source = 'Intltest US' from public.listings where fingerprint = 'intl|3'),
+            'US stores are left alone');
+update public.listings set price = 90 where fingerprint = 'intl|1';
+select t.ok((select price = 90 and orig_currency = 'GBP' from public.listings where fingerprint = 'intl|1'),
+            'a later dollar price on a converted listing is kept, not converted twice');
