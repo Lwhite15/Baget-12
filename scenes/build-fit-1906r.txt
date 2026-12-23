@@ -1,0 +1,13 @@
+Scene: build-fit-1906r ("Build the fit", sneaker day, discovery brands). Fresh. Fits Larry's Dec 22 rule if the close-ups stay on the brands and why they fit, never the prices.
+Recorded: 2026-12-23 01:50 UTC, Baget demo account, real app, real scout answer. 1206x2622, 30 fps constant, no audio, 91 s (the last 4 s hold the final frame).
+Ask (typed in the chat, no budget): "I just got the New Balance 1906R in silver. Build me a whole outfit around them with brands I probably don't know yet: pants, a top and a jacket. Add them to my Finds and tell me why each fits."
+Answer (full text; on screen from about 84 s to the end, shown scrolled to its bottom, so the pants paragraph is mostly above the top of the screen):
+"Two of the three pieces are in your Finds. The jacket isn't, because I couldn't find a single product page to flag.
+The pants are the Norse Projects Evald Work Pant in slate grey. It's a relaxed cut in garment-dyed mercerized cotton, with a zip fly and drawstring waist. [price lines] The slate grey and straight leg let your silver 1906Rs stand out without clashing. ...
+The top is the Merz b. Schwanen 2S14 heavyweight tee [price]. It's a loopwheeled German tee that has a cult following in menswear circles for its construction. In an off-white shade, it's the understated-luxury base layer that keeps the grey and silver quiet. [cap line]
+For the jacket, I'd go with a Gramicci Herringbone Hooded Jacket in umber. Gramicci is an outdoor brand that's popular on the streets of Tokyo. The warm earthy tone would make cool silver and slate look deliberate. [price and cap lines]"
+Below it: "Flagged Norse Projects Evald Work Pant - Slate Grey in your Finds", "Updated your profile", "Flagged Merz b. Schwanen 2S14 Loopwheeled Relaxed Fit Heavyweight T-Shirt in your Finds".
+On screen at the final frame (source pixels, approx): "stand out without clashing" y 380-450; Merz b. Schwanen paragraph y 600-1010 (use "loopwheeled German tee that has a cult following" lines, about y 650-770, not the "$175" or "$180 cap" lines); Gramicci paragraph y 1090-1580 (use "Gramicci is an outdoor brand that's popular on the streets of Tokyo", about y 1200-1250, not the price lines from y 1340); flags y 1800-2070.
+DON'T show: any price, "$180 cap", "splurge", or the Margaret Howell / Pilgrim prices. The jacket wasn't saved to Finds; don't claim it was.
+Timeline (seconds): 0-12 app launching, 12-30 Today (Le Labo Santal 33 pick, not for this Reel), 30 Scouts tab, 31 Sneaker Scout chat opens, 32-41 the ask is typed, 42 sent, 42-83 "Thinking...", 84 answer appears.
+Hook idea: "Silver 1906Rs. Brands I'd never heard of." Payoff: Norse Projects, Merz b. Schwanen (cult loopwheeled German tee), Gramicci (Tokyo street favorite).
