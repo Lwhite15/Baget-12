@@ -1,0 +1,12 @@
+SCENE autoplay Sneaker Scout|I just got the New Balance 1906R in silver. Build me a whole outfit around them with brands I probably don't know yet: pants, a top and a jacket. Add them to my Finds and tell me why each fits. 1797991175
+app.baget.ios: 6811
+after 78s: autoplay-done autoplay-sent autoplay-start 
+ANSWER: Two of the three pieces are in your Finds. The jacket isn't, because I couldn't find a single product page to flag.
+
+The pants are the Norse Projects Evald Work Pant in slate grey. It's a relaxed cut in garment-dyed mercerized cotton, with a zip fly and drawstring waist. The listing says $151, marked down from $192. The slate grey and straight leg let your silver 1906Rs stand out without clashing. The page lists S to XL, so check the size guide before you buy.
+
+The top is the Merz b. Schwanen 2S14 heavyweight tee at $175. It's a loopwheeled German tee that has a cult following in menswear circles for its construction. In an off-white shade, it's the understated-luxury base layer that keeps the grey and silver quiet. It's just under your $180 cap, so it's a splurge for a tee.
+
+For the jacket, I'd go with a Gramicci Herringbone Hooded Jacket in umber. Gramicci is an outdoor brand that's popular on the streets of Tokyo. The warm earthy tone would make cool silver and slate look deliberate. I haven't confirmed a price or your size for it, though. The Margaret Howell overshirt I saw was $295 and the Pilgrim one was $189.99, so both are over your cap.
+
+Want me to dig up one specific Gramicci jacket with a price and your size in stock?
