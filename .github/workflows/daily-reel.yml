@@ -57,7 +57,8 @@ jobs:
   record:
     needs: gate
     if: needs.gate.outputs.go == 'true'
-    runs-on: xcode-27
+    # Dec 23: the xcode-27 runner stopped picking up jobs on Dec 22, so this branch tries GitHub's standard macOS image.
+    runs-on: macos-26
     timeout-minutes: 95
     env:
       PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
