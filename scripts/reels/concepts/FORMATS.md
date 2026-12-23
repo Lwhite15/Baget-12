@@ -33,6 +33,12 @@ didn't know existed, makers you'd never have searched for. If an ask on screen n
 highlight it or repeat it. Retired for this reason: Under budget, My AI wouldn't let me settle, Same vibe for less, Dream
 vs. budget, Skip this, buy that, The $X look for $Y, and any "$N" budget hook card.
 
+**Larry, Dec 23 2026: legacy scouts, photo-led, every day.** After the Dec 23 "brands I'd never heard of" Reel (a fresh chat,
+no photos): "No photos and still brand new scout material… I keep telling you the same things over and over again." Every
+Reel is built on a long-hunting (legacy) scout's own finds and opens on a product photo. A brand-new chat is never the
+subject; if the day's footage has no unused legacy find with a photo, record one (Daily reel with feature=scout) instead of
+cutting a chat. Never repeat a find already in LOG.md.
+
 ## How a day works
 
 1. The scheduled "Daily reel" run records the day's footage plan (features.json "concept_days") onto the `footage`
