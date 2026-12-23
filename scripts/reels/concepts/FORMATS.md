@@ -136,4 +136,11 @@ vs. budget, Skip this, buy that, The $X look for $Y, and any "$N" budget hook ca
   Lead with taste and fit, never the budget: crop any "cap" or "under your $X" line. A sent ask that is on screen for
   only a few frames can be held: export one frame as a 3 s still and concat it into the src.
 
+- **Brands I'd never heard of**: one sneaker the viewer owns, a chat asking for a whole outfit "with brands I probably don't know
+  yet". Hook card with the sneaker's name ("1906R / My AI scout built a fit around them from brands I'd never heard of"), the
+  ask up close, the thinking sped up (caption the real reply time), then per piece a one-line close-up of the brand and a
+  close-up of why it fits or what the brand is in the scout's words (crop every price line: zoom rows can stop just above one),
+  then the "Flagged ... in your Finds" lines. Don't claim a piece was saved unless its flag shows. For bigger text, crop the
+  answer column (~x 75-1015) and scale to 1206 wide; append an uncropped, padded copy of the ask for bubbles that run wider.
+
 New formats are welcome. Write them down here when one works.
