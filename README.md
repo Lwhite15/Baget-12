@@ -16,3 +16,9 @@ Real screen recordings of the Baget app on the demo account. The app types each 
 - sneaker-knows-me-asics: built as the Dec 20 final; treat it as used.
 - build-fit-samba: used Dec 21.
 - dupe-aventus, dupe-loewe-ballet: RETIRED (Dec 22, Larry's rule). Do not use.
+
+
+## Product photos in every Reel (Larry, Dec 23)
+Every Reel shows product photos from the app. Each scene's .txt lists them under "Photos:" (files in Baget's public product-photos bucket).
+After build.py makes the cut, run tools/photo_cards.py with a spec naming each card's photos and its time span; cards sit in rows 618..983,
+between the headline and the chat close-up. If a scene has no Photos line, look its products up in Baget's listings before using it.

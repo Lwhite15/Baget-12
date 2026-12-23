@@ -6,3 +6,9 @@ Second paragraph (price talk, against Larry's rule; it is BLURRED in this clip f
 Close-up guide (final frame, source pixels): the ask bubble is about y 180-340; the first answer paragraph about y 370-660 (name and house at the top, notes, then "Tobacco Vanille side of your taste" and "nod to Mojave Ghost and Another 13"). The blurred price paragraph sits below it; keep close-ups above it.
 Timeline (seconds): 0-10 app launching, 11-27 Today (Le Labo Santal 33 pick, not for this Reel), 28 Scouts tab, then the Scent Hunter chat opens, 29-40 the ask is typed, 40.5 sent, 41-72 "Thinking...", 72.5 answer appears.
 Hook idea: "Loved Tobacco Vanille, Mojave Ghost and Another 13. Never heard of the 4th." Payoff: Argos, a small Florentine house, and why it fits, in the scout's words. No prices on screen.
+
+Photos (Baget's product-photos bucket, https://mzefxjyqiqgsblrsbrit.supabase.co/storage/v1/object/public/product-photos/<file>):
+- argos: e33340fd1c261d1a0c34cc5d2e6411b6.jpg (Argos Triumph of Bacchus, the scout's saved find; a 5 ml sample spray)
+- tv: bf92610670f4451d434af7c9d15889d8.webp (Tom Ford Tobacco Vanille)
+- mg: ed3940649781f80ebcdd5d363a31df24.webp (Byredo Mojave Ghost)
+- a13: 9721cc9fcd97131fe064ed61ae7b7950.webp (Le Labo Another 13)
