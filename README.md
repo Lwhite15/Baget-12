@@ -10,6 +10,7 @@ Real screen recordings of the Baget app on the demo account. The app types each 
 - Never reuse a scene that is in the run logs (scripts/reels/concepts/LOG.md and /mnt/project-files/baget-reels/LOG.md).
 
 ## Reserved scenes
+- scent-unknown-house: fresh discovery chat (Argos Triumph of Bacchus), for Wed Dec 23. Use only the first answer paragraph.
 - gift-scent-cozy: turned down by Larry Dec 20. Do not use.
 - sneaker-knows-me-asics: built as the Dec 20 final; treat it as used.
 - build-fit-samba: used Dec 21.
