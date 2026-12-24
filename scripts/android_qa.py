@@ -137,6 +137,10 @@ def hide_keyboard(heading):
         x, y = center(nd)
         adb("shell", "input", "tap", str(x), str(y))
     time.sleep(0.8)
+    # Still up (tapping text doesn't drop focus on Android): Back closes just the keyboard while it's showing.
+    if "mInputShown=true" in adb("shell", "dumpsys", "input_method"):
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(0.8)
 
 
 def tap_field(desc, timeout=8):
