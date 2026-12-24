@@ -86,6 +86,9 @@ struct OnboardingView: View {
     @State private var picked: Set<Category> = []
     @State private var extras: Set<String> = []
     @State private var text = ""
+    /// Setup's typed boxes: what each first scout should hunt, in their own words (Scout 1 required, Scout 2 optional).
+    @State private var scoutTexts = ["", ""]
+    @FocusState private var focusedBox: Int?
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var tileMenu: Int?
     @State private var replacing: Int?
@@ -127,7 +130,7 @@ struct OnboardingView: View {
             LitBackground()
             VStack(alignment: .leading, spacing: 18) {
                 // The first screen and the end need no progress bar; the optional tuning steps (1 to 3) show 3.
-                if (1...3).contains(step) {
+                if (1...2).contains(step) {
                     HStack {
                         ForEach(1...3, id: \.self) { i in Capsule().fill(i <= step ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.glass)).frame(height: 4) }
                     }
@@ -191,53 +194,69 @@ struct OnboardingView: View {
     }
     private var ownWords: Bool { !text.trimmingCharacters(in: .whitespaces).isEmpty }
 
+    /// The starts of sentences under the boxes, for anyone who freezes at an empty box: a tap drops one in and they write the rest.
+    private static let starters = [String(localized: "Sneakers in size "), String(localized: "Fragrances like "), String(localized: "Vintage furniture, "),
+                                   String(localized: "Pokémon and LEGO: "), String(localized: "Outdoor gear for ")]
+    private var descriptions: [String] { scoutTexts.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { $0.count >= 2 } }
+    private var firstReady: Bool { scoutTexts[0].trimmingCharacters(in: .whitespacesAndNewlines).count >= 3 }
+
+    private func useStarter(_ s: String) {
+        let box = focusedBox ?? (scoutTexts[0].trimmingCharacters(in: .whitespaces).isEmpty ? 0 : 1)
+        if scoutTexts[box].trimmingCharacters(in: .whitespaces).isEmpty { scoutTexts[box] = s } else { scoutTexts[box] += (scoutTexts[box].hasSuffix(" ") ? "" : ". ") + s }
+        focusedBox = box
+    }
+
+    private func scoutBox(_ i: Int) -> some View {
+        let on = focusedBox == i
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: "dot.radiowaves.left.and.right").font(.caption.weight(.bold))
+                Text("Scout \(i + 1)").font(.caption.weight(.bold))
+                if i > 0 { Text("· optional").font(.caption).foregroundStyle(Theme.muted) }
+            }
+            .foregroundStyle(Theme.accent)
+            ZStack(alignment: .topLeading) {
+                if scoutTexts[i].isEmpty {
+                    Text(i == 0 ? String(localized: "e.g. Niche fragrances, woody and smoky. Love Tobacco Vanille, nothing too sweet.")
+                                : String(localized: "e.g. Retro runners in size 10.5. New Balance and Salomon, earthy colors, no Jordans."))
+                        .font(.subheadline).foregroundStyle(Theme.muted.opacity(0.8)).padding(.top, 8).padding(.leading, 5)
+                        .accessibilityHidden(true)
+                }
+                TextEditor(text: Binding(get: { scoutTexts[i] }, set: { scoutTexts[i] = String($0.prefix(600)) }))
+                    .font(.subheadline).foregroundStyle(Theme.ink).scrollContentBackground(.hidden)
+                    .frame(minHeight: 70, maxHeight: 110)
+                    .focused($focusedBox, equals: i)
+                    .accessibilityLabel(String(localized: "What should scout \(i + 1) hunt?"))
+                    .accessibilityIdentifier("scoutText\(i + 1)")
+            }
+            if !scoutTexts[i].isEmpty {
+                Text("\(scoutTexts[i].count)/600").font(.caption2).foregroundStyle(Theme.muted).frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+        .padding(12)
+        .background(Theme.glass, in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(on ? Theme.accent : Theme.line, lineWidth: on ? 1.5 : 1))
+        .contentShape(Rectangle())
+        .onTapGesture { focusedBox = i }
+    }
+
     private var interests: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("What should your scouts hunt?").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
+            Text("Tell your scouts what you're into").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(store.scoutLimit >= 5 ? String(localized: "Tap a few. Each becomes a scout that hunts all day and learns what you like.")
-                                       : String(localized: "Tap 1 or 2. Each becomes a scout that hunts all day and learns what you like."))
+            Text("Describe your taste in your own words: brands, styles, sizes, what you never want. Each one becomes a scout.")
                 .font(.subheadline).foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                        ForEach(Self.tiles.indices, id: \.self) { i in
-                            let t = Self.tiles[i], on = isOn(t.category, t.extra)
-                            Button { toggle(t.category, t.extra) } label: {
-                                HStack(spacing: 10) {
-                                    Image(systemName: t.symbol).font(.body.weight(.semibold))
-                                        .foregroundStyle(on ? Theme.accentInk : Theme.accent)
-                                        .frame(width: 34, height: 34)
-                                        .background(on ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.glass), in: RoundedRectangle(cornerRadius: 10))
-                                    Text(t.category?.info.label ?? t.extra ?? "").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
-                                        .lineLimit(2).minimumScaleFactor(0.85).multilineTextAlignment(.leading)
-                                    Spacer(minLength: 0)
-                                }
-                                .padding(.horizontal, 12).frame(height: 66)
-                                .background(on ? Theme.accent.opacity(0.16) : Theme.glass, in: RoundedRectangle(cornerRadius: 16))
-                                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(on ? Theme.accent : Theme.line, lineWidth: on ? 1.5 : 1))
-                                .overlay(alignment: .topTrailing) {
-                                    if on { Image(systemName: "checkmark.circle.fill").font(.footnote).foregroundStyle(Theme.green).padding(6) }
-                                }
-                            }
-                            .buttonStyle(.plain)
-                            .opacity(!on && full ? 0.4 : 1)
-                            .accessibilityLabel(t.category?.info.label ?? t.extra ?? "")
-                            .accessibilityAddTraits(on ? .isSelected : [])
+                VStack(alignment: .leading, spacing: 12) {
+                    scoutBox(0)
+                    scoutBox(1)
+                    Text("Stuck? Tap one to start your sentence:").font(.caption).foregroundStyle(Theme.muted)
+                    FlowRow {
+                        ForEach(Self.starters, id: \.self) { st in
+                            Button { useStarter(st) } label: { Pill(text: st.trimmingCharacters(in: CharacterSet(charactersIn: " ,:")) + "…", selected: false) }
+                                .buttonStyle(.plain)
                         }
-                    }
-                    if full && store.isCloud && !store.isPro {
-                        Text("Free includes 2 scouts. You can go Pro any time for up to 5, hunting around the clock.")
-                            .font(.caption).foregroundStyle(Theme.muted)
-                    }
-                    if showAll { allInterests } else {
-                        Button { withAnimation(.snappy) { showAll = true } } label: {
-                            Text("+ More interests, or describe your own").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("moreInterests")
                     }
                 }
             }
@@ -247,29 +266,23 @@ struct OnboardingView: View {
                     .frame(height: 50)
             } else {
                 Button {
-                    Analytics.track(.setupFastStart, ["picked": pickedCount, "ownWords": ownWords])
+                    focusedBox = nil
+                    Analytics.track(.setupFastStart, ["boxes": descriptions.count, "chars": descriptions.joined().count])
                     build()
                 } label: {
-                    Text(pickedCount == 0 && !ownWords ? String(localized: "Pick at least one")
-                         : pickedCount == 0 ? String(localized: "Start hunting")
-                         : pickedCount == 1 ? String(localized: "Start hunting · 1 scout")
-                         : String(localized: "Start hunting · \(pickedCount) scouts"))
+                    Text(firstReady ? String(localized: "Start hunting") : String(localized: "Tell Scout 1 what to hunt"))
                 }
                 .buttonStyle(PrimaryButton())
-                .disabled(pickedCount == 0 && !ownWords)
+                .disabled(!firstReady)
                 .accessibilityIdentifier("startHunting")
-                if pickedCount > 0 || ownWords {
-                    Button { if picked.isEmpty { startQuiz() } else { withAnimation { step = 1 } } } label: {
-                        (Text("Tune my taste first").foregroundStyle(Theme.accent).fontWeight(.semibold)
-                         + Text(" (brands, sizes, about 1 min)").foregroundStyle(Theme.muted))
-                            .font(.footnote).frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(String(localized: "Tune my taste first"))
-                    .accessibilityIdentifier("tuneTaste")
-                } else {
-                    Text("You can add more or change them any time.").font(.footnote).foregroundStyle(Theme.muted).frame(maxWidth: .infinity)
+                Button { focusedBox = nil; withAnimation { step = 3 } } label: {
+                    Label(String(localized: "Add photos of things you love (optional)"), systemImage: "camera")
+                        .font(.footnote).foregroundStyle(Theme.muted).frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.plain)
+                .disabled(!firstReady)
+                .opacity(firstReady ? 1 : 0.5)
+                .accessibilityIdentifier("addPhotos")
             }
         }
     }
@@ -618,7 +631,7 @@ struct OnboardingView: View {
                     Button("Build without photos") { photos = []; pickerItems = []; build() }
                         .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent).frame(maxWidth: .infinity)
                 }
-                Button("Back") { withAnimation { step = picked.isEmpty ? 0 : 1 } }.font(.footnote).foregroundStyle(Theme.muted).frame(maxWidth: .infinity)
+                Button("Back") { withAnimation { step = 0 } }.font(.footnote).foregroundStyle(Theme.muted).frame(maxWidth: .infinity)
             }
         }
     }
@@ -634,6 +647,7 @@ struct OnboardingView: View {
         working = true
         Task { @MainActor in
             let ids = await store.onboard(categories: Array(picked), text: text.trimmingCharacters(in: .whitespacesAndNewlines), photos: photos,
+                                          descriptions: descriptions,
                                           liked: liked, passed: passed,
                                           vibes: vibes.mapValues { Array($0) }, budget: budget.flatMap { $0 > 0 ? $0 : nil },
                                           brands: brands.mapValues { Array($0) }, interests: Array(extras),

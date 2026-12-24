@@ -136,7 +136,7 @@ extension AppStore {
     }
 
     /// First-run setup: interests, an optional sentence and up to three photos -> your scouts, already searching.
-    func onboard(categories: [Category], text: String, photos: [UIImage], liked: [String] = [], passed: [String] = [],
+    func onboard(categories: [Category], text: String, photos: [UIImage], descriptions: [String] = [], liked: [String] = [], passed: [String] = [],
                  vibes: [Category: [String]] = [:], budget: Int? = nil, brands: [Category: [String]] = [:],
                  interests: [String] = [], sizes: [Category: String] = [:], department: String? = nil) async -> [String] {
         Analytics.track(.onboardingDone, ["categories": categories.count, "photos": photos.count, "text": !text.isEmpty, "rated": liked.count + passed.count])
@@ -147,6 +147,10 @@ extension AppStore {
             }
             for i in interests {
                 deploy(Agent(id: UUID().uuidString.lowercased(), name: "\(i.components(separatedBy: " ").first ?? i) Scout", mission: .custom(i.lowercased()),
+                             keywords: [], style: StyleProfile(traits: [], makers: [], creators: []), size: "", mode: .ask, voice: .chill))
+            }
+            for d in descriptions {
+                deploy(Agent(id: UUID().uuidString.lowercased(), name: "\(d.components(separatedBy: " ").first ?? d) Scout", mission: .custom(String(d.prefix(80)).lowercased()),
                              keywords: [], style: StyleProfile(traits: [], makers: [], creators: []), size: "", mode: .ask, voice: .chill))
             }
             return state.agents.map(\.id)
@@ -161,6 +165,7 @@ extension AppStore {
                                        "vibes": Dictionary(uniqueKeysWithValues: vibes.filter { !$0.value.isEmpty }.map { ($0.key.rawValue, $0.value) })]
             if let budget { body["budget"] = budget }
             if !interests.isEmpty { body["interests"] = interests }
+            if !descriptions.isEmpty { body["descriptions"] = descriptions }
             if let department { body["department"] = department }
             body["lang"] = AppLanguage.code
             if !sizes.isEmpty { body["sizes"] = Dictionary(uniqueKeysWithValues: sizes.map { ($0.key.rawValue, $0.value) }) }

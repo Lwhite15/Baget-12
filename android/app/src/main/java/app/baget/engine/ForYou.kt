@@ -245,12 +245,14 @@ suspend fun AppStore.broaden(agentID: String): String? {
 suspend fun AppStore.onboard(categories: List<Category>, text: String, photos: List<Bitmap>, liked: List<String> = emptyList(),
                              passed: List<String> = emptyList(), vibes: Map<Category, List<String>> = emptyMap(), budget: Int? = null,
                              brands: Map<Category, List<String>> = emptyMap(), interests: List<String> = emptyList(),
-                             sizes: Map<Category, String> = emptyMap(), department: String? = null): List<String> {
+                             sizes: Map<Category, String> = emptyMap(), department: String? = null,
+                             descriptions: List<String> = emptyList()): List<String> {
     Analytics.track(AnalyticsEvent.ONBOARDING_DONE, mapOf("categories" to categories.size, "photos" to photos.size, "text" to text.isNotEmpty(),
         "rated" to liked.size + passed.size))
     if (!isCloud) {
         for (c in categories) deploy(Agent(uuid(), "${c.info.label} Scout", Mission.Cat(c), size = sizes[c] ?: ""))
         for (i in interests) deploy(Agent(uuid(), "${i.split(" ").first()} Scout", Mission.Custom(i.lowercase())))
+        for (d in descriptions) deploy(Agent(uuid(), "${d.split(" ").first()} Scout", Mission.Custom(d.take(80).lowercase())))
         return state.agents.map { it.id }
     }
     val images = photos.take(3).map { mapOf("media_type" to "image/jpeg", "data" to Base64.encodeToString(Images.jpeg(Images.scaled(it, 1024), 75), Base64.NO_WRAP)) }
@@ -259,6 +261,7 @@ suspend fun AppStore.onboard(categories: List<Category>, text: String, photos: L
             "liked" to liked, "passed" to passed, "vibes" to vibes.filter { it.value.isNotEmpty() }.mapKeys { it.key.raw })
         if (budget != null) body["budget"] = budget
         if (interests.isNotEmpty()) body["interests"] = interests
+        if (descriptions.isNotEmpty()) body["descriptions"] = descriptions
         if (department != null) body["department"] = department
         body["lang"] = AppLanguage.code
         if (sizes.isNotEmpty()) body["sizes"] = sizes.mapKeys { it.key.raw }

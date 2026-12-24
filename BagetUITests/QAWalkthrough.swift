@@ -115,51 +115,29 @@ final class QAWalkthrough: XCTestCase {
         Thread.sleep(forTimeInterval: 3)
         snap("after-submit", wait: 0)
         let signed = Date()
-        _ = app.staticTexts["What should your scouts hunt?"].waitForExistence(timeout: 25)
+        _ = app.staticTexts["Tell your scouts what you're into"].waitForExistence(timeout: 25)
         timed("sign-up to setup", signed)
-        snap("setup-1-interests")
+        snap("setup-1-boxes")
 
-        // 1. Interests: two big tiles (one built-in category, one custom interest), then "More" and my own words.
-        // `last`: Today's For You chips ("Sneakers") sit behind the setup screen; the setup's own tile comes later in the tree.
-        tap("Sneakers", last: true); tap("Trading cards", last: true)
-        snap("setup-1-picked", wait: 0.5)
-        tap("Watches", last: true)   // over the free limit: should be blocked
-        snap("setup-1-third-pick", wait: 0.5)
-        tap("+ More interests, or describe your own", timeout: 3)
-        snap("setup-1-more", wait: 0.8)
-        app.swipeUp(velocity: .slow)
-        if tap("Describe your taste in your own words", timeout: 4) {
-            snap("setup-1-editor", wait: 1)
-            let editor = app.textViews.firstMatch
-            if editor.waitForExistence(timeout: 4) { editor.typeText("New Balance 990s and Salomon trail runners in earth tones, size 10.5. I also collect 90s hip hop vinyl, original pressings under $80.") }
-            snap("setup-1-editor-typed", wait: 0.5)
-            tap("Done")
-        }
+        // 1. Typed taste: Scout 1 by typing, Scout 2 started with a starter phrase and finished by typing.
+        let box1 = app.textViews["scoutText1"]
+        if box1.waitForExistence(timeout: 5) {
+            box1.tap()
+            box1.typeText("Niche fragrances, woody and smoky. Love Tobacco Vanille and Encre Noire, nothing too sweet.")
+        } else { note("MISSING Scout 1 box") }
+        snap("setup-1-scout1", wait: 0.5)
+        if tapContaining("Sneakers in size") {
+            let box2 = app.textViews["scoutText2"]
+            if box2.waitForExistence(timeout: 3) { box2.typeText("10.5, New Balance 990s and Salomon trail runners in earth tones, no Jordans.") }
+        } else { note("MISSING starter phrase") }
         snap("setup-1-typed", wait: 0.5)
-        if app.keyboards.count > 0 { app.swipeDown() }
-        // The full path: tune taste before building (the quick path is "Start hunting").
-        tap("Tune my taste first")
-        snap("setup-2-vibe")
-        // Pick a couple of whatever pills are on screen.
-        // Only brands at the top of the sheet: a forced tap on a pill further down can land on Back and close the sheet.
-        for l in ["New Balance", "Salomon"] { _ = tap(l, timeout: 2) }
-        snap("setup-2-picked", wait: 0.5)
-        if !tap("Next", timeout: 2) { tap("Skip") }
-        let quizStart = Date()
-        snap("setup-3-taste-check", wait: 4)
-        timed("taste check load", quizStart)
-        for i in 0..<6 { if !tap(i % 3 == 2 ? "Not for me" : "Love it", timeout: 4) { break }; if i == 1 { snap("setup-3-mid", wait: 1) } }
-        snap("setup-3-after")
-        if !tap("Next", timeout: 3) { tap("Done", timeout: 3) }
-        // Still on the first setup screen (the taste steps didn't open or closed): take the quick path, "Start hunting · N scouts".
-        if app.staticTexts["What should your scouts hunt?"].exists {
-            note("still on interests after the taste steps; tapping Start hunting")
-            _ = tapContaining("Start hunting")
-        }
+        if app.keyboards.count > 0 { tap("Tell your scouts what you're into") }
+        // The photo step (optional), then build without photos.
+        if !tap("Add photos of things you love (optional)", timeout: 3) { note("MISSING photos link"); _ = tapContaining("Start hunting") }
         snap("setup-4-photos")
         let build = Date()
         if !tap("Skip and build my scouts", timeout: 4) { tap("Build without photos") }
-        if app.staticTexts["What should your scouts hunt?"].exists { note("STUCK on interests: setup never started the hunt") }
+        if app.staticTexts["Tell your scouts what you're into"].exists { note("STUCK on the typed setup: it never started the hunt") }
         snap("setup-5-building", wait: 1)
         _ = app.staticTexts["Your scouts are hunting"].waitForExistence(timeout: 60) || app.staticTexts["First finds are in"].exists
         timed("build squad", build)

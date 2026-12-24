@@ -1440,6 +1440,31 @@ await test("easy for everyone: plain descriptions, and setup vibes and budget re
   assert.deepEqual(inserted[0].makers, ["Le Labo"]);
 });
 
+await test("setup's typed boxes make one scout each, in order, even if Claude merges them", async () => {
+  assert.deepEqual(hunt.cleanDescriptions(["  Niche woody fragrances  ", "x", 4, "Retro runners size 10.5"]), ["Niche woody fragrances", "Retro runners size 10.5"]);
+  assert.deepEqual(hunt.cleanDescriptions("nope"), []);
+  const inserted: any[] = [];
+  let sent = "";
+  reset([
+    [/auth\/v1\/user/, () => ok({ id: jumpman.user_id })],
+    [/api\.anthropic\.com/, (_u, _i, b) => { sent = JSON.stringify(b); return ok({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ agents: [
+      { name: "Smoke Scout", category: "fragrance", traits: ["woody", "smoky"], avoid: ["sweet"] }] }) }] }); }],
+    [/profiles\?select=plan/, () => ok([{ plan: "free", pro_until: null }])],
+    [/GET .*rest\/v1\/agents/, () => ok([])],
+    [/rest\/v1\/agents/, (_u, _i, b) => { inserted.push(b); return ok([{ id: `a${inserted.length}` }]); }],
+    [/rest\/v1\/profiles/, () => ok([{ display_name: "" }])],
+    [/rest\/v1\/notes/, () => new Response(null, { status: 201 })],
+  ]);
+  const res = await hunt.handler(post("hunt", { categories: [], text: "", descriptions: ["Niche fragrances, woody and smoky, nothing sweet", "Retro runners in size 10.5, New Balance and Salomon"] },
+    { Authorization: "Bearer user-jwt" }));
+  assert.equal(res.status, 200);
+  assert.match(sent, /2 separate scouts/);
+  assert.match(sent, /1\) \\"Niche fragrances/);
+  assert.equal(inserted.length, 2, "one scout per box");
+  assert.equal(inserted[0].mission_category, "fragrance");
+  assert.match(inserted[1].mission_custom, /Retro runners/);
+});
+
 await test("older finds get a plain description, and unsure stays empty", async () => {
   const updates: any[] = [];
   reset([

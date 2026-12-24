@@ -22,6 +22,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -89,6 +92,9 @@ internal fun quizCategories(text: String): Set<Category> {
 /** First run: what you're into, your taste, a quick taste check, optional photos, and your squad is built and hunting. */
 /** The big tiles on setup's first screen: what people's scouts cover most. Everything else is under "More interests". */
 private class SetupTile(val emoji: String, val category: Category? = null, val extra: String? = null)
+/** The starts of sentences under setup's boxes: a tap drops one in and they write the rest. */
+private val setupStarters = listOf("Sneakers in size ", "Fragrances like ", "Vintage furniture, ", "Pokémon and LEGO: ", "Outdoor gear for ")
+
 private val setupTiles = listOf(
     SetupTile("👟", Category.SNEAKERS), SetupTile("👕", Category.APPAREL), SetupTile("🧴", Category.FRAGRANCE), SetupTile("⌚", Category.WATCHES),
     SetupTile("🎴", extra = "Trading cards"), SetupTile("🏕️", extra = "Camping & outdoor"), SetupTile("💻", extra = "Tech & gadgets"), SetupTile("🛋️", Category.FURNITURE),
@@ -103,6 +109,11 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val picked = remember { mutableStateListOf<Category>() }
     val extras = remember { mutableStateListOf<String>() }
     var text by remember { mutableStateOf("") }
+    // Setup's typed boxes: what each first scout should hunt, in their own words (Scout 1 required, Scout 2 optional).
+    val scoutTexts = remember { mutableStateListOf("", "") }
+    var focusedBox by remember { mutableIntStateOf(-1) }
+    val descriptions = scoutTexts.map { it.trim() }.filter { it.length >= 2 }
+    val firstReady = scoutTexts[0].trim().length >= 3
     val photos = remember { mutableStateListOf<Bitmap>() }
     var working by remember { mutableStateOf(false) }
     var made by remember { mutableIntStateOf(0) }
@@ -161,7 +172,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
         store.scope.launch {
             val ids = store.onboard(picked.toList(), text.trim(), photos.toList(), liked.toList(), passed.toList(),
                 vibes.mapValues { it.value.toList() }, budget?.takeIf { it > 0 }, brands.mapValues { it.value.toList() }, extras.toList(),
-                sizes = sizes.mapValues { (c, z) -> Vibes.sizeValue(c, z, c in womens) }, department = department)
+                sizes = sizes.mapValues { (c, z) -> Vibes.sizeValue(c, z, c in womens) }, department = department,
+                descriptions = scoutTexts.map { it.trim() }.filter { it.length >= 2 })
             working = false
             made = ids.size
             pushOn = Notifier.allowed(context)
@@ -180,88 +192,61 @@ fun OnboardingScreen(onDone: () -> Unit) {
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         // The first screen and the end need no progress bar; the optional tuning steps (1 to 3) show 3.
-        if (step in 1..3) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (step in 1..2) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (i in 1..3) Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(if (i <= step) T.gradient else androidx.compose.ui.graphics.SolidColor(T.glass.copy(alpha = 0.2f))))
         }
         when (step) {
             0 -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                fun toggle(c: Category?, x: String?) {
-                    if (c != null) { if (c in picked) picked.remove(c) else if (!full) picked.add(c) }
-                    if (x != null) { if (x in extras) extras.remove(x) else if (!full) extras.add(x) }
+                fun useStarter(st: String) {
+                    val box = if (focusedBox >= 0) focusedBox else if (scoutTexts[0].isBlank()) 0 else 1
+                    scoutTexts[box] = if (scoutTexts[box].isBlank()) st else scoutTexts[box] + (if (scoutTexts[box].endsWith(" ")) "" else ". ") + st
+                    focusedBox = box
                 }
-                Txt("What should your scouts hunt?", size = 30.sp, weight = FontWeight.Black)
-                Txt(if (store.scoutLimit >= 5) "Tap a few. Each becomes a scout that hunts all day and learns what you like."
-                    else "Tap 1 or 2. Each becomes a scout that hunts all day and learns what you like.", color = T.muted)
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    // The big tiles: what people's scouts cover most. Everything else is under "More interests".
-                    setupTiles.chunked(2).forEach { pair ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            pair.forEach { t ->
-                                val on = t.category?.let { it in picked } ?: (t.extra in extras)
-                                val shape = RoundedCornerShape(16.dp)
-                                Row(Modifier.weight(1f).height(66.dp).alpha(if (!on && full) 0.4f else 1f).clip(shape)
-                                    .background(if (on) T.accent.copy(alpha = 0.16f) else T.glass.copy(alpha = 0.12f))
-                                    .border(if (on) 1.5.dp else 1.dp, if (on) T.accent else T.line, shape)
-                                    .clickable { toggle(t.category, t.extra) }.padding(horizontal = 12.dp),
-                                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(if (on) T.gradient else androidx.compose.ui.graphics.SolidColor(T.glass.copy(alpha = 0.2f))),
-                                        contentAlignment = Alignment.Center) { Txt(t.emoji, size = 17.sp) }
-                                    Txt(t.category?.info?.label ?: t.extra ?: "", weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.weight(1f))
-                                    if (on) Icon(Icons.Filled.CheckCircle, null, tint = T.green, modifier = Modifier.size(16.dp))
-                                }
+                Txt("Tell your scouts what you're into", size = 30.sp, weight = FontWeight.Black)
+                Txt("Describe your taste in your own words: brands, styles, sizes, what you never want. Each one becomes a scout.", color = T.muted)
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    for (i in 0..1) {
+                        val on = focusedBox == i
+                        val shape = RoundedCornerShape(16.dp)
+                        Column(Modifier.fillMaxWidth().clip(shape).background(T.glass.copy(alpha = 0.12f))
+                            .border(if (on) 1.5.dp else 1.dp, if (on) T.accent else T.line, shape).padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Txt("Scout ${i + 1}", size = T.caption, weight = FontWeight.Bold, color = T.accent)
+                                if (i > 0) Txt(" · optional", size = T.caption, color = T.muted)
                             }
+                            Box {
+                                if (scoutTexts[i].isEmpty()) Txt(
+                                    if (i == 0) "e.g. Niche fragrances, woody and smoky. Love Tobacco Vanille, nothing too sweet."
+                                    else "e.g. Retro runners in size 10.5. New Balance and Salomon, earthy colors, no Jordans.",
+                                    size = T.body, color = T.muted.copy(alpha = 0.8f))
+                                androidx.compose.foundation.text.BasicTextField(scoutTexts[i], { scoutTexts[i] = it.take(600) },
+                                    textStyle = androidx.compose.ui.text.TextStyle(color = T.ink, fontSize = T.body),
+                                    cursorBrush = androidx.compose.ui.graphics.SolidColor(T.accent),
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 70.dp, max = 120.dp)
+                                        .onFocusChanged { if (it.isFocused) focusedBox = i else if (focusedBox == i) focusedBox = -1 }
+                                        .semantics { contentDescription = "What should scout ${i + 1} hunt?" })
+                            }
+                            if (scoutTexts[i].isNotEmpty()) Txt("${scoutTexts[i].length}/600", size = T.caption, color = T.muted, align = TextAlign.End, modifier = Modifier.fillMaxWidth())
                         }
                     }
-                    if (full && store.isCloud && !store.isPro) Txt("Free includes 2 scouts. You can go Pro any time for up to 5, hunting around the clock.", size = T.caption, color = T.muted)
-                    if (!showAll) {
-                        Txt("+ More interests, or describe your own", weight = FontWeight.SemiBold, color = T.accent, align = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().clickable { showAll = true }.padding(vertical = 6.dp))
-                    } else {
-                        val tileCats = setupTiles.mapNotNull { it.category }.toSet(); val tileExtras = setupTiles.mapNotNull { it.extra }.toSet()
-                        interestGroups.forEach { g ->
-                            val cats = g.categories.filter { it !in tileCats }; val xs = g.extras.filter { it !in tileExtras }
-                            if (cats.isNotEmpty() || xs.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                                Txt(g.title, size = T.caption, weight = FontWeight.Black, color = T.muted, tracking = 1.1.sp)
-                                Flow {
-                                    cats.forEach { c -> val on = c in picked; Box(Modifier.alpha(if (!on && full) 0.4f else 1f)) { Pill(c.info.label, on) { toggle(c, null) } } }
-                                    xs.forEach { i -> val on = i in extras; Box(Modifier.alpha(if (!on && full) 0.4f else 1f)) { Pill(i, on) { toggle(null, i) } } }
-                                }
-                            }
-                        }
-                        Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            DetailsMatterCard()
-                            // Opens a full-height editor, so what you write stays readable while you type.
-                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(T.bg.copy(alpha = 0.6f))
-                                .border(1.dp, T.line, RoundedCornerShape(14.dp)).clickable { editingWords = true }.padding(12.dp),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Txt(text.ifEmpty { "Describe your taste in your own words" }, size = T.body, color = if (text.isEmpty()) T.muted else T.ink,
-                                    maxLines = 6, modifier = Modifier.weight(1f).heightIn(min = 66.dp))
-                                Icon(if (text.isEmpty()) Icons.Filled.EditNote else Icons.Filled.Edit, null, tint = T.accent)
-                            }
-                            ChangeAnyTimeNote()
-                        }
+                    Txt("Stuck? Tap one to start your sentence:", size = T.caption, color = T.muted)
+                    Flow {
+                        setupStarters.forEach { st -> Pill(st.trim(' ', ',', ':') + "…", false) { useStarter(st) } }
                     }
                 }
-                val ownWords = text.isNotBlank()
                 if (working) Row(Modifier.fillMaxWidth().height(50.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                     Spinner(); Spacer(Modifier.width(10.dp)); Txt("Building your scouts…", color = T.muted)
                 } else {
-                    val label = when {
-                        pickedCount == 0 && !ownWords -> "Pick at least one"
-                        pickedCount == 0 -> "Start hunting"
-                        pickedCount == 1 -> "Start hunting · 1 scout"
-                        else -> "Start hunting · $pickedCount scouts"
-                    }
-                    PrimaryButton(label, Modifier.fillMaxWidth(), enabled = pickedCount > 0 || ownWords) {
-                        Analytics.track(AnalyticsEvent.SETUP_FAST_START, mapOf("picked" to pickedCount, "ownWords" to ownWords))
+                    PrimaryButton(if (firstReady) "Start hunting" else "Tell Scout 1 what to hunt", Modifier.fillMaxWidth(), enabled = firstReady) {
+                        Analytics.track(AnalyticsEvent.SETUP_FAST_START, mapOf("boxes" to descriptions.size, "chars" to descriptions.sumOf { it.length }))
                         build()
                     }
-                    if (pickedCount > 0 || ownWords) {
-                        TextButton(onClick = { if (picked.isEmpty()) startQuiz() else step = 1 }, modifier = Modifier.fillMaxWidth()) {
-                            Txt("Tune my taste first", size = T.footnote, weight = FontWeight.SemiBold, color = T.accent)
-                            Txt(" (brands, sizes, about 1 min)", size = T.footnote, color = T.muted)
-                        }
-                    } else Txt("You can add more or change them any time.", size = T.footnote, color = T.muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                    TextButton(onClick = { if (firstReady) step = 3 }, modifier = Modifier.fillMaxWidth().alpha(if (firstReady) 1f else 0.5f)) {
+                        Icon(Icons.Filled.PhotoCamera, null, tint = T.muted, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Txt("Add photos of things you love (optional)", size = T.footnote, color = T.muted)
+                    }
                 }
             }
             1 -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -429,7 +414,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                     if (photos.isNotEmpty()) TextButton(onClick = { photos.clear(); build() }, modifier = Modifier.fillMaxWidth()) {
                         Txt("Build without photos", size = T.footnote, weight = FontWeight.SemiBold, color = T.accent)
                     }
-                    TextButton(onClick = { step = if (picked.isEmpty()) 0 else 1 }, modifier = Modifier.fillMaxWidth()) { Txt("Back", size = T.footnote, color = T.muted) }
+                    TextButton(onClick = { step = 0 }, modifier = Modifier.fillMaxWidth()) { Txt("Back", size = T.footnote, color = T.muted) }
                 }
             }
             else -> {

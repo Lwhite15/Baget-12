@@ -157,22 +157,30 @@ async function saveDepartment(userId: string, dept: "women" | "men") {
   await db.update("profiles", `id=eq.${userId}`, { settings: { ...(p?.settings ?? {}), department: dept } });
 }
 
+/** Setup's typed boxes: one description per first scout, 2 to 600 characters each, at most 5. */
+export const cleanDescriptions = (v: unknown) => Array.isArray(v)
+  ? v.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 600)).filter((x) => x.length >= 2).slice(0, 5) : [];
+
 /** Budget picked in setup: the most they'd usually spend on one item, or null for no limit. */
 export const cleanBudget = (v: unknown) => typeof v === "number" && v >= 10 && v <= 100000 ? Math.round(v) : null;
 
 async function onboard(userId: string, categories: string[], text: string, size: string | undefined, images: Img[],
                        liked: string[] = [], passed: string[] = [], vibes: Record<string, string[]> = {}, budget: number | null = null,
                        brands: Record<string, string[]> = {}, interests: string[] = [], sizes: Record<string, string> = {},
-                       department: "women" | "men" | null = null, lang = "en") {
+                       department: "women" | "men" | null = null, lang = "en", descriptions: string[] = []) {
   if (isAdultText(text)) text = "";
   interests = interests.filter((x) => !isAdultText(x));
+  descriptions = descriptions.filter((d) => !isAdultText(d));
   const cats = [...new Set(categories.filter((c) => (CATEGORIES as string[]).includes(c) && c !== "other"))].slice(0, 6);
-  if (!cats.length && !interests.length && !text) throw new HttpError(400, "Pick at least one thing you're into");
+  if (!cats.length && !interests.length && !text && !descriptions.length) throw new HttpError(400, "Tell your scouts what you're into");
   const picked = [...cats, ...interests];
   const content: Record<string, unknown>[] = images.map((im) => ({ type: "image", source: { type: "base64", media_type: im.media_type, data: im.data } }));
   content.push({ type: "text", text: `Someone is setting up their shopping scout app.
 They picked these interests: ${picked.length ? picked.join(", ") : "(none)"}.
 ${text ? `They also said: "${text}".` : ""}
+${descriptions.length ? `In their own words, they described ${descriptions.length === 1 ? "what their first scout should hunt" : `${descriptions.length} separate scouts`}:
+${descriptions.map((d, i) => `${i + 1}) "${d}"`).join("\n")}
+Make exactly one agent brief per description, in this order, before any for picked interests. Use the brands, styles, notes, sizes, budget and dislikes each one names (dislikes go in "avoid").` : ""}
 ${images.length ? `The ${images.length === 1 ? "photo shows" : `${images.length} photos show`} things they love. Read their taste from them (brands, styles, materials, colors, eras) and use it in the briefs where it fits.` : ""}
 ${liked.length ? `In a quick taste check they hearted: ${liked.join("; ")}. Use the makers, styles and materials these share.` : ""}
 ${passed.length ? `They passed on: ${passed.join("; ")}. Steer the briefs away from what these share.` : ""}
@@ -194,11 +202,13 @@ Use only what they said, picked or showed. Keep every list item short (1-4 words
   const res = await claude({ purpose: "onboarding", max_tokens: 6000, messages: [{ role: "user", content }] });
   const parsed = parseJSON<{ agents?: unknown[]; department?: unknown }>(textOf(res.content));
   const raw = (parsed?.agents ?? []).slice(0, 7);
+  // One scout per description, even if Claude merged two: any description left over gets its own brief from its words.
+  for (let i = raw.length; i < descriptions.length; i++) raw.push({ custom: descriptions[i].slice(0, 80) });
   // Who they shop for: what they picked in setup, else what Claude read from their words and photos. Every scout and
   // For You stick to that department from the first hunt on.
   const dept = department ?? (parsed?.department === "women" || parsed?.department === "men" ? parsed.department : null);
   if (dept) await saveDepartment(userId, dept).catch((e) => console.error("department", e));
-  const plans = raw.map((r) => cleanPlan(r, text || "Anything I'd love", size));
+  const plans = raw.map((r, i) => cleanPlan(r, descriptions[i] || text || "Anything I'd love", size));
   // Make sure every picked category got an agent, even if Claude skipped one.
   for (const c of cats) if (!plans.some((p) => p.category === c)) plans.push(cleanPlan({ category: c, name: `${c[0].toUpperCase()}${c.slice(1)} Scout` }, c, size));
   // Same for the other interests they tapped (as custom missions).
@@ -259,7 +269,7 @@ export const handler = handle(async (req) => {
   const user = await requireUser(req);
   await quota(user.id, "hunt", 20, 50);
   const body = await req.json().catch(() => ({})) as { text?: string; size?: string; categories?: string[]; images?: Img[]; liked?: string[]; passed?: string[];
-    vibes?: unknown; budget?: unknown; brands?: unknown; interests?: unknown; sizes?: unknown; department?: unknown; lang?: unknown };
+    vibes?: unknown; budget?: unknown; brands?: unknown; interests?: unknown; sizes?: unknown; department?: unknown; lang?: unknown; descriptions?: unknown };
   const text = (body.text ?? "").trim().slice(0, 1200);
   if (Array.isArray(body.categories)) {
     const images = (Array.isArray(body.images) ? body.images : [])
@@ -268,7 +278,7 @@ export const handler = handle(async (req) => {
       ? v.filter((x) => typeof x === "string" && x.trim()).map((x) => (x as string).trim().slice(0, 80)).slice(0, 12) : [];
     return json(await onboard(user.id, body.categories, text, body.size, images, titles(body.liked), titles(body.passed),
       cleanVibes(body.vibes), cleanBudget(body.budget), cleanVibes(body.brands, false), cleanInterests(body.interests), cleanSizes(body.sizes), cleanDepartment(body.department),
-      langCode(body.lang)));
+      langCode(body.lang), cleanDescriptions(body.descriptions)));
   }
   if (typeof (body as { broaden?: unknown }).broaden === "string") return json(await broaden(user.id, (body as { broaden: string }).broaden, langCode(body.lang)));
   if (text.length < 2) throw new HttpError(400, "Tell me what to hunt for");
