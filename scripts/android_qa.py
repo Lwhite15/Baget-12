@@ -130,9 +130,30 @@ def type_text(s):
         time.sleep(0.3)
 
 
-def hide_keyboard():
-    adb("shell", "input", "keyevent", "111")  # Escape closes the keyboard without leaving the screen
+def hide_keyboard(heading):
+    # Tap the screen's heading: Escape or Back would also close a sheet.
+    nd = find(heading, exact=True)
+    if nd is not None:
+        x, y = center(nd)
+        adb("shell", "input", "tap", str(x), str(y))
     time.sleep(0.8)
+
+
+def tap_field(desc, timeout=8):
+    """Tap the text field whose accessibility label is `desc` (not the visible caption above it)."""
+    end = time.time() + timeout
+    while time.time() < end:
+        for nd in nodes():
+            if (nd.get("content-desc") or "") == desc or ((nd.get("class") or "").endswith("EditText") and desc.lower() in (nd.get("text") or "").lower()):
+                x, y = center(nd)
+                adb("shell", "input", "tap", str(x), str(y))
+                log(f"tap field {desc}")
+                time.sleep(1)
+                return True
+        time.sleep(1)
+    log(f"MISSING field {desc}")
+    problems.append(f"missing field {desc}")
+    return False
 
 
 def screen_has(*texts):
@@ -151,11 +172,12 @@ def main():
     # Sign in with the test account (made by the workflow).
     tap("Sign in", timeout=15, exact=True, last=True, required=True)
     shot("email-sheet")
-    if tap("Email", exact=True, timeout=8):
+    wait_for("Welcome back.", timeout=10)
+    if tap_field("Email"):
         type_text(EMAIL)
-    if tap("Password", exact=True, timeout=4):
+    if tap_field("Password", timeout=4):
         type_text(PASSWORD)
-    hide_keyboard()
+    hide_keyboard("Welcome back.")
     shot("email-filled")
     tap("Sign in", exact=True, last=True, required=True)
     signed = time.time()
@@ -167,13 +189,13 @@ def main():
         return
 
     # Typed taste: Scout 1 typed, Scout 2 started with a starter phrase and finished by typing.
-    if tap("What should scout 1 hunt?", timeout=6, required=True):
+    if tap_field("What should scout 1 hunt?", timeout=6):
         type_text("Niche fragrances, woody and smoky. Love Tobacco Vanille and Encre Noire, nothing too sweet.")
-    hide_keyboard()
+    hide_keyboard("Tell your scouts what you're into")
     shot("setup-scout1")
     if tap("Sneakers in size", timeout=5, required=True):
         type_text("10.5, New Balance 990s and Salomon trail runners in earth tones, no Jordans.")
-    hide_keyboard()
+    hide_keyboard("Tell your scouts what you're into")
     shot("setup-typed")
     labs = " ".join(label(nd) for nd in nodes())
     if "Tobacco Vanille" not in labs or "New Balance" not in labs:
