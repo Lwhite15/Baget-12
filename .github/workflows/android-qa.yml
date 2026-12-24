@@ -1,0 +1,81 @@
+# Android QA walkthrough: a brand-new customer's first session on the real backend, on an emulator.
+# Uses the APK from the newest successful "Android" run on main (or run_id), makes a fresh email account
+# (qa-android-<run>@example.com, random password nobody sees), signs in, types two scouts' taste in setup, waits for the
+# first finds, checks Finds and the remove reasons, then deletes the account. Screenshots go to the qa-android branch.
+name: Android QA walkthrough
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Android workflow run to test (empty = newest successful run on main)"
+        default: ""
+permissions:
+  contents: write
+  actions: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which build
+        id: build
+        run: |
+          id="${{ inputs.run_id }}"
+          [ -n "$id" ] || id=$(gh run list -R "$GITHUB_REPOSITORY" -w android.yml -b main -s success -L 1 --json databaseId -q '.[0].databaseId')
+          sha=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json headSha -q .headSha)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "::notice::Testing the APK from Android run $id (commit ${sha:0:7})"
+      - uses: actions/download-artifact@v4
+        with:
+          name: baget-android
+          path: apk
+          run-id: ${{ steps.build.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Image tools
+        run: pip install --quiet pillow
+      - name: Test account
+        run: |
+          pw=$(python3 -c "import secrets,string; print('Qa' + ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(20)))")
+          echo "::add-mask::$pw"
+          echo "QA_PASSWORD=$pw" >> "$GITHUB_ENV"
+          echo "QA_EMAIL=qa-android-${GITHUB_RUN_ID}@example.com" >> "$GITHUB_ENV"
+          r=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "https://${PROJECT_REF}.supabase.co/auth/v1/signup" -H "apikey: ${SUPABASE_ANON_KEY}" \
+                -H "Content-Type: application/json" -d "$(jq -nc --arg e "qa-android-${GITHUB_RUN_ID}@example.com" --arg p "$pw" '{email:$e,password:$p,data:{full_name:"Claude Tester"}}')")
+          echo "::notice::sign-up HTTP $r"
+      - name: Walk through the app
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r "$(ls apk/*.apk | head -1)"
+            adb shell pm grant app.baget android.permission.POST_NOTIFICATIONS || true
+            OUT=qa-android python3 scripts/android_qa.py
+      - name: Delete the test account
+        if: always()
+        run: |
+          tok=$(curl -sS -X POST "https://${PROJECT_REF}.supabase.co/auth/v1/token?grant_type=password" -H "apikey: ${SUPABASE_ANON_KEY}" \
+                -H "Content-Type: application/json" -d "$(jq -nc --arg e "$QA_EMAIL" --arg p "$QA_PASSWORD" '{email:$e,password:$p}')" | jq -r '.access_token // empty')
+          [ -n "$tok" ] && curl -sS -o /dev/null -w "::notice::Test account deleted (HTTP %{http_code})\n" -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/delete-account" \
+            -H "Authorization: Bearer $tok" -H "apikey: ${SUPABASE_ANON_KEY}" -H "Content-Type: application/json" -d '{}' || true
+      - name: Put the screenshots on the qa-android branch
+        if: always()
+        timeout-minutes: 5
+        run: |
+          [ -d qa-android ] || exit 0
+          cd qa-android && git init -q && git checkout -q -b qa-android
+          git -c user.name="Baget CI" -c user.email="ci@baget.invalid" add . && git -c user.name="Baget CI" -c user.email="ci@baget.invalid" commit -qm "Android QA walkthrough ${GITHUB_RUN_ID}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:qa-android

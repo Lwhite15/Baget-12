@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Android QA walkthrough: a brand-new customer's first session on the real backend, on an emulator.
+
+Drives the installed app with adb and the accessibility tree (uiautomator dump): signs in with the test account,
+types two scouts' taste on the setup screen, waits for the first live finds, then checks Finds (best 5 per scout,
+store buttons) and the remove reasons. Screenshots and a steps.txt land in $OUT. Exits non-zero if a required
+check fails or the app crashes.
+
+Env: QA_EMAIL, QA_PASSWORD, OUT (folder), PKG (default app.baget).
+"""
+import os, re, subprocess, sys, time
+import xml.etree.ElementTree as ET
+
+PKG = os.environ.get("PKG", "app.baget")
+OUT = os.environ.get("OUT", "qa-android")
+EMAIL, PASSWORD = os.environ["QA_EMAIL"], os.environ["QA_PASSWORD"]
+os.makedirs(OUT, exist_ok=True)
+steps, problems = [], []
+n = 0
+t0 = time.time()
+
+
+def log(msg):
+    line = f"[{int(time.time() - t0):4d}s] {msg}"
+    steps.append(line)
+    print("QA: " + line, flush=True)
+
+
+def adb(*args, check=False):
+    return subprocess.run(["adb", *args], capture_output=True, text=True, check=check).stdout
+
+
+def crashed():
+    out = adb("logcat", "-d")
+    if "FATAL EXCEPTION" in out:
+        i = out.index("FATAL EXCEPTION")
+        problems.append("CRASH: " + out[i:i + 1500])
+        return True
+    if not adb("shell", "pidof", PKG).strip():
+        problems.append("CRASH: Baget stopped running")
+        return True
+    return False
+
+
+def shot(name):
+    global n
+    n += 1
+    adb("shell", "screencap", "-p", "/sdcard/qa.png")
+    path = os.path.join(OUT, f"{n:02d}-{name}.png")
+    adb("pull", "/sdcard/qa.png", path)
+    try:
+        from PIL import Image
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((540, 2000))
+        im.save(path[:-4] + ".jpg", quality=72)
+        os.remove(path)
+    except Exception as e:  # keep the png if Pillow isn't there
+        log(f"(thumbnail failed: {e})")
+    log(f"snap {n:02d}-{name}")
+
+
+def nodes():
+    for _ in range(3):
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        xml = adb("shell", "cat", "/sdcard/ui.xml")
+        if xml.strip().startswith("<?xml"):
+            try:
+                root = ET.fromstring(xml[xml.index("<hierarchy"):])
+                return list(root.iter("node"))
+            except Exception:
+                pass
+        time.sleep(1)
+    return []
+
+
+def label(nd):
+    return (nd.get("text") or "") + " | " + (nd.get("content-desc") or "")
+
+
+def find(text, exact=False, last=False):
+    hits = []
+    for nd in nodes():
+        t, d = nd.get("text") or "", nd.get("content-desc") or ""
+        if (exact and text in (t, d)) or (not exact and (text.lower() in t.lower() or text.lower() in d.lower())):
+            hits.append(nd)
+    if not hits:
+        return None
+    return hits[-1] if last else hits[0]
+
+
+def center(nd):
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", nd.get("bounds")))
+    return (x1 + x2) // 2, (y1 + y2) // 2
+
+
+def tap(text, timeout=6, exact=False, last=False, required=False):
+    end = time.time() + timeout
+    while time.time() < end:
+        nd = find(text, exact, last)
+        if nd is not None:
+            x, y = center(nd)
+            adb("shell", "input", "tap", str(x), str(y))
+            log(f"tap {text}")
+            time.sleep(1.2)
+            return True
+        time.sleep(1)
+    log(f"MISSING {text}")
+    if required:
+        problems.append(f"missing {text}")
+    return False
+
+
+def wait_for(*texts, timeout=30):
+    end = time.time() + timeout
+    while time.time() < end:
+        for nd in nodes():
+            lab = label(nd).lower()
+            for t in texts:
+                if t.lower() in lab:
+                    return t
+        time.sleep(2)
+    return None
+
+
+def type_text(s):
+    # adb input text: spaces as %s; keep to letters, digits and simple punctuation.
+    safe = re.sub(r"[^A-Za-z0-9 .,@\-_]", "", s).replace(" ", "%s")
+    for i in range(0, len(safe), 60):   # long strings get dropped by some emulators
+        adb("shell", "input", "text", safe[i:i + 60])
+        time.sleep(0.3)
+
+
+def hide_keyboard():
+    adb("shell", "input", "keyevent", "111")  # Escape closes the keyboard without leaving the screen
+    time.sleep(0.8)
+
+
+def screen_has(*texts):
+    labs = " || ".join(label(nd) for nd in nodes()).lower()
+    return [t for t in texts if t.lower() in labs]
+
+
+def main():
+    adb("logcat", "-c")
+    adb("shell", "am", "start", "-W", "-n", f"{PKG}/app.baget.MainActivity")
+    time.sleep(10)
+    shot("welcome")
+    if crashed():
+        return
+
+    # Sign in with the test account (made by the workflow).
+    tap("Sign in", timeout=15, exact=True, last=True, required=True)
+    shot("email-sheet")
+    if tap("Email", exact=True, timeout=8):
+        type_text(EMAIL)
+    if tap("Password", exact=True, timeout=4):
+        type_text(PASSWORD)
+    hide_keyboard()
+    shot("email-filled")
+    tap("Sign in", exact=True, last=True, required=True)
+    signed = time.time()
+    got = wait_for("Tell your scouts what you're into", timeout=40)
+    log(f"TIME sign-in to setup {int(time.time() - signed)}s")
+    shot("setup-boxes")
+    if not got:
+        problems.append("setup screen never appeared after sign-in")
+        return
+
+    # Typed taste: Scout 1 typed, Scout 2 started with a starter phrase and finished by typing.
+    if tap("What should scout 1 hunt?", timeout=6, required=True):
+        type_text("Niche fragrances, woody and smoky. Love Tobacco Vanille and Encre Noire, nothing too sweet.")
+    hide_keyboard()
+    shot("setup-scout1")
+    if tap("Sneakers in size", timeout=5, required=True):
+        type_text("10.5, New Balance 990s and Salomon trail runners in earth tones, no Jordans.")
+    hide_keyboard()
+    shot("setup-typed")
+    labs = " ".join(label(nd) for nd in nodes())
+    if "Tobacco Vanille" not in labs or "New Balance" not in labs:
+        problems.append("typed text didn't land in both boxes")
+    tap("Start hunting", exact=True, required=True)
+    build = time.time()
+    got = wait_for("Your scouts are hunting", "First finds are in", timeout=90)
+    log(f"TIME build scouts {int(time.time() - build)}s")
+    shot("first-hunt")
+    if not got:
+        problems.append("scouts were never built (setup stuck)")
+        return
+    scouts = sum(1 for nd in nodes() if re.search(r"\bScout\b", nd.get("text") or ""))
+    log(f"scout names on screen: {scouts}")
+    got = wait_for("First finds are in", timeout=240)
+    log(f"TIME first finds {int(time.time() - build)}s ({'in' if got else 'not yet'})")
+    shot("first-finds")
+    if not tap("See my finds", timeout=3):
+        tap("Show me Today", timeout=3)
+    time.sleep(2)
+    for _ in range(4):   # the 2-page tour
+        if not (tap("Next", exact=True, timeout=2) or tap("Got it", timeout=1) or tap("Let's go", timeout=1) or tap("Start", exact=True, timeout=1)):
+            break
+    shot("today")
+    if crashed():
+        return
+
+    # Finds: best 5 per scout, a store button on each find.
+    adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity", "--es", "go", "finds")
+    time.sleep(5)
+    shot("finds")
+    all_nodes = nodes()
+    store_buttons = [nd for nd in all_nodes if (nd.get("content-desc") or "").startswith("Open at ")]
+    more = [nd for nd in all_nodes if "more from this scout" in label(nd)]
+    log(f"store buttons on screen: {len(store_buttons)}; 'See more' links: {len(more)}")
+    if not store_buttons:
+        problems.append("no store button on any find")
+    if more:
+        x, y = center(more[0])
+        adb("shell", "input", "tap", str(x), str(y))
+        time.sleep(1.5)
+        shot("finds-all")
+
+    # Remove reasons.
+    if tap("Pass", exact=True, timeout=5):
+        shot("pass-reasons")
+        seen = screen_has("Too pricey", "Not my style", "Already have it", "Not what I hunt", "Wrong size")
+        log(f"pass reasons shown: {seen}")
+        if len(seen) < 4:
+            problems.append(f"pass reasons missing (saw {seen})")
+        tap("Not my style", timeout=3)
+        time.sleep(1.5)
+        shot("after-pass")
+    else:
+        problems.append("no Pass button on Finds")
+
+    for go, name in [("squad", "scouts"), ("friends", "friends"), ("sheet:profile", "profile")]:
+        adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity", "--es", "go", go)
+        time.sleep(4)
+        shot(name)
+        if crashed():
+            return
+
+
+try:
+    main()
+except Exception as e:
+    problems.append(f"walkthrough error: {e!r}")
+crashed()
+log(f"TIME whole walkthrough {int(time.time() - t0)}s")
+for p in problems:
+    log("PROBLEM: " + p)
+open(os.path.join(OUT, "steps.txt"), "w").write("\n".join(steps) + "\n")
+sys.exit(1 if problems else 0)
