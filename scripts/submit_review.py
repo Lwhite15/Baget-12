@@ -35,7 +35,12 @@ if os.environ.get("CANCEL_FIRST") == "1":
             note("Pulled the waiting submission back from review")
             for _ in range(30):
                 time.sleep(10)
-                st = call("GET", f"/reviewSubmissions/{s['id']}")["data"]["attributes"]["state"]
+                try:
+                    st = call("GET", f"/reviewSubmissions/{s['id']}")["data"]["attributes"]["state"]
+                except RuntimeError as e:
+                    if "404" not in str(e): raise
+                    st = "CANCELED (removed by Apple)"   # Apple deletes a cancelled submission
+                    break
                 if st not in ("CANCELING", "WAITING_FOR_REVIEW"): break
             note(f"Previous submission now: {st}")
     if os.environ.get("CANCEL_ONLY") == "1":
