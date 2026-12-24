@@ -263,6 +263,16 @@ struct OnboardingView: View {
                 }
             }
             .scrollDismissesKeyboard(.interactively)
+            // The keyboard covers Scout 2 and the starters: a bar above it moves on to Scout 2 or closes it.
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    if focusedBox == 0 {
+                        Button(String(localized: "Next scout")) { focusedBox = 1 }.accessibilityIdentifier("nextScout")
+                    }
+                    Spacer()
+                    Button(String(localized: "Done")) { focusedBox = nil }.fontWeight(.semibold).accessibilityIdentifier("keyboardDone")
+                }
+            }
             if working {
                 HStack { Spacer(); ProgressView().tint(Theme.cyan); Text("Building your scouts…").foregroundStyle(Theme.muted); Spacer() }
                     .frame(height: 50)

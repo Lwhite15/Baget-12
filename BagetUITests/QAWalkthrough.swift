@@ -126,6 +126,8 @@ final class QAWalkthrough: XCTestCase {
             box1.typeText("Niche fragrances, woody and smoky. Love Tobacco Vanille and Encre Noire, nothing too sweet.")
         } else { note("MISSING Scout 1 box") }
         snap("setup-1-scout1", wait: 0.5)
+        // Close the keyboard with the bar above it, so Scout 2 and the starters show.
+        if app.buttons["keyboardDone"].waitForExistence(timeout: 3) { app.buttons["keyboardDone"].tap() } else { note("MISSING keyboard Done"); app.swipeDown(velocity: .slow) }
         if tapContaining("Sneakers in size") {
             let box2 = app.textViews["scoutText2"]
             if box2.waitForExistence(timeout: 3) { box2.typeText("10.5, New Balance 990s and Salomon trail runners in earth tones, no Jordans.") }
