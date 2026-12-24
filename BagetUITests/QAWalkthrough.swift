@@ -126,16 +126,26 @@ final class QAWalkthrough: XCTestCase {
             box1.typeText("Niche fragrances, woody and smoky. Love Tobacco Vanille and Encre Noire, nothing too sweet.")
         } else { note("MISSING Scout 1 box") }
         snap("setup-1-scout1", wait: 0.5)
-        // Close the keyboard with the bar above it, so Scout 2 and the starters show.
-        if app.buttons["keyboardDone"].waitForExistence(timeout: 3) { app.buttons["keyboardDone"].tap() } else { note("MISSING keyboard Done"); app.swipeDown(velocity: .slow) }
+        // Close the keyboard with the bar above it ("Done"), so Scout 2 and the starters show.
+        func keyboardDone(_ when: String) {
+            let done = app.buttons["keyboardDone"]
+            if done.waitForExistence(timeout: 3) { done.tap(); note("tap keyboard Done (\(when))") } else { note("MISSING keyboard Done (\(when))") }
+            Thread.sleep(forTimeInterval: 1)
+            if app.keyboards.count > 0 { note("PROBLEM: keyboard still open after Done (\(when))") }
+        }
+        keyboardDone("after Scout 1")
+        snap("setup-1-keyboard-closed", wait: 0.3)
         if tapContaining("Sneakers in size") {
             let box2 = app.textViews["scoutText2"]
             if box2.waitForExistence(timeout: 3) { box2.typeText("10.5, New Balance 990s and Salomon trail runners in earth tones, no Jordans.") }
         } else { note("MISSING starter phrase") }
         snap("setup-1-typed", wait: 0.5)
-        if app.keyboards.count > 0 { tap("Tell your scouts what you're into") }
+        keyboardDone("after Scout 2")
+        snap("setup-1-ready", wait: 0.3)
         // The photo step (optional), then build without photos.
-        if !tap("Add photos of things you love (optional)", timeout: 3) { note("MISSING photos link"); _ = tapContaining("Start hunting") }
+        let photos = app.buttons["addPhotos"]
+        if photos.waitForExistence(timeout: 3) && photos.isHittable { photos.tap() }
+        else { note("MISSING photos link"); if app.buttons["startHunting"].exists { app.buttons["startHunting"].tap() } }
         snap("setup-4-photos")
         let build = Date()
         if !tap("Skip and build my scouts", timeout: 4) { tap("Build without photos") }
