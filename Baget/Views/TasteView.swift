@@ -201,8 +201,10 @@ struct OnboardingView: View {
     private var firstReady: Bool { scoutTexts[0].trimmingCharacters(in: .whitespacesAndNewlines).count >= 3 }
 
     private func useStarter(_ s: String) {
-        let box = focusedBox ?? (scoutTexts[0].trimmingCharacters(in: .whitespaces).isEmpty ? 0 : 1)
-        if scoutTexts[box].trimmingCharacters(in: .whitespaces).isEmpty { scoutTexts[box] = s } else { scoutTexts[box] += (scoutTexts[box].hasSuffix(" ") ? "" : ". ") + s }
+        // The first empty box gets it (so Scout 2 fills after Scout 1); with both written, the one being typed in.
+        let box = scoutTexts.firstIndex { $0.trimmingCharacters(in: .whitespaces).isEmpty } ?? (focusedBox ?? 0)
+        if scoutTexts[box].trimmingCharacters(in: .whitespaces).isEmpty { scoutTexts[box] = s }
+        else { scoutTexts[box] = scoutTexts[box].trimmingCharacters(in: .whitespaces) + ". " + s }
         focusedBox = box
     }
 

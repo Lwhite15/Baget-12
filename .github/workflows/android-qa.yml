@@ -69,8 +69,17 @@ jobs:
         run: |
           tok=$(curl -sS -X POST "https://${PROJECT_REF}.supabase.co/auth/v1/token?grant_type=password" -H "apikey: ${SUPABASE_ANON_KEY}" \
                 -H "Content-Type: application/json" -d "$(jq -nc --arg e "$QA_EMAIL" --arg p "$QA_PASSWORD" '{email:$e,password:$p}')" | jq -r '.access_token // empty')
+          if [ -n "$tok" ]; then
+            scouts=$(curl -sS "https://${PROJECT_REF}.supabase.co/rest/v1/agents?select=name,mission_category,mission_custom" -H "Authorization: Bearer $tok" -H "apikey: ${SUPABASE_ANON_KEY}")
+            echo "::notice::Scouts built from the typed setup: $(echo "$scouts" | jq -c '[.[] | {name, mission: (.mission_category // .mission_custom)}]')"
+            [ "$(echo "$scouts" | jq length)" -ge 2 ] || echo "::error::Expected 2 scouts (one per typed box), got $(echo "$scouts" | jq length)"
+            echo "SCOUTS=$(echo "$scouts" | jq length)" >> "$GITHUB_ENV"
+          fi
+          tok=$(curl -sS -X POST "https://${PROJECT_REF}.supabase.co/auth/v1/token?grant_type=password" -H "apikey: ${SUPABASE_ANON_KEY}" \
+                -H "Content-Type: application/json" -d "$(jq -nc --arg e "$QA_EMAIL" --arg p "$QA_PASSWORD" '{email:$e,password:$p}')" | jq -r '.access_token // empty')
           [ -n "$tok" ] && curl -sS -o /dev/null -w "::notice::Test account deleted (HTTP %{http_code})\n" -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/delete-account" \
             -H "Authorization: Bearer $tok" -H "apikey: ${SUPABASE_ANON_KEY}" -H "Content-Type: application/json" -d '{}' || true
+          [ "${SCOUTS:-0}" -ge 2 ]
       - name: Put the screenshots on the qa-android branch
         if: always()
         timeout-minutes: 5

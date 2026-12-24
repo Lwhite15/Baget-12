@@ -23,6 +23,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.alpha
@@ -110,7 +111,9 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val extras = remember { mutableStateListOf<String>() }
     var text by remember { mutableStateOf("") }
     // Setup's typed boxes: what each first scout should hunt, in their own words (Scout 1 required, Scout 2 optional).
-    val scoutTexts = remember { mutableStateListOf("", "") }
+    val scoutFields = remember { mutableStateListOf(androidx.compose.ui.text.input.TextFieldValue(""), androidx.compose.ui.text.input.TextFieldValue("")) }
+    val scoutTexts = scoutFields.map { it.text }
+    val boxFocus = remember { List(2) { androidx.compose.ui.focus.FocusRequester() } }
     var focusedBox by remember { mutableIntStateOf(-1) }
     val descriptions = scoutTexts.map { it.trim() }.filter { it.length >= 2 }
     val firstReady = scoutTexts[0].trim().length >= 3
@@ -173,7 +176,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
             val ids = store.onboard(picked.toList(), text.trim(), photos.toList(), liked.toList(), passed.toList(),
                 vibes.mapValues { it.value.toList() }, budget?.takeIf { it > 0 }, brands.mapValues { it.value.toList() }, extras.toList(),
                 sizes = sizes.mapValues { (c, z) -> Vibes.sizeValue(c, z, c in womens) }, department = department,
-                descriptions = scoutTexts.map { it.trim() }.filter { it.length >= 2 })
+                descriptions = scoutFields.map { it.text.trim() }.filter { it.length >= 2 })
             working = false
             made = ids.size
             pushOn = Notifier.allowed(context)
@@ -198,9 +201,12 @@ fun OnboardingScreen(onDone: () -> Unit) {
         when (step) {
             0 -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 fun useStarter(st: String) {
-                    val box = if (focusedBox >= 0) focusedBox else if (scoutTexts[0].isBlank()) 0 else 1
-                    scoutTexts[box] = if (scoutTexts[box].isBlank()) st else scoutTexts[box] + (if (scoutTexts[box].endsWith(" ")) "" else ". ") + st
+                    // The first empty box gets it (so Scout 2 fills after Scout 1); with both written, the one being typed in.
+                    val box = scoutTexts.indexOfFirst { it.isBlank() }.takeIf { it >= 0 } ?: focusedBox.coerceAtLeast(0)
+                    val t = if (scoutTexts[box].isBlank()) st else scoutTexts[box].trimEnd() + ". " + st
+                    scoutFields[box] = androidx.compose.ui.text.input.TextFieldValue(t, androidx.compose.ui.text.TextRange(t.length))
                     focusedBox = box
+                    runCatching { boxFocus[box].requestFocus() }
                 }
                 Txt("Tell your scouts what you're into", size = 30.sp, weight = FontWeight.Black)
                 Txt("Describe your taste in your own words: brands, styles, sizes, what you never want. Each one becomes a scout.", color = T.muted)
@@ -220,10 +226,10 @@ fun OnboardingScreen(onDone: () -> Unit) {
                                     if (i == 0) "e.g. Niche fragrances, woody and smoky. Love Tobacco Vanille, nothing too sweet."
                                     else "e.g. Retro runners in size 10.5. New Balance and Salomon, earthy colors, no Jordans.",
                                     size = T.body, color = T.muted.copy(alpha = 0.8f))
-                                androidx.compose.foundation.text.BasicTextField(scoutTexts[i], { scoutTexts[i] = it.take(600) },
+                                androidx.compose.foundation.text.BasicTextField(scoutFields[i], { v -> scoutFields[i] = if (v.text.length <= 600) v else v.copy(text = v.text.take(600)) },
                                     textStyle = androidx.compose.ui.text.TextStyle(color = T.ink, fontSize = T.body),
                                     cursorBrush = androidx.compose.ui.graphics.SolidColor(T.accent),
-                                    modifier = Modifier.fillMaxWidth().heightIn(min = 70.dp, max = 120.dp)
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 70.dp, max = 120.dp).focusRequester(boxFocus[i])
                                         .onFocusChanged { if (it.isFocused) focusedBox = i else if (focusedBox == i) focusedBox = -1 }
                                         .semantics { contentDescription = "What should scout ${i + 1} hunt?" })
                             }

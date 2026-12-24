@@ -124,10 +124,16 @@ def wait_for(*texts, timeout=30):
 
 def type_text(s):
     # adb input text: spaces as %s; keep to letters, digits and simple punctuation.
-    safe = re.sub(r"[^A-Za-z0-9 .,@\-_]", "", s).replace(" ", "%s")
-    for i in range(0, len(safe), 60):   # long strings get dropped by some emulators
-        adb("shell", "input", "text", safe[i:i + 60])
-        time.sleep(0.3)
+    safe = re.sub(r"[^A-Za-z0-9 .,@\-_]", "", s)
+    words = safe.split(" ")
+    chunk = []
+    for i, w in enumerate(words):   # a few words at a time (long strings get dropped), never splitting a "%s"
+        chunk.append(w)
+        if len(chunk) == 6 or i == len(words) - 1:
+            text = "%s".join(chunk) + ("%s" if i < len(words) - 1 else "")
+            adb("shell", "input", "text", text)
+            time.sleep(0.3)
+            chunk = []
 
 
 def hide_keyboard(heading):
@@ -212,8 +218,8 @@ def main():
     if not got:
         problems.append("scouts were never built (setup stuck)")
         return
-    scouts = sum(1 for nd in nodes() if re.search(r"\bScout\b", nd.get("text") or ""))
-    log(f"scout names on screen: {scouts}")
+    found_lines = [nd for nd in nodes() if (nd.get("text") or "").startswith("Found ") or "hunting" in (nd.get("text") or "").lower() and "·" in (nd.get("text") or "")]
+    log(f"scout rows on the first-hunt screen: {len(found_lines)}")
     got = wait_for("First finds are in", timeout=240)
     log(f"TIME first finds {int(time.time() - build)}s ({'in' if got else 'not yet'})")
     shot("first-finds")
