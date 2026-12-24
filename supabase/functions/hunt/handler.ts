@@ -176,7 +176,7 @@ async function onboard(userId: string, categories: string[], text: string, size:
   const picked = [...cats, ...interests];
   const content: Record<string, unknown>[] = images.map((im) => ({ type: "image", source: { type: "base64", media_type: im.media_type, data: im.data } }));
   content.push({ type: "text", text: `Someone is setting up their shopping scout app.
-They picked these interests: ${picked.length ? picked.join(", ") : "(none)"}.
+${picked.length ? `They picked these interests: ${picked.join(", ")}.` : descriptions.length ? "" : "They picked no interests."}
 ${text ? `They also said: "${text}".` : ""}
 ${descriptions.length ? `In their own words, they described ${descriptions.length === 1 ? "what their first scout should hunt" : `${descriptions.length} separate scouts`}:
 ${descriptions.map((d, i) => `${i + 1}) "${d}"`).join("\n")}
@@ -189,7 +189,8 @@ Turn these vibes into concrete traits the scout can search for (for fragrance: t
 scent families that give that vibe, e.g. "fresh & clean" → citrus, aquatic, musk; "sweet & cozy" → vanilla, tonka, amber).` : ""}
 ${Object.keys(brands).length ? `Brands they picked: ${Object.entries(brands).map(([c, xs]) => `${c}: ${xs.join(", ")}`).join("; ")}. Put these in that category's makers.` : ""}
 ${budget ? `They usually spend up to $${budget} on one item (the budget chip). If their own words give a different limit for one interest ("under $150 for sneakers"), put that in that brief's "budget"; their words win.` : ""}
-Make one agent brief per picked interest${text && !picked.length ? " (or one for what they said)" : ""}${text && picked.length ? ", plus one more if what they said is a separate hunt" : ""}.
+${descriptions.length && !picked.length ? `Return exactly ${descriptions.length} agent brief${descriptions.length === 1 ? "" : "s"}, one per description above, in the same order.`
+  : `Make one agent brief per picked interest${text && !picked.length ? " (or one for what they said)" : ""}${text && picked.length ? ", plus one more if what they said is a separate hunt" : ""}${descriptions.length ? `, after the ${descriptions.length} for the descriptions above` : ""}.`}
 For an interest that isn't one of the categories, set category null and write it as "custom" (e.g. "Tech & gadgets" → custom "tech and gadgets").
 Each scout hunts a whole interest for weeks, not one item: make each brief wide (the makers, styles and kinds of things people
 into it love, including ones they didn't name), shaped by what they said and showed.
@@ -203,7 +204,10 @@ Use only what they said, picked or showed. Keep every list item short (1-4 words
   const parsed = parseJSON<{ agents?: unknown[]; department?: unknown }>(textOf(res.content));
   const raw = (parsed?.agents ?? []).slice(0, 7);
   // One scout per description, even if Claude merged two: any description left over gets its own brief from its words.
-  for (let i = raw.length; i < descriptions.length; i++) raw.push({ custom: descriptions[i].slice(0, 80) });
+  for (let i = raw.length; i < descriptions.length; i++) {
+    const first = (descriptions[i].match(/[A-Za-z][A-Za-z'&-]+/)?.[0] ?? "My");
+    raw.push({ custom: descriptions[i].slice(0, 80), name: `${first[0].toUpperCase()}${first.slice(1).toLowerCase()} Scout` });
+  }
   // Who they shop for: what they picked in setup, else what Claude read from their words and photos. Every scout and
   // For You stick to that department from the first hunt on.
   const dept = department ?? (parsed?.department === "women" || parsed?.department === "men" ? parsed.department : null);

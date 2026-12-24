@@ -1459,6 +1459,8 @@ await test("setup's typed boxes make one scout each, in order, even if Claude me
     { Authorization: "Bearer user-jwt" }));
   assert.equal(res.status, 200);
   assert.match(sent, /2 separate scouts/);
+  assert.match(sent, /Return exactly 2 agent briefs, one per description/);
+  assert.doesNotMatch(sent, /per picked interest/, "no 'per picked interest' line when nothing was picked: Claude returned no briefs");
   assert.match(sent, /1\) \\"Niche fragrances/);
   assert.equal(inserted.length, 2, "one scout per box");
   assert.equal(inserted[0].mission_category, "fragrance");
