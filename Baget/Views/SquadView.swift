@@ -67,6 +67,7 @@ struct AgentCard: View {
     @Environment(Router.self) private var router
     let agent: Agent
     @State private var confirmRetire = false
+    @State private var open = false
 
     /// Over the Free limit: the server only sends the first scouts (oldest first, among those switched on), the rest wait.
     private var resting: Bool {
@@ -79,12 +80,12 @@ struct AgentCard: View {
     var body: some View {
         let k = Matcher.intel(agent)
         let finds = store.state.finds.filter { $0.agentID == agent.id }.count
-        let learned = agent.learned.filter { $0.value != 0 }.sorted { abs($0.value) > abs($1.value) }.prefix(8)
+        let learned = agent.learned.filter { $0.value != 0 && !TextMatch.notATaste($0.key) }.sorted { abs($0.value) > abs($1.value) }.prefix(8)
             .map { Learned(key: $0.key, weight: $0.value) }
         // Show "season:aw26" as "aw26": the part before the colon is for the scout, not for people.
         let styleTags = (agent.style.traits + agent.style.makers + agent.style.creators).map { t in
             t.split(separator: ":", maxSplits: 1).count == 2 ? String(t.split(separator: ":", maxSplits: 1)[1]) : t
-        }.reduce(into: [String]()) { out, t in if !out.contains(t) { out.append(t) } }
+        }.reduce(into: [String]()) { out, t in if !out.contains(t) && !TextMatch.notATaste(t) { out.append(t) } }
 
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top, spacing: 12) {
@@ -92,13 +93,14 @@ struct AgentCard: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel("Change \(agent.name)'s icon")
                 VStack(alignment: .leading, spacing: 2) {
-                    // The full name, on up to two lines; the Interest / Specific tag moves under it.
                     Text(agent.name).font(.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
                         .lineLimit(2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: 6) {
-                        FocusTag(specific: agent.isSpecific)
-                        Text("\(agent.mission.label) · \(finds) \(finds == 1 ? String(localized: "find") : String(localized: "finds"))")
-                            .font(.caption.monospacedDigit()).foregroundStyle(Theme.muted).lineLimit(1)
+                        if agent.isSpecific { FocusTag(specific: true) }
+                        Text([agent.isOff ? String(localized: "Off") : nil,
+                              "\(finds) \(finds == 1 ? String(localized: "find") : String(localized: "finds"))",
+                              agent.size.isEmpty ? nil : String(localized: "size \(agent.size)")].compactMap { $0 }.joined(separator: " · "))
+                            .font(.footnote.monospacedDigit()).foregroundStyle(Theme.muted).lineLimit(1)
                     }
                 }
                 Spacer()
@@ -114,18 +116,10 @@ struct AgentCard: View {
                         .frame(width: 34, height: 34).background(Theme.glass, in: Circle()).contentShape(Circle())
                 }
                 .accessibilityLabel("Change or delete \(agent.name)")
-                VStack(alignment: .trailing, spacing: 2) {
-                    Toggle("", isOn: Binding(get: { !agent.isOff }, set: { on in
-                        store.setOff(agent.id, !on)
-                        Analytics.track(.agentSettingChanged, ["setting": "on"])
-                        router.say(on ? String(localized: "\(agent.name) is back on the hunt") : String(localized: "\(agent.name) is off. No searching, no texts."))
-                    }))
-                    .labelsHidden().tint(Theme.green)
-                    .accessibilityLabel(agent.isOff ? String(localized: "Turn \(agent.name) on") : String(localized: "Turn \(agent.name) off"))
-                    Text(agent.isOff ? "OFF" : "ON").font(.system(size: 9, weight: .bold)).tracking(1)
-                        .foregroundStyle(agent.isOff ? Theme.muted : Theme.green)
-                }
             }
+            // What it hunts, in their words, across the whole card.
+            Text(agent.mission.label).font(.subheadline).foregroundStyle(Theme.ink.opacity(0.85))
+                .lineLimit(open ? nil : 3).fixedSize(horizontal: false, vertical: true)
             if resting {
                 Button { router.showPro(from: "resting_scouts") } label: {
                     HStack(spacing: 8) {
@@ -146,13 +140,6 @@ struct AgentCard: View {
                     .background(Theme.glass, in: RoundedRectangle(cornerRadius: 12))
             }
 
-            if !agent.keywords.isEmpty {
-                FlowRow { ForEach(agent.keywords, id: \.self) { Tag(text: $0) } }
-            }
-            if !styleTags.isEmpty {
-                FlowRow { ForEach(styleTags, id: \.self) { Tag(text: $0, tint: Theme.green) } }
-            }
-            TasteBoardRow(agent: agent)
             Button {
                 if store.isCloud { router.sheet = .chat(agent.id) } else { router.say(String(localized: "Sign in to talk to your scouts. They need the internet to search.")) }
             } label: { Label("Talk to \(agent.name)", systemImage: "bubble.left.and.text.bubble.right.fill") }
@@ -163,57 +150,76 @@ struct AgentCard: View {
                     .background(Theme.warn.opacity(0.1), in: RoundedRectangle(cornerRadius: 12))
             }
 
-            HStack {
-                stat(agent.mission.info.sizeRequired ? (agent.mission.info.sizeLabel ?? String(localized: "Size")) : String(localized: "Mission"),
-                     agent.mission.info.sizeRequired ? (agent.size.isEmpty ? String(localized: "Any") : agent.size) : agent.mission.label)
-                stat(String(localized: "When it finds something"), agent.mode.short)
+            Button { withAnimation(.snappy) { open.toggle() } } label: {
+                HStack {
+                    Text("Taste and settings").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
+                    Spacer()
+                    Image(systemName: "chevron.down").font(.footnote.weight(.bold)).foregroundStyle(Theme.muted).rotationEffect(.degrees(open ? 180 : 0))
+                }
+                .frame(minHeight: 32).contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityValue(open ? String(localized: "Open") : String(localized: "Closed"))
+            if open {
+                VStack(alignment: .leading, spacing: 14) {
+                    if !agent.keywords.isEmpty {
+                        FlowRow { ForEach(agent.keywords, id: \.self) { Tag(text: $0) } }
+                    }
+                    if !styleTags.isEmpty {
+                        FlowRow { ForEach(styleTags, id: \.self) { Tag(text: $0) } }
+                    }
+                    TasteBoardRow(agent: agent)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Taste profile \(k)% complete\(k < 70 ? " · rate finds so I learn faster" : "")").font(.caption).foregroundStyle(Theme.muted)
+                        Meter(value: Double(k) / 100)
+                    }
 
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Taste profile \(k)% complete\(k < 70 ? " · rate finds so I learn faster" : "")").font(.caption).foregroundStyle(Theme.muted)
-                Meter(value: Double(k) / 100)
-            }
-
-            if learned.isEmpty && agent.priceNote == 0 {
-                Text("Nothing learned yet. Buy, watch or pass on finds and I'll pick up your taste.").font(.footnote).foregroundStyle(Theme.muted)
-            } else {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("What I've learned about you").font(.caption).foregroundStyle(Theme.muted)
-                    FlowRow {
-                        ForEach(learned) { l in
-                            learnedChip(text: "\(l.weight > 0 ? "Likes" : "Not into") \(l.key)", like: l.weight > 0) { store.unlearn(agent.id, key: l.key) }
+                    if learned.isEmpty && agent.priceNote == 0 {
+                        Text("Nothing learned yet. Buy, watch or pass on finds and I'll pick up your taste.").font(.footnote).foregroundStyle(Theme.muted)
+                    } else {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("What I've learned about you").font(.caption).foregroundStyle(Theme.muted)
+                            FlowRow {
+                                ForEach(learned) { l in
+                                    learnedChip(text: "\(l.weight > 0 ? "Likes" : "Not into") \(l.key)", like: l.weight > 0) { store.unlearn(agent.id, key: l.key) }
+                                }
+                                if agent.priceNote > 0 {
+                                    learnedChip(text: String(localized: "Prefers under \(Fmt.money(agent.priceNote))"), like: nil) { store.unlearn(agent.id, key: "__price") }
+                                }
+                            }
                         }
-                        if agent.priceNote > 0 {
-                            learnedChip(text: String(localized: "Prefers under \(Fmt.money(agent.priceNote))"), like: nil) { store.unlearn(agent.id, key: "__price") }
+                    }
+                    VStack(spacing: 0) {
+                        Toggle(isOn: Binding(get: { !agent.isOff }, set: { on in
+                            store.setOff(agent.id, !on)
+                            Analytics.track(.agentSettingChanged, ["setting": "on"])
+                            router.say(on ? String(localized: "\(agent.name) is back on the hunt") : String(localized: "\(agent.name) is off. No searching, no texts."))
+                        })) { Text("Hunting").font(.subheadline).foregroundStyle(Theme.ink) }
+                            .tint(Theme.cyan).frame(minHeight: 48)
+                        Divider().overlay(Theme.line)
+                        setting("Texting style", agent.voice.label) {
+                            Picker("Texting style", selection: binding(\.voice, name: "voice")) {
+                                ForEach(Voice.allCases) { v in Text(v.label).tag(v) }
+                            }
+                        }
+                        Divider().overlay(Theme.line)
+                        setting("When it finds something", agent.mode.short) {
+                            Picker("When it finds something", selection: binding(\.mode, name: "mode")) {
+                                ForEach(BuyMode.allCases) { m in Text(m.label).tag(m) }
+                            }
+                        }
+                        Divider().overlay(Theme.line)
+                        setting("Texts", agent.alertLevel.short) {
+                            Picker("Texts from \(agent.name)", selection: binding(\.alertLevel, name: "alerts")) {
+                                ForEach(AgentAlerts.allCases) { l in
+                                    Label { Text(l.label); Text(l.blurb) } icon: { Image(systemName: l.icon) }.tag(l)
+                                }
+                            }
                         }
                     }
                 }
+                .transition(.opacity)
             }
-
-            HStack(spacing: 8) {
-                Menu {
-                    Picker("Texting style", selection: binding(\.voice, name: "voice")) {
-                        ForEach(Voice.allCases) { v in Text(v.label).tag(v) }
-                    }
-                } label: { menuLabel(agent.voice.label, icon: "message.fill") }
-                Menu {
-                    Picker("When it finds something", selection: binding(\.mode, name: "mode")) {
-                        ForEach(BuyMode.allCases) { m in Text(m.label).tag(m) }
-                    }
-                } label: { menuLabel(agent.mode.short, icon: "cart.fill") }
-                Menu {
-                    Picker("Texts from \(agent.name)", selection: binding(\.alertLevel, name: "alerts")) {
-                        ForEach(AgentAlerts.allCases) { l in
-                            Label { Text(l.label); Text(l.blurb) } icon: { Image(systemName: l.icon) }.tag(l)
-                        }
-                    }
-                } label: { menuLabel(agent.alertLevel.short, icon: agent.alertLevel.icon) }
-            }
-            Button(role: .destructive) { confirmRetire = true } label: {
-                Label("Delete \(agent.name)", systemImage: "trash").font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.hot).frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.plain).padding(.top, 2)
         }
         .glassCard()
         .opacity(agent.isOff ? 0.75 : 1)
@@ -247,25 +253,21 @@ struct AgentCard: View {
         })
     }
 
-    private func stat(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(label.uppercased()).font(.system(size: 9, weight: .semibold)).tracking(1).foregroundStyle(Theme.muted)
-            Text(value).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(Theme.ink)
+    /// One setting on its own line: what it is on the left, what it's set to on the right.
+    private func setting<P: View>(_ title: LocalizedStringKey, _ value: String, @ViewBuilder picker: () -> P) -> some View {
+        Menu { picker() } label: {
+            HStack(spacing: 6) {
+                Text(title).font(.subheadline).foregroundStyle(Theme.ink)
+                Spacer(minLength: 12)
+                Text(value).font(.subheadline).foregroundStyle(Theme.muted)
+                Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Theme.muted)
+            }
+            .lineLimit(1).frame(minHeight: 48).contentShape(Rectangle())
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func menuLabel(_ text: String, icon: String) -> some View {
-        Label(text, systemImage: icon)
-            .font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
-            .lineLimit(1)
-            .frame(maxWidth: .infinity).padding(.vertical, 10)
-            .background(Theme.glass, in: RoundedRectangle(cornerRadius: 13))
-            .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Theme.line))
     }
 
     private func learnedChip(text: String, like: Bool?, forget: @escaping () -> Void) -> some View {
-        let tint = like == nil ? Theme.muted : (like! ? Theme.green : Theme.hot)
+        let tint = like == false ? Theme.hot : Theme.ink.opacity(0.85)
         return HStack(spacing: 4) {
             Text(text).font(.caption.weight(.medium))
             Button(action: forget) { Image(systemName: "xmark").font(.system(size: 9, weight: .bold)) }

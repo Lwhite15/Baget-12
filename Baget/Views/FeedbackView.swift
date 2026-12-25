@@ -19,6 +19,7 @@ struct FeedbackView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Group {
                 Picker("", selection: $kind) {
                     Text("🐞 Bug").tag("bug")
                     Text("💡 Idea").tag("idea")
@@ -52,7 +53,11 @@ struct FeedbackView: View {
                     }
                     .disabled(sending || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
+            .scrollContentBackground(.hidden)
+            .background(LitBackground())
             .navigationTitle("Feedback")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel", systemImage: "xmark") { dismiss() }.labelStyle(DuoBarLabel()) } }

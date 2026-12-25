@@ -153,6 +153,7 @@ struct AgentIconView: View {
         let agent = store.agent(agentID)
         NavigationStack {
             Form {
+                Group {
                 Section {
                     AgentAvatarView(agent: agent, size: 96, preview: icon, previewPhoto: photo)
                         .frame(maxWidth: .infinity)
@@ -172,6 +173,8 @@ struct AgentIconView: View {
                         }
                     }
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
             .tint(Theme.cyan)
             .scrollContentBackground(.hidden)

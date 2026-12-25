@@ -223,9 +223,9 @@ private struct InviteHero: View {
             Text("When a friend joins, Baget compares your taste and unlocks:").font(.subheadline).foregroundStyle(Theme.ink.opacity(0.75))
                 .padding(.top, 6).fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 10) {
-                perk("percent", Theme.green, "Your taste match", "how close your styles are")
-                perk("rectangle.portrait.on.rectangle.portrait.angled.fill", Theme.hot, "Taste Cards", "swap your style ID")
-                perk("gift.fill", Theme.warn, "Gift radar", "picks for their birthday")
+                perk("percent", Theme.cyan, "Your taste match", "how close your styles are")
+                perk("rectangle.portrait.on.rectangle.portrait.angled.fill", Theme.cyan, "Taste Cards", "swap your style ID")
+                perk("gift.fill", Theme.cyan, "Gift radar", "picks for their birthday")
                 perk("paperplane.fill", Theme.cyan, "Send finds", "\"saw this and thought of you\"")
             }
             .padding(.top, 14)
@@ -258,15 +258,9 @@ private struct InviteHero: View {
             }
         }
         .padding(20)
-        .background {
-            ZStack(alignment: .topTrailing) {
-                Theme.glass
-                Circle().fill(RadialGradient(colors: [Theme.green.opacity(0.35), .clear], center: .center, startRadius: 0, endRadius: 110))
-                    .frame(width: 220, height: 220).offset(x: 70, y: -80)
-            }
-        }
+        .background(Theme.glass)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.white.opacity(0.14)))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.line))
         .padding(.top, 6)
     }
 
@@ -854,6 +848,7 @@ struct ShareView: View {
         let friends = store.state.friends.filter { !$0.isPending }
         NavigationStack {
             Form {
+                Group {
                 if let item = Catalog.item(itemID) {
                     Section {
                         VStack(alignment: .leading, spacing: 2) {
@@ -883,6 +878,8 @@ struct ShareView: View {
                 Section("Add a note") {
                     TextField(isSuggestion ? String(localized: "Why it's perfect for them") : String(localized: "What do you think?"), text: $note)
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
             .scrollContentBackground(.hidden)
             .background(LitBackground())
@@ -915,6 +912,7 @@ struct SuggestForView: View {
     var body: some View {
         NavigationStack {
             List {
+                Group {
                 if let f = store.friend(friendID) {
                     Section {
                         Text("Picked from today's listings that match what \(f.name.split(separator: " ").first.map(String.init) ?? f.name) hunts\(f.likes.isEmpty ? "" : ": \(f.likes.joined(separator: ", "))").")
@@ -933,6 +931,8 @@ struct SuggestForView: View {
                         }
                     }
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
             .scrollContentBackground(.hidden)
             .background(LitBackground())

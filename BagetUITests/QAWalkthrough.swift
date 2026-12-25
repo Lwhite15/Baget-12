@@ -268,6 +268,7 @@ final class QAWalkthrough: XCTestCase {
 
         // Squad.
         tap("Scouts"); snap("squad", wait: 3)
+        if tap("Taste and settings", timeout: 3) { app.swipeUp(); snap("squad-open", wait: 1.5) }
         app.swipeUp(); snap("squad-scroll", wait: 1.5)
         app.swipeDown()
 

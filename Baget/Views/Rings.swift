@@ -191,11 +191,14 @@ struct RingsView: View {
         let state = store.rings
         let shown = Ring.listed.filter { r in r == .creator || r == .founding ? (state?.owns(r) ?? false) : true }
         List {
+            Group {
             Section {
                 ForEach(shown) { r in row(r, state) }
             } footer: {
                 Text("Wear one around your icon. Friends see it in Your circle and on your profile.")
             }
+            }
+            .listRowBackground(Theme.glass)
         }
         .scrollContentBackground(.hidden)
         .background(LitBackground())

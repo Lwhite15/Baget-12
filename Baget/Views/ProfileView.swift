@@ -61,6 +61,7 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Group {
                 header
                 iconSection
                 if store.isCloud { ringSection }
@@ -84,6 +85,8 @@ struct ProfileView: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
             .tint(Theme.cyan)
             .scrollContentBackground(.hidden)
@@ -462,6 +465,7 @@ struct FriendsPrivacyForm: View {
     var body: some View {
         @Bindable var store = store
         return Form {
+            Group {
             Section {
                 Toggle(isOn: $store.state.settings.shareTasteWithFriends) {
                     VStack(alignment: .leading) {
@@ -480,6 +484,8 @@ struct FriendsPrivacyForm: View {
                     Text("Friends add you by your handle, @\(h).")
                 }
             }
+            }
+            .listRowBackground(Theme.glass)
         }
         .tint(Theme.cyan)
         .scrollContentBackground(.hidden)

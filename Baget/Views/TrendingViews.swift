@@ -102,6 +102,7 @@ struct TrendingScreen: View {
                 }
                 .padding(16)
             }
+            .background(LitBackground())
             .navigationTitle("Trending in your world")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
@@ -224,6 +225,7 @@ struct TrendingDetail: View {
                 .padding(16)
             }
         }
+        .background(LitBackground())
         .navigationTitle("Trending")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }

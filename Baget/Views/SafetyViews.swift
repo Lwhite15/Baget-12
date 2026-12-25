@@ -181,6 +181,7 @@ struct BlockedPeopleView: View {
 
     var body: some View {
         Form {
+            Group {
             if loading {
                 HStack { Spacer(); ProgressView(); Spacer() }
             } else if people.isEmpty {
@@ -207,6 +208,8 @@ struct BlockedPeopleView: View {
                     Text("Blocked people can't find you, add you or send you anything. Unblocking doesn't make you friends again.")
                 }
             }
+            }
+            .listRowBackground(Theme.glass)
         }
         .navigationTitle("Blocked people")
         .task { people = await store.blockedPeople(); loading = false }
