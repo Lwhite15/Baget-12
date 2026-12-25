@@ -117,6 +117,8 @@ enum StoreShots {
 
     /// Shows a screen, lets photos load, then waits (up to a minute) for the workflow to take the picture.
     private static func shot(_ name: String, _ router: Router, _ show: () -> Void) async {
+        // One picture on its own, when the rest are already good.
+        if let only = ProcessInfo.processInfo.environment["BAGET_SHOT_ONLY"], !only.isEmpty, only != name { return }
         if router.sheet != nil { router.sheet = nil; try? await Task.sleep(for: .seconds(1.2)) }
         show()
         try? await Task.sleep(for: .seconds(6))

@@ -15,6 +15,9 @@ on:
       only:
         description: "ios or android (blank: both)"
         default: ""
+      picture:
+        description: "iPhone: just this picture, like 4-find (blank: all)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -73,10 +76,10 @@ jobs:
           xcrun simctl privacy "$UDID" grant all "$BUNDLE" || true
           DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)
           mkdir -p shots
-          SIMCTL_CHILD_BAGET_SHOT_FINDS="${{ inputs.finds }}" SIMCTL_CHILD_BAGET_SHOT_DETAIL="${{ inputs.detail }}" \
+          SIMCTL_CHILD_BAGET_SHOT_ONLY="${{ inputs.picture }}" SIMCTL_CHILD_BAGET_SHOT_FINDS="${{ inputs.finds }}" SIMCTL_CHILD_BAGET_SHOT_DETAIL="${{ inputs.detail }}" \
           SIMCTL_CHILD_BAGET_SHOT_EMAIL="screenshots@example.com" SIMCTL_CHILD_BAGET_SHOT_PASSWORD="$SHOT_PW" \
             xcrun simctl launch "$UDID" "$BUNDLE" -BagetStoreShots
-          for i in $(seq 1 240); do
+          for i in $(seq 1 900); do
             sleep 1
             [ -f "$DATA/Documents/shots-error" ] && { echo "::error::The app couldn't sign in: $(cut -c1-300 "$DATA/Documents/shots-error")"; exit 1; }
             [ -f "$DATA/Documents/shots-done" ] && break
