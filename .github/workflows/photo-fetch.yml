@@ -1,0 +1,28 @@
+# Copies product photos from Baget's public product-photos bucket onto the "photos" branch, so Reels cut in Claude's
+# workspace (which can't reach the bucket) can show real product photos. Public files only; no secrets used.
+name: Photo fetch
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "Space-separated file names in the product-photos bucket (e.g. 04b2fe98....webp)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and push
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          mkdir out && cd out
+          for f in $FILES; do
+            case "$f" in *[!A-Za-z0-9._-]*) echo "::error::bad name $f"; exit 1;; esac
+            curl -fsSL "https://mzefxjyqiqgsblrsbrit.supabase.co/storage/v1/object/public/product-photos/$f" -o "$f"
+          done
+          ls -la
+          git init -q && git checkout -q -b photos && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Photos"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:photos
