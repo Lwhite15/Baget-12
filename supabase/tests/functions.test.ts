@@ -878,7 +878,7 @@ await test("no guns, suppressors, ammo or gun parts; accessories, toys and cloth
   const W = await import("../functions/_shared/weapons.ts");
   const o = (title: string, brand = "", url = "", category = "other") => W.isWeapon({ title, brand, url, category });
   for (const [t, b, u] of [["BOSS Commander K Titanium 9mm Suppressor", "", ""], ["Flow 22 Ti", "HUXWRX", ""], ["Hybrid 46 DT", "", "https://www.silencershop.com/x"],
-    ["Fiocchi Target Max 9mm 115 Grain FMJ Ammo", "", ""], ["Magpul PMAG 30 AR/M4 GEN M3", "Magpul", ""], ["DPMS Kitty Kat", "DPMS", ""],
+    ["Fiocchi Target Max 9mm 115 Grain FMJ Ammo", "", ""], ["Magpul PMAG 30 AR/M4 GEN M3", "Magpul", ""], ["DPMS Kitty Kat", "DPMS", ""], ["VOID-556K", "CANiK", ""], ["AB Raptor Titanium Direct Thread Mount 5/8x24", "", ""], ["Fly 9", "Thunderbeast Arms", ""],
     ["Daniel Defense MK18 Pistol", "", ""], ["Magpul MOE Rifle Stock", "Magpul", ""], ["Pistol w/ Red Dot Sight, Threaded Pistol Barrel", "", ""]])
     assert.equal(o(t, b, u), true, t);
   for (const [t, b, u] of [["Aimpoint CompM4 Red Dot Sight", "Aimpoint", "https://gunmagwarehouse.com/x"], ["Magpul MS4 Dual QD Sling", "Magpul", ""],
@@ -892,7 +892,7 @@ await test("no guns, suppressors, ammo or gun parts; accessories, toys and cloth
   assert.equal(W.weaponHunt("vintage band tees like Sex Pistols"), false);
   assert.equal(sweep.cleanListings({ listings: [{ title: "SilencerCo Omega 9K suppressor", url: "https://a.com/p/1" }] }, "other").length, 0);
   // The database's copy of each list is the same.
-  const sql = (await import("node:fs")).readFileSync(new URL("../migrations/20261225030000_no_weapons.sql", import.meta.url), "utf8");
+  const sql = (await import("node:fs")).readFileSync(new URL("../migrations/20261225040000_no_weapons_more.sql", import.meta.url), "utf8");
   for (const k of ["HARD", "NOT_HARD", "SOFT", "MAKERS", "SHOPS", "OPTICS", "FINE"] as const) assert.ok(sql.includes(W[k]), `${k} differs in the database`);
 });
 await test("scouts never hunt adult content", async () => {

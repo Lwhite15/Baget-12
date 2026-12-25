@@ -1,0 +1,24 @@
+-- Suppressor names and thread sizes the first pass missed (same lists as _shared/weapons.ts), applied to what's there.
+create or replace function public.is_weapon(p_title text, p_brand text, p_category text, p_url text) returns boolean
+language sql immutable set search_path = public, pg_temp as $$
+  select case
+    when coalesce(p_category, '') in ('sneakers', 'fragrance', 'watches', 'cars', 'homes', 'apparel') then false
+    when coalesce(p_title, '') ~* '\y(?:suppressors?|silencers?|fmj|(?:full|total) metal jacket|jacketed hollow ?point|ammunition|pmags?|bump ?stocks?|auto ?sears?|forced reset triggers?|bolt carriers?|flash hiders?|muzzle (?:brakes?|devices?)|hand ?guards?|(?:upper|lower) receivers?|complete (?:uppers?|lowers?)|(?:pistol|rifle|shotgun|carbine|ar-?15) (?:stocks?|barrels?|braces?|magazines?|mags?|triggers?|slides?|kits?|builds?|uppers?|lowers?)|(?:semi-?auto(?:matic)?|bolt[- ]action|lever[- ]action|braced|braceless|ar|ar-?15) (?:pistols?|rifles?|carbines?|shotguns?)|magazine extensions?|(?:grain|gr\.?|centerfire|rimfire|handgun|pistol|rifle|shotgun|9 ?mm|luger|bulk) ammo|\d+-?(?:rounds?|rds?) (?:mags?|magazines?)|direct thread|1/2-?x-?28|5/8-?x-?24|end caps? 9 ?mm|9 ?mm luger|300 ?(?:blk|blackout|aac blackout)|338 arc|5\.56(?:x45)?(?:mm)? nato|223 (?:rem|remington|wylde))\y'
+      then coalesce(p_title, '') !~* '\y(?:t-?shirts?|tees?|hood(?:ie|y|ies)s?|posters?|vinyl|lp|blu-?ray|dvd|4k|exhausts?|mufflers?|motorcycles?|pedals?|noise|surge|airsoft|nerf|lego|toys?|appetite)\y'
+    when coalesce(p_title, '') ~* '\y(?:holsters?|slings?|optics?|red dots?|reflex|sights?|(?:rifle)?scopes?|magnifiers?|risers?|lights?|weapon ?lights?|flashlights?|lasers?|remote switch|bipods?|rail sections?|cleaning|gun safes?|safes?|cases?|bags?|backpacks?|pouch(?:es)?|crates?|cans? (?:cooler|holder)|targets?|ear ?(?:muffs?|plugs?|pro)|toys?|nerf|lego|airsoft|bb|cap guns?|water (?:guns?|pistols?)|squirt|gundam|gunpla|funko|figures?|figurines?|statues?|replicas?|props?|model kits?|star wars|blasters?|sex pistols|paddles?|posters?|prints?|patch(?:es)?|stickers?|pins?|keychains?|ornaments?|books?|cards?|decks?|games?|vinyl|lp|cds?|records?|mugs?|glass(?:es)?|knives|knife|watch(?:es)?|lighters?|cufflinks?|necklaces?|bracelets?|rings?|earrings?|pendants?|shirts?|t-?shirts?|tees?|hood(?:ie|y|ies)s?|sweat(?:shirts?|pants?)|jackets?|vests?|pants?|jeans?|shorts?|belts?|socks?|hats?|caps?|beanies?|gloves?|boots?|shoes?|sneakers?)\y'
+      or btrim(coalesce(p_brand, '')) ~* '^(?:trijicon|vortex(?: optics)?|aimpoint|holosun|streamlight|leupold|eotech)$' then false
+    when coalesce(p_title, '') ~* '\y(?:firearms?|handguns?|pistols?|rifles?|shotguns?|revolvers?|carbines?|ar-?1[05]s?|ak-?47s?|ammo|glock \d+|precision stock)\y' then true
+    when btrim(coalesce(p_brand, '')) ~* '^(?:silencerco|dead air(?: silencers| armament)?|gemtech|rugged suppressors|thunder ?beast(?: arms)?(?: corp(?:oration)?)?|canik|griffin armament|otter creek labs|huxwrx|yhm|yankee hill(?: machine)?|dpms(?: panther arms)?|panther arms|noveske|cmmg|radical firearms|diamondback firearms|radian weapons|triarc systems|primary weapons systems|sons of liberty gun works|black rain ordnance|andro corp industries|lmt defense|bcm|bravo company|geissele(?: automatics)?|palmetto state armory|banish|silencer central|jk armament|precision armament|diligent defense|radical defense|exigent defense|silent steel(?: usa)?|tuna cans|advanced armament(?: company)?|aac|.*suppress.*|.*silencer.*|energetic armament|aero precision|daniel defense|maxim defense|lwrc|fiocchi|maxxtech|magtech|sellier & bellot|prvi partizan|zsr|igman|cci(?: ammo)?)$' then true
+    else coalesce(substring(p_url from '^https?://([^/?#]+)'), '') ~* 'silencer|suppressor|firearm|gunbroker|grabagun|budsgun|gunprime|gunmag|guns\.com|gunsamerica|gun\.deals|impactguns|classicfirearms|palmettostatearmory|capitolarmory|ammo(?:man|depot|togo|forsale)|bulkammo|sgammo|luckygunner|ammunition|gemtech\.com|thunderbeastarms|huxwrx|ottercreeklabs|hansohnbrothers'
+  end
+$$;
+revoke all on function public.is_weapon(text, text, text, text) from public, anon, authenticated;
+
+update public.listings set tags = coalesce(tags, '{}') || case when 'intel' = any(coalesce(tags, '{}')) then array['weapon'] else array['intel', 'weapon'] end
+ where not ('weapon' = any(coalesce(tags, '{}'))) and public.is_weapon(title, brand, category, url);
+insert into public.weapon_finds_hidden (find_id, status, watching)
+  select f.id, f.status, f.watching from public.finds f join public.listings l on l.id = f.listing_id
+   where f.status in ('open', 'liked') and 'weapon' = any(l.tags)
+  on conflict do nothing;
+update public.finds f set status = 'removed', watching = false from public.weapon_finds_hidden h where h.find_id = f.id and f.status in ('open', 'liked');
+update public.notes n set read = true from public.weapon_finds_hidden h where h.find_id = n.find_id and not n.read;

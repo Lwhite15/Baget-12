@@ -8,11 +8,11 @@ export const HARD = String.raw`suppressors?|silencers?|fmj|(?:full|total) metal 
   String.raw`(?:pistol|rifle|shotgun|carbine|ar-?15) (?:stocks?|barrels?|braces?|magazines?|mags?|triggers?|slides?|kits?|builds?|uppers?|lowers?)|` +
   String.raw`(?:semi-?auto(?:matic)?|bolt[- ]action|lever[- ]action|braced|braceless|ar|ar-?15) (?:pistols?|rifles?|carbines?|shotguns?)|` +
   String.raw`magazine extensions?|(?:grain|gr\.?|centerfire|rimfire|handgun|pistol|rifle|shotgun|9 ?mm|luger|bulk) ammo|\d+-?(?:rounds?|rds?) (?:mags?|magazines?)|` +
-  String.raw`9 ?mm luger|300 ?(?:blk|blackout|aac blackout)|338 arc|5\.56(?:x45)?(?:mm)? nato|223 (?:rem|remington|wylde)`;
+  String.raw`direct thread|1/2-?x-?28|5/8-?x-?24|end caps? 9 ?mm|9 ?mm luger|300 ?(?:blk|blackout|aac blackout)|338 arc|5\.56(?:x45)?(?:mm)? nato|223 (?:rem|remington|wylde)`;
 /** A gun, unless the title is about something that goes with one, or a toy, print or piece of clothing. */
 export const SOFT = String.raw`firearms?|handguns?|pistols?|rifles?|shotguns?|revolvers?|carbines?|ar-?1[05]s?|ak-?47s?|ammo|glock \d+|precision stock`;
 /** Makers of guns, suppressors and gun parts and nothing else. */
-export const MAKERS = String.raw`silencerco|dead air(?: silencers| armament)?|gemtech|rugged suppressors|thunder beast(?: arms)?|griffin armament|otter creek labs|huxwrx|yhm|yankee hill(?: machine)?|` +
+export const MAKERS = String.raw`silencerco|dead air(?: silencers| armament)?|gemtech|rugged suppressors|thunder ?beast(?: arms)?(?: corp(?:oration)?)?|canik|griffin armament|otter creek labs|huxwrx|yhm|yankee hill(?: machine)?|` +
   String.raw`dpms(?: panther arms)?|panther arms|noveske|cmmg|radical firearms|diamondback firearms|radian weapons|triarc systems|primary weapons systems|sons of liberty gun works|` +
   String.raw`black rain ordnance|andro corp industries|lmt defense|bcm|bravo company|geissele(?: automatics)?|palmetto state armory|banish|silencer central|jk armament|precision armament|` +
   String.raw`diligent defense|radical defense|exigent defense|silent steel(?: usa)?|tuna cans|advanced armament(?: company)?|aac|.*suppress.*|.*silencer.*|energetic armament|aero precision|daniel defense|maxim defense|lwrc|fiocchi|maxxtech|magtech|sellier & bellot|prvi partizan|zsr|igman|cci(?: ammo)?`;
