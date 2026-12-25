@@ -86,7 +86,7 @@ export function realTrait(t: string): boolean {
     // Store bookkeeping ("exclude", "in-stock-lexington", "raffles", "no-discount", "bfcm"), never a style.
     && !STORE_TAG.test(s) && (s.match(/-/g) ?? []).length < 2;
 }
-const STORE_TAG = /^(exclude[ds]?|excluded?-.*|hidden|hide|hide-.*|raffles?|raffle-.*|in-?stock.*|instock.*|out-?of-?stock.*|sold-?out|pre-?order.*|backorder.*|restock.*|launch.*|release.*|online.*|in-?store.*|store-.*|clearance|final-?sale|no-?discount.*|nodiscount|no-?sale|sale|on-?sale|new|new-?arrivals?|bfcm|black-?friday|cyber-?monday|vip.*|wholesale.*|gift-?card.*|yotpo.*|badge.*|label-.*|promo.*|limit-.*|max-.*|qty.*|shipping.*|ships-.*|free-?shipping|oversized-?shipping|returns?.*|non-?returnable|meta.*|feed.*|google.*|facebook.*|klaviyo.*|searchanise.*|boost.*|algolia.*|judgeme.*|reviews?.*|pf-.*|spo-.*|__.*)$/i;
+const STORE_TAG = /^(#.*|all .*|(?:sealed|original|new sealed) box|\d+(?:\.\d+)? ?(?:fl ?)?(?:oz|ml)|exclude[ds]?|excluded?-.*|hidden|hide|hide-.*|raffles?|raffle-.*|in-?stock.*|instock.*|out-?of-?stock.*|sold-?out|pre-?order.*|backorder.*|restock.*|launch.*|release.*|online.*|in-?store.*|store-.*|clearance|final-?sale|no-?discount.*|nodiscount|no-?sale|sale|on-?sale|new|new-?arrivals?|bfcm|black-?friday|cyber-?monday|vip.*|wholesale.*|gift-?card.*|yotpo.*|badge.*|label-.*|promo.*|limit-.*|max-.*|qty.*|shipping.*|ships-.*|free-?shipping|oversized-?shipping|returns?.*|non-?returnable|meta.*|feed.*|google.*|facebook.*|klaviyo.*|searchanise.*|boost.*|algolia.*|judgeme.*|reviews?.*|pf-.*|spo-.*|__.*)$/i;
 
 /** Made for kids: youth, grade school (GS), preschool (PS), toddler (TD), infant, little/big kids, boys', girls'. */
 export function kidsItem(text: string): boolean {
@@ -397,14 +397,14 @@ export function firstName(display?: string | null): string {
 }
 
 export function friendLine(a: Agent, kind: Kind, l: Listing, score = 0, now = Date.now()): string {
-  const t = l.title, src = l.source, price = money(l.price), hook = hookFor(a, l), when = whenText(l, now);
+  const t = l.title, src = l.source, price = money(l.price), when = whenText(l, now);
   const pct = l.price && l.market ? Math.round((1 - l.price / l.market) * 100) : 0;
   const v = a.voice;
   switch (kind) {
     case "release":
-      return v === "hype" ? `Yo! The ${t} drops ${when} at ${src}. Total ${hook} energy. Want me to text you when it drops?`
-        : v === "straight" ? `${t} releases ${when} at ${src}, ${price}. Matches your ${hook} preference.`
-        : `Heads up, the ${t} drops ${when} at ${src}. It's very your ${hook} thing. Want me to text you when it drops?`;
+      return v === "hype" ? `The ${t} drops ${when} at ${src}. Get ready. Want a text when it does?`
+        : v === "straight" ? `${t} releases ${when} at ${src}, ${price}.`
+        : `Heads up, the ${t} drops ${when} at ${src}. Want a text when it does?`;
     case "steal":
       return v === "hype" ? `Okay this is a steal: the ${t} is ${price}, about ${pct}% under what it trades for. Don't sleep on it.`
         : v === "straight" ? `${t}: asking ${price}, market ${money(l.market)}. About ${pct}% under.`
@@ -418,9 +418,9 @@ export function friendLine(a: Agent, kind: Kind, l: Listing, score = 0, now = Da
         : v === "straight" ? `Restock: ${t} at ${src}, ${price}. Tap to review.`
         : `Good news, the ${t} is back in stock at ${src}. Want it?`;
     default:
-      return v === "hype" ? `Found one for you! The ${t} is up right now at ${src} for ${price}. It's so you.`
+      return v === "hype" ? `The ${t} is up right now at ${src} for ${price}. Go look!`
         : v === "straight" ? `${t} is available at ${src} for ${price}.${score ? ` ${score}% match.` : ""}`
-        : `Found something you'll like: the ${t}, ${price} at ${src}. Has that ${hook} thing you're into.`;
+        : `Spotted the ${t}, ${price} at ${src}.`;
   }
 }
 

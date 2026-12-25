@@ -5,7 +5,7 @@
 import { notFindable } from "../_shared/findable.ts";
 import { isAdultText } from "../_shared/adult.ts";
 import { isWeapon, weaponHunt } from "../_shared/weapons.ts";
-import { type Agent, CATEGORIES, GROUP_OF, type Listing, firstName, friendLine, localHour, heldForMorning, kindFor, match, minBudgetOf, deptOf, langOf, missionLabel, norm } from "../_shared/match.ts";
+import { type Agent, CATEGORIES, GROUP_OF, type Listing, firstName, friendLine, localHour, heldForMorning, kindFor, match, genericWord, realTrait, minBudgetOf, deptOf, langOf, missionLabel, norm } from "../_shared/match.ts";
 import { type Block, type ClaudeMessage, HttpError, MODEL, batchResults, batchStatus, claude, db, enc, env, handle, isScheduler, json, logBatchUsage, parseJSON, requireUser, submitBatch, textOf } from "../_shared/platform.ts";
 import { addImages, linkIsDead, pageProduct, plausiblePrice, smaller, traceImage } from "../_shared/images.ts";
 import { setupDemo, setupShots } from "./demo.ts";
@@ -40,7 +40,7 @@ const VOICE: Record<string, string> = {
 /** The text the agent wrote for its push notification, if it's usable. */
 export function cleanText(v: unknown): string {
   if (typeof v !== "string") return "";
-  const t = v.trim().replace(/^["“']+|["”']+$/g, "").replace(/\s+/g, " ");
+  const t = v.trim().replace(/^["“']+|["”']+$/g, "").replace(/\s*—\s*/g, ", ").replace(/\s+/g, " ");
   return t.length >= 20 && t.length <= 240 ? t : "";
 }
 
@@ -142,7 +142,7 @@ function deptLine(a: Agent): string {
 }
 
 export function sweepPrompt(a: Agent, today: string, r: Reactions = { liked: [], bought: [], passed: [] }, angles: string[] = [ANGLES[0], ANGLES[4]], leads: Lead[] = [], name = "", sources: string[] = [], depth = depthFor(true)): string {
-  const leaning = Object.entries(a.learned ?? {}).filter(([, w]) => w >= 2).sort((x, y) => y[1] - x[1]).map(([k]) => k).slice(0, 10);
+  const leaning = Object.entries(a.learned ?? {}).filter(([k, w]) => w >= 2 && !genericWord(k) && realTrait(k)).sort((x, y) => y[1] - x[1]).map(([k]) => k).slice(0, 10);
   const parts = [
     `Mission: ${missionLabel(a)}`,
     a.focus === "specific"
@@ -227,10 +227,13 @@ ${a.mission_category === "fragrance" ? `- The world around fragrance counts too:
 - For each product, write "about": 1-2 plain sentences (max 260 characters) about this product: what it actually is${a.mission_category === "fragrance" ? `. For fragrance, say what it smells like in everyday words (e.g. "fresh and clean, like
   soap and citrus" or "warm and sweet, like vanilla and wood"), its main notes, and when it's worn (daytime, night out, summer)` : ", what makes it special, and who or what it's for"}.
   No hype words, no jargon. Describe the product, not the brand (the brand is explained separately). Only facts from the page or well known facts about this exact product; if you're not sure, say less.
-- For each product, also write "text": the notification you'd text them about it, max 170 characters. Make it feel personal, like
-  a friend who knows their taste texting them: say what you found in a few natural words (not the full product title), the key fact
-  (price and store, the drop date, or that it's back in stock), and one specific reason it's for THEM, tied to something above
-  (a brand they love, a material or note they're into, or something they liked or bought: "since you liked the ..."). ${name ? `Use their name, ${name}, in some texts, not all.` : "You don't know their name, so don't use one."}
+- For each product, also write "text": the message your phone shows them, max 160 characters, like a friend who just spotted it.
+  Lead with the thing itself (a short name, not the full product title), then the one fact that matters now (price and store, the drop
+  date, or that it's back in stock), and stop. Add one real detail if there's room.
+  Good: "Grey suede Samba OG, gum sole, $100 at adidas. All sizes still there."
+  Good: "Jordan 12 Obsidian comes back Jan 23 for $215. First time since 2012."
+  Never explain why it suits them or mention their taste: no "since you like", "you've been into", "you love", "very you", "your rotation",
+  "your collection", "right up your alley", "worth a look", "Found this for you". No em dashes. ${name ? `Use their name, ${name}, in about one text in five, never more.` : "You don't know their name, so don't use one."}
   Vary how texts start. Voice: ${VOICE[a.voice] ?? VOICE.chill}. ${a.voice === "straight" ? "" : "At most one emoji. "}No hashtags. Only facts from the page.${leads.length ? `
 - Leads from Google Shopping right now (unverified; check any that fit on the store's own product page and use that page's URL):
 ${leads.map((l) => `  • ${l.title} | ${l.store}${l.price ? ` | ${l.price}` : ""}`).join("\n")}` : ""}
@@ -616,7 +619,7 @@ export async function sweepAgent(a: Candidate, trigger: "scheduled" | "manual", 
         ...(l.discovery ? ["Discovery: something new it found for you"] : []), ...m.why].slice(0, 6);
       // The agent's own personal text first; the templates are the fallback.
       const body = l.text ? l.text : l.discovery && l.pitch
-        ? `Found something you didn't ask for but I think you'll love: ${l.title}${l.price ? ` ($${Math.round(l.price)})` : ""} at ${l.source}. ${l.pitch}`
+        ? `New one to you: ${l.title}${l.price ? `, $${Math.round(l.price)}` : ""} at ${l.source}. ${l.pitch}`
         : friendLine(a, kind, l, m.score, now.getTime());
       finds.push({
         listing_id: s.id, score: Math.min(99, Math.max(m.score, l.discovery ? 60 : 0) + (both ? 10 : 0)), why,

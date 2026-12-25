@@ -154,8 +154,15 @@ export function digestText(name: string, picks: number, scouts: number, payoff?:
     const where = top.store ? ` at ${top.store.replace(/\s*\(ships from [^)]*\)/i, "")}` : "";
     const cost = top.price && top.price > 0 ? ` for ${money(top.price)}` : "";
     const who = top.scout ? `${top.scout} found` : "Your scouts found";
-    let why = (top.why ?? "").trim().replace(/[.!]+$/, "");
-    if (why.length > 110) why = why.slice(0, why.lastIndexOf(" ", 108)).replace(/[,;:]$/, "") + "…";
+    let why = (top.why ?? "").trim();
+    // Whole sentences when they fit, so it never stops mid-thought.
+    if (why.length > 110) {
+      let kept = "";
+      for (const part of why.split(/(?<=[.!?])\s+/)) { if ((kept + " " + part).trim().length > 150) break; kept = (kept + " " + part).trim(); }
+      why = kept || why;
+    }
+    why = why.replace(/[.!]+$/, "");
+    if (why.length > 150) why = why.slice(0, why.lastIndexOf(" ", 108)).replace(/[,;:]$/, "") + "…";
     const reason = why ? ` ${why[0].toUpperCase()}${why.slice(1)}${why.endsWith("…") ? "" : "."}` : "";
     const extra = !payoff ? "" : payoff.kind === "restock"
       ? ` And the ${short(payoff.title)} you're watching is back in stock.`

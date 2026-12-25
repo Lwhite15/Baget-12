@@ -109,7 +109,7 @@ await test("custom mission matches by words", () => {
 await test("friend voice and quiet hours", () => {
   const now = new Date("2026-10-08T03:30:00Z"); // 11:30pm in New York
   const line = M.friendLine(jumpman, "release", { ...ts, drop_at: "2026-10-11T14:00:00Z" }, 85, now.getTime());
-  assert.match(line, /^Yo! The Travis Scott x Air Jordan 1 Low OG drops this week at Nike SNKRS\. Total suede energy\./);
+  assert.match(line, /^The Travis Scott x Air Jordan 1 Low OG drops this week at Nike SNKRS\./);
   assert.equal(M.heldForMorning("available", ts, "America/New_York", true, now), true);
   assert.equal(M.heldForMorning("restock", ts, "America/New_York", true, now), false);
   assert.equal(M.heldForMorning("available", ts, "America/New_York", false, now), false);
@@ -561,7 +561,7 @@ await test("discovery picks keep the agent's own pitch and text you about it", a
   assert.equal(recorded.length, 1);
   assert.match(recorded[0].why[0], /earthy suede/);
   assert.match(recorded[0].why[1], /^Discovery/);
-  assert.match(recorded[0].note.body, /didn't ask for but I think you'll love: Salehe Bembury/);
+  assert.match(recorded[0].note.body, /New one to you: Salehe Bembury/);
   const asked = calls.find((c) => /anthropic/.test(c.url) && c.body.tools);
   assert.equal(asked!.body.tools[0].max_uses, 12);
 });
@@ -1122,7 +1122,10 @@ await test("personal texts: the agent writes them, with your name and taste; tem
   const prompt = sweep.sweepPrompt({ ...jumpman, voice: "hype" } as never, "2026-10-12", undefined, undefined, [], "Larry");
   assert.match(prompt, /"text"/);
   assert.match(prompt, /Use their name, Larry/);
-  assert.match(prompt, /since you liked/);
+  assert.match(prompt, /Never explain why it suits them/);
+  const lean = sweep.sweepPrompt({ ...jumpman, learned: { suede: 3, "men's": 5, "all fragrances": 4 } } as never, "2026-10-12");
+  assert.match(lean, /Leaning into lately[^\n]*suede/);
+  assert.doesNotMatch(lean.match(/Leaning into lately[^\n]*/)![0], /men's|all fragrances/);
   assert.doesNotMatch(sweep.sweepPrompt(jumpman as never, "2026-10-12"), /Use their name/);
   const raw = { listings: [{ title: "Air Jordan 1 Low Mocha", url: "https://www.nike.com/t/aj1-mocha", price: 140, source: "Nike",
     text: "“Larry, Nike just put the Mocha 1 Lows back up for $140. Same suede you loved on the Travis pair.”" }] };
@@ -1152,6 +1155,9 @@ await test("personal texts: the agent writes them, with your name and taste; tem
     "Morning Larry! Trail Scout found Salomon XT-6 GTX at END. for $210. Shares your gore-tex traits.");
   assert.equal(daily.digestText("", 1, 1, { kind: "restock", title: "Seiko SPB143" }, { found: 30 }, { title: "Seiko SPB143 Diver" }),
     "Morning! Your scouts found Seiko SPB143 Diver. And the Seiko SPB143 you're watching is back in stock.");
+  assert.equal(daily.digestText("", 1, 1, undefined, undefined, { title: "Kayano 14", why: "Metallic silver over white mesh, and it holds up in person. The one people mean when they talk about this shoe. It also comes in cream, which is harder to find." }),
+    "Morning! Your scouts found Kayano 14. Metallic silver over white mesh, and it holds up in person. The one people mean when they talk about this shoe.", "whole sentences, never cut off");
+  assert.equal(sweep.cleanText("Kayano 14 in silver—$160 at ASICS, all sizes."), "Kayano 14 in silver, $160 at ASICS, all sizes.");
   // Leaving tomorrow.
   assert.equal(daily.leavingText("Larry", 3, "Salomon XT-6 GTX", "Earth Tone Strider"),
     "Larry, 3 picks leave Finds tomorrow, including the Salomon XT-6 GTX from Earth Tone Strider. Save the ones you want to keep.");
