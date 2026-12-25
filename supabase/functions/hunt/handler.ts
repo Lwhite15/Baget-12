@@ -32,11 +32,26 @@ const strs = (v: unknown, n: number, lower = false) =>
   Array.isArray(v) ? v.filter((x) => typeof x === "string").map((x) => (x as string).trim()).filter((x) => x && x.length <= 40)
     .map((x) => (lower ? x.toLowerCase() : x)).slice(0, n) : [];
 
+/** A mission is at most 80 characters. A longer one keeps the whole thoughts that fit, so it never stops mid-sentence
+ *  ("Love Encre Noire, nothing"). */
+export function shortMission(text: string): string {
+  const t = text.trim().replace(/\s+/g, " ");
+  if (t.length <= 80) return t;
+  let kept = "";
+  for (const part of t.split(/(?<=[.!?;])\s+|(?<=,)\s+/)) {
+    const next = kept ? `${kept} ${part}` : part;
+    if (next.replace(/[,;]$/, "").length > 80) break;
+    kept = next;
+  }
+  if (!kept) kept = t.slice(0, 81).replace(/\s+\S*$/, "").slice(0, 80);
+  return kept.replace(/[,;]$/, "");
+}
+
 /** Validates Claude's plan so only sane values reach the database. */
 export function cleanPlan(raw: unknown, text: string, size?: string, focus: "interest" | "specific" = "interest"): Plan {
   const r = (raw ?? {}) as Record<string, unknown>;
   const category = typeof r.category === "string" && (CATEGORIES as string[]).includes(r.category) && r.category !== "other" ? r.category : null;
-  let custom = !category ? (typeof r.custom === "string" && r.custom.trim() ? r.custom.trim() : text.trim()).slice(0, 80) : null;
+  let custom = !category ? shortMission(typeof r.custom === "string" && r.custom.trim() ? r.custom : text) : null;
   if (custom !== null && custom.length < 1) custom = "Anything I'd love";
   const voice = r.voice === "hype" || r.voice === "straight" ? r.voice : "chill";
   const name = (typeof r.name === "string" && r.name.trim() ? r.name.trim() : "Scout").slice(0, 40);
@@ -217,7 +232,7 @@ Use only what they said, picked or showed. Keep every list item short (1-4 words
   // One scout per description, even if Claude merged two: any description left over gets its own brief from its words.
   for (let i = raw.length; i < descriptions.length; i++) {
     const first = (descriptions[i].match(/[A-Za-z][A-Za-z'&-]+/)?.[0] ?? "My");
-    raw.push({ custom: descriptions[i].slice(0, 80), name: `${first[0].toUpperCase()}${first.slice(1).toLowerCase()} Scout` });
+    raw.push({ custom: shortMission(descriptions[i]), name: `${first[0].toUpperCase()}${first.slice(1).toLowerCase()} Scout` });
   }
   // Who they shop for: what they picked in setup, else what Claude read from their words and photos. Every scout and
   // For You stick to that department from the first hunt on.

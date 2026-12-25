@@ -895,6 +895,13 @@ await test("no guns, suppressors, ammo or gun parts; accessories, toys and cloth
   const sql = (await import("node:fs")).readFileSync(new URL("../migrations/20261225040000_no_weapons_more.sql", import.meta.url), "utf8");
   for (const k of ["HARD", "NOT_HARD", "SOFT", "MAKERS", "SHOPS", "OPTICS", "FINE"] as const) assert.ok(sql.includes(W[k]), `${k} differs in the database`);
 });
+await test("a long mission keeps whole thoughts", async () => {
+  const { shortMission } = await import("../functions/hunt/handler.ts");
+  assert.equal(shortMission("Niche fragrances, woody and smoky. Love Tobacco Vanille and Encre Noire, nothing sweet or fruity."),
+    "Niche fragrances, woody and smoky. Love Tobacco Vanille and Encre Noire");
+  assert.equal(shortMission("vintage watches"), "vintage watches");
+  assert.ok(shortMission("a".repeat(50) + " " + "b".repeat(50)).length <= 80);
+});
 await test("scouts never hunt adult content", async () => {
   const ADULT = await import("../functions/_shared/adult.ts");
   for (const bad of ["porn", "best sex toys", "OnlyFans creators", "a vibrator", "XXX videos", "hentai figures", "nsfw art prints"])
