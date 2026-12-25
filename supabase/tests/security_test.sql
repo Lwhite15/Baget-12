@@ -1278,3 +1278,4 @@ begin
   perform t.ok(n = 0, 'and never becomes a find');
   delete from public.listings where id = lid;
 end $$;
+select t.ok(public.clean_traits(array['all fragrances', '#shipping-2', '1.67 oz', 'finalsale', 'vetiver', 'men']) = array['vetiver', 'men'], 'store bookkeeping never becomes a taste');
