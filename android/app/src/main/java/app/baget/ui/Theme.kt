@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Deep navy lit with blue, cyan and green, glass panels, gradient actions. Same look as the iPhone app. */
+/** Deep navy, one solid cyan for actions, and photos that do the talking. Same look as the iPhone app. */
 object T {
     val bg = Color(0.02f, 0.04f, 0.09f)
     val panel = Color(0.05f, 0.08f, 0.15f)
@@ -55,8 +55,10 @@ object T {
     val ground = Color(0xFF2B3BFF)
     val visor = Color(0xFFFF6A1A)
 
-    val gradient: Brush get() = Brush.linearGradient(listOf(blue, cyan, green))
-    val barGradient: Brush get() = Brush.verticalGradient(listOf(green, cyan, blue))
+    /** Every action, selected pill and progress bar: one flat color. */
+    val fill: Brush = androidx.compose.ui.graphics.SolidColor(cyan)
+    /** Headings: Bricolage Grotesque, the same face as shopbaget.com and the iPhone app. */
+    val heading = FontFamily(androidx.compose.ui.text.font.Font(app.baget.R.font.bricolage_bold, FontWeight.Black))
 
     // Type, roughly matching iOS sizes
     val caption2 = 11.sp
@@ -84,18 +86,16 @@ fun BagetTheme(content: @Composable () -> Unit) {
 fun Modifier.litBackground(): Modifier = this
     .background(T.bg)
     .drawBehind {
-        val w = size.width; val h = size.height
-        drawRect(Brush.radialGradient(listOf(T.blue.copy(alpha = 0.30f), Color.Transparent), center = Offset(-0.1f * w, 0.15f * h), radius = 520.dp.toPx()))
-        drawRect(Brush.radialGradient(listOf(T.cyan.copy(alpha = 0.22f), Color.Transparent), center = Offset(0.95f * w, -0.05f * h), radius = 480.dp.toPx()))
-        drawRect(Brush.radialGradient(listOf(T.green.copy(alpha = 0.16f), Color.Transparent), center = Offset(0.6f * w, 1.1f * h), radius = 520.dp.toPx()))
+        // Navy, a touch lighter at the top. No colored glows.
+        drawRect(Brush.verticalGradient(listOf(T.panel, T.bg), endY = size.height / 2))
     }
 
 fun Modifier.glassCard(highlighted: Boolean = false, padding: Dp = 16.dp): Modifier {
     val shape = RoundedCornerShape(20.dp)
     return this
         .clip(shape)
-        .background(Brush.verticalGradient(listOf(T.glass.copy(alpha = 0.08f), T.glass.copy(alpha = 0.036f))), shape)
-        .then(if (highlighted) Modifier.border(1.dp, T.gradient, shape) else Modifier.border(1.dp, T.line, shape))
+        .background(T.glass, shape)
+        .then(if (highlighted) Modifier.border(1.dp, T.fill, shape) else Modifier.border(1.dp, T.line, shape))
         .padding(padding)
 }
 
@@ -113,13 +113,15 @@ fun Txt(text: String, size: TextUnit = T.subhead, color: Color = T.ink, weight: 
         italic: Boolean = false) {
     Text(text, modifier = modifier, color = color, fontSize = size, fontWeight = weight, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
         textAlign = align, letterSpacing = tracking,
-        style = TextStyle(fontFamily = if (mono) FontFamily.Monospace else FontFamily.Default,
+        style = TextStyle(fontFamily = if (mono) FontFamily.Monospace
+                else if (weight == FontWeight.Black && size.value >= 19f) T.heading   // the big, heavy text is a heading
+                else FontFamily.Default,
             fontStyle = if (italic) androidx.compose.ui.text.font.FontStyle.Italic else androidx.compose.ui.text.font.FontStyle.Normal))
 }
 
 @Composable
 fun GradientText(text: String, size: TextUnit, weight: FontWeight = FontWeight.Black, modifier: Modifier = Modifier) {
-    Text(text, modifier = modifier, fontSize = size, fontWeight = weight, style = TextStyle(brush = T.gradient))
+    Text(text, modifier = modifier, fontSize = size, fontWeight = weight, style = TextStyle(brush = T.fill))
 }
 
 /** Uppercase small label, like iOS section captions. */
@@ -135,7 +137,7 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, icon: ImageVector
     Row(modifier
         .heightIn(min = 44.dp)
         .clip(shape)
-        .background(if (enabled) T.gradient else Brush.linearGradient(listOf(T.muted.copy(alpha = 0.4f), T.muted.copy(alpha = 0.4f))), shape)
+        .background(if (enabled) T.fill else Brush.linearGradient(listOf(T.muted.copy(alpha = 0.4f), T.muted.copy(alpha = 0.4f))), shape)
         .clickable(enabled = enabled && !busy, onClick = onClick)
         .padding(horizontal = 12.dp, vertical = 11.dp),
         horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
@@ -167,7 +169,7 @@ fun GhostButton(text: String, modifier: Modifier = Modifier, icon: ImageVector? 
 
 @Composable
 fun Pill(text: String, selected: Boolean = false, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
-    val m = modifier.clip(CircleShape).let { if (selected) it.background(T.gradient) else it.background(T.glass).border(1.dp, T.line, CircleShape) }
+    val m = modifier.clip(CircleShape).let { if (selected) it.background(T.fill) else it.background(T.glass).border(1.dp, T.line, CircleShape) }
         .let { if (onClick != null) it.clickable(onClick = onClick) else it }
         .padding(horizontal = 14.dp, vertical = 8.dp)
     Box(m) { Txt(text, color = if (selected) T.accentInk else T.ink, weight = FontWeight.SemiBold, maxLines = 1) }
@@ -189,13 +191,13 @@ fun Flow(spacing: Dp = 6.dp, content: @Composable () -> Unit) {
 @Composable
 fun Meter(value: Double, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(T.glass.copy(alpha = 0.1f))) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(value.coerceIn(0.03, 1.0).toFloat()).clip(CircleShape).background(T.gradient))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(value.coerceIn(0.03, 1.0).toFloat()).clip(CircleShape).background(T.fill))
     }
 }
 
 @Composable
 fun SectionTitle(text: String) {
-    Txt(text, size = T.title3, weight = FontWeight.Bold, modifier = Modifier.fillMaxWidth())
+    Txt(text, size = 21.sp, weight = FontWeight.Black, modifier = Modifier.fillMaxWidth())
 }
 
 @Composable
@@ -226,7 +228,7 @@ fun AppIcon(size: Dp = 36.dp) {
 fun BagetWordmark(size: TextUnit = 22.sp) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text("Baget", color = T.ink, fontSize = size, fontWeight = FontWeight.Black, letterSpacing = (-0.8).sp)
-        Text(".", fontSize = size, fontWeight = FontWeight.Black, style = TextStyle(brush = T.gradient))
+        Text(".", fontSize = size, fontWeight = FontWeight.Black, style = TextStyle(brush = T.fill))
     }
 }
 

@@ -196,7 +196,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         // The first screen and the end need no progress bar; the optional tuning steps (1 to 3) show 3.
         if (step in 1..2) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (i in 1..3) Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(if (i <= step) T.gradient else androidx.compose.ui.graphics.SolidColor(T.glass.copy(alpha = 0.2f))))
+            for (i in 1..3) Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(if (i <= step) T.fill else androidx.compose.ui.graphics.SolidColor(T.glass.copy(alpha = 0.2f))))
         }
         when (step) {
             0 -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -373,7 +373,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                     }
                     // Heart first, then ✕.
                     Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                        Box(Modifier.weight(1f).height(60.dp).clip(CircleShape).background(T.gradient)
+                        Box(Modifier.weight(1f).height(60.dp).clip(CircleShape).background(T.fill)
                             .clickable { answer(true) }, contentAlignment = Alignment.Center) { Icon(Icons.Filled.Favorite, "Love it", tint = T.accentInk, modifier = Modifier.size(28.dp)) }
                         Box(Modifier.weight(1f).height(60.dp).clip(CircleShape).background(T.glass).border(1.dp, T.hot.copy(alpha = 0.5f), CircleShape)
                             .clickable { answer(false) }, contentAlignment = Alignment.Center) { Icon(Icons.Filled.Close, "Not for me", tint = T.hot, modifier = Modifier.size(28.dp)) }
@@ -427,7 +427,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
                 val newest = s.finds.filter { it.status == FindStatus.OPEN }.sortedByDescending { it.foundAt }.take(3)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Txt(if (newest.isEmpty()) "Your scouts are hunting" else "First finds are in", size = 30.sp, weight = FontWeight.Black)
-                    Txt(if (made > 0) "They're searching stores, resale sites and small shops for you right now."
+                    Txt(if (newest.isNotEmpty()) "Your scouts keep hunting in the background."
+                        else if (made > 0) "They're searching stores, resale sites and small shops right now. First finds land in a few minutes."
                         else "Tell Baget what you're hunting on Today and a scout starts right away.", color = T.muted)
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         s.agents.forEach { a ->
@@ -447,19 +448,11 @@ fun OnboardingScreen(onDone: () -> Unit) {
                                 if (n > 0) Icon(Icons.Filled.CheckCircle, null, tint = T.green) else Spinner(16.dp)
                             }
                         }
-                        if (made > 0) Column(Modifier.fillMaxWidth().glass(RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Kick("What happens next")
-                            Txt("⏱  First finds land in a few minutes, right in Finds", size = T.footnote)
-                            Txt("↻  " + if (store.isPro) "Then they hunt every 6 hours, around the clock" else "Then they hunt every day and keep your finds fresh", size = T.footnote)
-                            Txt("♡  Like or pass what they bring, and they learn your taste fast", size = T.footnote)
-                            Txt("✎  Change any scout any time: tell it more, add a brand or size, or start over. Scouts, then ••• on any scout", size = T.footnote)
-                            Txt("◎  Hunting one specific thing? Send a specific scout from Today any time", size = T.footnote)
-                        }
                         val trial = Billing.proTrial
                         if (made > 0 && store.isCloud && !store.isPro && trial != null)
                             Row(Modifier.fillMaxWidth().glass(RoundedCornerShape(14.dp), T.accent.copy(alpha = 0.10f), T.accent.copy(alpha = 0.4f))
                                 .clickable { Router.showPro("setup") }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Box(Modifier.size(34.dp).clip(CircleShape).background(T.gradient), contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(34.dp).clip(CircleShape).background(T.fill), contentAlignment = Alignment.Center) {
                                     Icon(Icons.Filled.Bolt, null, tint = T.accentInk, modifier = Modifier.size(18.dp))
                                 }
                                 Spacer(Modifier.width(12.dp))

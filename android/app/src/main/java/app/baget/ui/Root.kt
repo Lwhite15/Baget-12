@@ -187,7 +187,7 @@ private fun MainTabs() {
         bottomBar = {
             NavigationBar(containerColor = T.panel.copy(alpha = 0.96f), tonalElevation = 0.dp) {
                 tabItem(AppTab.LIVE, "Today", Icons.Filled.WbSunny, 0)
-                tabItem(AppTab.FINDS, "Finds", Icons.Filled.AutoAwesome, s.finds.count { it.status == FindStatus.OPEN && Catalog.item(it.itemID)?.showsInFinds == true })
+                tabItem(AppTab.FINDS, "Finds", Icons.Filled.ShoppingBag, s.finds.count { it.status == FindStatus.OPEN && Catalog.item(it.itemID)?.showsInFinds == true })
                 tabItem(AppTab.SQUAD, "Scouts", Icons.Filled.Groups, 0)
                 tabItem(AppTab.FRIENDS, "Friends", Icons.Filled.Favorite, s.suggestions.count { it.status == SuggestionStatus.NEW })
             }

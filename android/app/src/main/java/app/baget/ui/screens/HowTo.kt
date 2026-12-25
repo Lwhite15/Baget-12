@@ -60,7 +60,7 @@ fun HowToSheet(onDone: () -> Unit = { Router.close() }) {
             howToPages.indices.forEach { i ->
                 val on = i == pager.currentPage
                 Box(Modifier.width(if (on) 18.dp else 6.dp).height(6.dp).clip(CircleShape)
-                    .let { if (on) it.background(T.gradient) else it.background(T.line) })
+                    .let { if (on) it.background(T.fill) else it.background(T.line) })
             }
         }
         PrimaryButton(if (last) "Start exploring" else "Next", Modifier.fillMaxWidth()) {

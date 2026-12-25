@@ -495,7 +495,7 @@ object AppStore {
             t = t.substring(colon + 1).replace("-", " ").trim()
         }
         val junk = setOf("pre-order", "preorder", "pre order", "new", "new arrival", "new arrivals", "sale", "in stock", "sold out", "products", "product", "all")
-        if (t.lowercase() in junk) return null
+        if (t.lowercase() in junk || TextMatch.notATaste(t)) return null
         return if (isTaste(t)) t else null
     }
 

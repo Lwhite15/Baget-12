@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material3.Text
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -48,7 +49,19 @@ import java.util.concurrent.TimeUnit
  * the app's dark tile; otherwise it's the photo as-is, shown as a rounded picture on that tile. [dark]: a dark product
  * (black bottle, dark shoe) that gets a brighter spotlight so it doesn't disappear.
  */
-class ProductPhoto(val image: ImageBitmap, val lifted: Boolean, val dark: Boolean)
+class ProductPhoto(val image: ImageBitmap, val lifted: Boolean, val dark: Boolean, val onWhite: ImageBitmap? = null) {
+    /** [onWhite]: the store's own photo on white, for big tiles, where the cut-out's edges can look ragged. This is the
+     *  near-white around it, so the tile behind matches exactly (store "white" is often a light grey). */
+    val backdrop: Color by lazy {
+        val b = onWhite?.asAndroidBitmap()?.let { Bitmap.createScaledBitmap(it, 48, 48, true) } ?: return@lazy Color.White
+        var r = 0; var g = 0; var bl = 0; var n = 0
+        for (y in 0 until 48) for (x in 0 until 48) if (x == 0 || y == 0 || x == 47 || y == 47) {
+            val p = b.getPixel(x, y); val pr = (p shr 16) and 0xff; val pg = (p shr 8) and 0xff; val pb = p and 0xff
+            if (minOf(pr, pg, pb) > 226) { r += pr; g += pg; bl += pb; n++ }
+        }
+        if (n < 48) Color.White else Color(r / n, g / n, bl / n)
+    }
+}
 
 /**
  * Product photos from store pages. Each photo is downloaded once, lifted off a white studio background when it has one
@@ -75,13 +88,16 @@ object ProductPhotos {
         return img
     }
 
-    private fun key(url: String) = MessageDigest.getInstance("SHA-256").digest(("v3:$url").toByteArray()).take(16).joinToString("") { "%02x".format(it) }
+    private fun key(url: String) = MessageDigest.getInstance("SHA-256").digest(("v4:$url").toByteArray()).take(16).joinToString("") { "%02x".format(it) }
 
     private fun fetch(url: String): ProductPhoto? {
         val k = key(url)
         for ((name, lifted, dark) in listOf(Triple("cut.png", true, false), Triple("dark.png", true, true), Triple("flat.jpg", false, false))) {
             val f = File(dir, "$k-$name")
-            if (f.exists()) BitmapFactory.decodeFile(f.path)?.let { return ProductPhoto(it.asImageBitmap(), lifted, dark) }
+            if (f.exists()) BitmapFactory.decodeFile(f.path)?.let {
+                val white = if (lifted) BitmapFactory.decodeFile(File(dir, "$k-white.jpg").path)?.asImageBitmap() else null
+                return ProductPhoto(it.asImageBitmap(), lifted, dark, white)
+            }
         }
         val bytes = runCatching {
             http.newCall(Request.Builder().url(url).header("Accept", "image/jpeg,image/png,image/webp,image/*;q=0.8").build()).execute().use {
@@ -97,7 +113,9 @@ object ProductPhotos {
         knockOutWhite(raw)?.let { cut ->
             val dark = brightness(cut) <= 0.28
             runCatching { File(dir, "$k-${if (dark) "dark" else "cut"}.png").outputStream().use { cut.compress(Bitmap.CompressFormat.PNG, 100, it) } }
-            return ProductPhoto(cut.asImageBitmap(), true, dark)
+            val white = trimWhite(raw) ?: raw
+            runCatching { File(dir, "$k-white.jpg").outputStream().use { white.compress(Bitmap.CompressFormat.JPEG, 90, it) } }
+            return ProductPhoto(cut.asImageBitmap(), true, dark, white.asImageBitmap())
         }
         val trimmed = trimWhite(raw) ?: raw
         runCatching { File(dir, "$k-flat.jpg").outputStream().use { trimmed.compress(Bitmap.CompressFormat.JPEG, 85, it) } }
@@ -204,7 +222,8 @@ fun rememberProductPhoto(item: Item): ProductPhoto? {
 
 private fun brandInitials(brand: String, n: Int) = brand.split(" ").mapNotNull { it.firstOrNull()?.toString() }.take(n).joinToString("").uppercase()
 
-/** Product photo on the app's dark tile (cut out of its white background when it can be), or the maker's initials on a gradient tile. */
+/** Product photo on the app's dark tile (cut out of its white background when it can be), or the maker's initials. Big tiles
+ *  show the store's own photo on white instead of a cut-out, so no ragged edges. */
 @Composable
 fun Plate(item: Item, label: String, height: Dp = 120.dp, live: Boolean = false, lead: Boolean = false, modifier: Modifier = Modifier) {
     val photo = rememberProductPhoto(item)
@@ -212,19 +231,20 @@ fun Plate(item: Item, label: String, height: Dp = 120.dp, live: Boolean = false,
     val compact = height < 90.dp
     val radius = if (compact) 10.dp else if (lead) 22.dp else 18.dp
     val shape = RoundedCornerShape(radius)
+    val white = if (height >= 180.dp) photo?.onWhite else null
     Box(modifier.fillMaxWidth().height(height).clip(shape).then(
         when {
+            white != null -> Modifier.background(photo!!.backdrop)
             photo != null -> Modifier.background(T.panel).background(Brush.radialGradient(
-                if (photo.dark) listOf(Color.White.copy(alpha = 0.30f), T.cyan.copy(alpha = 0.22f), Color.Transparent)
-                else listOf(T.cyan.copy(alpha = 0.22f), Color.Transparent))).border(1.dp, T.line, shape)
-            lead -> Modifier.background(T.gradient)
-            else -> Modifier.background(T.glass).background(Brush.linearGradient(listOf(T.blue.copy(alpha = 0.4f), Color.Transparent, T.green.copy(alpha = 0.28f))))
+                if (photo.dark) listOf(Color.White.copy(alpha = 0.30f), Color.Transparent)
+                else listOf(Color.White.copy(alpha = 0.07f), Color.Transparent))).border(1.dp, T.line, shape)
+            else -> Modifier.background(T.panel).border(1.dp, T.line, shape)
         })) {
         AnimatedContent(photo, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "plate") { p ->
             if (p != null) Box(Modifier.fillMaxSize().then(if (compact) Modifier.padding(3.dp)
-                else Modifier.padding(start = if (p.lifted) 18.dp else 10.dp, end = if (p.lifted) 18.dp else 10.dp, top = 50.dp, bottom = 24.dp)),
+                else Modifier.padding(start = if (p.lifted) 14.dp else 10.dp, end = if (p.lifted) 14.dp else 10.dp, top = 38.dp, bottom = 12.dp)),
                 contentAlignment = Alignment.Center) {
-                Image(p.image, item.title, contentScale = ContentScale.Fit,
+                Image((if (height >= 180.dp) p.onWhite else null) ?: p.image, item.title, contentScale = ContentScale.Fit,
                     modifier = if (p.lifted || compact) Modifier.fillMaxSize() else Modifier.clip(RoundedCornerShape(12.dp)))
             }
         }
@@ -233,29 +253,21 @@ fun Plate(item: Item, label: String, height: Dp = 120.dp, live: Boolean = false,
             Txt(brandInitials(item.brand, 3), size = 18.sp, weight = FontWeight.Black, color = T.muted, tracking = (-1).sp, maxLines = 1)
         }
         if (!compact) Column(Modifier.fillMaxSize().padding(12.dp)) {
-            BrandTag(label, live = live)
+            BrandTag(label, live = live, onWhite = white != null)
             Spacer(Modifier.weight(1f))
             if (photo == null) Txt(brandInitials(item.brand, 3), size = if (lead) 84.sp else 40.sp, weight = FontWeight.Black,
-                color = if (lead) T.accentInk else T.ink, tracking = (-2).sp, maxLines = 1)
-            // The store only: model codes ("NBU990TK4") read like debug text.
-            Txt(item.source, size = 10.sp, mono = true, maxLines = 1,
-                color = if (photo != null) T.muted else if (lead) T.accentInk.copy(alpha = 0.7f) else T.muted)
+                color = T.muted, tracking = (-2).sp, maxLines = 1)
         }
     }
 }
 
-/**
- * The brand on a product card: the name in the system font, semibold (same as product titles). The whole name always
- * shows (up to two lines). White on a dark glass capsule (plain white text vanished on white product photos).
- * Live drops get a solid hot badge.
- */
+/** The brand on a product card: small and plain, above the photo. Live drops get a solid hot badge instead. */
 @Composable
-fun BrandTag(text: String, live: Boolean = false) {
-    val style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-    Box(Modifier.clip(RoundedCornerShape(50)).background(if (live) T.hot else Color.Black.copy(alpha = 0.45f))
-        .padding(horizontal = 9.dp, vertical = 4.dp)) {
-        Text(text, style = style, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    }
+fun BrandTag(text: String, live: Boolean = false, onWhite: Boolean = false) {
+    if (live) Box(Modifier.clip(RoundedCornerShape(50)).background(T.hot).padding(horizontal = 9.dp, vertical = 4.dp)) {
+        Txt(text, size = T.footnote, weight = FontWeight.SemiBold, color = Color.White, maxLines = 1)
+    } else Txt(text, size = T.footnote, weight = FontWeight.SemiBold, maxLines = 1,
+        color = if (onWhite) T.bg.copy(alpha = 0.75f) else T.ink.copy(alpha = 0.85f))
 }
 
 /** A product photo (or brand letters) in a small rounded square. */

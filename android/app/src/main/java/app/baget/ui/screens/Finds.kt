@@ -132,9 +132,15 @@ private fun groupFinds(visible: List<Find>, agents: List<Agent>, sort: FindsSort
 /** What the list shows, in order, so a find can be scrolled to by position. */
 private sealed class FindsEntry(val key: String) {
     class Header(val g: FindGroup) : FindsEntry("g-" + g.id)
-    class One(val f: Find, val agent: Agent?) : FindsEntry(f.id)
+    class One(val f: Find, val agent: Agent?, val best: Boolean = false) : FindsEntry(f.id)
     class Tiles(val finds: List<Find>) : FindsEntry("t-" + finds.first().id)
     class More(val g: FindGroup, val all: Boolean) : FindsEntry("m-" + g.id)
+}
+
+/** A scout's best find leads its section with a big photo, as long as it has one and can still be bought. */
+private fun canLead(f: Find): Boolean {
+    val item = Catalog.item(f.itemID) ?: return false
+    return item.isProduct && item.imageURL?.startsWith("https://") == true && !AppStore.isSoldOut(item)
 }
 
 /** How many finds each scout shows before "See more": its best, so the list stays short enough to look through. */
@@ -148,6 +154,8 @@ fun FindsScreen() {
     var show by remember { mutableStateOf(FindsShow.NEW) }
     var sort by remember { mutableStateOf(FindsSort.of(prefs.getString("findsSort", null))) }
     var grid by remember { mutableStateOf(prefs.getBoolean("findsGrid", false)) }
+    // Every find as a big photo. Off (the default): each scout's best find gets the big photo, the rest are small rows.
+    var photos by remember { mutableStateOf(prefs.getBoolean("findsPhotos", false)) }
     // The one-line tip: shown until dismissed (any value of 3 or more means done).
     var tipStep by remember { mutableIntStateOf(prefs.getInt("findsTips", 0)) }
     val collapsed = remember { mutableStateListOf<String>() }
@@ -184,7 +192,7 @@ fun FindsScreen() {
                 add(FindsEntry.Header(g))
                 if (g.id !in collapsed) {
                     val all = g.id in expanded
-                    (if (all) g.finds else g.finds.take(PER_SCOUT)).forEach { add(FindsEntry.One(it, g.agent)) }
+                    (if (all) g.finds else g.finds.take(PER_SCOUT)).forEachIndexed { i, f -> add(FindsEntry.One(f, g.agent, i == 0 && canLead(f))) }
                     if (g.finds.size > PER_SCOUT) add(FindsEntry.More(g, all))
                 }
             }
@@ -253,8 +261,8 @@ fun FindsScreen() {
             FilterRow(show, mapOf(FindsShow.NEW to newTotal, FindsShow.SAVED to savedTotal, FindsShow.UPCOMING to upcomingTotal)) { show = it }
         }
         item(key = "tools") {
-            ToolsRow(sort, grid, onSort = { sort = it; prefs.edit().putString("findsSort", it.raw).apply() },
-                onGrid = { grid = it; prefs.edit().putBoolean("findsGrid", it).apply() })
+            ToolsRow(sort, grid, photos, onSort = { sort = it; prefs.edit().putString("findsSort", it.raw).apply() },
+                onView = { g, p -> grid = g; photos = p; prefs.edit().putBoolean("findsGrid", g).putBoolean("findsPhotos", p).apply() })
         }
         item(key = "top") {
             if (visible.isEmpty()) EmptyCard(emptyText)
@@ -273,7 +281,7 @@ fun FindsScreen() {
                     Spacer(Modifier.width(4.dp))
                     Icon(if (e.all) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, null, tint = T.accent, modifier = Modifier.size(16.dp))
                 }
-                is FindsEntry.One -> FindListRow(e.f, e.agent, highlighted == e.f.id, alsoAt[e.f.id] ?: 0) { opened = e.f.id }
+                is FindsEntry.One -> FindListRow(e.f, e.agent, photos || e.best, highlighted == e.f.id, alsoAt[e.f.id] ?: 0) { opened = e.f.id }
                 is FindsEntry.Tiles -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     e.finds.forEach { f -> Box(Modifier.weight(1f)) { FindTile(f, alsoAt[f.id] ?: 0) { opened = f.id } } }
                     if (e.finds.size == 1) Spacer(Modifier.weight(1f))
@@ -344,7 +352,7 @@ private fun FilterRow(show: FindsShow, counts: Map<FindsShow, Int>, onShow: (Fin
                 FindsShow.UPCOMING -> if (n > 0) "Coming soon · $n" else "Coming soon"
             }
             val on = show == f
-            Box(Modifier.clip(CircleShape).then(if (on) Modifier.background(T.gradient) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
+            Box(Modifier.clip(CircleShape).then(if (on) Modifier.background(T.fill) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
                 .clickable { onShow(f) }.padding(horizontal = 11.dp, vertical = 7.dp)) {
                 Txt(label, size = T.footnote, weight = FontWeight.SemiBold, color = if (on) T.accentInk else T.ink, maxLines = 1)
             }
@@ -352,9 +360,9 @@ private fun FilterRow(show: FindsShow, counts: Map<FindsShow, Int>, onShow: (Fin
     }
 }
 
-/** Sort, and list or grid. */
+/** Sort, and how it's laid out: the mix (best big, rest small), all photos, or the grid. */
 @Composable
-private fun ToolsRow(sort: FindsSort, grid: Boolean, onSort: (FindsSort) -> Unit, onGrid: (Boolean) -> Unit) {
+private fun ToolsRow(sort: FindsSort, grid: Boolean, photos: Boolean, onSort: (FindsSort) -> Unit, onView: (Boolean, Boolean) -> Unit) {
     var menu by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box {
@@ -373,8 +381,9 @@ private fun ToolsRow(sort: FindsSort, grid: Boolean, onSort: (FindsSort) -> Unit
         }
         Spacer(Modifier.weight(1f))
         Row(Modifier.clip(RoundedCornerShape(10.dp)).background(T.glass).border(1.dp, T.line, RoundedCornerShape(10.dp))) {
-            ViewButton(Icons.AutoMirrored.Filled.ViewList, "List", !grid) { onGrid(false) }
-            ViewButton(Icons.Filled.GridView, "Grid", grid) { onGrid(true) }
+            ViewButton(Icons.AutoMirrored.Filled.ViewList, "List", !grid && !photos) { onView(false, false) }
+            ViewButton(Icons.Filled.ViewAgenda, "Photos", !grid && photos) { onView(false, true) }
+            ViewButton(Icons.Filled.GridView, "Grid", grid) { onView(true, photos) }
         }
     }
 }
@@ -405,15 +414,15 @@ private fun FindsTipLine(onDismiss: () -> Unit) {
 private fun SectionHeader(g: FindGroup, isCollapsed: Boolean, onToggle: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(top = 10.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         if (g.agent != null) AgentAvatar(g.agent, 30.dp)
-        else Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(T.gradient), contentAlignment = Alignment.Center) {
+        else Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(T.fill), contentAlignment = Alignment.Center) {
             Icon(categoryIcon(g.symbol), null, tint = T.accentInk, modifier = Modifier.size(17.dp))
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Txt(g.title, size = T.body, weight = FontWeight.SemiBold, maxLines = 1)
+            Txt(g.title, size = 19.sp, weight = FontWeight.Black, maxLines = 1)
             g.subtitle?.let { Txt(it, size = T.caption, color = T.muted, maxLines = 1) }
         }
-        if (g.newCount > 0) Box(Modifier.clip(CircleShape).background(T.gradient).padding(horizontal = 8.dp, vertical = 3.dp)) {
+        if (g.newCount > 0) Box(Modifier.clip(CircleShape).background(T.fill).padding(horizontal = 8.dp, vertical = 3.dp)) {
             Txt("${g.newCount} new", size = T.caption2, weight = FontWeight.Bold, color = T.accentInk)
         }
         Spacer(Modifier.width(6.dp))
@@ -430,7 +439,7 @@ private fun FindMeta(find: Find, item: Item) {
     val text = buildAnnotatedString {
         withStyle(SpanStyle(color = T.muted)) { append(listOfNotNull(item.source, if (known) item.priceLabel else null).joinToString(" · ")) }
         // No "61% match": a middling number undersold good picks. The reason line says why it fits; strong ones say so.
-        if (find.score >= 80) { withStyle(SpanStyle(color = T.muted)) { append(" · ") }; withStyle(SpanStyle(color = T.green, fontWeight = FontWeight.SemiBold)) { append("Top pick") } }
+        if (find.score >= 80) { withStyle(SpanStyle(color = T.muted)) { append(" · ") }; withStyle(SpanStyle(color = T.cyan, fontWeight = FontWeight.SemiBold)) { append("Top pick") } }
         if (store.isSoldOut(item)) { withStyle(SpanStyle(color = T.muted)) { append(" · ") }; withStyle(SpanStyle(color = T.warn)) { append("Sold out") } }
         else if (!store.isLive(item)) { withStyle(SpanStyle(color = T.muted)) { append(" · ") }; withStyle(SpanStyle(color = T.blue)) { append(store.whenLabel(item)) } }
     }
@@ -460,15 +469,16 @@ private fun PassDialog(find: Find, item: Item, agent: Agent?, onDone: () -> Unit
 
 @Composable
 private fun RoundAction(icon: ImageVector, label: String, filled: Boolean, tint: Color, onClick: () -> Unit) {
-    Box(Modifier.size(36.dp).clip(CircleShape).then(if (filled) Modifier.background(T.gradient) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
+    Box(Modifier.size(36.dp).clip(CircleShape).then(if (filled) Modifier.background(T.fill) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
         .clickable(onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, label, tint = tint, modifier = Modifier.size(16.dp))
     }
 }
 
-/** One find in the list: photo, title, store · price · match, one line on why; ♥ and ✕. Swipe right to like, left to pass. */
+/** One find in the list: a big photo card (a scout's best), or a small row. Title, store, price, why; ♥ and ✕.
+ *  Swipe right to like, left to pass. */
 @Composable
-private fun FindListRow(find: Find, groupAgent: Agent?, highlighted: Boolean, alsoAt: Int = 0, open: () -> Unit) {
+private fun FindListRow(find: Find, groupAgent: Agent?, big: Boolean, highlighted: Boolean, alsoAt: Int = 0, open: () -> Unit) {
     val store = AppStore
     val item = Catalog.item(find.itemID) ?: return
     val agent = groupAgent ?: store.agent(find.agentID)
@@ -476,14 +486,15 @@ private fun FindListRow(find: Find, groupAgent: Agent?, highlighted: Boolean, al
     val dx = remember(find.id) { Animatable(0f) }
     var askingWhy by remember { mutableStateOf(false) }
     val discovery = find.why.any { it.startsWith("Discovery") }
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(18.dp)
+    val reason = find.why.firstOrNull { !it.startsWith("Discovery") && it.isNotEmpty() } ?: find.why.firstOrNull()
     fun like() {
         store.like(find.id)
         Router.say("${agent?.name ?: "Your scout"} will find more like this")
     }
     val d = dx.value
     val swipeTint = if (d > 0) T.green else T.hot
-    Row(Modifier.fillMaxWidth()
+    Box(Modifier.fillMaxWidth()
         .offset { IntOffset(d.roundToInt(), 0) }
         .clip(shape)
         .background(if (highlighted) T.accent.copy(alpha = 0.12f) else T.glass)
@@ -514,10 +525,11 @@ private fun FindListRow(find: Find, groupAgent: Agent?, highlighted: Boolean, al
                 scope.launch { dx.snapTo(dx.value + amount * 0.85f) }
             }
         }
-        .clickable(onClick = open)
-        .padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        .clickable(onClick = open)) {
+        if (big) FindCard(find, item, reason, discovery, alsoAt, onLike = { like() }, onPass = { askingWhy = true })
+        else Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
         Box {
-            ProductThumb(item, 66.dp)
+            ProductThumb(item, 80.dp)
             if (discovery) Box(Modifier.offset((-3).dp, (-3).dp).size(11.dp).clip(CircleShape).background(T.bg).padding(2.dp).clip(CircleShape).background(T.cyan))
         }
         Spacer(Modifier.width(11.dp))
@@ -525,9 +537,7 @@ private fun FindListRow(find: Find, groupAgent: Agent?, highlighted: Boolean, al
             Txt(item.title, weight = FontWeight.SemiBold, maxLines = 2)
             FindMeta(find, item)
             if (alsoAt > 0) StoresBadge(alsoAt)
-            (find.why.firstOrNull { !it.startsWith("Discovery") && it.isNotEmpty() } ?: find.why.firstOrNull())?.let {
-                Txt(it, size = T.caption, color = T.green.copy(alpha = 0.9f), maxLines = 1)
-            }
+            reason?.let { Txt(it, size = T.caption, color = T.ink.copy(alpha = 0.8f), maxLines = 2) }
             StoreButton(item, find.id, "finds_row", Modifier.padding(top = 3.dp))
         }
         Spacer(Modifier.width(8.dp))
@@ -539,8 +549,41 @@ private fun FindListRow(find: Find, groupAgent: Agent?, highlighted: Boolean, al
             }
             if (find.watching) Icon(Icons.Filled.Visibility, "Watching", tint = T.warn, modifier = Modifier.size(12.dp))
         }
+        }
     }
     if (askingWhy) PassDialog(find, item, agent, onDone = {}, onDismiss = { askingWhy = false })
+}
+
+/** The photo first, then what it is, what it costs and why it's here, in full. */
+@Composable
+private fun FindCard(find: Find, item: Item, reason: String?, discovery: Boolean, alsoAt: Int, onLike: () -> Unit, onPass: () -> Unit) {
+    val store = AppStore
+    Column(Modifier.fillMaxWidth()) {
+        Plate(item, item.brand.ifEmpty { item.category.info.label }, height = 230.dp)
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Txt(item.title, size = 19.sp, weight = FontWeight.Black, maxLines = 3)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (item.priceKnown && item.price > 0) Txt(item.priceLabel, weight = FontWeight.SemiBold, maxLines = 1)
+                if (store.isSoldOut(item)) Txt("Sold out", size = T.footnote, weight = FontWeight.SemiBold, color = T.warn, maxLines = 1)
+                else if (!store.isLive(item)) Txt(store.whenLabel(item), size = T.footnote, weight = FontWeight.SemiBold, color = T.accent, maxLines = 1)
+                if (find.score >= 80) Txt("Top pick", size = T.footnote, weight = FontWeight.SemiBold, color = T.cyan, maxLines = 1)
+                else if (discovery) Txt("New to you", size = T.footnote, weight = FontWeight.SemiBold, color = T.muted, maxLines = 1)
+                if (find.watching) Icon(Icons.Filled.Visibility, "Watching", tint = T.warn, modifier = Modifier.size(13.dp))
+                if (alsoAt > 0) StoresBadge(alsoAt)
+            }
+            reason?.let { Txt(it, color = T.ink.copy(alpha = 0.8f)) }
+            Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                StoreButton(item, find.id, "finds_card")
+                Spacer(Modifier.weight(1f))
+                if (find.status == FindStatus.LIKED) RoundAction(Icons.Filled.Favorite, "Liked. Tap to unlike", false, T.hot) { store.unlike(find.id) }
+                else {
+                    // ✕ left, ♥ right: the same way you swipe.
+                    RoundAction(Icons.Filled.Close, "Pass", false, T.muted, onPass)
+                    RoundAction(Icons.Filled.Favorite, "Like", true, T.accentInk, onLike)
+                }
+            }
+        }
+    }
 }
 
 /** One tap to the store's page, named after the store ("eBay ↗"), on every find in the list. Nothing for samples,
@@ -551,7 +594,7 @@ private fun StoreButton(item: Item, findID: String, from: String, modifier: Modi
     val link = BuyLink.url(item) ?: return
     if (isUpcoming(item) || item.source.isBlank()) return
     val name = storeShortName(item.source)
-    Row(modifier.clip(CircleShape).background(T.gradient).clickable {
+    Row(modifier.clip(CircleShape).background(T.fill).clickable {
         Analytics.track(AnalyticsEvent.CHECKOUT_OPENED, mapOf("category" to item.category.raw, "toStore" to true, "from" to from))
         Router.buyOpened = findID
         openUrl(context, BuyLink.tracked(item, from) ?: link)
@@ -603,7 +646,7 @@ fun FindTile(find: Find, alsoAt: Int = 0, open: () -> Unit) {
 
 @Composable
 private fun TilePill(icon: ImageVector, label: String, filled: Boolean, tint: Color, modifier: Modifier, onClick: () -> Unit) {
-    Box(modifier.height(32.dp).clip(CircleShape).then(if (filled) Modifier.background(T.gradient) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
+    Box(modifier.height(32.dp).clip(CircleShape).then(if (filled) Modifier.background(T.fill) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
         .clickable(onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, label, tint = tint, modifier = Modifier.size(15.dp))
     }
@@ -660,7 +703,7 @@ private fun FindDetail(findID: String, close: () -> Unit) {
                 Plate(item, item.brand.ifEmpty { item.category.info.label }, height = 290.dp)
                 // Top right, clear of the brand name.
                 if (find.score >= 80) Box(Modifier.align(Alignment.TopEnd).padding(10.dp).clip(CircleShape).background(T.bg.copy(alpha = 0.85f)).padding(horizontal = 8.dp, vertical = 4.dp)) {
-                    Txt("TOP PICK", size = T.caption2, weight = FontWeight.Black, tracking = 0.6.sp, color = T.green)
+                    Txt("Top pick", size = T.caption, weight = FontWeight.SemiBold, color = T.cyan)
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -673,12 +716,7 @@ private fun FindDetail(findID: String, close: () -> Unit) {
                 })
             }
             find.why.firstOrNull()?.takeIf { it.isNotEmpty() }?.let { reason ->
-                val shape = RoundedCornerShape(14.dp)
-                Row(Modifier.fillMaxWidth().clip(shape).background(T.green.copy(alpha = 0.08f)).border(1.dp, T.green.copy(alpha = 0.25f), shape).padding(12.dp)) {
-                    Icon(Icons.Filled.Favorite, null, tint = T.green, modifier = Modifier.size(16.dp).padding(top = 2.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Txt(reason, color = T.green.copy(alpha = 0.95f))
-                }
+                Txt(reason, size = T.body, color = T.ink.copy(alpha = 0.9f))
             }
             if (hasAbout(item, true)) AboutBlock(item, true)
             DetailActions(find, item, agent, onPass = { askingWhy = true }, close = close)
@@ -749,7 +787,7 @@ private fun DetailActions(find: Find, item: Item, agent: Agent?, onPass: () -> U
 /** `compact`: only as wide as its own words, so the button beside it ("Notify me when it's back") has room to show in full. */
 private fun BigButton(icon: ImageVector, text: String, primary: Boolean, modifier: Modifier = Modifier, tint: Color? = null, compact: Boolean = false, onClick: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
-    Row(modifier.height(48.dp).clip(shape).then(if (primary) Modifier.background(T.gradient) else Modifier.background(T.glass).border(1.dp, T.line, shape))
+    Row(modifier.height(48.dp).clip(shape).then(if (primary) Modifier.background(T.fill) else Modifier.background(T.glass).border(1.dp, T.line, shape))
         .clickable(onClick = onClick).padding(horizontal = if (compact) 20.dp else 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
         val c = if (primary) T.accentInk else tint ?: T.ink
         Icon(icon, null, tint = c, modifier = Modifier.size(17.dp))
@@ -879,7 +917,7 @@ private fun ReleaseRow(item: Item, findID: String) {
 
 @Composable
 fun Chip(icon: ImageVector, text: String, primary: Boolean = false, tint: Color? = null, onClick: () -> Unit) {
-    Row(Modifier.height(34.dp).clip(CircleShape).then(if (primary) Modifier.background(T.gradient) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
+    Row(Modifier.height(34.dp).clip(CircleShape).then(if (primary) Modifier.background(T.fill) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
         .clickable(onClick = onClick).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         val c = if (primary) T.accentInk else tint ?: T.ink
         Icon(icon, null, tint = c, modifier = Modifier.size(15.dp))

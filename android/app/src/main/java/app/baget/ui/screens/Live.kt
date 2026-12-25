@@ -89,7 +89,7 @@ private fun Kicker(story: Story) {
             color = if (story.kind == "Release" || story.kind == "Market") T.hot else T.muted)
         Txt("${if (story.minutesAgo < 60) "${story.minutesAgo} MIN" else "${story.minutesAgo / 60} HR"} AGO", size = st, weight = FontWeight.Bold,
             color = T.muted, tracking = 0.8.sp, maxLines = 1)
-        if (story.forYou) Box(Modifier.clip(CircleShape).background(T.gradient).padding(horizontal = 7.dp, vertical = 2.dp)) {
+        if (story.forYou) Box(Modifier.clip(CircleShape).background(T.fill).padding(horizontal = 7.dp, vertical = 2.dp)) {
             Txt("FOR YOU · ${story.score}%", size = st, weight = FontWeight.Bold, color = T.accentInk, maxLines = 1)
         }
     }
