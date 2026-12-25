@@ -196,7 +196,7 @@ struct TodayDeck: View {
     private func card(_ f: Find, _ item: Item) -> some View {
         let agent = store.agent(f.agentID)
         return VStack(alignment: .leading, spacing: 0) {
-            Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: wide ? 190 : 320, lead: true)
+            Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: wide ? 190 : 280, lead: true)
                 .overlay(alignment: .topTrailing) {
                     if f.score >= 80 {
                         Text("Top pick").font(.caption.weight(.heavy))

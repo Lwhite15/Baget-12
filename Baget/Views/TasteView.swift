@@ -683,7 +683,8 @@ struct OnboardingView: View {
         let newest = store.state.finds.filter { $0.status == .open }.sorted { $0.foundAt > $1.foundAt }.prefix(3)
         return VStack(alignment: .leading, spacing: 14) {
             Text(newest.isEmpty ? String(localized: "Your scouts are hunting") : String(localized: "First finds are in")).font(.heading(30)).foregroundStyle(Theme.ink)
-            Text(made > 0 ? String(localized: "They're searching stores, resale sites and small shops right now. First finds land in a few minutes.")
+            Text(!newest.isEmpty ? String(localized: "Your scouts keep hunting in the background.")
+                          : made > 0 ? String(localized: "They're searching stores, resale sites and small shops right now. First finds land in a few minutes.")
                           : String(localized: "Tell Baget what you're hunting on Today and a scout starts right away."))
                 .font(.subheadline).foregroundStyle(Theme.muted)
             ViewThatFits(in: .vertical) {
