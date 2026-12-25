@@ -245,7 +245,7 @@ struct Plate: View {
     @ViewBuilder private var background: some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         if onWhite {
-            shape.fill(Color.white)
+            shape.fill(Color(uiColor: photo?.backdrop ?? .white))
         } else if photo != nil {
             shape.fill(Theme.panel)
             // A dark product gets a soft white spotlight so it stands out; the rest sit on plain navy.

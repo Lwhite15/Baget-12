@@ -15,6 +15,35 @@ struct ProductPhoto {
     /// Set when the only cut-out we have is the plain white knock-out, whose edges can come out ragged: the store's own
     /// photo on white. Big tiles show this instead; small ones still use the cut-out, where it doesn't show.
     var onWhite: UIImage? = nil
+    /// The near-white around that photo, so the tile behind it matches exactly (store "white" is often a light grey).
+    var backdrop: UIColor = .white
+
+    init(image: UIImage, lifted: Bool, dark: Bool = false, onWhite: UIImage? = nil) {
+        self.image = image; self.lifted = lifted; self.dark = dark; self.onWhite = onWhite
+        if let onWhite { backdrop = Self.edgeColor(onWhite) ?? .white }
+    }
+
+    /// The average color of the photo's light border pixels.
+    private static func edgeColor(_ img: UIImage) -> UIColor? {
+        guard let cg = img.cgImage else { return nil }
+        let n = 48
+        var px = [UInt8](repeating: 0, count: n * n * 4)
+        guard let ctx = CGContext(data: &px, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: n, height: n))
+        var sum = [0, 0, 0], count = 0
+        for y in 0..<n {
+            for x in 0..<n where x == 0 || y == 0 || x == n - 1 || y == n - 1 {
+                let i = (y * n + x) * 4
+                guard min(px[i], px[i + 1], px[i + 2]) > 226 else { continue }
+                for c in 0..<3 { sum[c] += Int(px[i + c]) }
+                count += 1
+            }
+        }
+        guard count > n else { return nil }
+        func v(_ c: Int) -> CGFloat { CGFloat(sum[c]) / CGFloat(count) / 255 }
+        return UIColor(red: v(0), green: v(1), blue: v(2), alpha: 1)
+    }
 }
 
 extension Notification.Name {
