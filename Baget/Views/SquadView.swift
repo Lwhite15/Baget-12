@@ -209,7 +209,7 @@ struct AgentCard: View {
                             }
                         }
                         Divider().overlay(Theme.line)
-                        setting("Texts", agent.alertLevel.short) {
+                        setting("Alerts", agent.alertLevel.short) {
                             Picker("Texts from \(agent.name)", selection: binding(\.alertLevel, name: "alerts")) {
                                 ForEach(AgentAlerts.allCases) { l in
                                     Label { Text(l.label); Text(l.blurb) } icon: { Image(systemName: l.icon) }.tag(l)

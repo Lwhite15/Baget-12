@@ -227,7 +227,7 @@ def main():
         tap("Show me Today", timeout=3)
     time.sleep(2)
     for _ in range(4):   # the 2-page tour
-        if not (tap("Next", exact=True, timeout=2) or tap("Got it", timeout=1) or tap("Let's go", timeout=1) or tap("Start", exact=True, timeout=1)):
+        if not (tap("Next", exact=True, timeout=2) or tap("Got it", timeout=1) or tap("Let's go", timeout=1) or tap("Start exploring", timeout=1) or tap("Start", exact=True, timeout=1)):
             break
     shot("today")
     if crashed():
@@ -244,8 +244,7 @@ def main():
     def scroll():
         adb("shell", "input", "swipe", str(size[0] // 2), str(int(size[1] * 0.72)), str(size[0] // 2), str(int(size[1] * 0.35)), "500")
         time.sleep(1.5)
-    if not store_buttons:
-        scroll()
+    scroll()
     shot("finds-scroll")
     all_nodes = nodes()
     store_buttons = [nd for nd in all_nodes if (nd.get("content-desc") or "").startswith("Open at ")]

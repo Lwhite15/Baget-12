@@ -169,7 +169,7 @@ private fun AgentCard(agent: Agent) {
                 }
                 SettingRow("Texting style", agent.voice.label, Voice.entries.map { it.label to it.blurb }) { i -> change("voice") { it.voice = Voice.entries[i] } }
                 SettingRow("When it finds something", agent.mode.short, BuyMode.entries.map { it.label to null }) { i -> change("mode") { it.mode = BuyMode.entries[i] } }
-                SettingRow("Texts", agent.alerts.short, AgentAlerts.entries.map { it.label to it.blurb }) { i -> change("alerts") { it.alerts = AgentAlerts.entries[i] } }
+                SettingRow("Alerts", agent.alerts.short, AgentAlerts.entries.map { it.label to it.blurb }) { i -> change("alerts") { it.alerts = AgentAlerts.entries[i] } }
             }
         }
     }
