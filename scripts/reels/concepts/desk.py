@@ -1,6 +1,7 @@
 """'Shot on my monitor' Reel: an iMessage story, app footage and finds played on a desk monitor, handheld feel."""
 import sys, os, math, random, subprocess, tempfile
-sys.path.insert(0, "/tmp/claude-0/bk")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # rl.py: fonts and colours
+# Inputs (recording, product photos from the Photo fetch workflow's "photos" branch) are set in the timeline below.
 from rl import font, NAVY, BLUE, CYAN, WHITE, MUTED
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
