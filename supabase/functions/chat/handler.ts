@@ -130,6 +130,7 @@ export const handler = handle(async (req) => {
     const existing = await db.select<{ id: string }>("finds", `select=id&user_id=eq.${user.id}&listing_id=eq.${l.id}`);
     if (existing[0]) return { id: existing[0].id, title: l.title };
     const [f] = await db.insert<{ id: string }>("finds", { user_id: user.id, agent_id: a.id, listing_id: l.id, score: 80, why: [reason.slice(0, 160)] });
+    if (!f) throw new Error("That one can't be added to Baget");
     return { id: f.id, title: l.title };
   }
 

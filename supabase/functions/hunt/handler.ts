@@ -1,6 +1,7 @@
 // "What are you hunting?" One sentence in, a ready agent out.
 // Claude turns the sentence into a brief (mission, brands, styles, keywords, size) and the agent is created for the person.
 import { ADULT_REFUSAL, isAdultText } from "../_shared/adult.ts";
+import { WEAPON_REFUSAL, weaponHunt } from "../_shared/weapons.ts";
 import { CATEGORIES, firstName, langCode, langOf, norm } from "../_shared/match.ts";
 import { HttpError, claude, db, handle, json, parseJSON, quota, requireUser, textOf } from "../_shared/platform.ts";
 
@@ -177,6 +178,10 @@ async function onboard(userId: string, categories: string[], text: string, size:
   if (isAdultText(text)) text = "";
   interests = interests.filter((x) => !isAdultText(x));
   descriptions = descriptions.filter((d) => !isAdultText(d));
+  const asked = descriptions.length;
+  descriptions = descriptions.filter((d) => !weaponHunt(d));
+  if (weaponHunt(text)) text = "";
+  if (asked && !descriptions.length && !categories.length && !interests.length && !text) throw new HttpError(400, WEAPON_REFUSAL);
   const cats = [...new Set(categories.filter((c) => (CATEGORIES as string[]).includes(c) && c !== "other"))].slice(0, 6);
   if (!cats.length && !interests.length && !text && !descriptions.length) throw new HttpError(400, "Tell your scouts what you're into");
   const picked = [...cats, ...interests];
@@ -244,6 +249,7 @@ Use only what they said, picked or showed. Keep every list item short (1-4 words
   const agents = [];
   for (const p of plans) {
     if (isAdultText(p.name, p.custom, p.keywords, p.makers, p.traits, p.creators)) continue;
+    if (weaponHunt(p.name, p.custom)) continue;
     const id = await insertAgent(userId, p, budget);
     agents.push({ agent_id: id, ...p, needs_size: needsSize(p) });
   }
@@ -268,6 +274,7 @@ Keep every list item short (1-4 words).${langOf(lang) ? ` Write "name" and "intr
   });
   const plan = cleanPlan(parseJSON(textOf(res.content)), a.mission_custom ?? a.mission_category ?? "", a.size, "interest");
   if (isAdultText(plan.name, plan.custom, plan.keywords, plan.makers, plan.traits, plan.creators)) throw new HttpError(400, ADULT_REFUSAL);
+  if (weaponHunt(plan.name, plan.custom)) throw new HttpError(400, WEAPON_REFUSAL);
   await db.update("agents", `id=eq.${a.id}&user_id=eq.${userId}`, {
     focus: "interest", name: plan.name, keywords: plan.keywords, makers: plan.makers, traits: plan.traits, creators: plan.creators,
     ...(plan.category ? { mission_category: plan.category, mission_custom: null } : { mission_category: null, mission_custom: plan.custom }),
@@ -296,6 +303,7 @@ export const handler = handle(async (req) => {
   // Builds before interest scouts don't send a focus: their brief stays as it was.
   const legacy = (body as { focus?: unknown }).focus === undefined;
   if (isAdultText(text)) throw new HttpError(400, ADULT_REFUSAL);
+  if (weaponHunt(text)) throw new HttpError(400, WEAPON_REFUSAL);
 
   const res = await claude({
     purpose: "hunt",
@@ -324,6 +332,7 @@ Write "name" and "intro" in ${langOf(body.lang)}. Keep keywords, makers, traits 
   });
   const plan = cleanPlan(parseJSON(textOf(res.content)), text, body.size, focus);
   if (isAdultText(plan.name, plan.custom, plan.keywords, plan.makers, plan.traits, plan.creators)) throw new HttpError(400, ADULT_REFUSAL);
+  if (weaponHunt(plan.name, plan.custom)) throw new HttpError(400, WEAPON_REFUSAL);
 
   const id = await insertAgent(user.id, plan);
   await introNotes(user.id, [{ agent_id: id, name: plan.name, intro: plan.intro }]);

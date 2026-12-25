@@ -4,6 +4,7 @@
 // Cost guards: agents per run, searches per agent, and sweeps per user per day are all capped (see env below).
 import { notFindable } from "../_shared/findable.ts";
 import { isAdultText } from "../_shared/adult.ts";
+import { isWeapon, weaponHunt } from "../_shared/weapons.ts";
 import { type Agent, CATEGORIES, GROUP_OF, type Listing, firstName, friendLine, localHour, heldForMorning, kindFor, match, minBudgetOf, deptOf, langOf, missionLabel, norm } from "../_shared/match.ts";
 import { type Block, type ClaudeMessage, HttpError, MODEL, batchResults, batchStatus, claude, db, enc, env, handle, isScheduler, json, logBatchUsage, parseJSON, requireUser, submitBatch, textOf } from "../_shared/platform.ts";
 import { addImages, linkIsDead, pageProduct, plausiblePrice, smaller, traceImage } from "../_shared/images.ts";
@@ -205,6 +206,7 @@ How to hunt${depth.deep ? " (leave no stone unturned)" : ""}:
   "product": one specific item someone can buy now (its own product page).
   "release": one specific upcoming item with a drop date (set drop_at; use the brand's or a store's launch or product page for it).
   "reference": a calendar, droplist, article, guide, review, forum or community post, group, auction category or collection page.
+  Never return guns, suppressors, ammunition, gun magazines or gun parts, whatever the brief says.
   Read reference pages as much as you like to discover things, but never return them: return only products and releases.
   When a calendar or article mentions a specific drop that fits them, return that drop itself as a "release" (with its date
   and its own launch or product page), not the calendar or article.
@@ -298,6 +300,7 @@ export function cleanListings(raw: unknown, fallbackCategory: string, agentSize 
     let image: string | null = null;
     if (typeof r.image_url === "string" && /^https:\/\//.test(r.image_url)) image = r.image_url.slice(0, 500);
     let sizes = Array.isArray(r.sizes_in_stock) ? strs(r.sizes_in_stock, 40) : null;
+    if (isWeapon({ title, brand: typeof r.brand === "string" ? r.brand : "", category: cat, url })) continue;
     // A one-size list that is just the person's own size is the scout filling it in, not the page: don't claim it's in stock.
     // Single-item marketplaces (one pair, one size) are the exception: there the one size is real.
     if (sizes?.length === 1 && agentSize && sameSize(sizes[0], agentSize) && !ONE_OFF_MARKETS.test(host)) sizes = null;
@@ -436,6 +439,12 @@ export async function sweepAgent(a: Candidate, trigger: "scheduled" | "manual", 
   if (isAdultText(a.name, a.mission_custom, a.keywords, a.makers, a.traits, a.creators)) {
     await db.rpc("record_finds", { p_agent: a.id, p_finds: [] }).catch(() => 0);
     run.error = "adult_content";
+    return run;
+  }
+  // Nor guns, suppressors or ammo: a scout set up only for those rests (no search is spent) until it's pointed elsewhere.
+  if (weaponHunt(a.name, a.mission_custom)) {
+    await db.rpc("record_finds", { p_agent: a.id, p_finds: [] }).catch(() => 0);
+    run.error = "weapons";
     return run;
   }
   try {

@@ -874,6 +874,27 @@ await test("scouts keep bringing new options that fit what was asked", async () 
   assert.equal(ids.filter((x: string) => x.startsWith("x")).length, 3, "at most 3 per maker");
   assert.ok(!ids.includes("s1") && !ids.includes("c1") && !ids.includes("old"));
 });
+await test("no guns, suppressors, ammo or gun parts; accessories, toys and clothes are fine", async () => {
+  const W = await import("../functions/_shared/weapons.ts");
+  const o = (title: string, brand = "", url = "", category = "other") => W.isWeapon({ title, brand, url, category });
+  for (const [t, b, u] of [["BOSS Commander K Titanium 9mm Suppressor", "", ""], ["Flow 22 Ti", "HUXWRX", ""], ["Hybrid 46 DT", "", "https://www.silencershop.com/x"],
+    ["Fiocchi Target Max 9mm 115 Grain FMJ Ammo", "", ""], ["Magpul PMAG 30 AR/M4 GEN M3", "Magpul", ""], ["DPMS Kitty Kat", "DPMS", ""],
+    ["Daniel Defense MK18 Pistol", "", ""], ["Magpul MOE Rifle Stock", "Magpul", ""], ["Pistol w/ Red Dot Sight, Threaded Pistol Barrel", "", ""]])
+    assert.equal(o(t, b, u), true, t);
+  for (const [t, b, u] of [["Aimpoint CompM4 Red Dot Sight", "Aimpoint", "https://gunmagwarehouse.com/x"], ["Magpul MS4 Dual QD Sling", "Magpul", ""],
+    ["Glock 19 IWB Holster", "Tulster", ""], ["SureFire X300 Handgun WeaponLight", "SureFire", ""], ["LEGO Star Wars Republic Gunship", "LEGO", ""],
+    ["Nerf Elite Blaster", "NERF", ""], ["Sex Pistols poster", "", ""], ["Gundam Beam Rifle model kit", "Bandai", ""], ["National Geographic magazine 1985", "", ""]])
+    assert.equal(o(t, b, u), false, t);
+  assert.equal(o("Ammo Rifle Low", "Nike", "", "sneakers"), false);
+  assert.equal(W.weaponHunt("Can Hunter", "multi-caliber suppressors from licensed dealers"), true);
+  assert.equal(W.weaponHunt("looking for a 9mm pistol"), true);
+  assert.equal(W.weaponHunt("Rail Runner", "rifle accessories: weapon lights, optics, furniture"), false);
+  assert.equal(W.weaponHunt("vintage band tees like Sex Pistols"), false);
+  assert.equal(sweep.cleanListings({ listings: [{ title: "SilencerCo Omega 9K suppressor", url: "https://a.com/p/1" }] }, "other").length, 0);
+  // The database's copy of each list is the same.
+  const sql = (await import("node:fs")).readFileSync(new URL("../migrations/20261225030000_no_weapons.sql", import.meta.url), "utf8");
+  for (const k of ["HARD", "NOT_HARD", "SOFT", "MAKERS", "SHOPS", "OPTICS", "FINE"] as const) assert.ok(sql.includes(W[k]), `${k} differs in the database`);
+});
 await test("scouts never hunt adult content", async () => {
   const ADULT = await import("../functions/_shared/adult.ts");
   for (const bad of ["porn", "best sex toys", "OnlyFans creators", "a vibrator", "XXX videos", "hentai figures", "nsfw art prints"])

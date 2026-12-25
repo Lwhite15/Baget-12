@@ -1258,3 +1258,23 @@ begin
   perform t.ok((select score = 59 and base_score is null from public.finds where id = fid), 'a restock brings its score back');
   delete from public.listings where id = lid;
 end $$;
+
+-- No guns, suppressors, ammo or gun parts.
+reset role;
+select t.ok(public.is_weapon('Omega 9K Suppressor', 'SilencerCo', 'other', null) and public.is_weapon('Flow 22 Ti', 'HUXWRX', 'other', null)
+            and public.is_weapon('Hybrid 46 DT', '', 'other', 'https://www.silencershop.com/x') and public.is_weapon('9mm 115 Grain FMJ Ammo', '', 'other', null)
+            and public.is_weapon('Magpul PMAG 30', 'Magpul', 'other', null), 'guns, suppressors, ammo and magazines are recognised');
+select t.ok(not public.is_weapon('CompM4 Red Dot Sight', 'Aimpoint', 'other', 'https://gunmagwarehouse.com/x') and not public.is_weapon('MS4 Dual QD Sling', 'Magpul', 'other', null)
+            and not public.is_weapon('Glock 19 IWB Holster', 'Tulster', 'other', null) and not public.is_weapon('LEGO Republic Gunship', 'LEGO', 'collectibles', null)
+            and not public.is_weapon('Sex Pistols Tee', '', 'apparel', null), 'sights, slings, holsters, toys and clothes are fine');
+do $$
+declare ag public.agents; lid uuid; n int;
+begin
+  select * into ag from public.agents limit 1;
+  insert into public.listings (fingerprint, title, brand, category, source, url) values ('wpn|1', 'Omega 9K Suppressor', 'SilencerCo', 'other', 'Shop', 'https://example.com/p/w1') returning id into lid;
+  perform t.ok((select 'intel' = any(tags) and 'weapon' = any(tags) from public.listings where id = lid), 'a weapon listing stays out of every feed');
+  insert into public.finds (user_id, agent_id, listing_id, score, why) values (ag.user_id, ag.id, lid, 90, array['x']);
+  get diagnostics n = row_count;
+  perform t.ok(n = 0, 'and never becomes a find');
+  delete from public.listings where id = lid;
+end $$;
