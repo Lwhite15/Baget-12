@@ -339,7 +339,7 @@ e = bg().convert("RGBA"); d = ImageDraw.Draw(e)
 logo = Image.new("RGBA", (300, 300)); ld = ImageDraw.Draw(logo); ld.rounded_rectangle((0, 0, 300, 300), 70, fill=BLUE)
 lf = font("InterDisplay-Black.otf", 230); ld.text(((300 - ld.textlength("b", font=lf)) / 2, 0), "b", font=lf, fill=WHITE)
 e.alpha_composite(logo, ((W - 300) // 2, 560))
-for txt, face, size, col, y in [("Baget", "InterDisplay-ExtraBold.otf", 120, WHITE, 920), ("AI scouts find it. You decide.", "InterDisplay-Bold.otf", 60, CYAN, 1080), ("Free on the App Store", "Inter-Medium.otf", 52, MUTED, 1190)]:
+for txt, face, size, col, y in [("Baget", "InterDisplay-ExtraBold.otf", 120, WHITE, 920), ("AI scouts find it. You decide.", "InterDisplay-Bold.otf", 60, CYAN, 1080), ("Free on the App Store & Google Play", "Inter-Medium.otf", 46, MUTED, 1190)]:
     ls, f = lines_for(d, txt, face, size); d.text(((W - d.textlength(ls[0], font=f)) / 2, y), ls[0], font=f, fill=col)
 e.convert("RGB").save(f"{work}/end.png")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", f"{work}/end.png", "-t", "2.5", "-r", "30", "-vf", "format=yuv420p", "-c:v", "libx264", "-crf", "19", f"{work}/end.mp4"], check=True)
@@ -382,5 +382,5 @@ open(out_txt, "w").write(
     f"{first_line}\n\n"
     f"Baget sends your own AI scouts across the web, checks the price and stock, and texts you when they find something worth it. You decide what to buy.\n\n"
     f"{ask_comments}\n\n"
-    f"Free on the App Store (US).\n\n#baget #aishopping #personalshopper #aipersonalshopper {tags} #founditonbaget\n")
+    f"Free on the App Store and Google Play.\n\n#baget #aishopping #personalshopper #aipersonalshopper {tags} #founditonbaget\n")
 print("segments", [(round(a, 1), round(b, 1), sp, l1) for a, b, sp, l1, _ in segs])

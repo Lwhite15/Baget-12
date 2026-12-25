@@ -176,7 +176,7 @@ def logo_screen(t):
     if t > 0.3:
         for txt, ff_, sz, col, y in [("Baget", "InterDisplay-ExtraBold.otf", 80, (16, 18, 30), 320),
                                      ("Scouts that learn your taste.", "InterDisplay-Bold.otf", 40, BLUE, 420),
-                                     ("Free on the App Store", "Inter-Medium.otf", 32, (90, 96, 110), 480)]:
+                                     ("Free on the App Store & Google Play", "Inter-Medium.otf", 30, (90, 96, 110), 480)]:
             f = font(ff_, sz); d.text(((SW - d.textlength(txt, font=f)) / 2, y), txt, font=f, fill=col)
     return sc
 

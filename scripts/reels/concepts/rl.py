@@ -82,7 +82,7 @@ def end_card(line="AI scouts find it. You decide."):
     lf = font("InterDisplay-Black.otf", 230); ld.text(((300 - ld.textlength("b", font=lf)) / 2, 0), "b", font=lf, fill=WHITE)
     e.alpha_composite(logo, ((W - 300) // 2, 560))
     for txt, face, size, col, y in [("Baget", "InterDisplay-ExtraBold.otf", 120, WHITE, 920), (line, "InterDisplay-Bold.otf", 60, CYAN, 1080),
-                                    ("Free on the App Store", "Inter-Medium.otf", 52, MUTED, 1190)]:
+                                    ("Free on the App Store & Google Play", "Inter-Medium.otf", 46, MUTED, 1190)]:
         f = font(face, size); d.text(((W - d.textlength(txt, font=f)) / 2, y), txt, font=f, fill=col)
     return still_clip(e, 2.5)
 

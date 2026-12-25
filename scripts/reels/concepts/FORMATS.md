@@ -48,6 +48,10 @@ the discovery ("started with X → houses I'd never heard of"); write hooks as a
 Comments are near zero, so make the end question easy to answer (pick A or B, name one). Full notes: project doc
 claude/baget-instagram-performance.md.
 
+**Larry, Dec 25 2026: Baget is live on Google Play.** Every Reel from now on names both stores: end card "Free on the
+App Store & Google Play" (rl.py, desk.py and cut.py already say this), caption line "Free on the App Store and Google
+Play.", and any CTA or carousel last slide the same. Never "App Store" alone, never "(US)" or "Android coming soon".
+
 ## How a day works
 
 1. The scheduled "Daily reel" run records the day's footage plan (features.json "concept_days") onto the `footage`
@@ -63,7 +67,7 @@ claude/baget-instagram-performance.md.
 4. Under 30 seconds with the end card. Hook in the first two seconds. Close-ups (zoom) over full phone shots whenever
    text has to be read.
 5. Write the Instagram caption: a punchy first line (the hook), the Baget line, a question that begs comments, "Free on
-   the App Store.", then hashtags (#baget #aishopping #aipersonalshopper + 4-6 for the subject). No sneaker or restock tags.
+   the App Store and Google Play.", then hashtags (#baget #aishopping #aipersonalshopper + 4-6 for the subject). No sneaker or restock tags.
 6. Add a line to LOG.md: date, format, subject, hook.
 
 ## Formats
