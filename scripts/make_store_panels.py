@@ -11,7 +11,7 @@ PANELS = [
     ("1-today",    ["Your personal", "shopper"], "AI scouts search the web for you", BLUE),
     ("2-finds",    ["Finds you’d never", "have found"], "Real products from real stores", CYAN),
     ("3-describe", ["Say what", "you’re into"], "In your own words. Scouts take it from there", BLUE),
-    ("4-find",     ["See why it’s", "worth a look"], "Prices compared, plus the story behind it", CYAN),
+    ("4-find",     ["See why it’s", "worth a look"], "What it is, who makes it and what it costs", CYAN),
     ("5-texts",    ["They text you", "the good ones"], "So you never have to go looking", BLUE),
     ("6-squad",    ["A scout for", "everything you love"], "Fragrance, watches, sneakers, home and more", CYAN),
 ]

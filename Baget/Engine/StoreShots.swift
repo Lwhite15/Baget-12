@@ -36,6 +36,7 @@ enum StoreShots {
     static let setupTexts = ["Smoky, woody perfume. I love Tobacco Vanille. Nothing sweet or fruity.",
                              "Mid-century furniture, walnut and cane, for a small apartment."]
     /// The finds in the pictures, best first: real ones in the demo account, picked by the workflow (find ids, commas).
+    private static var all: [String: Find] = [:]
     private static var picks: [String] {
         (ProcessInfo.processInfo.environment["BAGET_SHOT_FINDS"] ?? "").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
     }
@@ -48,12 +49,15 @@ enum StoreShots {
     /// Shows only the picked finds, their scouts and those scouts' newest texts. On this phone only: nothing is sent or saved.
     private static func curate(_ store: AppStore, lead: Int = 0) {
         guard !picks.isEmpty else { return }
-        let byID = Dictionary(store.state.finds.map { ($0.id.lowercased(), $0) }, uniquingKeysWith: { a, _ in a })
-        var finds = picks.compactMap { byID[$0] }
+        for f in store.state.finds where all[f.id.lowercased()] == nil { all[f.id.lowercased()] = f }
+        var finds = picks.compactMap { all[$0] }
         guard !finds.isEmpty else { return }
         for i in finds.indices { finds[i].score = i == lead ? 95 : max(61, 92 - i); finds[i].status = .open }
         let scouts = Set(finds.map(\.agentID))
-        store.state.finds = finds
+        // Finds puts the scout with the most first: the lead's keeps all of its own, the others one each.
+        let leadScout = finds.indices.contains(lead) ? finds[lead].agentID : nil
+        var one = Set<String>()
+        store.state.finds = finds.filter { lead == 0 || $0.agentID == leadScout || one.insert($0.agentID).inserted }
         store.state.agents = store.state.agents.filter { scouts.contains($0.id) }
         store.state.notes = Array(store.state.notes.filter { n in n.kind == .available && n.agentID.map { scouts.contains($0) } == true && !skip.contains(where: { n.body.contains($0) }) }
             .sorted { $0.date > $1.date }.prefix(7))

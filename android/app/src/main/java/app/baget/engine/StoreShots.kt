@@ -14,6 +14,7 @@ import app.baget.model.NoteKind
 object StoreShots {
     val enabled: Boolean get() = BuildConfig.DEBUG && picks.isNotEmpty()
     private val skip = listOf("—", "Gypsy", "Lorier", "back in stock", "Autoportrait")
+    private val all = HashMap<String, app.baget.model.Find>()
     private var picks: List<String> = emptyList()
     var detail: String? = null
         private set
@@ -41,11 +42,14 @@ object StoreShots {
     fun curate(lead: Int = 0) {
         if (!enabled) return
         val s = AppStore.state
-        val byID = s.finds.associateBy { it.id.lowercase() }
-        val finds = picks.mapNotNull { byID[it] }.mapIndexed { i, f -> f.copy(score = if (i == lead) 95 else maxOf(61, 92 - i), status = FindStatus.OPEN) }
+        for (f in s.finds) all.putIfAbsent(f.id.lowercase(), f)
+        val finds = picks.mapNotNull { all[it] }.mapIndexed { i, f -> f.copy(score = if (i == lead) 95 else maxOf(61, 92 - i), status = FindStatus.OPEN) }
         if (finds.isEmpty()) return
         val scouts = finds.map { it.agentID }.toSet()
-        s.finds = finds.toMutableList()
+        // Finds puts the scout with the most first: the lead's keeps all of its own, the others one each.
+        val leadScout = finds.getOrNull(lead)?.agentID
+        val one = HashSet<String>()
+        s.finds = finds.filter { lead == 0 || it.agentID == leadScout || one.add(it.agentID) }.toMutableList()
         s.agents = s.agents.filter { it.id in scouts }.toMutableList()
         s.notes = s.notes.filter { it.kind == NoteKind.AVAILABLE && it.agentID in scouts && skip.none { w -> w in it.body } }
             .sortedByDescending { it.date }.take(7).mapIndexed { i, n -> n.copy(read = i > 2) }.toMutableList()
