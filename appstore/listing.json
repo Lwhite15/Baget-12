@@ -12,7 +12,7 @@
   "build": "384",
   "reviewNotes": "Sign in: tap 'Have an email account? Sign in' at the bottom of the first screen, then use the demo account below. The account has three scouts with real finds. Baget Pro is an auto-renewing subscription (monthly or yearly) on the Pro screen, reachable from Settings > Go Pro.",
   "demoAccountName": "appreview@example.com",
-  "version": "1.7",
-  "whatsNew": "What's new in 1.7\n• A fresh look: bigger photos, cleaner screens, easier to read.\n• Finds: each scout leads with its best find, with the rest in a quick list below. Prefer all photos or a grid? One tap.\n• Every find now says what makes it special, in full.\n• Scouts are simpler: the mission up front, taste and settings a tap away.\n• Fixes and improvements.",
+  "version": "1.7.1",
+  "whatsNew": "What's new in 1.7.1\n• Deals now show the right percentage off.\n• New look: bigger photos, cleaner screens, easier to read.\n• Tapping a find opens it straight away.\n• Small fixes.",
   "name": "Baget: AI Personal Shopper"
 }

@@ -1,0 +1,42 @@
+# Replaces the phone screenshots on the Google Play listing with appstore/play-screenshots. Run by hand only, once the
+# version they show is live. Same keyless sign-in as "Play upload". Changes no release and no text.
+name: Play pictures
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Really change the listing (off: try everything, then throw it away)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - id: g
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/657519393653/locations/global/workloadIdentityPools/github/providers/baget-repo
+          service_account: baget-play-upload@rising-ethos-515002-f7.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+      - name: Upload
+        env:
+          TOKEN: ${{ steps.g.outputs.access_token }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -o pipefail
+          P=androidpublisher/v3/applications/app.baget; API=https://androidpublisher.googleapis.com
+          call() { local o; o=$(curl -s -w '\n%{http_code}' -H "Authorization: Bearer $TOKEN" "$@"); case "${o##*$'\n'}" in 2*) echo "${o%$'\n'*}";; *) echo "::error::Play refused: $(echo "$o" | tr '\n' ' ' | cut -c1-400)" >&2; return 1;; esac; }
+          EDIT=$(call -X POST "$API/$P/edits" | jq -r .id)
+          IMG="$P/edits/$EDIT/listings/en-US/phoneScreenshots"
+          call "$API/$IMG" | jq -r '"::notice::Listing has \(.images // [] | length) phone pictures now"'
+          call -X DELETE "$API/$IMG" >/dev/null
+          for f in appstore/play-screenshots/[0-9]*.png; do
+            call -X POST -H "Content-Type: image/png" --data-binary @"$f" "$API/upload/$IMG?uploadType=media" >/dev/null; echo "sent $f"
+          done
+          if [ "$COMMIT" = true ]; then call -X POST "$API/$P/edits/$EDIT:commit" >/dev/null; echo "::notice::New pictures sent to Google Play"
+          else call -X DELETE "$API/$P/edits/$EDIT" >/dev/null || true; echo "::notice::Practice run worked; nothing changed"; fi
