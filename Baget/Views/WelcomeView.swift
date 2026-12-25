@@ -131,7 +131,7 @@ struct WelcomeView: View {
     private var bottom: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Things you'll love. Including ones you didn't know to look for.")
-                .font(.system(size: 28, weight: .bold)).tracking(-0.5).foregroundStyle(.white)
+                .font(.heading(28)).foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)
             Text("Your AI personal shopper.")
                 .font(.subheadline).foregroundStyle(Theme.muted).padding(.top, 8)
@@ -298,7 +298,7 @@ struct EmailSignInView: View {
             VStack(alignment: .leading, spacing: 0) {
                 header
                 Text("Welcome back.")
-                    .font(.system(size: 30, weight: .bold)).tracking(-0.5).foregroundStyle(.white)
+                    .font(.heading(30)).foregroundStyle(.white)
                     .padding(.top, 32)
                 Text("Sign in to the account you made with your email. Your scouts and finds are right where you left them.")
                     .font(.subheadline).foregroundStyle(Theme.muted).padding(.top, 6)
@@ -594,7 +594,7 @@ struct ChatView: View {
                 .foregroundStyle(mine ? Theme.accentInk : Theme.ink)
                 .padding(.horizontal, 13).padding(.vertical, 10)
                 .background {
-                    if mine { RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.gradient) }
+                    if mine { RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.fill) }
                     else { RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.glass.opacity(1.6)) }
                 }
                 .textSelection(.enabled)
@@ -608,7 +608,7 @@ struct ChatView: View {
             Label("Updated your profile", systemImage: "person.crop.circle.badge.checkmark")
                 .font(.caption).foregroundStyle(Theme.muted)
         case "find":
-            Label("Flagged \(act.title ?? "a find") in your Finds", systemImage: "sparkles")
+            Label("Flagged \(act.title ?? "a find") in your Finds", systemImage: "bag.fill")
                 .font(.caption).foregroundStyle(Theme.green)
         case "checkout":
             if let fid = act.findID {

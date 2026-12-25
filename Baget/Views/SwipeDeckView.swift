@@ -97,7 +97,7 @@ struct SwipeDeckView: View {
                 Spacer()
                 if f.score >= 80 { Text("Top pick").font(.caption.weight(.bold)).foregroundStyle(Theme.green) }
             }
-            Text(item.title).font(.title3.weight(.heavy)).foregroundStyle(Theme.ink).lineLimit(3)
+            Text(item.title).font(.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink).lineLimit(3)
             Text([item.source, item.priceKnown && item.price > 0 ? item.priceLabel : String(localized: "Price at store")].joined(separator: " · "))
                 .font(.subheadline).foregroundStyle(Theme.muted)
             if AboutBlock.has(item) { AboutBlock(item: item, lines: wide ? 2 : 3) }
@@ -189,7 +189,7 @@ struct SwipeDeckView: View {
         VStack(spacing: 14) {
             Spacer(minLength: 40)
             Image(systemName: "checkmark.seal.fill").font(.system(size: 54)).foregroundStyle(Theme.green)
-            Text(ids.isEmpty ? String(localized: "No new finds right now") : String(localized: "All caught up")).font(.title2.weight(.heavy)).foregroundStyle(Theme.ink)
+            Text(ids.isEmpty ? String(localized: "No new finds right now") : String(localized: "All caught up")).font(.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
             Text(ids.isEmpty ? String(localized: "Your scouts keep hunting in the background and will text you.") :
                     String(localized: "\(liked) liked, \(passed) passed. Your scouts just got sharper; their next search uses it."))
                 .font(.subheadline).foregroundStyle(Theme.muted).multilineTextAlignment(.center)

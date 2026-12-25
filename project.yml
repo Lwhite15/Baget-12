@@ -54,6 +54,8 @@ targets:
     info:
       path: Baget/Info.plist
       properties:
+        UIAppFonts:
+          - BricolageGrotesque-Bold.ttf
         CFBundleDisplayName: Baget
         # baget:// links (gift guides, the holiday event, "start a scout" links) open the app.
         CFBundleURLTypes:

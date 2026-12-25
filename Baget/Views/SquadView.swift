@@ -93,7 +93,7 @@ struct AgentCard: View {
                     .accessibilityLabel("Change \(agent.name)'s icon")
                 VStack(alignment: .leading, spacing: 2) {
                     // The full name, on up to two lines; the Interest / Specific tag moves under it.
-                    Text(agent.name).font(.title3.weight(.heavy)).foregroundStyle(Theme.ink)
+                    Text(agent.name).font(.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
                         .lineLimit(2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: 6) {
                         FocusTag(specific: agent.isSpecific)

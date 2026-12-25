@@ -79,7 +79,7 @@ struct ReportSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("Report \(target.label)").font(.title3.weight(.heavy)).foregroundStyle(Theme.ink)
+                    Text("Report \(target.label)").font(.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
                     Spacer()
                     CloseButton { dismiss() }
                 }

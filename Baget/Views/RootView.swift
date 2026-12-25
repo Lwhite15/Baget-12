@@ -27,7 +27,7 @@ struct RootView: View {
             router.tab = t
         })) {
             screen(TodayView()).tabItem { Label("Today", systemImage: "sun.max.fill") }.tag(AppTab.live)
-            screen(FindsView()).tabItem { Label("Finds", systemImage: "sparkles") }.tag(AppTab.finds)
+            screen(FindsView()).tabItem { Label("Finds", systemImage: "bag.fill") }.tag(AppTab.finds)
                 .badge(store.state.finds.filter { $0.status == .open }.count)
             screen(SquadView()).tabItem { Label("Scouts", systemImage: "binoculars.fill") }.tag(AppTab.squad)
             screen(FriendsView()).tabItem { Label("Friends", systemImage: "heart.circle.fill") }.tag(AppTab.friends)

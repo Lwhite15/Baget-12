@@ -185,7 +185,7 @@ struct ProfileView: View {
                             store.setAvatarGlyph(g)
                             Analytics.track(.avatarChanged, ["style": "baget", "glyph": g])
                         } label: {
-                            Image(systemName: g).font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.gradient)
+                            Image(systemName: g).font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.fill)
                                 .frame(maxWidth: .infinity).frame(height: 52)
                                 .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.ink, lineWidth: on ? 2.5 : 0))

@@ -195,7 +195,7 @@ struct FriendProfileView: View {
     }
 
     private func avatar(_ letter: String, _ fill: some ShapeStyle) -> some View {
-        Text(letter).font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
+        Text(letter).font(.heading(30)).foregroundStyle(Theme.ink)
             .frame(width: 76, height: 76).background(Circle().fill(fill))
             .overlay(Circle().strokeBorder(Theme.bg, lineWidth: 3))
     }
@@ -204,7 +204,7 @@ struct FriendProfileView: View {
         HStack(spacing: 16) {
             ZStack {
                 Circle().stroke(Color.white.opacity(0.08), lineWidth: 9)
-                Circle().trim(from: 0, to: CGFloat(m) / 100).stroke(Theme.gradient, style: StrokeStyle(lineWidth: 9, lineCap: .round)).rotationEffect(.degrees(-90))
+                Circle().trim(from: 0, to: CGFloat(m) / 100).stroke(Theme.fill, style: StrokeStyle(lineWidth: 9, lineCap: .round)).rotationEffect(.degrees(-90))
                 Text("\(m)%").font(.system(size: 21, weight: .heavy)).foregroundStyle(Theme.ink)
             }
             .frame(width: 80, height: 80)
@@ -264,7 +264,7 @@ struct FriendProfileView: View {
 
     private func fill(_ who: String) -> AnyShapeStyle {
         switch who {
-        case "both": return AnyShapeStyle(Theme.gradient)
+        case "both": return AnyShapeStyle(Theme.fill)
         case "them": return AnyShapeStyle(Self.themGradient)
         default: return AnyShapeStyle(Theme.blue)
         }
@@ -348,7 +348,7 @@ struct FriendProfileView: View {
             .scrollIndicators(.hidden)
         }
         .padding(14)
-        .background(LinearGradient(colors: [Theme.warn.opacity(0.12), Theme.hot.opacity(0.10)], startPoint: .topLeading, endPoint: .bottomTrailing),
+        .background(Theme.glass,
                     in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.warn.opacity(0.3)))
     }
@@ -583,7 +583,7 @@ struct TasteCardSwapView: View {
                         Label("Share", systemImage: "square.and.arrow.up").font(.subheadline.weight(.bold))
                             .frame(maxWidth: .infinity).frame(height: 48)
                             .foregroundStyle(Theme.accentInk)
-                            .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(Theme.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                 }
             }
@@ -829,7 +829,7 @@ struct BirthdayCard: View {
             }
         }
         .padding(16)
-        .background(LinearGradient(colors: [Theme.warn.opacity(0.14), Theme.hot.opacity(0.10)], startPoint: .topLeading, endPoint: .bottomTrailing),
+        .background(Theme.glass,
                     in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.warn.opacity(0.32)))
         .task(id: birthday.id) {

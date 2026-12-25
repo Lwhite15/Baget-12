@@ -56,7 +56,7 @@ struct TodayView: View {
                 if showTop {
                     Button { withAnimation(.snappy) { proxy.scrollTo("today-top", anchor: .top) } } label: {
                         Image(systemName: "arrow.up").font(.body.weight(.heavy)).foregroundStyle(Theme.accentInk)
-                            .frame(width: 46, height: 46).background(Theme.gradient, in: Circle())
+                            .frame(width: 46, height: 46).background(Theme.fill, in: Circle())
                             .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
                     }
                     .buttonStyle(.plain)
@@ -114,7 +114,7 @@ struct TodayView: View {
     private var todayGrid: some View {
         let finds = deckIDs.compactMap { id in store.state.finds.first { $0.id == id && ($0.status == .open || $0.status == .liked) } }
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Today's finds").font(.title3.weight(.heavy)).foregroundStyle(Theme.ink)
+            Text("Today's finds").font(.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
             if finds.isEmpty {
                 Text("You've been through today's finds. More for you below.").font(.footnote).foregroundStyle(Theme.muted)
             } else {
@@ -131,7 +131,7 @@ struct TodayView: View {
         let name = store.state.profile?.displayName.split(separator: " ").first.map(String.init)
         return VStack(alignment: .leading, spacing: 3) {
             Text(name.map { "\(hello), \($0)" } ?? hello)
-                .font(.system(size: 28, weight: .heavy)).tracking(-0.6).foregroundStyle(Theme.ink)
+                .font(.heading(28)).foregroundStyle(Theme.ink)
             Text("\(store.state.agents.count) \(store.state.agents.count == 1 ? String(localized: "scout") : String(localized: "scouts")) hunting for you · \(Date.now.formatted(.dateTime.weekday(.wide).month().day()))")
                 .font(.footnote).foregroundStyle(Theme.muted)
         }
@@ -178,7 +178,7 @@ struct TodayView: View {
                 Button(noSize != nil ? String(localized: "Add your size") : String(localized: "Tell \(a.name) more")) { router.sheet = .chat(a.id) }
                     .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accentInk)
                     .padding(.horizontal, 14).padding(.vertical, 8)
-                    .background(Theme.gradient, in: Capsule())
+                    .background(Theme.fill, in: Capsule())
                 Button("Hunt again now") { Task { await store.refreshNow(router: router) } }
                     .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent)
             }
@@ -234,7 +234,7 @@ struct ForYouSection: View {
         VStack(alignment: .leading, spacing: 12) {
             if mode == .today {
                 // Today: one endless feed, filters at the top, more loading as you reach the bottom.
-                Text("More for you").font(.title3.weight(.heavy)).foregroundStyle(Theme.ink)
+                Text("More for you").font(.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
                 Text("Ranked by your taste. Every ♥ and ✕ sharpens it.").font(.caption).foregroundStyle(Theme.muted)
                 if cats.count > 1 {
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -288,7 +288,7 @@ struct ForYouSection: View {
                         }
                         .foregroundStyle(Theme.accentInk)
                         .frame(maxWidth: .infinity).frame(height: 46)
-                        .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(Theme.fill, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .disabled(busy)
@@ -345,7 +345,7 @@ struct ForYouSection: View {
             Text(label).font(.footnote.weight(.semibold))
                 .foregroundStyle(on ? Theme.accentInk : Theme.ink)
                 .padding(.horizontal, 11).padding(.vertical, 7)
-                .background { if on { Capsule().fill(Theme.gradient) } else { Capsule().fill(Theme.glass) } }
+                .background { if on { Capsule().fill(Theme.fill) } else { Capsule().fill(Theme.glass) } }
                 .overlay(Capsule().strokeBorder(on ? Color.clear : Theme.line))
         }
         .buttonStyle(.plain)
@@ -386,13 +386,7 @@ struct ForYouSection: View {
             Text(item.about ?? " ").font(.caption2).foregroundStyle(Theme.ink.opacity(0.8))
                 .lineLimit(2).multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 26, alignment: .topLeading)
                 .accessibilityHidden(item.about == nil)
-            HStack(spacing: 4) {
-                Image(systemName: p.kind == "explore" ? "sparkles" : p.kind == "yours" ? "tray.full" : "wand.and.stars")
-                    .font(.system(size: 9, weight: .bold))
-                Text(p.reason).lineLimit(1)
-            }
-            .font(.caption2.weight(.medium))
-            .foregroundStyle(p.kind == "explore" ? Theme.cyan : Theme.green)
+            Text(p.reason).lineLimit(1).font(.caption2.weight(.medium)).foregroundStyle(p.kind == "explore" ? Theme.cyan : Theme.muted)
             HStack(spacing: 8) {
                 // ✕ left, ♥ right: the same way you swipe.
                 Button { withAnimation(.snappy) { store.reactForYou(p, .dismiss) }; router.say(String(localized: "Got it, fewer like this")) } label: {
@@ -408,7 +402,7 @@ struct ForYouSection: View {
                 } label: {
                     Image(systemName: "heart.fill").font(.footnote.weight(.bold)).foregroundStyle(Theme.accentInk)
                         .frame(maxWidth: .infinity).frame(height: 34)
-                        .background(Theme.gradient, in: Capsule())
+                        .background(Theme.fill, in: Capsule())
                 }
                 .accessibilityLabel("Like")
             }
@@ -512,7 +506,7 @@ struct SizeNudgeCard: View {
                 Spacer(minLength: 4)
                 Button("Add") { router.askSize = a.id }
                     .font(.footnote.weight(.bold)).foregroundStyle(Theme.accentInk)
-                    .padding(.horizontal, 14).padding(.vertical, 7).background(Theme.gradient, in: Capsule())
+                    .padding(.horizontal, 14).padding(.vertical, 7).background(Theme.fill, in: Capsule())
                     .buttonStyle(.plain)
                 Button { closed = (closed.isEmpty ? "" : closed + ",") + a.id } label: {
                     Image(systemName: "xmark").font(.caption.weight(.bold)).foregroundStyle(Theme.muted).padding(6)
