@@ -117,7 +117,7 @@ struct StatsView: View {
                 BarMark(x: .value("Day", d.date, unit: .day),
                         y: .value(chart == 0 ? "Sign-ups" : chart == 1 ? "Active" : "Dollars",
                                   chart == 0 ? Double(d.signups) : chart == 1 ? Double(d.active) : d.cost))
-                    .foregroundStyle(Theme.barGradient)
+                    .foregroundStyle(Theme.fill)
                     .cornerRadius(3)
             }
             .chartXAxis { AxisMarks(values: .stride(by: .day, count: 3)) { _ in AxisValueLabel(format: .dateTime.month(.abbreviated).day()) } }

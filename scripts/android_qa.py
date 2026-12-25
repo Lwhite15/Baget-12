@@ -227,7 +227,7 @@ def main():
         tap("Show me Today", timeout=3)
     time.sleep(2)
     for _ in range(4):   # the 2-page tour
-        if not (tap("Next", exact=True, timeout=2) or tap("Got it", timeout=1) or tap("Let's go", timeout=1) or tap("Start", exact=True, timeout=1)):
+        if not (tap("Next", exact=True, timeout=2) or tap("Got it", timeout=1) or tap("Let's go", timeout=1) or tap("Start exploring", timeout=1) or tap("Start", exact=True, timeout=1)):
             break
     shot("today")
     if crashed():
@@ -237,6 +237,15 @@ def main():
     adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity", "--es", "go", "finds")
     time.sleep(5)
     shot("finds")
+    all_nodes = nodes()
+    store_buttons = [nd for nd in all_nodes if (nd.get("content-desc") or "").startswith("Open at ")]
+    # The best find's big photo card can fill the first screen: its buttons and the small rows are just below.
+    size = [int(x) for x in re.findall(r"\d+", adb("shell", "wm", "size"))[-2:]]
+    def scroll():
+        adb("shell", "input", "swipe", str(size[0] // 2), str(int(size[1] * 0.72)), str(size[0] // 2), str(int(size[1] * 0.35)), "500")
+        time.sleep(1.5)
+    scroll()
+    shot("finds-scroll")
     all_nodes = nodes()
     store_buttons = [nd for nd in all_nodes if (nd.get("content-desc") or "").startswith("Open at ")]
     more = [nd for nd in all_nodes if "more from this scout" in label(nd)]
@@ -266,6 +275,12 @@ def main():
         adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity", "--es", "go", go)
         time.sleep(4)
         shot(name)
+        if name == "scouts":
+            if tap("Taste and settings", timeout=4):
+                scroll()
+                shot("scouts-open")
+            else:
+                problems.append("no Taste and settings on the scout card")
         if crashed():
             return
 

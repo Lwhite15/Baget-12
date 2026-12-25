@@ -52,7 +52,7 @@ struct PaywallView: View {
                 Text("Baget ").foregroundStyle(Theme.ink)
                 Text("Pro").gradientText()
             }
-            .font(.system(size: 36, weight: .heavy)).tracking(-1)
+            .font(.heading(36, relativeTo: .largeTitle))
             // Only when the plan picked below has the trial (yearly does, monthly doesn't).
             if let t = store.proTrial, store.trialLength(selectedProduct) != nil {
                 Text("Try it free for \(AppStore.spoken(t)).").font(.headline).foregroundStyle(Theme.green)
@@ -172,7 +172,7 @@ struct PlanStatusPill: View {
                     Text(text(p)).font(.caption.weight(.semibold)).foregroundStyle(Theme.ink)
                     if !p.pro {
                         Text("Go 24/7").font(.caption.weight(.bold)).foregroundStyle(Theme.accentInk)
-                            .padding(.horizontal, 7).padding(.vertical, 2).background(Theme.gradient, in: Capsule())
+                            .padding(.horizontal, 7).padding(.vertical, 2).background(Theme.fill, in: Capsule())
                     }
                 }
                 .padding(.horizontal, 10).padding(.vertical, 6)

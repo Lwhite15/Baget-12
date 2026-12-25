@@ -245,7 +245,7 @@ final class QAWalkthrough: XCTestCase {
             if chip.waitForExistence(timeout: 2) && chip.isHittable { chip.tap(); snap("finds-\(f.lowercased())", wait: 1.5) }
         }
         // Grid view, then back to the list.
-        if tap("Grid", timeout: 2) { snap("finds-grid", wait: 2); _ = tap("List", timeout: 2) }
+        if tap("Grid", timeout: 2) { snap("finds-grid", wait: 2); if tap("Photos", timeout: 2) { snap("finds-photos", wait: 2) }; if tap("List", timeout: 2) { app.swipeUp(); snap("finds-mixed-scroll", wait: 2); app.swipeDown() } }
         _ = tap("New", timeout: 2)
         // Open the first product card.
         let card = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).firstMatch
@@ -268,6 +268,7 @@ final class QAWalkthrough: XCTestCase {
 
         // Squad.
         tap("Scouts"); snap("squad", wait: 3)
+        if tap("Taste and settings", timeout: 3) { app.swipeUp(); snap("squad-open", wait: 1.5) }
         app.swipeUp(); snap("squad-scroll", wait: 1.5)
         app.swipeDown()
 

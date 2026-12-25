@@ -40,6 +40,14 @@ object TextMatch {
      */
     /** A real style word ("kool grey"), not a store's internal tag ("filter-gender_men", "brand_nike jordan"). */
     private val storeTagPrefix = Regex("^(dev|filter|seg|alttext|attribute|category|department|color|colour|brand|collection|drop|tag|type|size|gender|style|sku|season|swatch|[a-z])-", RegexOption.IGNORE_CASE)
+    fun notATaste(t: String): Boolean = t.trim().lowercase().let { it in categoryWords || storeLabel.matches(it) }
+    /** True of a whole category or a store's own label ("all amber", "1.67 oz"): scouts never learn it or say it. */
+    private val storeLabel = Regex("^(#.*|all .*|final ?sale|(sealed|original|new sealed) box|[0-9]+([.][0-9]+)? ?(fl ?)?(oz|ml))$")
+    private val categoryWords = setOf("perfume", "perfumes", "perfume & cologne", "cologne", "colognes", "parfum", "fragrance", "fragrances",
+        "eau de parfum", "eau de toilette", "edp", "edt", "men", "mens", "men's", "women", "womens", "women's", "unisex", "adult", "footwear", "shoe", "shoes",
+        "sneaker", "sneakers", "low top sneaker", "low top sneakers", "high top sneakers", "clothing", "clothes", "apparel", "accessories", "watch", "watches",
+        "primary", "inventory", "lifestyle", "top rated", "new release")
+
     fun realTrait(t: String): Boolean {
         val s = t.trim()
         return s.length in 2..30 && s.none { it in "_:=|" } && !s.all { it.isDigit() } && !storeTagPrefix.containsMatchIn(s)
@@ -241,26 +249,25 @@ object Fmt {
     }
 }
 
-// MARK: Friend-style texts
+// MARK: Scout texts
 
 object FriendVoice {
     fun line(a: Agent, kind: NoteKind, item: Item?, extra: String = "", whenText: String = ""): String {
         val t = item?.title ?: ""
         val src = item?.source ?: ""
         val price = item?.let { Fmt.money(it.price) } ?: ""
-        val hook = item?.let { hookFor(a, it) } ?: ""
         val pct = item?.let { safeRound((1 - it.price / max(it.market, 1.0)) * 100) } ?: 0
         val market = item?.let { Fmt.money(it.market) } ?: ""
         val v = a.voice
         return when (kind) {
             NoteKind.RELEASE -> when (v) {
-                Voice.HYPE -> "Yo! The $t drops $whenText at $src. Total $hook energy. Want me to text you when it drops?"
-                Voice.CHILL -> "Heads up, the $t drops $whenText at $src. It's very your $hook thing. Want me to text you when it drops?"
-                Voice.STRAIGHT -> "$t releases $whenText at $src, $price. Matches your $hook preference."
+                Voice.HYPE -> "The $t drops $whenText at $src. Want a text when it does?"
+                Voice.CHILL -> "The $t drops $whenText at $src. Want a text when it does?"
+                Voice.STRAIGHT -> "$t releases $whenText at $src, $price."
             }
             NoteKind.AVAILABLE -> when (v) {
-                Voice.HYPE -> "Found one for you! The $t is up right now at $src for $price. It's so you."
-                Voice.CHILL -> "Found something you'll like: the $t, $price at $src. Has that $hook thing you're into."
+                Voice.HYPE -> "The $t is up right now at $src for $price. Go look!"
+                Voice.CHILL -> "Spotted the $t, $price at $src."
                 Voice.STRAIGHT -> "$t is available at $src for $price.${if (extra.isEmpty()) "" else " $extra% match."}"
             }
             NoteKind.STEAL -> when (v) {
@@ -285,8 +292,8 @@ object FriendVoice {
             }
             NoteKind.BUDGET -> "Still hunting for you."
             NoteKind.LEARNED -> when (v) {
-                Voice.HYPE -> "Noticed you're really into $extra lately. Hunting more of that now!"
-                Voice.CHILL -> "Seems like $extra is your thing lately. I'll keep an eye out for more."
+                Voice.HYPE -> "Noted. More $extra coming up."
+                Voice.CHILL -> "Noted. More $extra coming up."
                 Voice.STRAIGHT -> "Profile updated: added $extra."
             }
             NoteKind.FRIEND -> extra

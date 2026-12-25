@@ -140,7 +140,7 @@ fun TodayScreen() {
         androidx.compose.animation.AnimatedVisibility(showTop, Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 14.dp),
             enter = androidx.compose.animation.scaleIn() + androidx.compose.animation.fadeIn(),
             exit = androidx.compose.animation.scaleOut() + androidx.compose.animation.fadeOut()) {
-            Box(Modifier.size(46.dp).shadow(10.dp, CircleShape).clip(CircleShape).background(T.gradient)
+            Box(Modifier.size(46.dp).shadow(10.dp, CircleShape).clip(CircleShape).background(T.fill)
                 .clickable { scope.launch { scroll.animateScrollTo(0) } }, contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.ArrowUpward, "Back to top", tint = T.accentInk, modifier = Modifier.size(20.dp))
             }
@@ -259,7 +259,7 @@ private fun EmptyHuntCard(first: Agent) {
             else "${a.name} is being picky so you only see good matches. A brand, model or budget gives it much more to go on.",
             size = T.caption, color = T.muted)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(Modifier.clip(CircleShape).background(T.gradient).clickable { Router.open(Sheet.Chat(a.id)) }.padding(horizontal = 14.dp, vertical = 8.dp)) {
+            Box(Modifier.clip(CircleShape).background(T.fill).clickable { Router.open(Sheet.Chat(a.id)) }.padding(horizontal = 14.dp, vertical = 8.dp)) {
                 Txt(if (noSize != null) "Add your size" else "Tell ${a.name} more", size = T.footnote, weight = FontWeight.SemiBold, color = T.accentInk)
             }
             Txt("Hunt again now", size = T.footnote, weight = FontWeight.SemiBold, color = T.accent,
@@ -385,7 +385,7 @@ fun ForYouSection(mode: ForYouMode = ForYouMode.FULL, exclude: Set<String> = emp
             }
             if (mode == ForYouMode.TODAY) {
                 // A button that always works (pulling up past the end does the same).
-                Row(Modifier.fillMaxWidth().padding(top = 6.dp).height(46.dp).clip(RoundedCornerShape(14.dp)).background(T.gradient)
+                Row(Modifier.fillMaxWidth().padding(top = 6.dp).height(46.dp).clip(RoundedCornerShape(14.dp)).background(T.fill)
                     .clickable(enabled = !busy) { loadMoreOrCheck() }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
                     if (busy) Spinner(16.dp, T.accentInk)
                     else Icon(if (more) Icons.Filled.ArrowDownward else Icons.Filled.Refresh, null, tint = T.accentInk, modifier = Modifier.size(16.dp))
@@ -407,7 +407,7 @@ fun ForYouSection(mode: ForYouMode = ForYouMode.FULL, exclude: Set<String> = emp
 
 @Composable
 private fun ForYouChip(on: Boolean, label: String, onClick: () -> Unit) {
-    Box(Modifier.clip(CircleShape).background(if (on) T.gradient else Brush.linearGradient(listOf(T.glass, T.glass)))
+    Box(Modifier.clip(CircleShape).background(if (on) T.fill else Brush.linearGradient(listOf(T.glass, T.glass)))
         .border(1.dp, if (on) Color.Transparent else T.line, CircleShape).clickable(onClick = onClick)
         .padding(horizontal = 11.dp, vertical = 7.dp)) {
         Txt(label, size = T.footnote, weight = FontWeight.SemiBold, color = if (on) T.accentInk else T.ink, maxLines = 1)
@@ -442,19 +442,13 @@ private fun ForYouCard(p: ForYouItem, item: Item, context: android.content.Conte
         Txt(item.title, size = T.footnote, weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.heightIn(min = 34.dp))
         Txt(listOfNotNull(if (known) item.priceLabel else null, item.source).joinToString(" · "), size = T.caption2, color = T.muted, maxLines = 1)
         Txt(item.about ?: " ", size = T.caption2, color = T.ink.copy(alpha = 0.8f), maxLines = 2, modifier = Modifier.heightIn(min = 26.dp))
-        val tint = if (p.kind == "explore") T.cyan else T.green
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (p.kind == "explore") Icons.Filled.AutoAwesome else if (p.kind == "yours") Icons.Filled.Inbox else Icons.Filled.AutoFixHigh, null,
-                tint = tint, modifier = Modifier.size(10.dp))
-            Spacer(Modifier.width(4.dp))
-            Txt(p.reason, size = T.caption2, weight = FontWeight.Medium, color = tint, maxLines = 1)
-        }
+        Txt(p.reason, size = T.caption2, weight = FontWeight.Medium, color = if (p.kind == "explore") T.cyan else T.muted, maxLines = 1)
         // ✕ left, ♥ right: the same way you swipe.
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.weight(1f).height(34.dp).glass(CircleShape).clickable {
                 store.reactForYou(p, ForYouAction.DISMISS); Router.say("Got it, fewer like this")
             }, contentAlignment = Alignment.Center) { Icon(Icons.Filled.Close, "Not for me", tint = T.muted, modifier = Modifier.size(16.dp)) }
-            Box(Modifier.weight(1f).height(34.dp).clip(CircleShape).background(T.gradient).clickable {
+            Box(Modifier.weight(1f).height(34.dp).clip(CircleShape).background(T.fill).clickable {
                 store.reactForYou(p, ForYouAction.LIKE)
                 Router.say(if (store.state.agents.isEmpty()) "Liked. Baget will show more like this" else "Saved to Finds. More like this coming")
             }, contentAlignment = Alignment.Center) { Icon(Icons.Filled.Favorite, "Like", tint = T.accentInk, modifier = Modifier.size(16.dp)) }
@@ -489,7 +483,7 @@ fun PlanStatusPill() {
         Txt(text, size = T.caption, weight = FontWeight.SemiBold)
         if (!p.pro) {
             Spacer(Modifier.width(6.dp))
-            Box(Modifier.clip(CircleShape).background(T.gradient).padding(horizontal = 7.dp, vertical = 2.dp)) {
+            Box(Modifier.clip(CircleShape).background(T.fill).padding(horizontal = 7.dp, vertical = 2.dp)) {
                 Txt("Go 24/7", size = T.caption, weight = FontWeight.Bold, color = T.accentInk)
             }
         }
@@ -512,7 +506,7 @@ private fun SizeNudgeCard() {
             Txt("Help ${a.name} learn your size", weight = FontWeight.Bold)
             Txt("So it only brings things that come in your size.", size = T.caption, color = T.muted)
         }
-        Box(Modifier.clip(CircleShape).background(T.gradient).clickable { Router.askSize = a.id }.padding(horizontal = 14.dp, vertical = 7.dp)) {
+        Box(Modifier.clip(CircleShape).background(T.fill).clickable { Router.askSize = a.id }.padding(horizontal = 14.dp, vertical = 7.dp)) {
             Txt("Add", size = T.footnote, weight = FontWeight.Bold, color = T.accentInk)
         }
         Icon(Icons.Filled.Close, "Close", tint = T.muted, modifier = Modifier.size(28.dp).clip(CircleShape).clickable {

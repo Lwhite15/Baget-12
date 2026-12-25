@@ -72,11 +72,12 @@ private fun AgentCard(agent: Agent) {
     var confirmRetire by remember { mutableStateOf(false) }
     val k = Matcher.intel(agent)
     val finds = s.finds.count { it.agentID == agent.id }
-    val learned = agent.learned.filter { it.value != 0 }.entries.sortedByDescending { kotlin.math.abs(it.value) }.take(8)
+    val learned = agent.learned.filter { it.value != 0 && !TextMatch.notATaste(it.key) }.entries.sortedByDescending { kotlin.math.abs(it.value) }.take(8)
     // Show "season:aw26" as "aw26": the part before the colon is for the scout, not for people. No repeats.
     val styleTags = (agent.style.traits + agent.style.makers + agent.style.creators).map { t ->
         val parts = t.split(":", limit = 2); if (parts.size == 2) parts[1] else t
-    }.distinct()
+    }.distinct().filter { !TextMatch.notATaste(it) }
+    var open by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
 
     fun change(name: String, edit: (Agent) -> Unit) {
@@ -89,12 +90,11 @@ private fun AgentCard(agent: Agent) {
             Box(Modifier.clickable { Router.open(Sheet.AgentIcon(agent.id)) }) { AgentAvatar(agent, 46.dp) }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                // The full name, on up to two lines; the Interest / Specific tag moves under it.
-                Txt(agent.name, size = T.title3, weight = FontWeight.Black, maxLines = 2)
+                Txt(agent.name, size = 21.sp, weight = FontWeight.Black, maxLines = 2)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    FocusTag(agent.isSpecific)
-                    Spacer(Modifier.width(6.dp))
-                    Txt("${agent.mission.label} · $finds ${if (finds == 1) "find" else "finds"}", size = T.caption, color = T.muted, mono = true, maxLines = 1)
+                    if (agent.isSpecific) { FocusTag(true); Spacer(Modifier.width(6.dp)) }
+                    Txt(listOfNotNull(if (agent.isOff) "Off" else null, "$finds ${if (finds == 1) "find" else "finds"}",
+                        agent.size.takeIf { it.isNotEmpty() }?.let { "size $it" }).joinToString(" · "), size = T.footnote, color = T.muted, maxLines = 1)
                 }
             }
             // Change or delete it, right from the top of its card.
@@ -112,16 +112,9 @@ private fun AgentCard(agent: Agent) {
                         onClick = { menuOpen = false; confirmRetire = true })
                 }
             }
-            Spacer(Modifier.width(6.dp))
-            Column(horizontalAlignment = Alignment.End) {
-                Switch(checked = !agent.isOff, onCheckedChange = { on ->
-                    store.setOff(agent.id, !on)
-                    Analytics.track(AnalyticsEvent.AGENT_SETTING_CHANGED, mapOf("setting" to "on"))
-                    Router.say(if (on) "${agent.name} is back on the hunt" else "${agent.name} is off. No searching, no texts.")
-                }, colors = SwitchDefaults.colors(checkedTrackColor = T.green, checkedThumbColor = Color.White))
-                Txt(if (agent.isOff) "OFF" else "ON", size = 9.sp, weight = FontWeight.Bold, tracking = 1.sp, color = if (agent.isOff) T.muted else T.green)
-            }
         }
+        // What it hunts, in their words, across the whole card.
+        Txt(agent.mission.label, color = T.ink.copy(alpha = 0.85f), maxLines = if (open) Int.MAX_VALUE else 3)
         // Over the Free limit: the server only sends the first scouts (oldest first, among those switched on), the rest wait.
         val resting = store.isCloud && !store.isPro && store.plan != null && !agent.isOff &&
             s.agents.filter { !it.isOff }.indexOfFirst { it.id == agent.id }.let { it >= 0 && it >= store.scoutLimit }
@@ -137,9 +130,6 @@ private fun AgentCard(agent: Agent) {
             Icon(Icons.Filled.Bedtime, null, tint = T.muted, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
             Txt("Off. Not searching or texting until you switch it back on.", size = T.footnote, color = T.muted)
         }
-        if (agent.keywords.isNotEmpty()) Flow { agent.keywords.forEach { Tag(it) } }
-        if (styleTags.isNotEmpty()) Flow { styleTags.forEach { Tag(it, T.green) } }
-        TasteBoardRow(agent)
         PrimaryButton("Talk to ${agent.name}", Modifier.fillMaxWidth(), icon = Icons.Filled.Forum) {
             if (store.isCloud) Router.open(Sheet.Chat(agent.id)) else Router.say("Sign in to talk to your scouts. They need the internet to search.")
         }
@@ -147,34 +137,40 @@ private fun AgentCard(agent: Agent) {
             Txt("Needs your size. ", size = T.footnote, weight = FontWeight.Bold, color = T.warn)
             Txt("I won't flag anything until I know it, so you only see things that fit.", size = T.footnote)
         }
-        Row {
-            Stat(if (agent.mission.info.sizeRequired) agent.mission.info.sizeLabel ?: "Size" else "Mission",
-                if (agent.mission.info.sizeRequired) agent.size.ifEmpty { "Any" } else agent.mission.label, modifier = Modifier.weight(1f))
-            Stat("When it finds something", agent.mode.short, modifier = Modifier.weight(1f))
+        Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).tap { open = !open }, verticalAlignment = Alignment.CenterVertically) {
+            Txt("Taste and settings", weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, if (open) "Close" else "Open", tint = T.muted, modifier = Modifier.size(20.dp))
         }
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Txt("Taste profile $k% complete${if (k < 70) " · rate finds so I learn faster" else ""}", size = T.caption, color = T.muted)
-            Meter(k / 100.0)
-        }
-        if (learned.isEmpty() && agent.priceNote == 0.0) {
-            Txt("Nothing learned yet. Buy, watch or pass on finds and I'll pick up your taste.", size = T.footnote, color = T.muted)
-        } else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Txt("What I've learned about you", size = T.caption, color = T.muted)
-            Flow {
-                learned.forEach { (key, w) -> LearnedChip("${if (w > 0) "Likes" else "Not into"} $key", w > 0) { store.unlearn(agent.id, key) } }
-                if (agent.priceNote > 0) LearnedChip("Prefers under ${Fmt.money(agent.priceNote)}", null) { store.unlearn(agent.id, "__price") }
+        if (open) Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (agent.keywords.isNotEmpty()) Flow { agent.keywords.forEach { Tag(it) } }
+            if (styleTags.isNotEmpty()) Flow { styleTags.forEach { Tag(it) } }
+            TasteBoardRow(agent)
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Txt("Taste profile $k% complete${if (k < 70) " · rate finds so I learn faster" else ""}", size = T.caption, color = T.muted)
+                Meter(k / 100.0)
             }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MenuButton(agent.voice.label, Icons.Filled.Message, Modifier.weight(1f), Voice.entries.map { it.label to it.blurb }) { i -> change("voice") { it.voice = Voice.entries[i] } }
-            MenuButton(agent.mode.short, Icons.Filled.ShoppingCart, Modifier.weight(1f), BuyMode.entries.map { it.label to null }) { i -> change("mode") { it.mode = BuyMode.entries[i] } }
-            MenuButton(agent.alerts.short, if (agent.alerts == AgentAlerts.OFF) Icons.Filled.NotificationsOff else Icons.Filled.Notifications, Modifier.weight(1f),
-                AgentAlerts.entries.map { it.label to it.blurb }) { i -> change("alerts") { it.alerts = AgentAlerts.entries[i] } }
-        }
-        Row(Modifier.fillMaxWidth().clickable { confirmRetire = true }.padding(top = 2.dp, bottom = 2.dp), horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Delete, null, tint = T.hot, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
-            Txt("Delete ${agent.name}", size = T.footnote, weight = FontWeight.SemiBold, color = T.hot)
+            if (learned.isEmpty() && agent.priceNote == 0.0) {
+                Txt("Nothing learned yet. Buy, watch or pass on finds and I'll pick up your taste.", size = T.footnote, color = T.muted)
+            } else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Txt("What I've learned about you", size = T.caption, color = T.muted)
+                Flow {
+                    learned.forEach { (key, w) -> LearnedChip("${if (w > 0) "Likes" else "Not into"} $key", w > 0) { store.unlearn(agent.id, key) } }
+                    if (agent.priceNote > 0) LearnedChip("Prefers under ${Fmt.money(agent.priceNote)}", null) { store.unlearn(agent.id, "__price") }
+                }
+            }
+            Column {
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Txt("Hunting", modifier = Modifier.weight(1f))
+                    Switch(checked = !agent.isOff, onCheckedChange = { on ->
+                        store.setOff(agent.id, !on)
+                        Analytics.track(AnalyticsEvent.AGENT_SETTING_CHANGED, mapOf("setting" to "on"))
+                        Router.say(if (on) "${agent.name} is back on the hunt" else "${agent.name} is off. No searching, no texts.")
+                    }, colors = SwitchDefaults.colors(checkedTrackColor = T.cyan, checkedThumbColor = Color.White))
+                }
+                SettingRow("Texting style", agent.voice.label, Voice.entries.map { it.label to it.blurb }) { i -> change("voice") { it.voice = Voice.entries[i] } }
+                SettingRow("When it finds something", agent.mode.short, BuyMode.entries.map { it.label to null }) { i -> change("mode") { it.mode = BuyMode.entries[i] } }
+                SettingRow("Alerts", agent.alerts.short, AgentAlerts.entries.map { it.label to it.blurb }) { i -> change("alerts") { it.alerts = AgentAlerts.entries[i] } }
+            }
         }
     }
     if (confirmRetire) {
@@ -212,11 +208,29 @@ private fun AgentCard(agent: Agent) {
 
 @Composable
 private fun LearnedChip(text: String, like: Boolean?, forget: () -> Unit) {
-    val tint = when (like) { null -> T.muted; true -> T.green; false -> T.hot }
+    val tint = if (like == false) T.hot else T.ink.copy(alpha = 0.85f)
     Row(Modifier.clip(CircleShape).background(tint.copy(alpha = 0.14f)).padding(horizontal = 9.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Txt(text, size = T.caption, weight = FontWeight.Medium, color = tint)
         Spacer(Modifier.width(4.dp))
         Icon(Icons.Filled.Close, "Forget $text", tint = tint, modifier = Modifier.size(12.dp).clickable(onClick = forget))
+    }
+}
+
+/** One setting on its own line: what it is on the left, what it's set to on the right. */
+@Composable
+private fun SettingRow(title: String, value: String, options: List<Pair<String, String?>>, onPick: (Int) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).tap { open = true }, verticalAlignment = Alignment.CenterVertically) {
+            Txt(title, maxLines = 1, modifier = Modifier.weight(1f))
+            Txt(value, color = T.muted, maxLines = 1)
+            Icon(Icons.Filled.UnfoldMore, null, tint = T.muted, modifier = Modifier.padding(start = 4.dp).size(16.dp))
+        }
+        BagetMenu(open, onDismissRequest = { open = false }) {
+            options.forEachIndexed { i, (name, blurb) ->
+                DropdownMenuItem(text = { Column { Txt(name); if (blurb != null) Txt(blurb, size = T.caption, color = T.muted) } }, onClick = { open = false; onPick(i) })
+            }
+        }
     }
 }
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Deep navy lit with blue, cyan and green, glass panels, gradient actions. Same look as the web prototype.
+/// Deep navy, one solid cyan for actions, and photos that do the talking.
 enum Theme {
     static let bg = Color(red: 0.02, green: 0.04, blue: 0.09)
     static let panel = Color(red: 0.05, green: 0.08, blue: 0.15)
@@ -16,8 +16,10 @@ enum Theme {
     static let warn = Color(red: 1.0, green: 0.78, blue: 0.34)
     static let hot = Color(red: 1.0, green: 0.36, blue: 0.49)
 
-    static let gradient = LinearGradient(colors: [blue, cyan, green], startPoint: .topLeading, endPoint: .bottomTrailing)
-    static let barGradient = LinearGradient(colors: [blue, cyan, green], startPoint: .bottom, endPoint: .top)
+    /// Every action, selected pill and progress bar: one flat color.
+    static let fill = cyan
+    /// Baget's three-color blend. Only for avatars people picked it for; never for buttons.
+    static let brandGradient = LinearGradient(colors: [blue, cyan, green], startPoint: .topLeading, endPoint: .bottomTrailing)
 }
 
 /// The lit background behind every screen.
@@ -25,9 +27,8 @@ struct LitBackground: View {
     var body: some View {
         ZStack {
             Theme.bg
-            RadialGradient(colors: [Theme.blue.opacity(0.30), .clear], center: .init(x: -0.1, y: 0.15), startRadius: 0, endRadius: 520)
-            RadialGradient(colors: [Theme.cyan.opacity(0.22), .clear], center: .init(x: 0.95, y: -0.05), startRadius: 0, endRadius: 480)
-            RadialGradient(colors: [Theme.green.opacity(0.16), .clear], center: .init(x: 0.6, y: 1.1), startRadius: 0, endRadius: 520)
+            // Navy, a touch lighter at the top. No colored glows.
+            LinearGradient(colors: [Theme.panel, Theme.bg], startPoint: .top, endPoint: .center)
         }
         .ignoresSafeArea()
     }
@@ -40,18 +41,25 @@ struct GlassCard: ViewModifier {
             .padding(16)
             .background(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(LinearGradient(colors: [Theme.glass.opacity(1.3), Theme.glass.opacity(0.6)], startPoint: .top, endPoint: .bottom))
+                    .fill(Theme.glass)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(highlighted ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.line), lineWidth: 1)
+                    .strokeBorder(highlighted ? AnyShapeStyle(Theme.fill) : AnyShapeStyle(Theme.line), lineWidth: 1)
             )
     }
 }
 
 extension View {
     func glassCard(highlighted: Bool = false) -> some View { modifier(GlassCard(highlighted: highlighted)) }
-    func gradientText() -> some View { foregroundStyle(Theme.gradient) }
+    func gradientText() -> some View { foregroundStyle(Theme.fill) }
+}
+
+extension Font {
+    /// Headings: Bricolage Grotesque, the same face as shopbaget.com. Letters it lacks (Korean, Thai...) use the system's.
+    static func heading(_ size: CGFloat, relativeTo style: TextStyle = .title) -> Font {
+        .custom("BricolageGrotesque-Bold", size: size, relativeTo: style)
+    }
 }
 
 struct PrimaryButton: ButtonStyle {
@@ -69,9 +77,8 @@ struct PrimaryButton: ButtonStyle {
                 .foregroundStyle(enabled ? Theme.accentInk : Theme.muted)
                 .padding(.horizontal, 10).padding(.vertical, 11)
                 .frame(maxWidth: .infinity)
-                .background(enabled ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.muted.opacity(0.22)),
+                .background(enabled ? AnyShapeStyle(Theme.fill) : AnyShapeStyle(Theme.muted.opacity(0.22)),
                             in: RoundedRectangle(cornerRadius: 13, style: .continuous))
-                .shadow(color: Theme.cyan.opacity(enabled ? 0.35 : 0), radius: 10, y: 4)
                 .opacity(configuration.isPressed ? 0.85 : 1)
         }
     }
@@ -101,7 +108,7 @@ struct Pill: View {
             .foregroundStyle(selected ? Theme.accentInk : Theme.ink)
             .padding(.horizontal, 14).padding(.vertical, 8)
             .background {
-                if selected { Capsule().fill(Theme.gradient) } else { Capsule().fill(Theme.glass) }
+                if selected { Capsule().fill(Theme.fill) } else { Capsule().fill(Theme.glass) }
             }
             .overlay(Capsule().strokeBorder(selected ? Color.clear : Theme.line))
     }
@@ -155,7 +162,7 @@ struct FlowLayout: Layout {
 
 struct Meter: View {
     let value: Double   // 0...1
-    var tint: AnyShapeStyle = AnyShapeStyle(Theme.gradient)
+    var tint: AnyShapeStyle = AnyShapeStyle(Theme.fill)
     var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
@@ -183,22 +190,23 @@ struct Plate: View {
     private var radius: CGFloat { compact ? 10 : (lead ? 22 : 18) }
     /// A thumbnail (rows, the Trending line): the photo fills the tile, with no brand, store or initials over it.
     private var compact: Bool { height < 90 }
-    /// Every photo sits on the same dark tile; one that couldn't be cut out shows as a rounded picture on it.
-    private var onWhite: Bool { false }
+    /// Big tiles only use a smooth cut-out. Without one, the store's own photo fills a clean white tile.
+    private var whitePhoto: UIImage? { height >= 180 ? photo?.onWhite : nil }
+    private var onWhite: Bool { whitePhoto != nil }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             background
             if let photo {
-                Image(uiImage: photo.image)
+                Image(uiImage: whitePhoto ?? photo.image)
                     .resizable()
                     .interpolation(.high)
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: photo.lifted || compact ? 0 : 12, style: .continuous))
-                    .shadow(color: photo.lifted && !photo.dark ? .black.opacity(0.45) : .clear, radius: 14, y: 8)
-                    .padding(.horizontal, compact ? 3 : (photo.lifted ? 18 : 10))
-                    .padding(.top, compact ? 3 : 50)
-                    .padding(.bottom, compact ? 3 : 24)
+                    .shadow(color: photo.lifted && !photo.dark && !onWhite ? .black.opacity(0.45) : .clear, radius: 14, y: 8)
+                    .padding(.horizontal, compact ? 3 : (photo.lifted ? 14 : 10))
+                    .padding(.top, compact ? 3 : 38)
+                    .padding(.bottom, compact ? 3 : 12)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .accessibilityLabel(item.title)
                     .transition(.opacity)
@@ -209,19 +217,14 @@ struct Plate: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             if !compact { VStack(alignment: .leading) {
-                BrandTag(text: label, live: live)
+                BrandTag(text: label, live: live, onWhite: onWhite)
                 Spacer()
                 if photo == nil {
                     Text(initials)
                         .font(.system(size: lead ? 84 : 40, weight: .heavy))
                         .tracking(-2)
-                        .foregroundStyle(lead ? Theme.accentInk : Theme.ink)
+                        .foregroundStyle(Theme.muted)
                 }
-                // The store only: model codes ("NBU990TK4") read like debug text.
-                Text(item.source)
-                    .font(.system(size: 10).monospacedDigit())
-                    .foregroundStyle(onWhite ? Color.black.opacity(0.5) : (photo != nil ? Theme.muted : (lead ? Theme.accentInk.opacity(0.7) : Theme.muted)))
-                    .lineLimit(1)
             }
             .padding(12) }
         }
@@ -242,23 +245,15 @@ struct Plate: View {
     @ViewBuilder private var background: some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         if onWhite {
-            shape.fill(Color.white)
+            shape.fill(Color(uiColor: photo?.backdrop ?? .white))
         } else if photo != nil {
-            // Cut-out product on a soft spotlight.
             shape.fill(Theme.panel)
-            // A dark product gets a brighter, whiter spotlight so it stands out.
-            if photo?.dark == true {
-                shape.fill(RadialGradient(colors: [Color.white.opacity(0.30), Theme.cyan.opacity(0.22), .clear], center: .center, startRadius: 0, endRadius: height * 0.75))
-            } else {
-                shape.fill(RadialGradient(colors: [Theme.cyan.opacity(0.22), .clear], center: .center, startRadius: 0, endRadius: height * 0.8))
-            }
+            // A dark product gets a soft white spotlight so it stands out; the rest sit on plain navy.
+            shape.fill(RadialGradient(colors: [Color.white.opacity(photo?.dark == true ? 0.30 : 0.07), .clear], center: .center, startRadius: 0, endRadius: height * 0.75))
             shape.strokeBorder(Theme.line)
-        } else if lead {
-            shape.fill(Theme.gradient)
         } else {
-            shape.fill(Theme.glass)
-            shape.fill(RadialGradient(colors: [Theme.blue.opacity(0.4), .clear], center: .topLeading, startRadius: 0, endRadius: 220))
-            shape.fill(RadialGradient(colors: [Theme.green.opacity(0.28), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 220))
+            shape.fill(Theme.panel)
+            shape.strokeBorder(Theme.line)
         }
     }
 
@@ -269,7 +264,7 @@ struct SectionTitle: View {
     let text: String
     var body: some View {
         Text(text)
-            .font(.title3.weight(.bold))
+            .font(.heading(21, relativeTo: .title3))
             .foregroundStyle(Theme.ink)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -310,30 +305,23 @@ struct InlineSave: View {
     }
 }
 
-/// The brand on a product card: a small wordmark in Baget's gradient on dark glass with a glowing gradient edge.
-/// Live drops get a solid hot badge instead.
+/// The brand on a product card: small and plain, above the photo. Live drops get a solid hot badge instead.
 struct BrandTag: View {
     let text: String
     var live = false
+    var onWhite = false
 
     var body: some View {
-        // The brand in the system font, semibold (same as product titles), plain white. The whole name always shows.
         let t = Text(text)
-            .font(.system(size: 17, weight: .semibold))
-            .lineLimit(2)
+            .font(.footnote.weight(.semibold))
+            .lineLimit(1)
             .minimumScaleFactor(0.8)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
         if live {
             t.foregroundStyle(.white)
                 .padding(.horizontal, 9).padding(.vertical, 4)
                 .background(Capsule().fill(Theme.hot))
         } else {
-            // Dark glass behind it: plain white text vanished on white product photos.
-            t.foregroundStyle(.white)
-                .padding(.horizontal, 9).padding(.vertical, 4)
-                .background(Capsule().fill(Color.black.opacity(0.45)))
-                .background(.ultraThinMaterial, in: Capsule())
+            t.foregroundStyle(onWhite ? Theme.bg.opacity(0.75) : Theme.ink.opacity(0.85))
         }
     }
 }

@@ -57,14 +57,14 @@ fun NewScoutCard(compact: Boolean = false) {
     } else {
         val shape = RoundedCornerShape(18.dp)
         Row(Modifier.fillMaxWidth().clip(shape)
-            .background(Brush.linearGradient(listOf(T.blue.copy(alpha = 0.22f), T.green.copy(alpha = 0.14f))))
+            .background(T.glass)
             .border(1.dp, Color.White.copy(alpha = 0.16f), shape)
             .clickable {
                 Router.open(Sheet.NewScout)
                 Analytics.track(AnalyticsEvent.HUNT_STARTED, mapOf("from" to if (compact) "squad" else "today", "step" to "open"))
             }
             .padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(42.dp).clip(RoundedCornerShape(13.dp)).background(T.gradient), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(42.dp).clip(RoundedCornerShape(13.dp)).background(T.fill), contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.Add, null, tint = T.accentInk, modifier = Modifier.size(24.dp))
             }
             Spacer(Modifier.width(12.dp))
@@ -83,7 +83,7 @@ private fun ScoutConfirmation(a: Agent, intro: String) {
     val store = AppStore
     val shape = RoundedCornerShape(18.dp)
     Column(Modifier.fillMaxWidth().clip(shape)
-        .background(Brush.linearGradient(listOf(T.green.copy(alpha = 0.14f), T.blue.copy(alpha = 0.12f))))
+        .background(T.glass)
         .border(1.dp, T.green.copy(alpha = 0.35f), shape).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             AgentAvatar(a, 42.dp)
@@ -284,12 +284,11 @@ fun ScoutLanes(agent: Agent) {
     }
 }
 
-/** A small label: what you're into, or one specific hunt. */
+/** A small label on a scout hunting one specific thing. The usual kind (what you're into) needs no label. */
 @Composable
 fun FocusTag(specific: Boolean) {
-    val tint = if (specific) T.warn else T.green
-    Box(Modifier.clip(RoundedCornerShape(5.dp)).background(tint.copy(alpha = 0.16f)).padding(horizontal = 6.dp, vertical = 3.dp)) {
-        Txt(if (specific) "SPECIFIC" else "INTEREST", size = 9.sp, weight = FontWeight.Black, tracking = 0.6.sp, color = tint, maxLines = 1)
+    if (specific) Box(Modifier.clip(CircleShape).background(T.warn.copy(alpha = 0.14f)).padding(horizontal = 7.dp, vertical = 3.dp)) {
+        Txt("One thing", size = T.caption2, weight = FontWeight.SemiBold, color = T.warn, maxLines = 1)
     }
 }
 
@@ -320,7 +319,7 @@ fun HuntDoneCard() {
         key(a.id) {
             val shape = RoundedCornerShape(18.dp)
             Column(Modifier.fillMaxWidth().clip(shape)
-                .background(Brush.linearGradient(listOf(T.warn.copy(alpha = 0.14f), T.blue.copy(alpha = 0.10f))))
+                .background(T.glass)
                 .border(1.dp, T.warn.copy(alpha = 0.4f), shape).padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.GpsFixed, null, tint = T.warn, modifier = Modifier.size(18.dp))
@@ -389,10 +388,10 @@ fun NoScoutSheet() {
 fun DetailsMatterCard(compact: Boolean = false) {
     val shape = RoundedCornerShape(16.dp)
     Column(Modifier.fillMaxWidth().clip(shape)
-        .background(Brush.linearGradient(listOf(T.blue.copy(alpha = 0.20f), T.green.copy(alpha = 0.12f))))
+        .background(T.glass)
         .border(1.dp, T.cyan.copy(alpha = 0.4f), shape).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.AutoAwesome, null, tint = T.ink, modifier = Modifier.size(15.dp))
+            Icon(Icons.Filled.Forum, null, tint = T.ink, modifier = Modifier.size(15.dp))
             Spacer(Modifier.width(6.dp))
             Txt("The more you tell your scouts, the better they hunt", weight = FontWeight.Bold)
         }

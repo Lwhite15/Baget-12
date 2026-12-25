@@ -246,7 +246,7 @@ private fun MatchCard(m: Int, p: FriendProfile, first: String) {
         Box(Modifier.size(80.dp), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize().padding(5.dp)) {
                 drawCircle(Color.White.copy(alpha = 0.08f), style = Stroke(9.dp.toPx()))
-                drawArc(T.gradient, -90f, 360f * m / 100f, false, style = Stroke(9.dp.toPx(), cap = StrokeCap.Round))
+                drawArc(T.fill, -90f, 360f * m / 100f, false, style = Stroke(9.dp.toPx(), cap = StrokeCap.Round))
             }
             Txt("$m%", size = 21.sp, weight = FontWeight.Black)
         }
@@ -270,7 +270,7 @@ private fun DnaCard(dna: List<FriendProfile.DNA>, first: String) {
                     BoxWithConstraints(Modifier.weight(1f).height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.08f))) {
                         val frac = d.strength.coerceIn(0.12, 1.0).toFloat()
                         Box(Modifier.fillMaxHeight().width(maxOf(10.dp, maxWidth * frac)).clip(CircleShape).background(when (d.who) {
-                            "both" -> T.gradient; "them" -> themGradient; else -> Brush.linearGradient(listOf(T.blue, T.blue))
+                            "both" -> T.fill; "them" -> themGradient; else -> Brush.linearGradient(listOf(T.blue, T.blue))
                         }))
                     }
                     Spacer(Modifier.width(10.dp))
@@ -324,7 +324,7 @@ private fun Tile(item: Item, tag: String?, width: Dp = 118.dp, onOpen: (Item) ->
 @Composable
 private fun GiftRadar(gifts: List<Item>, birthday: String?, first: String, onOpen: (Item) -> Unit) {
     val shape = RoundedCornerShape(20.dp)
-    Column(Modifier.fillMaxWidth().clip(shape).background(Brush.linearGradient(listOf(T.warn.copy(alpha = 0.12f), T.hot.copy(alpha = 0.10f))))
+    Column(Modifier.fillMaxWidth().clip(shape).background(T.glass)
         .border(1.dp, T.warn.copy(alpha = 0.3f), shape).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.CardGiftcard, null, tint = T.ink, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
@@ -589,7 +589,7 @@ fun BirthdayCard(birthday: UpcomingBirthday, friend: Friend?, openProfile: () ->
         if (birthday.shares) store.friendProfile(birthday.friendId)?.let { p -> gifts = (p.gifts ?: emptyList()).take(6).map { it.item } }
     }
     val shape = RoundedCornerShape(20.dp)
-    Column(Modifier.fillMaxWidth().clip(shape).background(Brush.linearGradient(listOf(T.warn.copy(alpha = 0.14f), T.hot.copy(alpha = 0.10f))))
+    Column(Modifier.fillMaxWidth().clip(shape).background(T.glass)
         .border(1.dp, T.warn.copy(alpha = 0.32f), shape).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             Box(Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(T.warn.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {

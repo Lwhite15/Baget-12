@@ -175,11 +175,7 @@ private fun InviteHero(onAdd: () -> Unit) {
     val context = LocalContext.current
     val shape = RoundedCornerShape(24.dp)
     Column(Modifier.padding(top = 6.dp).fillMaxWidth().clip(shape)
-        .background(Brush.linearGradient(listOf(T.blue.copy(alpha = 0.30f), T.cyan.copy(alpha = 0.16f), T.hot.copy(alpha = 0.18f))))
-        .drawBehind {
-            drawCircle(Brush.radialGradient(listOf(T.green.copy(alpha = 0.35f), Color.Transparent), center = Offset(size.width - 40.dp.toPx(), 30.dp.toPx()),
-                radius = 110.dp.toPx()), radius = 110.dp.toPx(), center = Offset(size.width - 40.dp.toPx(), 30.dp.toPx()))
-        }
+        .background(T.glass)
         .border(1.dp, Color.White.copy(alpha = 0.14f), shape).padding(20.dp)) {
         Row(Modifier.padding(bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy((-12).dp)) {
             Box(Modifier.border(3.dp, T.panel, CircleShape)) { AvatarView(46.dp) }
@@ -193,13 +189,13 @@ private fun InviteHero(onAdd: () -> Unit) {
         Txt("Bring your crew.\nSee who shares your taste.", size = 24.sp, weight = FontWeight.Black)
         Txt("When a friend joins, Baget compares your taste and unlocks:", color = T.ink.copy(alpha = 0.75f), modifier = Modifier.padding(top = 6.dp))
         Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Perk(Icons.Filled.Percent, T.green, "Your taste match", "how close your styles are")
-            Perk(Icons.Filled.Style, T.hot, "Taste Cards", "swap your style ID")
-            Perk(Icons.Filled.CardGiftcard, T.warn, "Gift radar", "picks for their birthday")
+            Perk(Icons.Filled.Percent, T.cyan, "Your taste match", "how close your styles are")
+            Perk(Icons.Filled.Style, T.cyan, "Taste Cards", "swap your style ID")
+            Perk(Icons.Filled.CardGiftcard, T.cyan, "Gift radar", "picks for their birthday")
             Perk(Icons.AutoMirrored.Filled.Send, T.cyan, "Send finds", "\"saw this and thought of you\"")
         }
         Row(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Box(Modifier.weight(1f).clip(RoundedCornerShape(15.dp)).background(T.gradient).clickable { shareInvite(context) }.padding(vertical = 13.dp),
+            Box(Modifier.weight(1f).clip(RoundedCornerShape(15.dp)).background(T.fill).clickable { shareInvite(context) }.padding(vertical = 13.dp),
                 contentAlignment = Alignment.Center) { Txt("Invite friends", weight = FontWeight.Black, color = T.accentInk) }
             Box(Modifier.weight(1f).clip(RoundedCornerShape(15.dp)).background(Color.White.copy(alpha = 0.08f))
                 .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(15.dp)).clickable(onClick = onAdd).padding(vertical = 13.dp),
@@ -240,14 +236,14 @@ private fun Perk(icon: ImageVector, tint: Color, title: String, detail: String) 
 private fun InviteBanner() {
     val context = LocalContext.current
     val shape = RoundedCornerShape(18.dp)
-    Row(Modifier.fillMaxWidth().clip(shape).background(Brush.horizontalGradient(listOf(T.blue.copy(alpha = 0.22f), T.green.copy(alpha = 0.14f))))
+    Row(Modifier.fillMaxWidth().clip(shape).background(T.glass)
         .border(1.dp, Color.White.copy(alpha = 0.14f), shape).padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Txt("Who else hunts like you?", weight = FontWeight.Bold)
             Txt("Invite a friend and see your match.", size = T.caption, color = T.ink.copy(alpha = 0.7f))
         }
         Spacer(Modifier.width(8.dp))
-        Box(Modifier.clip(CircleShape).background(T.gradient).clickable { shareInvite(context) }.padding(horizontal = 16.dp, vertical = 9.dp)) {
+        Box(Modifier.clip(CircleShape).background(T.fill).clickable { shareInvite(context) }.padding(horizontal = 16.dp, vertical = 9.dp)) {
             Txt("Invite", weight = FontWeight.Black, color = T.accentInk)
         }
     }
@@ -268,7 +264,7 @@ private fun SharingCard(edit: () -> Unit) {
             Txt("Edit", weight = FontWeight.Bold, color = T.cyan, modifier = Modifier.clickable(onClick = edit))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SharePill(Icons.Filled.AutoAwesome, "Taste", if (taste) "Shared" else "Hidden", taste, Modifier.weight(1f))
+            SharePill(Icons.Filled.Favorite, "Taste", if (taste) "Shared" else "Hidden", taste, Modifier.weight(1f))
             SharePill(if (buys) Icons.Filled.ShoppingBag else Icons.Filled.Lock, "Purchases", if (buys) "Shared" else "Private", buys, Modifier.weight(1f))
         }
         if (!taste) {
@@ -363,7 +359,7 @@ private fun RequestRow(friend: Friend) {
     var blocking by remember { mutableStateOf<SafetyTarget?>(null) }
     val showsHandle = friend.handle.isNotEmpty() && friend.handle != friend.name
     val shape = RoundedCornerShape(20.dp)
-    Column(Modifier.fillMaxWidth().clip(shape).background(Brush.linearGradient(listOf(T.blue.copy(alpha = 0.18f), T.green.copy(alpha = 0.10f))))
+    Column(Modifier.fillMaxWidth().clip(shape).background(T.glass)
         .border(1.dp, T.cyan.copy(alpha = 0.35f), shape).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.border(2.dp, T.cyan.copy(alpha = 0.55f), CircleShape).padding(3.dp)) { FriendAvatar(friend, 50.dp) }
@@ -376,7 +372,7 @@ private fun RequestRow(friend: Friend) {
             if (store.isCloud && !friend.isSample) MoreMenu(friend, "Report", { reporting = SafetyTarget(friend) }, { blocking = SafetyTarget(friend) })
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.weight(1f).height(42.dp).clip(RoundedCornerShape(13.dp)).background(T.gradient).clickable {
+            Box(Modifier.weight(1f).height(42.dp).clip(RoundedCornerShape(13.dp)).background(T.fill).clickable {
                 store.respondToFriend(friend, true); Router.say("You and ${friend.name} are now friends")
             }, contentAlignment = Alignment.Center) { Txt("Accept", weight = FontWeight.Black, color = T.accentInk) }
             Box(Modifier.weight(1f).height(42.dp).clip(RoundedCornerShape(13.dp)).background(T.glass).border(1.dp, T.line, RoundedCornerShape(13.dp))

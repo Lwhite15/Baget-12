@@ -56,6 +56,7 @@ struct DeployAgentView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Group {
                 Section("Mission") {
                     FlowRow {
                         ForEach(Category.allCases) { c in
@@ -138,6 +139,8 @@ struct DeployAgentView: View {
                     preview
                     if let error { Text(error).foregroundStyle(Theme.hot).font(.footnote) }
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
             .scrollContentBackground(.hidden)
             .background(LitBackground())

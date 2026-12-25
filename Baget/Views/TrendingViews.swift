@@ -102,6 +102,7 @@ struct TrendingScreen: View {
                 }
                 .padding(16)
             }
+            .background(LitBackground())
             .navigationTitle("Trending in your world")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
@@ -170,7 +171,7 @@ struct TrendingDetail: View {
                             .padding(.horizontal, 9).padding(.vertical, 5).background(Theme.accentInk.opacity(0.88), in: Capsule()).padding(12) }
                     }
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(item.title).font(.title2.weight(.heavy)).foregroundStyle(Theme.ink)
+                        Text(item.title).font(.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
                         Text([item.priceKnown && item.price > 0 ? item.priceLabel : nil, item.source].compactMap { $0 }.joined(separator: " at "))
                             .font(.subheadline).foregroundStyle(Theme.muted)
                     }
@@ -192,7 +193,7 @@ struct TrendingDetail: View {
                         if let url = BuyLink.tracked(item, from: "trending") {
                             Button { Analytics.track(.checkoutOpened, ["from": "trending"]); openURL(url) } label: {
                                 Text(store.buyLabel(item)).font(.headline.weight(.heavy)).foregroundStyle(Theme.accentInk)
-                                    .frame(maxWidth: .infinity).frame(height: 54).background(Theme.gradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                    .frame(maxWidth: .infinity).frame(height: 54).background(Theme.fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                             }
                         }
                         Button {
@@ -224,6 +225,7 @@ struct TrendingDetail: View {
                 .padding(16)
             }
         }
+        .background(LitBackground())
         .navigationTitle("Trending")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }

@@ -460,7 +460,7 @@ final class AppStore {
             t = String(t[t.index(after: colon)...]).replacingOccurrences(of: "-", with: " ").trimmingCharacters(in: .whitespaces)
         }
         let junk: Set<String> = ["pre-order", "preorder", "pre order", "new", "new arrival", "new arrivals", "sale", "in stock", "sold out", "products", "product", "all"]
-        if junk.contains(t.lowercased()) { return nil }
+        if junk.contains(t.lowercased()) || TextMatch.notATaste(t) { return nil }
         return isTaste(t) ? t : nil
     }
 

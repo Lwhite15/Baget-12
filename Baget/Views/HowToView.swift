@@ -43,7 +43,7 @@ struct HowToView: View {
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 HStack(spacing: 6) {
                     ForEach(pages) { p in
-                        Capsule().fill(p.id == page ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.line))
+                        Capsule().fill(p.id == page ? AnyShapeStyle(Theme.fill) : AnyShapeStyle(Theme.line))
                             .frame(width: p.id == page ? 18 : 6, height: 6)
                     }
                 }
@@ -65,7 +65,7 @@ struct HowToView: View {
                 .font(.system(size: 30, weight: .bold)).foregroundStyle(p.tint)
                 .frame(width: 72, height: 72)
                 .background(p.tint.opacity(0.15), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            Text(p.title).font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
+            Text(p.title).font(.heading(30)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text(p.body).font(.body).foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)

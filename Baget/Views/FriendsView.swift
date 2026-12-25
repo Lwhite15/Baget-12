@@ -218,14 +218,14 @@ private struct InviteHero: View {
                 }
             }
             .padding(.bottom, 14)
-            Text("Bring your crew.\nSee who shares your taste.").font(.system(size: 24, weight: .heavy)).foregroundStyle(Theme.ink)
+            Text("Bring your crew.\nSee who shares your taste.").font(.heading(24)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text("When a friend joins, Baget compares your taste and unlocks:").font(.subheadline).foregroundStyle(Theme.ink.opacity(0.75))
                 .padding(.top, 6).fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 10) {
-                perk("percent", Theme.green, "Your taste match", "how close your styles are")
-                perk("rectangle.portrait.on.rectangle.portrait.angled.fill", Theme.hot, "Taste Cards", "swap your style ID")
-                perk("gift.fill", Theme.warn, "Gift radar", "picks for their birthday")
+                perk("percent", Theme.cyan, "Your taste match", "how close your styles are")
+                perk("rectangle.portrait.on.rectangle.portrait.angled.fill", Theme.cyan, "Taste Cards", "swap your style ID")
+                perk("gift.fill", Theme.cyan, "Gift radar", "picks for their birthday")
                 perk("paperplane.fill", Theme.cyan, "Send finds", "\"saw this and thought of you\"")
             }
             .padding(.top, 14)
@@ -233,7 +233,7 @@ private struct InviteHero: View {
                 InviteLink {
                     Text("Invite friends").font(.subheadline.weight(.heavy)).foregroundStyle(Theme.accentInk)
                         .frame(maxWidth: .infinity).padding(.vertical, 13)
-                        .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+                        .background(Theme.fill, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                 }
                 Button { adding = true } label: {
                     Text("Add by username").font(.subheadline.weight(.heavy)).foregroundStyle(Theme.ink)
@@ -258,16 +258,9 @@ private struct InviteHero: View {
             }
         }
         .padding(20)
-        .background {
-            ZStack(alignment: .topTrailing) {
-                LinearGradient(colors: [Theme.blue.opacity(0.30), Theme.cyan.opacity(0.16), Theme.hot.opacity(0.18)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-                Circle().fill(RadialGradient(colors: [Theme.green.opacity(0.35), .clear], center: .center, startRadius: 0, endRadius: 110))
-                    .frame(width: 220, height: 220).offset(x: 70, y: -80)
-            }
-        }
+        .background(Theme.glass)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Color.white.opacity(0.14)))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.line))
         .padding(.top, 6)
     }
 
@@ -293,11 +286,11 @@ private struct InviteBanner: View {
             Spacer(minLength: 8)
             InviteLink {
                 Text("Invite").font(.subheadline.weight(.heavy)).foregroundStyle(Theme.accentInk)
-                    .padding(.horizontal, 16).padding(.vertical, 9).background(Capsule().fill(Theme.gradient))
+                    .padding(.horizontal, 16).padding(.vertical, 9).background(Capsule().fill(Theme.fill))
             }
         }
         .padding(.horizontal, 16).padding(.vertical, 14)
-        .background(LinearGradient(colors: [Theme.blue.opacity(0.22), Theme.green.opacity(0.14)], startPoint: .leading, endPoint: .trailing),
+        .background(Theme.glass,
                     in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.white.opacity(0.14)))
         .contextMenu { Button("Add by username") { adding = true } }
@@ -318,7 +311,7 @@ private struct SharingCard: View {
                 Button("Edit", action: edit).font(.subheadline.weight(.bold)).foregroundStyle(Theme.cyan).buttonStyle(.plain)
             }
             HStack(spacing: 10) {
-                pill("sparkles", String(localized: "Taste"), taste ? String(localized: "Shared") : String(localized: "Hidden"), on: taste)
+                pill("heart", String(localized: "Taste"), taste ? String(localized: "Shared") : String(localized: "Hidden"), on: taste)
                 pill(buys ? "bag.fill" : "lock.fill", String(localized: "Purchases"), buys ? String(localized: "Shared") : String(localized: "Private"), on: buys)
             }
             if !taste {
@@ -502,7 +495,7 @@ private struct RequestRow: View {
                 } label: {
                     Text("Accept").font(.subheadline.weight(.heavy)).foregroundStyle(Theme.accentInk)
                         .frame(maxWidth: .infinity).frame(height: 42)
-                        .background(Theme.gradient, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                        .background(Theme.fill, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                 }
                 Button { withAnimation(.snappy) { store.respondToFriend(friend, accept: false) } } label: {
                     Text("Decline").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink.opacity(0.85))
@@ -514,7 +507,7 @@ private struct RequestRow: View {
         }
         .buttonStyle(.plain)
         .padding(14)
-        .background(LinearGradient(colors: [Theme.blue.opacity(0.18), Theme.green.opacity(0.10)], startPoint: .topLeading, endPoint: .bottomTrailing),
+        .background(Theme.glass,
                     in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.cyan.opacity(0.35)))
         .safetyActions(reporting: $reporting, blocking: $blocking)
@@ -855,6 +848,7 @@ struct ShareView: View {
         let friends = store.state.friends.filter { !$0.isPending }
         NavigationStack {
             Form {
+                Group {
                 if let item = Catalog.item(itemID) {
                     Section {
                         VStack(alignment: .leading, spacing: 2) {
@@ -884,6 +878,8 @@ struct ShareView: View {
                 Section("Add a note") {
                     TextField(isSuggestion ? String(localized: "Why it's perfect for them") : String(localized: "What do you think?"), text: $note)
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
             .scrollContentBackground(.hidden)
             .background(LitBackground())
@@ -916,6 +912,7 @@ struct SuggestForView: View {
     var body: some View {
         NavigationStack {
             List {
+                Group {
                 if let f = store.friend(friendID) {
                     Section {
                         Text("Picked from today's listings that match what \(f.name.split(separator: " ").first.map(String.init) ?? f.name) hunts\(f.likes.isEmpty ? "" : ": \(f.likes.joined(separator: ", "))").")
@@ -934,6 +931,8 @@ struct SuggestForView: View {
                         }
                     }
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
             .scrollContentBackground(.hidden)
             .background(LitBackground())

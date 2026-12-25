@@ -95,6 +95,7 @@ struct AlertSettingsForm: View {
     var body: some View {
         @Bindable var store = store
         return Form {
+            Group {
             if permission == .denied {
                 Section {
                     Text("Notifications are off for Baget. Turn them on in iPhone Settings so your scouts can text you.").font(.footnote)
@@ -189,6 +190,8 @@ struct AlertSettingsForm: View {
                     Text("Fast-forwards three hours of background hunts so you can see what your scouts do while you're gone. Each scout's texting style is set on its card in Scouts.")
                 }
             }
+            }
+            .listRowBackground(Theme.glass)
         }
         .tint(Theme.cyan)
         .scrollContentBackground(.hidden)
@@ -210,6 +213,7 @@ struct CustomizeBarView: View {
         let hidden = LiveTab.presets.filter { p in !store.state.liveTabs.contains { $0.id == p.id } }
         NavigationStack {
             List {
+                Group {
                 Section {
                     ForEach(store.state.liveTabs) { t in
                         VStack(alignment: .leading, spacing: 2) {
@@ -247,6 +251,8 @@ struct CustomizeBarView: View {
                 Section {
                     Button("Restore the default bar") { store.state.liveTabs = LiveTab.presets; store.save() }
                 }
+                }
+                .listRowBackground(Theme.glass)
             }
             .environment(\.editMode, .constant(.active))
             .scrollContentBackground(.hidden)

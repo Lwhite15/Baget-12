@@ -44,6 +44,8 @@ struct FindsView: View {
     @State private var confirmClear = false
     @AppStorage("baget.findsSort") private var sortRaw = FindsSort.best.rawValue
     @AppStorage("baget.findsGrid") private var grid = false
+    /// Every find as a big photo. Off (the default): each scout's best find gets the big photo, the rest are small rows.
+    @AppStorage("baget.findsPhotos") private var photos = false
     /// The one-line tip: shown until dismissed (any value of 3 or more means done).
     @AppStorage("baget.findsTips") private var tipStep = 0
 
@@ -51,6 +53,12 @@ struct FindsView: View {
 
     /// A product that hasn't dropped yet (it has a release date still to come).
     static func comingSoon(_ item: Item) -> Bool { item.isProduct && (item.dropAt.map { $0 > .now } ?? false) }
+
+    /// A scout's best find leads its section with a big photo, as long as it has one and can still be bought.
+    private func leads(_ f: Find, of finds: [Find]) -> Bool {
+        guard f.id == finds.first?.id, let item = Catalog.item(f.itemID) else { return false }
+        return item.isProduct && item.imageURL?.hasPrefix("https://") == true && !store.isSoldOut(item)
+    }
 
     /// Passed and bought finds leave the screen; the agents still learn from them and never show them again.
     private var visible: [Find] { Self.filter(store.state.finds, show) }
@@ -160,15 +168,16 @@ struct FindsView: View {
                             if !collapsed.contains(g.id) {
                                 let all = expanded.contains(g.id)
                                 ForEach(all ? g.finds : Array(g.finds.prefix(Self.perScout))) { f in
-                                    FindListRow(find: f, agent: g.agent, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }
-                                        .id(f.id).padding(.top, -6)
+                                    let big = photos || leads(f, of: g.finds)
+                                    FindListRow(find: f, agent: g.agent, big: big, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }
+                                        .id(f.id).padding(.top, big ? 0 : -6)
                                 }
                                 if g.finds.count > Self.perScout { seeMore(g, all: all) }
                             }
                         }
                     } else {
                         ForEach(flat) { f in
-                            FindListRow(find: f, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }.id(f.id).padding(.top, -6)
+                            FindListRow(find: f, big: photos, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }.id(f.id).padding(.top, photos ? 0 : -6)
                         }
                     }
 
@@ -239,7 +248,7 @@ struct FindsView: View {
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(on ? Theme.accentInk : Theme.ink)
                             .padding(.horizontal, 11).padding(.vertical, 7)
-                            .background { if on { Capsule().fill(Theme.gradient) } else { Capsule().fill(Theme.glass) } }
+                            .background { if on { Capsule().fill(Theme.fill) } else { Capsule().fill(Theme.glass) } }
                             .overlay(Capsule().strokeBorder(on ? Color.clear : Theme.line))
                     }
                     .buttonStyle(.plain)
@@ -266,7 +275,8 @@ struct FindsView: View {
             }
             Spacer()
             HStack(spacing: 0) {
-                viewButton("list.bullet", on: !grid) { grid = false }
+                viewButton("list.bullet", on: !grid && !photos) { grid = false; photos = false }
+                viewButton("rectangle.grid.1x2", on: !grid && photos) { grid = false; photos = true }
                 viewButton("square.grid.2x2", on: grid) { grid = true }
             }
             .background(Theme.glass, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -282,7 +292,7 @@ struct FindsView: View {
                 .background(on ? Theme.cyan.opacity(0.18) : Color.clear)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(icon == "list.bullet" ? String(localized: "List") : String(localized: "Grid"))
+        .accessibilityLabel(icon == "list.bullet" ? String(localized: "List") : icon == "rectangle.grid.1x2" ? String(localized: "Photos") : String(localized: "Grid"))
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 
@@ -321,7 +331,7 @@ struct FindsView: View {
     private func header(newTotal: Int) -> some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Finds").font(.system(size: 30, weight: .heavy)).tracking(-0.8).foregroundStyle(Theme.ink)
+                Text("Finds").font(.heading(30)).foregroundStyle(Theme.ink)
                 Text("\(newTotal) new · \(store.state.agents.count) \(store.state.agents.count == 1 ? String(localized: "scout") : String(localized: "scouts")) hunting")
                     .font(.footnote).foregroundStyle(Theme.muted).lineLimit(1)
             }
@@ -394,11 +404,11 @@ struct FindsView: View {
                         if let a = g.agent { AgentAvatarView(agent: a, size: 30) }
                         else {
                             Image(systemName: g.symbol).font(.subheadline.weight(.bold)).foregroundStyle(Theme.accentInk)
-                                .frame(width: 30, height: 30).background(Theme.gradient, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                .frame(width: 30, height: 30).background(Theme.fill, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }
                     }
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(g.title).font(.headline).foregroundStyle(Theme.ink).lineLimit(1)
+                        Text(g.title).font(.heading(19, relativeTo: .headline)).foregroundStyle(Theme.ink).lineLimit(1)
                         if let s = g.subtitle { Text(s).font(.caption).foregroundStyle(Theme.muted).lineLimit(1) }
                     }
                     Spacer()
@@ -406,7 +416,7 @@ struct FindsView: View {
                         Text("\(g.newCount) new")
                             .font(.caption2.weight(.bold)).foregroundStyle(Theme.accentInk)
                             .padding(.horizontal, 8).padding(.vertical, 3)
-                            .background(Capsule().fill(Theme.gradient))
+                            .background(Capsule().fill(Theme.fill))
                     }
                     Image(systemName: "chevron.down")
                         .font(.footnote.weight(.bold)).foregroundStyle(Theme.muted)
@@ -436,13 +446,15 @@ private struct IdentifiedFind: Identifiable { let id: String }
     return t
 }
 
-/// One find in the list: photo, title, price · store · match, one line on why; ♥ and ✕. Swipe right to like, left to pass.
+/// One find in the list: a big photo card (a scout's best), or a small row (big: false). Title, price, store, why in full; ♥ and ✕.
+/// Swipe right to like, left to pass.
 struct FindListRow: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
     let find: Find
     /// Passed in when the list already knows it, so a row doesn't search the store while scrolling.
     var agent: Agent? = nil
+    var big = true
     var highlighted = false
     /// How many other stores have this same product (shown as "+N stores").
     var alsoAt = 0
@@ -456,44 +468,22 @@ struct FindListRow: View {
         if let item = Catalog.item(find.itemID) {
             let agent = self.agent ?? store.agent(find.agentID)
             let discovery = find.why.contains { $0.hasPrefix("Discovery") }
-            HStack(alignment: .center, spacing: 11) {
-                ProductThumb(item: item, size: 66)
-                    .overlay(alignment: .topLeading) {
-                        if discovery { Circle().fill(Theme.cyan).frame(width: 11, height: 11).overlay(Circle().strokeBorder(Theme.bg, lineWidth: 2)).offset(x: -3, y: -3).accessibilityLabel("New to you") }
-                    }
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(item.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(2).multilineTextAlignment(.leading)
-                    findMeta(store, find, item).font(.caption).lineLimit(1)
-                    if alsoAt > 0 { StoresBadge(count: alsoAt) }
-                    if let reason = find.why.first(where: { !$0.hasPrefix("Discovery") && !$0.isEmpty }) ?? find.why.first {
-                        Text(reason).font(.caption).foregroundStyle(Theme.green.opacity(0.9)).lineLimit(1)
-                    }
-                    StoreButton(item: item, findID: find.id, from: "finds_row").padding(.top, 3)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                VStack(spacing: 6) {
-                    if find.status == .liked {
-                        roundButton("heart.fill", filled: false, tint: Theme.hot, label: String(localized: "Liked. Tap to unlike")) { store.unlike(find.id) }
-                    } else {
-                        roundButton("heart.fill", filled: true, tint: Theme.accentInk, label: String(localized: "Like")) { like(agent) }
-                        roundButton("xmark", filled: false, tint: Theme.muted, label: String(localized: "Pass")) { askingWhy = true }
-                    }
-                    if find.watching { Image(systemName: "eye.fill").font(.caption2).foregroundStyle(Theme.warn).accessibilityLabel("Watching") }
-                }
+            Group {
+                if big { card(item, agent, discovery: discovery) } else { row(item, agent, discovery: discovery) }
             }
-            .padding(10)
+            .padding(big ? 0 : 10)
             .background {
                 ZStack(alignment: dx > 0 ? .leading : .trailing) {
-                    RoundedRectangle(cornerRadius: 16, style: .continuous).fill(highlighted ? Theme.accent.opacity(0.12) : Theme.glass)
+                    RoundedRectangle(cornerRadius: 18, style: .continuous).fill(highlighted ? Theme.accent.opacity(0.12) : Theme.glass)
                     if dx != 0 {
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
                             .fill(LinearGradient(colors: [(dx > 0 ? Theme.green : Theme.hot).opacity(min(0.45, Double(abs(dx)) / 220)), .clear],
                                                  startPoint: dx > 0 ? .leading : .trailing, endPoint: dx > 0 ? .trailing : .leading))
                     }
                 }
             }
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(highlighted ? Theme.accent.opacity(0.6) : Theme.line))
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(highlighted ? Theme.accent.opacity(0.6) : Theme.line))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             .offset(x: dx)
             .onTapGesture(perform: open)
             .simultaneousGesture(
@@ -540,6 +530,73 @@ struct FindListRow: View {
         }
     }
 
+    private var reason: String? { find.why.first { !$0.hasPrefix("Discovery") && !$0.isEmpty } ?? find.why.first }
+
+    /// The photo first, then what it is, what it costs and why it's here, in full.
+    private func card(_ item: Item, _ agent: Agent?, discovery: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: 230)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(item.title).font(.heading(19, relativeTo: .headline)).foregroundStyle(Theme.ink).lineLimit(3).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    if item.priceKnown && item.price > 0 { Text(item.priceLabel).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink) }
+                    if store.isSoldOut(item) { Text("Sold out").font(.footnote.weight(.semibold)).foregroundStyle(Theme.warn) }
+                    else if !store.isLive(item) { Text(store.whenLabel(item)).font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent) }
+                    if find.score >= 80 { Text("Top pick").font(.footnote.weight(.semibold)).foregroundStyle(Theme.cyan) }
+                    else if discovery { Text("New to you").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted) }
+                    if find.watching { Image(systemName: "eye.fill").font(.caption2).foregroundStyle(Theme.warn).accessibilityLabel("Watching") }
+                    if alsoAt > 0 { StoresBadge(count: alsoAt) }
+                }
+                if let reason {
+                    Text(reason).font(.subheadline).foregroundStyle(Theme.ink.opacity(0.8)).multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                HStack(spacing: 8) {
+                    StoreButton(item: item, findID: find.id, from: "finds_card")
+                    Spacer(minLength: 4)
+                    if find.status == .liked {
+                        roundButton("heart.fill", filled: false, tint: Theme.hot, label: String(localized: "Liked. Tap to unlike")) { store.unlike(find.id) }
+                    } else {
+                        // ✕ left, ♥ right: the same way you swipe.
+                        roundButton("xmark", filled: false, tint: Theme.muted, label: String(localized: "Pass")) { askingWhy = true }
+                        roundButton("heart.fill", filled: true, tint: Theme.accentInk, label: String(localized: "Like")) { like(agent) }
+                    }
+                }
+                .padding(.top, 4)
+            }
+            .padding(14)
+        }
+    }
+
+    private func row(_ item: Item, _ agent: Agent?, discovery: Bool) -> some View {
+        HStack(alignment: .center, spacing: 11) {
+            ProductThumb(item: item, size: 80)
+                .overlay(alignment: .topLeading) {
+                    if discovery { Circle().fill(Theme.cyan).frame(width: 11, height: 11).overlay(Circle().strokeBorder(Theme.bg, lineWidth: 2)).offset(x: -3, y: -3).accessibilityLabel("New to you") }
+                }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(item.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(2).multilineTextAlignment(.leading)
+                findMeta(store, find, item).font(.caption).lineLimit(1)
+                if alsoAt > 0 { StoresBadge(count: alsoAt) }
+                if let reason = find.why.first(where: { !$0.hasPrefix("Discovery") && !$0.isEmpty }) ?? find.why.first {
+                    Text(reason).font(.caption).foregroundStyle(Theme.ink.opacity(0.8)).lineLimit(2)
+                }
+                StoreButton(item: item, findID: find.id, from: "finds_row").padding(.top, 3)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(spacing: 6) {
+                if find.status == .liked {
+                    roundButton("heart.fill", filled: false, tint: Theme.hot, label: String(localized: "Liked. Tap to unlike")) { store.unlike(find.id) }
+                } else {
+                    roundButton("heart.fill", filled: true, tint: Theme.accentInk, label: String(localized: "Like")) { like(agent) }
+                    roundButton("xmark", filled: false, tint: Theme.muted, label: String(localized: "Pass")) { askingWhy = true }
+                }
+                if find.watching { Image(systemName: "eye.fill").font(.caption2).foregroundStyle(Theme.warn).accessibilityLabel("Watching") }
+            }
+        }
+    }
+
     private func like(_ agent: Agent?) {
         withAnimation(.snappy) { store.like(find.id) }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -550,7 +607,7 @@ struct FindListRow: View {
         Button(action: action) {
             Image(systemName: icon).font(.footnote.weight(.bold)).foregroundStyle(tint)
                 .frame(width: 36, height: 36)
-                .background { if filled { Circle().fill(Theme.gradient) } else { Circle().fill(Theme.glass) } }
+                .background { if filled { Circle().fill(Theme.fill) } else { Circle().fill(Theme.glass) } }
                 .overlay { if !filled { Circle().strokeBorder(Theme.line) } }
         }
         .buttonStyle(.plain)
@@ -617,7 +674,7 @@ struct FindTile: View {
         Button(action: action) {
             Image(systemName: icon).font(.footnote.weight(.bold)).foregroundStyle(tint)
                 .frame(maxWidth: .infinity).frame(height: 32)
-                .background { if filled { Capsule().fill(Theme.gradient) } else { Capsule().fill(Theme.glass) } }
+                .background { if filled { Capsule().fill(Theme.fill) } else { Capsule().fill(Theme.glass) } }
                 .overlay { if !filled { Capsule().strokeBorder(Theme.line) } }
         }
         .buttonStyle(.plain)
@@ -699,18 +756,13 @@ struct FindDetailView: View {
                             }
                         }
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(item.title).font(.title3.weight(.heavy)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+                        Text(item.title).font(.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
                         (Text(item.priceKnown && item.price > 0 ? item.priceLabel : String(localized: "Price at store")).font(.headline).foregroundColor(Theme.ink)
                          + Text(" · \(item.source)\(agent.map { " · " + String(localized: "from \($0.name)") } ?? "")").font(.subheadline).foregroundColor(Theme.muted))
                     }
                     if let reason = find.why.first, !reason.isEmpty {
-                        Label { Text(reason).font(.subheadline).foregroundStyle(Theme.green.opacity(0.95)).fixedSize(horizontal: false, vertical: true) } icon: {
-                            Image(systemName: "heart.fill").foregroundStyle(Theme.green)
-                        }
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Theme.green.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.green.opacity(0.25)))
+                        Text(reason).font(.body).foregroundStyle(Theme.ink.opacity(0.9)).fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     if AboutBlock.has(item, brand: true) { AboutBlock(item: item, brand: true) }
                     actions(find, item: item, agent: agent)
@@ -967,7 +1019,7 @@ struct FindDetailView: View {
                 .padding(.horizontal, compact ? 20 : 10)
                 .frame(maxWidth: compact ? nil : .infinity).frame(height: 48)
                 .fixedSize(horizontal: compact, vertical: false)
-                .background { if primary { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.gradient) } else { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.glass) } }
+                .background { if primary { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.fill) } else { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.glass) } }
                 .overlay { if !primary { RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.line) } }
         }
         .buttonStyle(.plain)
@@ -995,7 +1047,7 @@ struct FindDetailView: View {
             .foregroundStyle(primary ? Theme.accentInk : (tint ?? Theme.ink))
             .padding(.horizontal, 12).frame(height: 34)
             .background {
-                if primary { Capsule().fill(Theme.gradient) } else { Capsule().fill(Theme.glass) }
+                if primary { Capsule().fill(Theme.fill) } else { Capsule().fill(Theme.glass) }
             }
             .overlay { if !primary { Capsule().strokeBorder(Theme.line) } }
         }
@@ -1045,7 +1097,7 @@ struct StoreButton: View {
                 }
                 .font(.caption.weight(.semibold)).foregroundStyle(Theme.accentInk)
                 .padding(.horizontal, 10).padding(.vertical, 5)
-                .background(Capsule().fill(Theme.gradient))
+                .background(Capsule().fill(Theme.fill))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(String(localized: "Open at \(Self.name(item.source))"))
@@ -1096,7 +1148,7 @@ struct CheckoutView: View {
             let cloud = store.isCloud && !item.isSample
 
             VStack(alignment: .leading, spacing: 16) {
-                Text(item.title).font(.title2.weight(.heavy)).foregroundStyle(Theme.ink)
+                Text(item.title).font(.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
                 Text([item.source, item.sku].filter { !$0.isEmpty }.joined(separator: " · ")).font(.footnote).foregroundStyle(Theme.muted)
                 if AboutBlock.has(item) { AboutBlock(item: item).glassCard() }
                 Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 12) {
@@ -1228,7 +1280,7 @@ struct FindsTipCard: View {
             }
             HStack(spacing: 6) {
                 ForEach(0..<FindsTip.all.count, id: \.self) { d in
-                    Capsule().fill(d == i ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.line)).frame(width: d == i ? 16 : 6, height: 6)
+                    Capsule().fill(d == i ? AnyShapeStyle(Theme.fill) : AnyShapeStyle(Theme.line)).frame(width: d == i ? 16 : 6, height: 6)
                 }
                 Spacer()
                 if !last {

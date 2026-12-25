@@ -132,7 +132,7 @@ struct OnboardingView: View {
                 // The first screen and the end need no progress bar; the optional tuning steps (1 to 3) show 3.
                 if (1...2).contains(step) {
                     HStack {
-                        ForEach(1...3, id: \.self) { i in Capsule().fill(i <= step ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.glass)).frame(height: 4) }
+                        ForEach(1...3, id: \.self) { i in Capsule().fill(i <= step ? AnyShapeStyle(Theme.fill) : AnyShapeStyle(Theme.glass)).frame(height: 4) }
                     }
                 }
                 switch step {
@@ -244,7 +244,7 @@ struct OnboardingView: View {
 
     private var interests: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Tell your scouts what you're into").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
+            Text("Tell your scouts what you're into").font(.heading(30)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text("Describe your taste in your own words: brands, styles, sizes, what you never want. Each one becomes a scout.")
                 .font(.subheadline).foregroundStyle(Theme.muted)
@@ -410,7 +410,7 @@ struct OnboardingView: View {
 
     private var vibeStep: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Your taste").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
+            Text("Your taste").font(.heading(30)).foregroundStyle(Theme.ink)
             Text("Tap the brands you love and the vibe you're after. New to a brand? Your scouts will tell you about every one they find.")
                 .font(.subheadline).foregroundStyle(Theme.muted)
             ScrollView {
@@ -531,7 +531,7 @@ struct OnboardingView: View {
 
     private var tasteCheck: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Quick taste check").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
+            Text("Quick taste check").font(.heading(30)).foregroundStyle(Theme.ink)
             Text("Heart what you'd wear or buy, ✕ what you wouldn't. Your scouts start from your answers.")
                 .font(.subheadline).foregroundStyle(Theme.muted)
             if quizLoading {
@@ -552,7 +552,7 @@ struct OnboardingView: View {
                     Button { answer(item, liked: true) } label: {
                         Image(systemName: "heart.fill").font(.title2.weight(.bold)).foregroundStyle(Theme.accentInk)
                             .frame(maxWidth: .infinity).frame(height: 60)
-                            .background(Theme.gradient, in: Capsule())
+                            .background(Theme.fill, in: Capsule())
                     }
                     .accessibilityLabel("Love it")
                     Button { answer(item, liked: false) } label: {
@@ -593,7 +593,7 @@ struct OnboardingView: View {
     private var photoStep: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Got photos of things you love?").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
+                Text("Got photos of things you love?").font(.heading(30)).foregroundStyle(Theme.ink)
             }
             Tag(text: String(localized: "Optional"), tint: Theme.muted)
             Text("Add up to 3 screenshots or photos of pieces you own or want and your scouts read your taste from them. No photos? Skip it.")
@@ -682,15 +682,15 @@ struct OnboardingView: View {
     private var firstHunt: some View {
         let newest = store.state.finds.filter { $0.status == .open }.sorted { $0.foundAt > $1.foundAt }.prefix(3)
         return VStack(alignment: .leading, spacing: 14) {
-            Text(newest.isEmpty ? String(localized: "Your scouts are hunting") : String(localized: "First finds are in")).font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.ink)
-            Text(made > 0 ? String(localized: "They're searching stores, resale sites and small shops for you right now.")
+            Text(newest.isEmpty ? String(localized: "Your scouts are hunting") : String(localized: "First finds are in")).font(.heading(30)).foregroundStyle(Theme.ink)
+            Text(!newest.isEmpty ? String(localized: "Your scouts keep hunting in the background.")
+                          : made > 0 ? String(localized: "They're searching stores, resale sites and small shops right now. First finds land in a few minutes.")
                           : String(localized: "Tell Baget what you're hunting on Today and a scout starts right away."))
                 .font(.subheadline).foregroundStyle(Theme.muted)
             ViewThatFits(in: .vertical) {
                 scoutList
                 ScrollView { scoutList }.scrollIndicators(.hidden)
             }
-            if made > 0 { whatsNext }
             if made > 0, store.isCloud, !store.isPro, let t = store.proTrial { trialCard(t) }
             if !newest.isEmpty {
                 HStack(spacing: 8) {
@@ -756,7 +756,7 @@ struct OnboardingView: View {
         Button { router.paywallFrom = "setup"; showPro = true } label: {
             HStack(spacing: 12) {
                 Image(systemName: "bolt.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.accentInk)
-                    .frame(width: 34, height: 34).background(Theme.gradient, in: Circle())
+                    .frame(width: 34, height: 34).background(Theme.fill, in: Circle())
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Try Pro free for \(AppStore.spoken(t))").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
                     Text("Up to 5 scouts, hunting every 6 hours and twice as deep").font(.caption).foregroundStyle(Theme.muted)
@@ -773,28 +773,6 @@ struct OnboardingView: View {
         .sheet(isPresented: $showPro) {
             PaywallView().environment(store).environment(Router())
                 .preferredColorScheme(.dark).presentationBackground(Theme.panel)
-        }
-    }
-
-    /// What happens from here, so the wait for the first finds feels like part of the plan.
-    private var whatsNext: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("WHAT HAPPENS NEXT").font(.system(size: 10, weight: .semibold)).tracking(1).foregroundStyle(Theme.muted)
-            nextRow("clock", String(localized: "First finds land in a few minutes, right in Finds"))
-            nextRow("arrow.triangle.2.circlepath", store.isPro ? String(localized: "Then they hunt every 6 hours, around the clock") : String(localized: "Then they hunt every day and keep your finds fresh"))
-            nextRow("heart", String(localized: "Like or pass what they bring, and they learn your taste fast"))
-            nextRow("pencil", String(localized: "Change any scout any time: tell it more, add a brand or size, or start over. Scouts, then ••• on any scout"))
-            nextRow("scope", String(localized: "Hunting one specific thing? Send a specific scout from Today any time"))
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.glass, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-    }
-
-    private func nextRow(_ icon: String, _ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Image(systemName: icon).font(.caption).foregroundStyle(Theme.accent).frame(width: 16)
-            Text(text).font(.footnote).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
         }
     }
 

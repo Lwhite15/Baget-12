@@ -22,7 +22,7 @@ struct NewScoutCard: View {
             Button { router.sheet = .newScout; Analytics.track(.huntStarted, ["from": compact ? "squad" : "today", "step": "open"]) } label: {
                 HStack(spacing: 12) {
                     Image(systemName: "plus").font(.title3.weight(.heavy)).foregroundStyle(Theme.accentInk)
-                        .frame(width: 42, height: 42).background(Theme.gradient, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                        .frame(width: 42, height: 42).background(Theme.fill, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(compact ? String(localized: "New scout") : String(localized: "Send a new scout")).font(.headline).foregroundStyle(Theme.ink)
                         if !compact {
@@ -35,7 +35,7 @@ struct NewScoutCard: View {
                     Image(systemName: "chevron.right").foregroundStyle(Theme.cyan)
                 }
                 .padding(14)
-                .background(LinearGradient(colors: [Theme.blue.opacity(0.22), Theme.green.opacity(0.14)], startPoint: .leading, endPoint: .trailing),
+                .background(Theme.glass,
                             in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.white.opacity(0.16)))
                 .contentShape(Rectangle())
@@ -72,7 +72,7 @@ struct NewScoutCard: View {
             }
         }
         .padding(14)
-        .background(LinearGradient(colors: [Theme.green.opacity(0.14), Theme.blue.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing),
+        .background(Theme.glass,
                     in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.green.opacity(0.35)))
         .transition(.opacity.combined(with: .move(edge: .top)))
@@ -142,7 +142,7 @@ struct NewScoutSheet: View {
                     CloseButton { dismiss() }
                 }
                 Text(specific ? String(localized: "What are you hunting?") : String(localized: "What are you into?"))
-                    .font(.system(size: 24, weight: .heavy)).foregroundStyle(Theme.ink)
+                    .font(.heading(24)).foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(specific
                      ? String(localized: "One specific thing: a grail, a size, a price. Your scout tracks just that, across stores, resale and boutiques.")
@@ -314,15 +314,15 @@ struct ScoutLanes: View {
     }
 }
 
-/// A small label: what you're into, or one specific hunt.
+/// A small label on a scout hunting one specific thing. The usual kind (what you're into) needs no label.
 struct FocusTag: View {
     let specific: Bool
     var body: some View {
-        Text(specific ? String(localized: "SPECIFIC") : String(localized: "INTEREST"))
-            .font(.system(size: 9, weight: .heavy)).tracking(0.6)
-            .foregroundStyle(specific ? Theme.warn : Theme.green)
-            .padding(.horizontal, 6).padding(.vertical, 3)
-            .background((specific ? Theme.warn : Theme.green).opacity(0.16), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+        if specific {
+            Text("One thing").font(.caption2.weight(.semibold)).foregroundStyle(Theme.warn)
+                .padding(.horizontal, 7).padding(.vertical, 3)
+                .background(Theme.warn.opacity(0.14), in: Capsule())
+        }
     }
 }
 
@@ -368,7 +368,7 @@ struct HuntDoneCard: View {
                     } label: {
                         HStack { if working == a.id { ProgressView().tint(Theme.accentInk) }; Text("Keep hunting this kind of thing") }
                             .font(.footnote.weight(.heavy)).frame(maxWidth: .infinity).padding(.vertical, 10)
-                            .foregroundStyle(Theme.accentInk).background(Theme.gradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .foregroundStyle(Theme.accentInk).background(Theme.fill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
                     .buttonStyle(.plain).disabled(working != nil)
                     Button { confirmRetire = a } label: {
@@ -380,7 +380,7 @@ struct HuntDoneCard: View {
                 }
             }
             .padding(14)
-            .background(LinearGradient(colors: [Theme.warn.opacity(0.14), Theme.blue.opacity(0.10)], startPoint: .topLeading, endPoint: .bottomTrailing),
+            .background(Theme.glass,
                         in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.warn.opacity(0.4)))
         }
@@ -426,7 +426,7 @@ struct DetailsMatterCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("The more you tell your scouts, the better they hunt", systemImage: "sparkles")
+            Label("The more you tell your scouts, the better they hunt", systemImage: "text.bubble")
                 .font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
             Text("Scouts only know what you share. A few details turn generic results into things you'd actually buy.")
                 .font(.caption).foregroundStyle(Theme.ink.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
@@ -446,7 +446,7 @@ struct DetailsMatterCard: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(LinearGradient(colors: [Theme.blue.opacity(0.20), Theme.green.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing),
+        .background(Theme.glass,
                     in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.cyan.opacity(0.4)))
     }

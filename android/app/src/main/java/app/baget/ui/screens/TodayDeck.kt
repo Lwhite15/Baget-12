@@ -189,7 +189,7 @@ private fun DeckHeader(total: Int, index: Int, onList: () -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Txt(when { index == 0 -> "Today's $total picks"; index < total -> "${total - index} picks left"; else -> "Today's picks" },
-                size = T.body, weight = FontWeight.Bold)
+                size = 20.sp, weight = FontWeight.Black)
             Spacer(Modifier.weight(1f))
             Txt("See as list", weight = FontWeight.SemiBold, color = T.cyan, modifier = Modifier.clip(CircleShape).clickable { onList() }.padding(4.dp))
         }
@@ -221,10 +221,10 @@ private fun DeckCard(f: Find, item: Item, index: Int, total: Int) {
     val shape = RoundedCornerShape(24.dp)
     Column(Modifier.fillMaxWidth().shadow(16.dp, shape).clip(shape).background(T.panel).border(1.dp, T.line, shape)) {
         Box {
-            Plate(item, item.brand.ifEmpty { item.category.info.label }, height = 300.dp, lead = true)
+            Plate(item, item.brand.ifEmpty { item.category.info.label }, height = 280.dp, lead = true)
             if (f.score >= 80) Box(Modifier.align(Alignment.TopEnd).padding(10.dp).clip(CircleShape).background(T.bg.copy(alpha = 0.85f))
                 .padding(horizontal = 9.dp, vertical = 5.dp)) {
-                Txt("Top pick", size = T.caption, weight = FontWeight.Black, color = T.green)
+                Txt("Top pick", size = T.caption, weight = FontWeight.SemiBold, color = T.cyan)
             }
         }
         Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -233,15 +233,11 @@ private fun DeckCard(f: Find, item: Item, index: Int, total: Int) {
                 Spacer(Modifier.weight(1f))
                 agent?.let { Txt("from ${it.name}", size = T.caption2, weight = FontWeight.SemiBold, color = T.muted, maxLines = 1) }
             }
-            Txt(item.title, size = T.body, weight = FontWeight.Bold, maxLines = 2)
+            Txt(item.title, size = 20.sp, weight = FontWeight.Black, maxLines = 2)
             Txt(listOfNotNull(if (item.priceKnown && item.price > 0) item.priceLabel else null, item.source).joinToString(" · "),
                 color = T.muted, maxLines = 1)
             (f.why.firstOrNull { !it.startsWith("Discovery") && it.isNotEmpty() } ?: f.why.firstOrNull())?.let { why ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.Favorite, null, tint = T.green.copy(alpha = 0.9f), modifier = Modifier.size(11.dp))
-                    Spacer(Modifier.width(5.dp))
-                    Txt(why, size = T.caption, color = T.green.copy(alpha = 0.9f), maxLines = 1)
-                }
+                Txt(why, color = T.ink.copy(alpha = 0.85f), maxLines = 3, modifier = Modifier.padding(top = 2.dp))
             }
         }
     }
@@ -251,7 +247,7 @@ private fun DeckCard(f: Find, item: Item, index: Int, total: Int) {
 private fun DeckRound(icon: ImageVector, tint: Color, name: String, filled: Boolean, big: Boolean = false, onClick: () -> Unit) {
     val size = if (big) 60.dp else 52.dp
     Box(Modifier.size(size).clip(CircleShape)
-        .then(if (filled) Modifier.background(T.gradient) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
+        .then(if (filled) Modifier.background(T.fill) else Modifier.background(T.glass).border(1.dp, T.line, CircleShape))
         .clickable(onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, name, tint = tint, modifier = Modifier.size(if (big) 24.dp else 19.dp))
     }

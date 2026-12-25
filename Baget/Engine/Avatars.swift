@@ -221,7 +221,7 @@ extension AppStore {
 /// Tile colors for initials and emoji icons.
 enum AvatarPalette {
     static let all: [LinearGradient] = [
-        Theme.gradient,
+        Theme.brandGradient,
         LinearGradient(colors: [Color(red: 0.23, green: 0.51, blue: 1.0), Color(red: 0.55, green: 0.36, blue: 1.0)], startPoint: .topLeading, endPoint: .bottomTrailing),
         LinearGradient(colors: [Color(red: 1.0, green: 0.36, blue: 0.49), Color(red: 1.0, green: 0.62, blue: 0.30)], startPoint: .topLeading, endPoint: .bottomTrailing),
         LinearGradient(colors: [Color(red: 1.0, green: 0.78, blue: 0.34), Color(red: 0.98, green: 0.52, blue: 0.20)], startPoint: .topLeading, endPoint: .bottomTrailing),

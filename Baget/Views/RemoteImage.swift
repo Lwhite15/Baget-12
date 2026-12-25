@@ -12,6 +12,38 @@ struct ProductPhoto {
     let image: UIImage
     let lifted: Bool
     var dark = false
+    /// Set when the only cut-out we have is the plain white knock-out, whose edges can come out ragged: the store's own
+    /// photo on white. Big tiles show this instead; small ones still use the cut-out, where it doesn't show.
+    var onWhite: UIImage? = nil
+    /// The near-white around that photo, so the tile behind it matches exactly (store "white" is often a light grey).
+    var backdrop: UIColor = .white
+
+    init(image: UIImage, lifted: Bool, dark: Bool = false, onWhite: UIImage? = nil) {
+        self.image = image; self.lifted = lifted; self.dark = dark; self.onWhite = onWhite
+        if let onWhite { backdrop = Self.edgeColor(onWhite) ?? .white }
+    }
+
+    /// The average color of the photo's light border pixels.
+    private static func edgeColor(_ img: UIImage) -> UIColor? {
+        guard let cg = img.cgImage else { return nil }
+        let n = 48
+        var px = [UInt8](repeating: 0, count: n * n * 4)
+        guard let ctx = CGContext(data: &px, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        ctx.draw(cg, in: CGRect(x: 0, y: 0, width: n, height: n))
+        var sum = [0, 0, 0], count = 0
+        for y in 0..<n {
+            for x in 0..<n where x == 0 || y == 0 || x == n - 1 || y == n - 1 {
+                let i = (y * n + x) * 4
+                guard min(px[i], px[i + 1], px[i + 2]) > 226 else { continue }
+                for c in 0..<3 { sum[c] += Int(px[i + c]) }
+                count += 1
+            }
+        }
+        guard count > n else { return nil }
+        func v(_ c: Int) -> CGFloat { CGFloat(sum[c]) / CGFloat(count) / 255 }
+        return UIColor(red: v(0), green: v(1), blue: v(2), alpha: 1)
+    }
 }
 
 extension Notification.Name {
@@ -82,14 +114,15 @@ final class ImageCache {
     // MARK: Off the main thread
 
     nonisolated private static func key(_ url: URL) -> String {
-        SHA256.hash(data: Data(("v3:" + url.absoluteString).utf8)).prefix(16).map { String(format: "%02x", $0) }.joined()
+        SHA256.hash(data: Data(("v4:" + url.absoluteString).utf8)).prefix(16).map { String(format: "%02x", $0) }.joined()
     }
 
     nonisolated private static func readDisk(_ key: String) -> ProductPhoto? {
         let lifted = dir.appendingPathComponent("\(key)-cut.png")
-        if let img = UIImage(contentsOfFile: lifted.path) { return ProductPhoto(image: img, lifted: true) }
+        let white = UIImage(contentsOfFile: dir.appendingPathComponent("\(key)-white.jpg").path)
+        if let img = UIImage(contentsOfFile: lifted.path) { return ProductPhoto(image: img, lifted: true, onWhite: white) }
         let dark = dir.appendingPathComponent("\(key)-dark.png")
-        if let img = UIImage(contentsOfFile: dark.path) { return ProductPhoto(image: img, lifted: true, dark: true) }
+        if let img = UIImage(contentsOfFile: dark.path) { return ProductPhoto(image: img, lifted: true, dark: true, onWhite: white) }
         let flat = dir.appendingPathComponent("\(key)-flat.jpg")
         if let img = UIImage(contentsOfFile: flat.path) { return ProductPhoto(image: img, lifted: false) }
         return nil
@@ -101,7 +134,7 @@ final class ImageCache {
         let img = raw.preparingThumbnail(of: fit(raw.size, max: 800)) ?? raw
         // Most store photos are shot on white: lifting that off is quick, so the tile looks right from the start.
         if let cut = knockOutWhite(img), let look = visibility(cut) {
-            return ProductPhoto(image: cut, lifted: true, dark: look.brightness <= 0.28)
+            return ProductPhoto(image: cut, lifted: true, dark: look.brightness <= 0.28, onWhite: trimWhite(img) ?? img)
         }
         return ProductPhoto(image: trimWhite(img) ?? img, lifted: false)
     }
@@ -113,11 +146,16 @@ final class ImageCache {
         // Vision's cut-out first (it handles any background), then the plain white knock-out.
         var cut: UIImage?
         if let c = lift(img), let look = visibility(c), look.coverage > 0.12 { cut = c }
-        if cut == nil { cut = knockOutWhite(img) }
+        var white: UIImage?
+        if cut == nil {
+            cut = knockOutWhite(img)
+            if cut != nil { white = trimWhite(img) ?? img }
+        }
         if let cut, let look = visibility(cut), let png = cut.pngData() {
             let dark = look.brightness <= 0.28
             try? png.write(to: dir.appendingPathComponent("\(key)-\(dark ? "dark" : "cut").png"), options: .atomic)
-            return ProductPhoto(image: cut, lifted: true, dark: dark)
+            if let jpg = white?.jpegData(compressionQuality: 0.9) { try? jpg.write(to: dir.appendingPathComponent("\(key)-white.jpg"), options: .atomic) }
+            return ProductPhoto(image: cut, lifted: true, dark: dark, onWhite: white)
         }
         let flat = trimWhite(img) ?? img
         if let jpg = flat.jpegData(compressionQuality: 0.85) { try? jpg.write(to: dir.appendingPathComponent("\(key)-flat.jpg"), options: .atomic) }

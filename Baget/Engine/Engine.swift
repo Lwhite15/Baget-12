@@ -37,6 +37,18 @@ enum TextMatch {
                        options: [.regularExpression, .caseInsensitive]) == nil
     }
 
+    /// True of a whole category ("men's", "eau de parfum", "low top sneakers") or a store's own label ("all amber",
+    /// "1.67 oz", "sealed box"): not a taste, so scouts never learn it or say it.
+    static func notATaste(_ t: String) -> Bool {
+        let s = t.trimmingCharacters(in: .whitespaces).lowercased()
+        return categoryWords.contains(s)
+            || s.range(of: #"^(#.*|all .*|final ?sale|(sealed|original|new sealed) box|[0-9]+([.][0-9]+)? ?(fl ?)?(oz|ml))$"#, options: .regularExpression) != nil
+    }
+    private static let categoryWords: Set<String> = ["perfume", "perfumes", "perfume & cologne", "cologne", "colognes", "parfum", "fragrance", "fragrances",
+        "eau de parfum", "eau de toilette", "edp", "edt", "men", "mens", "men's", "women", "womens", "women's", "unisex", "adult", "footwear", "shoe", "shoes",
+        "sneaker", "sneakers", "low top sneaker", "low top sneakers", "high top sneakers", "clothing", "clothes", "apparel", "accessories", "watch", "watches",
+        "primary", "inventory", "lifestyle", "top rated", "new release"]
+
     static func traitMatch(_ scoutTrait: String, _ productTrait: String) -> Bool {
         let need = words(scoutTrait), have = Set(words(productTrait))
         return !need.isEmpty && need.allSatisfy { have.contains($0) }
@@ -261,17 +273,16 @@ enum FriendVoice {
         let t = item?.title ?? ""
         let src = item?.source ?? ""
         let price = item.map { Fmt.money($0.price) } ?? ""
-        let hook = item.map { hookFor(a, $0) } ?? ""
         let pct = item.map { Int(safe: ((1 - $0.price / max($0.market, 1)) * 100).rounded()) } ?? 0
         let market = item.map { Fmt.money($0.market) } ?? ""
 
         switch (kind, a.voice) {
-        case (.release, .hype): return String(localized: "Yo! The \(t) drops \(when) at \(src). Total \(hook) energy. Want me to text you when it drops?")
-        case (.release, .chill): return String(localized: "Heads up, the \(t) drops \(when) at \(src). It's very your \(hook) thing. Want me to text you when it drops?")
-        case (.release, .straight): return String(localized: "\(t) releases \(when) at \(src), \(price). Matches your \(hook) preference.")
+        case (.release, .hype): return String(localized: "The \(t) drops \(when) at \(src). Want a text when it does?")
+        case (.release, .chill): return String(localized: "The \(t) drops \(when) at \(src). Want a text when it does?")
+        case (.release, .straight): return String(localized: "\(t) releases \(when) at \(src), \(price).")
 
-        case (.available, .hype): return String(localized: "Found one for you! The \(t) is up right now at \(src) for \(price). It's so you.")
-        case (.available, .chill): return String(localized: "Found something you'll like: the \(t), \(price) at \(src). Has that \(hook) thing you're into.")
+        case (.available, .hype): return String(localized: "The \(t) is up right now at \(src) for \(price). Go look!")
+        case (.available, .chill): return String(localized: "Spotted the \(t), \(price) at \(src).")
         case (.available, .straight): return String(localized: "\(t) is available at \(src) for \(price).\(extra.isEmpty ? "" : " \(extra)% match.")")
 
         case (.steal, .hype): return String(localized: "Okay this is a steal: the \(t) is \(price), about \(pct)% under what it trades for. Don't sleep on it.")
@@ -292,8 +303,8 @@ enum FriendVoice {
 
         case (.budget, _): return String(localized: "Still hunting for you.")
 
-        case (.learned, .hype): return String(localized: "Noticed you're really into \(extra) lately. Hunting more of that now!")
-        case (.learned, .chill): return String(localized: "Seems like \(extra) is your thing lately. I'll keep an eye out for more.")
+        case (.learned, .hype): return String(localized: "Noted. More \(extra) coming up.")
+        case (.learned, .chill): return String(localized: "Noted. More \(extra) coming up.")
         case (.learned, .straight): return String(localized: "Profile updated: added \(extra).")
 
         case (.friend, _): return extra

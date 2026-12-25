@@ -66,7 +66,7 @@ struct TodayDeck: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(index == 0 ? String(localized: "Today's \(ids.count) picks")
                      : index < ids.count ? String(localized: "\(ids.count - index) picks left") : String(localized: "Today's picks"))
-                    .font(.headline).foregroundStyle(Theme.ink)
+                    .font(.heading(20, relativeTo: .headline)).foregroundStyle(Theme.ink)
                 Spacer()
                 Button { commitPass(); withAnimation(.snappy) { layout = "grid" }; Analytics.track(.todayLayout, ["layout": "grid", "from": "deck"]) } label: {
                     Text("See as list").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.cyan)
@@ -165,7 +165,7 @@ struct TodayDeck: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Why it's for you").font(.headline).foregroundStyle(Theme.ink)
                     ForEach(Array(reasons.enumerated()), id: \.offset) { _, r in
-                        Label(r, systemImage: "heart.fill").font(.subheadline).foregroundStyle(Theme.green.opacity(0.95))
+                        Text(r).font(.subheadline).foregroundStyle(Theme.ink.opacity(0.85))
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -196,7 +196,7 @@ struct TodayDeck: View {
     private func card(_ f: Find, _ item: Item) -> some View {
         let agent = store.agent(f.agentID)
         return VStack(alignment: .leading, spacing: 0) {
-            Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: wide ? 190 : 300, lead: true)
+            Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: wide ? 190 : 280, lead: true)
                 .overlay(alignment: .topTrailing) {
                     if f.score >= 80 {
                         Text("Top pick").font(.caption.weight(.heavy))
@@ -210,11 +210,11 @@ struct TodayDeck: View {
                     Spacer()
                     if let a = agent { Text("from \(a.name)").font(.caption2.weight(.semibold)).foregroundStyle(Theme.muted).lineLimit(1) }
                 }
-                Text(item.title).font(.headline).foregroundStyle(Theme.ink).lineLimit(2).multilineTextAlignment(.leading)
+                Text(item.title).font(.heading(20, relativeTo: .headline)).foregroundStyle(Theme.ink).lineLimit(2).multilineTextAlignment(.leading)
                 Text([item.priceKnown && item.price > 0 ? item.priceLabel : nil, item.source].compactMap { $0 }.joined(separator: " · "))
                     .font(.subheadline).foregroundStyle(Theme.muted).lineLimit(1)
                 if let why = f.why.first(where: { !$0.hasPrefix("Discovery") && !$0.isEmpty }) ?? f.why.first {
-                    Label(why, systemImage: "heart.fill").font(.caption).foregroundStyle(Theme.green.opacity(0.9)).lineLimit(1)
+                    Text(why).font(.subheadline).foregroundStyle(Theme.ink.opacity(0.85)).lineLimit(3).fixedSize(horizontal: false, vertical: true).padding(.top, 2)
                 }
             }
             .padding(.horizontal, 14).padding(.vertical, 12)
@@ -249,7 +249,7 @@ struct TodayDeck: View {
         Button(action: action) {
             Image(systemName: icon).font(.system(size: big ? 22 : 17, weight: .bold)).foregroundStyle(tint)
                 .frame(width: big ? 60 : 52, height: big ? 60 : 52)
-                .background { if filled { Circle().fill(Theme.gradient) } else { Circle().fill(Theme.glass) } }
+                .background { if filled { Circle().fill(Theme.fill) } else { Circle().fill(Theme.glass) } }
                 .overlay { if !filled { Circle().strokeBorder(Theme.line) } }
         }
         .buttonStyle(.plain)

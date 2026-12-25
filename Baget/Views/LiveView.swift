@@ -96,7 +96,7 @@ struct Kicker: View {
                 Text("FOR YOU · \(story.score)%")
                     .foregroundStyle(Theme.accentInk)
                     .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(Capsule().fill(Theme.gradient))
+                    .background(Capsule().fill(Theme.fill))
             }
         }
         .font(.system(size: 10.5, weight: .bold))

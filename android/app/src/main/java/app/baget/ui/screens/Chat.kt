@@ -118,7 +118,7 @@ private fun Bubble(text: String, mine: Boolean) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
         if (mine) Spacer(Modifier.width(40.dp))
         SelectionContainer(Modifier.weight(1f, fill = false)) {
-            Box(Modifier.clip(RoundedCornerShape(16.dp)).then(if (mine) Modifier.background(T.gradient) else Modifier.background(T.glass.copy(alpha = 0.1f)))
+            Box(Modifier.clip(RoundedCornerShape(16.dp)).then(if (mine) Modifier.background(T.fill) else Modifier.background(T.glass.copy(alpha = 0.1f)))
                 .padding(horizontal = 13.dp, vertical = 10.dp)) {
                 Txt(text, color = if (mine) T.accentInk else T.ink)
             }
