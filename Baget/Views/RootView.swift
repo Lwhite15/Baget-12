@@ -147,7 +147,7 @@ struct RootView: View {
         }
         // First run after signing in with no agents yet: the 30-second setup.
         // Once open, it stays open until they finish: the new scouts arriving mid-setup mustn't close it before "Your scouts are hunting".
-        .fullScreenCover(isPresented: Binding(get: { !onboarded && ((setupOpen && store.isCloud) || (!store.needsWelcome && store.isCloud && store.state.agents.isEmpty && store.state.lastSynced != nil)) },
+        .fullScreenCover(isPresented: Binding(get: { needsSetup },
                                               set: { if !$0 { setupOpen = false; onboarded = true } })) {
             OnboardingView().environment(store).onAppear { setupOpen = true }
         }
@@ -189,6 +189,12 @@ struct RootView: View {
                 Task { @MainActor in try? await Task.sleep(for: .seconds(0.8)); router.open(url, ready: true) }
             }
         }
+    }
+
+    private var needsSetup: Bool {
+        guard !onboarded, store.isCloud else { return false }
+        if setupOpen { return true }
+        return !store.needsWelcome && store.state.agents.isEmpty && store.state.lastSynced != nil
     }
 
     private func screen<V: View>(_ content: V) -> some View {

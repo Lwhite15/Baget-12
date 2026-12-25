@@ -26,11 +26,8 @@ jobs:
       BAGET_CRON_SECRET: ${{ secrets.BAGET_CRON_SECRET }}
     steps:
       - uses: actions/checkout@v5
-      - name: Use Xcode 26
-        run: |
-          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
-          [ -z "$X" ] && X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          sudo xcode-select -s "$X"
+      - name: Use Xcode 27 (what the released app is built with)
+        run: bash scripts/use-xcode.sh
       - name: Fill the screenshots account
         run: |
           pip3 install -q bcrypt --break-system-packages 2>/dev/null || pip3 install -q bcrypt
@@ -53,7 +50,7 @@ jobs:
           set -o pipefail
           xcodebuild build -project Baget.xcodeproj -scheme Baget -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
-            BAGET_SUPABASE_URL="https://${PROJECT_REF}.supabase.co" BAGET_SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" > build.log 2>&1 \
+            BAGET_SUPABASE_URL="https://${PROJECT_REF}.supabase.co" BAGET_SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" BAGET_DUO_FLAG="$BAGET_DUO_FLAG" > build.log 2>&1 \
             || { grep -E ": error: " build.log | head -20 | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
       - name: Take the screenshots
         run: |
