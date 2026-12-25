@@ -222,6 +222,7 @@ ${a.mission_category === "fragrance" ? `- The world around fragrance counts too:
   Good: "The grey pair everyone skips. Better in person, and it goes with everything."
   Never open with "You", "You've", "Since you", "If you", "This is", their name, or "Discovery pick". Never mention keywords, lists,
   notes they like, budgets, or what they told you, saved or passed on. No "perfect for", "fits your", "in your lane", "a must".
+  Each card is read on its own, so never compare it to "this list" or your other picks.
   Only facts from the page or well known facts about this exact product. Someone who doesn't know the brand should still get it.
 - For each product, write "about": 1-2 plain sentences (max 260 characters) about this product: what it actually is${a.mission_category === "fragrance" ? `. For fragrance, say what it smells like in everyday words (e.g. "fresh and clean, like
   soap and citrus" or "warm and sweet, like vanilla and wood"), its main notes, and when it's worn (daytime, night out, summer)` : ", what makes it special, and who or what it's for"}.

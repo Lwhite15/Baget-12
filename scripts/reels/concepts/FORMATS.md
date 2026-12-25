@@ -150,3 +150,10 @@ cutting a chat. Never repeat a find already in LOG.md.
   answer column (~x 75-1015) and scale to 1206 wide; append an uncropped, padded copy of the ask for bubbles that run wider.
 
 New formats are welcome. Write them down here when one works.
+
+- **Texts on my monitor** (`desk.py`, Larry sent a TikTok in this style on Dec 25): a casual top line all the way through
+  ("bro it knows my taste"), the app on a desk monitor as the hook, then a friend's iMessage thread that sets up the
+  problem, one big kinetic word, the scout's finds on the monitor (product photo, brand, its own words, the date found),
+  the thread again ("WAIT", the friend's reaction, "told u", a heart), "What's your next ___?" cycling words, then the
+  logo. Everything stays in the safe zone (screen x 52-948, top line at y 280). Keep the texts true to what Baget does
+  and the finds real; the texts are a scripted skit, never a quoted review. No audio: Larry adds a trending sound.
