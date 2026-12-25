@@ -190,19 +190,20 @@ struct Plate: View {
     private var radius: CGFloat { compact ? 10 : (lead ? 22 : 18) }
     /// A thumbnail (rows, the Trending line): the photo fills the tile, with no brand, store or initials over it.
     private var compact: Bool { height < 90 }
-    /// Every photo sits on the same dark tile; one that couldn't be cut out shows as a rounded picture on it.
-    private var onWhite: Bool { false }
+    /// Big tiles only use a smooth cut-out. Without one, the store's own photo fills a clean white tile.
+    private var whitePhoto: UIImage? { height >= 180 ? photo?.onWhite : nil }
+    private var onWhite: Bool { whitePhoto != nil }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             background
             if let photo {
-                Image(uiImage: photo.image)
+                Image(uiImage: whitePhoto ?? photo.image)
                     .resizable()
                     .interpolation(.high)
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: photo.lifted || compact ? 0 : 12, style: .continuous))
-                    .shadow(color: photo.lifted && !photo.dark ? .black.opacity(0.45) : .clear, radius: 14, y: 8)
+                    .shadow(color: photo.lifted && !photo.dark && !onWhite ? .black.opacity(0.45) : .clear, radius: 14, y: 8)
                     .padding(.horizontal, compact ? 3 : (photo.lifted ? 14 : 10))
                     .padding(.top, compact ? 3 : 38)
                     .padding(.bottom, compact ? 3 : 12)
@@ -216,7 +217,7 @@ struct Plate: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             if !compact { VStack(alignment: .leading) {
-                BrandTag(text: label, live: live)
+                BrandTag(text: label, live: live, onWhite: onWhite)
                 Spacer()
                 if photo == nil {
                     Text(initials)
@@ -308,6 +309,7 @@ struct InlineSave: View {
 struct BrandTag: View {
     let text: String
     var live = false
+    var onWhite = false
 
     var body: some View {
         let t = Text(text)
@@ -319,7 +321,7 @@ struct BrandTag: View {
                 .padding(.horizontal, 9).padding(.vertical, 4)
                 .background(Capsule().fill(Theme.hot))
         } else {
-            t.foregroundStyle(Theme.ink.opacity(0.85))
+            t.foregroundStyle(onWhite ? Theme.bg.opacity(0.75) : Theme.ink.opacity(0.85))
         }
     }
 }

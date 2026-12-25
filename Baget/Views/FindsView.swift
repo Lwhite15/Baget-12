@@ -44,8 +44,8 @@ struct FindsView: View {
     @State private var confirmClear = false
     @AppStorage("baget.findsSort") private var sortRaw = FindsSort.best.rawValue
     @AppStorage("baget.findsGrid") private var grid = false
-    /// Small rows instead of big photos.
-    @AppStorage("baget.findsCompact") private var compact = false
+    /// Every find as a big photo. Off (the default): each scout's best find gets the big photo, the rest are small rows.
+    @AppStorage("baget.findsPhotos") private var photos = false
     /// The one-line tip: shown until dismissed (any value of 3 or more means done).
     @AppStorage("baget.findsTips") private var tipStep = 0
 
@@ -53,6 +53,12 @@ struct FindsView: View {
 
     /// A product that hasn't dropped yet (it has a release date still to come).
     static func comingSoon(_ item: Item) -> Bool { item.isProduct && (item.dropAt.map { $0 > .now } ?? false) }
+
+    /// A scout's best find leads its section with a big photo, as long as it has one and can still be bought.
+    private func leads(_ f: Find, of finds: [Find]) -> Bool {
+        guard f.id == finds.first?.id, let item = Catalog.item(f.itemID) else { return false }
+        return item.isProduct && item.imageURL?.hasPrefix("https://") == true && !store.isSoldOut(item)
+    }
 
     /// Passed and bought finds leave the screen; the agents still learn from them and never show them again.
     private var visible: [Find] { Self.filter(store.state.finds, show) }
@@ -162,15 +168,16 @@ struct FindsView: View {
                             if !collapsed.contains(g.id) {
                                 let all = expanded.contains(g.id)
                                 ForEach(all ? g.finds : Array(g.finds.prefix(Self.perScout))) { f in
-                                    FindListRow(find: f, agent: g.agent, big: !compact, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }
-                                        .id(f.id).padding(.top, compact ? -6 : 0)
+                                    let big = photos || leads(f, of: g.finds)
+                                    FindListRow(find: f, agent: g.agent, big: big, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }
+                                        .id(f.id).padding(.top, big ? 0 : -6)
                                 }
                                 if g.finds.count > Self.perScout { seeMore(g, all: all) }
                             }
                         }
                     } else {
                         ForEach(flat) { f in
-                            FindListRow(find: f, big: !compact, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }.id(f.id).padding(.top, compact ? -6 : 0)
+                            FindListRow(find: f, big: photos, highlighted: highlighted == f.id, alsoAt: alsoAt[f.id] ?? 0) { opened = f.id }.id(f.id).padding(.top, photos ? 0 : -6)
                         }
                     }
 
@@ -268,8 +275,8 @@ struct FindsView: View {
             }
             Spacer()
             HStack(spacing: 0) {
-                viewButton("rectangle.grid.1x2", on: !grid && !compact) { grid = false; compact = false }
-                viewButton("list.bullet", on: !grid && compact) { grid = false; compact = true }
+                viewButton("list.bullet", on: !grid && !photos) { grid = false; photos = false }
+                viewButton("rectangle.grid.1x2", on: !grid && photos) { grid = false; photos = true }
                 viewButton("square.grid.2x2", on: grid) { grid = true }
             }
             .background(Theme.glass, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -439,7 +446,7 @@ private struct IdentifiedFind: Identifiable { let id: String }
     return t
 }
 
-/// One find in the list: a big photo card, or a small row (big: false). Title, price, store, why in full; ♥ and ✕.
+/// One find in the list: a big photo card (a scout's best), or a small row (big: false). Title, price, store, why in full; ♥ and ✕.
 /// Swipe right to like, left to pass.
 struct FindListRow: View {
     @Environment(AppStore.self) private var store
@@ -528,15 +535,7 @@ struct FindListRow: View {
     /// The photo first, then what it is, what it costs and why it's here, in full.
     private func card(_ item: Item, _ agent: Agent?, discovery: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: 250)
-                .overlay(alignment: .topTrailing) {
-                    HStack(spacing: 6) {
-                        if find.watching { Image(systemName: "eye.fill").font(.caption2).foregroundStyle(Theme.warn).accessibilityLabel("Watching") }
-                        if find.score >= 80 { Text("Top pick").font(.caption.weight(.semibold)).foregroundStyle(Theme.cyan) }
-                        else if discovery { Text("New to you").font(.caption.weight(.semibold)).foregroundStyle(Theme.muted) }
-                    }
-                    .padding(12)
-                }
+            Plate(item: item, label: item.brand.isEmpty ? item.category.info.label : item.brand, height: 230)
             VStack(alignment: .leading, spacing: 6) {
                 Text(item.title).font(.heading(19, relativeTo: .headline)).foregroundStyle(Theme.ink).lineLimit(3).multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -544,6 +543,9 @@ struct FindListRow: View {
                     if item.priceKnown && item.price > 0 { Text(item.priceLabel).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink) }
                     if store.isSoldOut(item) { Text("Sold out").font(.footnote.weight(.semibold)).foregroundStyle(Theme.warn) }
                     else if !store.isLive(item) { Text(store.whenLabel(item)).font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent) }
+                    if find.score >= 80 { Text("Top pick").font(.footnote.weight(.semibold)).foregroundStyle(Theme.cyan) }
+                    else if discovery { Text("New to you").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted) }
+                    if find.watching { Image(systemName: "eye.fill").font(.caption2).foregroundStyle(Theme.warn).accessibilityLabel("Watching") }
                     if alsoAt > 0 { StoresBadge(count: alsoAt) }
                 }
                 if let reason {
@@ -569,7 +571,7 @@ struct FindListRow: View {
 
     private func row(_ item: Item, _ agent: Agent?, discovery: Bool) -> some View {
         HStack(alignment: .center, spacing: 11) {
-            ProductThumb(item: item, size: 66)
+            ProductThumb(item: item, size: 80)
                 .overlay(alignment: .topLeading) {
                     if discovery { Circle().fill(Theme.cyan).frame(width: 11, height: 11).overlay(Circle().strokeBorder(Theme.bg, lineWidth: 2)).offset(x: -3, y: -3).accessibilityLabel("New to you") }
                 }
