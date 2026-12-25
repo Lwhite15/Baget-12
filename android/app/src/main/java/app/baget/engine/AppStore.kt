@@ -287,7 +287,7 @@ object AppStore {
         if (twin != null) return FriendTake("You already picked up the ${twin.title}. This is close. Sure you want both?", true)
         if (a.priceNote > 0 && item.price > a.priceNote) return FriendTake("You've passed on things at this price before. Flagging it anyway because it fits you so well.", true)
         if (item.market < item.price * 0.97) return FriendTake("Market's below the asking price right now. I'd wait or buy it secondhand.", true)
-        if (item.price > 0 && item.market > item.price * 1.25) return FriendTake("Asking is ${safeRound((item.market / item.price - 1) * 100)}% under market. If you love it, this is the moment.", false)
+        if (item.price > 0 && item.market > item.price * 1.25) return FriendTake("Asking is ${safeRound((1 - item.price / item.market) * 100)}% under market. If you love it, this is the moment.", false)
         return FriendTake("Fair price, right in your lane.", false)
     }
 

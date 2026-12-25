@@ -150,7 +150,7 @@ data class DealVerdict(val level: Level, val title: String, val detail: String) 
             if (same != null && same.price < p * 0.9)
                 return DealVerdict(Level.WAIT, "Check the price", "${item.source} also lists it for ${Fmt.money(same.price)}")
             if (hasMarket && item.market > p * 1.15)
-                return DealVerdict(Level.GREAT, "Great deal", "${safeRound((item.market / p - 1) * 100)}% under resale (${Fmt.money(item.market)})")
+                return DealVerdict(Level.GREAT, "Great deal", "${safeRound((1 - p / item.market) * 100)}% under resale (${Fmt.money(item.market)})")
             if (others >= 2 && (low == 0.0 || low >= p * 0.98)) return DealVerdict(Level.GREAT, "Best price", "Lowest of ${others + 1} stores")
             if (hasMarket && item.market < p * 0.9) return DealVerdict(Level.WAIT, "Over resale", "Goes for about ${Fmt.money(item.market)} secondhand")
             if (others > 0 || hasMarket) return DealVerdict(Level.FAIR, "Fair price",

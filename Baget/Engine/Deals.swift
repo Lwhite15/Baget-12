@@ -35,7 +35,7 @@ struct DealVerdict: Hashable {
             return DealVerdict(level: .wait, title: String(localized: "Check the price"), detail: String(localized: "\(item.source) also lists it for \(Fmt.money(same.price))"))
         }
         if hasMarket && item.market > p * 1.15 {
-            return DealVerdict(level: .great, title: String(localized: "Great deal"), detail: String(localized: "\(Int(safe: ((item.market / p - 1) * 100).rounded()))% under resale (\(Fmt.money(item.market)))"))
+            return DealVerdict(level: .great, title: String(localized: "Great deal"), detail: String(localized: "\(Int(safe: ((1 - p / item.market) * 100).rounded()))% under resale (\(Fmt.money(item.market)))"))
         }
         if others >= 2 && (low == 0 || low >= p * 0.98) {
             return DealVerdict(level: .great, title: String(localized: "Best price"), detail: String(localized: "Lowest of \(others + 1) stores"))

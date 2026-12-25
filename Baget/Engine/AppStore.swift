@@ -235,7 +235,7 @@ final class AppStore {
         if let twin { return FriendTake(text: String(localized: "You already picked up the \(twin.title). This is close. Sure you want both?"), caution: true) }
         if a.priceNote > 0 && item.price > a.priceNote { return FriendTake(text: String(localized: "You've passed on things at this price before. Flagging it anyway because it fits you so well."), caution: true) }
         if item.market < item.price * 0.97 { return FriendTake(text: String(localized: "Market's below the asking price right now. I'd wait or buy it secondhand."), caution: true) }
-        if item.price > 0 && item.market > item.price * 1.25 { return FriendTake(text: String(localized: "Asking is \(Int(safe: ((item.market / item.price - 1) * 100).rounded()))% under market. If you love it, this is the moment."), caution: false) }
+        if item.price > 0 && item.market > item.price * 1.25 { return FriendTake(text: String(localized: "Asking is \(Int(safe: ((1 - item.price / item.market) * 100).rounded()))% under market. If you love it, this is the moment."), caution: false) }
         return FriendTake(text: String(localized: "Fair price, right in your lane."), caution: false)
     }
 
