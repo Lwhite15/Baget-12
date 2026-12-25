@@ -39,6 +39,15 @@ Reel is built on a long-hunting (legacy) scout's own finds and opens on a produc
 subject; if the day's footage has no unused legacy find with a photo, record one (Daily reel with feature=scout) instead of
 cutting a chat. Never repeat a find already in LOG.md.
 
+**Larry, Dec 25 2026: what the numbers say (his Instagram report; small sample, 114 followers).** Fragrance carries the
+account (5 of the top 10). Best: a 9.8 s "My AI scout really put me on 😭🔥" (193 plays) and the Dec 24 "started with
+Byredo. 17 days later it's finding houses I'd never heard of" (141 plays in under a day, the fastest riser). Worst: the
+Dec 23 Day 1 vs. now (9 plays: no audio, opened on houses nobody knows). So: open on a name viewers already know, then
+the discovery ("started with X → houses I'd never heard of"); write hooks as a personal reaction; try shorter cuts
+(10-15 s) now and then; remind Larry to add a trending sound. Furniture, watches, bags and LEGO sat at the bottom.
+Comments are near zero, so make the end question easy to answer (pick A or B, name one). Full notes: project doc
+claude/baget-instagram-performance.md.
+
 ## How a day works
 
 1. The scheduled "Daily reel" run records the day's footage plan (features.json "concept_days") onto the `footage`
