@@ -1,75 +1,72 @@
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import sys, os
-W, H = 1320, 2868
-D = "/home/claude/panels"
-F = "/usr/share/fonts/opentype/inter/"
-head = ImageFont.truetype(F + "InterDisplay-ExtraBold.otf", 118)
-sub = ImageFont.truetype(F + "Inter-Medium.otf", 50)
-NAVY, BLUE, CYAN, WHITE, MUTED = (7, 14, 25), (43, 60, 245), (56, 211, 232), (242, 246, 251), (168, 184, 206)
+"""Store pictures from the "Store screenshots" workflow's raw screens: a headline over a phone, on a flat brand color.
+   python3 scripts/make_store_panels.py <ios screens> <android screens> <out>
+   Writes <out>/ios (1320x2868), <out>/play (1080x1920), <out>/web (600 wide) and an overview of each."""
+from PIL import Image, ImageDraw, ImageFont
+import os, sys
 
-panels = [
-    ("1-today",  ["Your personal", "shopping curator"], 1, "AI scouts hunt the web for what you love"),
-    ("2-finds",  ["Finds what you", "didn't know you'd love"], 1, "Real stores, real prices, checked in stock"),
-    ("3-swipe",  ["Swipe to teach", "your taste"], 1, "Every like and pass makes your scouts sharper"),
-    ("4-texts",  ["Texts you when it", "finds something"], 1, "Only the finds worth your time"),
-    ("5-squad",  ["Your own team", "of AI scouts"], 1, "Fragrance, sneakers, watches, home, anything"),
+HEAD = os.path.join(os.path.dirname(__file__), "..", "Baget", "Fonts", "BricolageGrotesque-Bold.ttf")
+NAVY, BLUE, CYAN, WHITE = (7, 14, 25), (43, 60, 245), (56, 211, 232), (255, 255, 255)
+
+PANELS = [
+    ("1-today",    ["Your personal", "shopper"], "AI scouts search the web for you", BLUE),
+    ("2-finds",    ["Finds you’d never", "have found"], "Real products from real stores", CYAN),
+    ("3-describe", ["Say what", "you’re into"], "In your own words. Scouts take it from there", BLUE),
+    ("4-find",     ["See why it’s", "worth a look"], "Prices compared, plus the story behind it", CYAN),
+    ("5-texts",    ["They text you", "the good ones"], "So you never have to go looking", BLUE),
+    ("6-squad",    ["A scout for", "everything you love"], "Fragrance, watches, sneakers, home and more", CYAN),
 ]
 
-def background(seed):
-    bg = Image.new("RGB", (W, H), NAVY)
-    glow = Image.new("RGB", (W, H), NAVY)
-    g = ImageDraw.Draw(glow)
-    cx = [0.2, 0.8, 0.3, 0.75, 0.5][seed] * W
-    g.ellipse((cx - 900, -700, cx + 900, 1300), fill=BLUE)
-    g.ellipse((W - cx - 700, H - 900, W - cx + 700, H + 700), fill=(20, 90, 140))
-    glow = glow.filter(ImageFilter.GaussianBlur(260))
-    return Image.blend(bg, glow, 0.85)
+def font(size, weight=700):
+    return ImageFont.truetype(HEAD, size)
 
 def rounded(im, r):
-    m = Image.new("L", im.size, 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, im.size[0], im.size[1]), r, fill=255)
-    out = Image.new("RGBA", im.size); out.paste(im, (0, 0), m); return out
+    k = 3
+    m = Image.new("L", (im.width * k, im.height * k), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width * k - 1, im.height * k - 1), r * k, fill=255)
+    out = im.convert("RGBA"); out.putalpha(m.resize(im.size, Image.LANCZOS)); return out
 
-def make(i, name, lines, accent, tagline):
-    bg = background(i).convert("RGBA")
-    d = ImageDraw.Draw(bg)
-    y = 190
-    size = 118
-    while max(d.textlength(l, font=ImageFont.truetype(F + "InterDisplay-ExtraBold.otf", size)) for l in lines) > W - 180: size -= 2
-    hf = ImageFont.truetype(F + "InterDisplay-ExtraBold.otf", size)
-    for k, line in enumerate(lines):
-        tw = d.textlength(line, font=hf)
-        d.text(((W - tw) / 2, y), line, font=hf, fill=CYAN if k == accent else WHITE)
-        y += int(size * 1.17)
-    ss = 50
-    while d.textlength(tagline, font=ImageFont.truetype(F + "Inter-Medium.otf", ss)) > W - 200: ss -= 1
-    sf = ImageFont.truetype(F + "Inter-Medium.otf", ss)
-    tw = d.textlength(tagline, font=sf)
-    d.text(((W - tw) / 2, y + 26), tagline, font=sf, fill=MUTED)
-    # Phone: the real screen, framed, bleeding off the bottom.
-    shot = Image.open(f"{D}/shots/store/{name}.png").convert("RGB")
-    pw = int(W * 0.80)
-    ph = int(shot.size[1] * pw / shot.size[0])
-    shot = shot.resize((pw, ph), Image.LANCZOS)
-    bez = 22
-    r = int(pw * 0.13)
-    frame = Image.new("RGB", (pw + 2 * bez, ph + 2 * bez), (24, 30, 44))
-    frame = rounded(frame, r + bez)
-    screen = rounded(shot, r)
-    frame.alpha_composite(screen, (bez, bez))
-    ImageDraw.Draw(frame).rounded_rectangle((1, 1, frame.size[0] - 2, frame.size[1] - 2), r + bez, outline=(70, 82, 110), width=3)
-    top = y + 150
-    x = (W - frame.size[0]) // 2
-    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((x + 10, top + 40, x + frame.size[0] - 10, top + frame.size[1]), r, fill=(0, 0, 0, 170))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(50))
-    bg.alpha_composite(shadow)
-    bg.alpha_composite(frame, (x, top))
-    os.makedirs(f"{D}/out", exist_ok=True)
-    bg.convert("RGB").save(f"{D}/out/{name}.png")
+def fit(d, lines, size, width):
+    while max(d.textlength(l, font=font(size)) for l in lines) > width: size -= 2
+    return font(size), size
 
-for i, p in enumerate(panels): make(i, *p)
-ims = [Image.open(f"{D}/out/{p[0]}.png").resize((440, 956)) for p in panels]
-sheet = Image.new("RGB", (440 * 5 + 80, 956), (0, 0, 0))
-for i, im in enumerate(ims): sheet.paste(im, (i * 460, 0))
-sheet.save(f"{D}/out/all-panels.png")
+def make(src, out, W, H, phone, radius, lines, tagline, color):
+    bg = Image.new("RGB", (W, H), color); d = ImageDraw.Draw(bg)
+    ink = WHITE if color == BLUE else NAVY
+    hf, size = fit(d, lines, int(W * 0.108), W * 0.86)
+    y = int(H * 0.055)
+    for l in lines:
+        d.text((W / 2, y), l, font=hf, fill=ink, anchor="ma"); y += int(size * 1.08)
+    sf, ss = fit(d, [tagline], int(W * 0.04), W * 0.86)
+    y += int(W * 0.022)
+    d.text((W / 2, y), tagline, font=sf, fill=ink, anchor="ma")
+    shot = tidy_status(src) if W == 1080 else Image.open(src).convert("RGB")
+    pw = int(W * phone); shot = shot.resize((pw, round(shot.height * pw / shot.width)), Image.LANCZOS)
+    bez = int(W * 0.015); r = int(pw * radius)
+    frame = rounded(Image.new("RGB", (pw + 2 * bez, shot.height + 2 * bez), NAVY), r + bez)
+    frame.alpha_composite(rounded(shot, r), (bez, bez))
+    bg.paste(frame, ((W - frame.width) // 2, y + ss + int(W * 0.06)), frame)
+    bg.save(out)
+
+def tidy_status(path):
+    """The emulator puts the clock in the corner and shows wifi twice; move the clock in and drop the extra sign."""
+    im = Image.open(path).convert("RGB"); box = (0, 40, 110, 100)
+    clock = im.crop(box); im.paste(im.crop((300, 40, 410, 100)), box); im.paste(clock, (50, 40))
+    im.paste(im.crop((600, 40, 648, 100)), (840, 40)); return im
+
+def main(ios, android, out):
+    for kind in ("ios", "play", "web"): os.makedirs(f"{out}/{kind}", exist_ok=True)
+    for name, lines, tag, color in PANELS:
+        a, b = f"{ios}/{name}.png", f"{android}/{name}.png"
+        if os.path.exists(a):
+            make(a, f"{out}/ios/{name}.png", 1320, 2868, 0.82, 0.125, lines, tag, color)
+            s = Image.open(a).convert("RGB"); s.resize((600, round(s.height * 600 / s.width)), Image.LANCZOS).save(f"{out}/web/{name}.webp", quality=86)
+        if os.path.exists(b): make(b, f"{out}/play/{name}.png", 1080, 1920, 0.74, 0.07, lines, tag, color)
+    for kind, h in (("ios", 956), ("play", 780)):
+        ims = [Image.open(f"{out}/{kind}/{p[0]}.png") for p in PANELS if os.path.exists(f"{out}/{kind}/{p[0]}.png")]
+        if not ims: continue
+        ims = [i.resize((round(i.width * h / i.height), h), Image.LANCZOS) for i in ims]
+        w = ims[0].width; sheet = Image.new("RGB", (3 * w + 40, 2 * h + 20), (235, 235, 235))
+        for i, im in enumerate(ims): sheet.paste(im, ((i % 3) * (w + 20), (i // 3) * (h + 20)))
+        sheet.save(f"{out}/overview-{kind}.png")
+
+main(*sys.argv[1:4])

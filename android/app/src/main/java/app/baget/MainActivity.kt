@@ -108,7 +108,7 @@ class MainActivity : ComponentActivity() {
             val password = intent.getStringExtra("password") ?: return@let
             AppStore.scope.launch { runCatching { StoreShots.signIn(email, password, finds, intent.getStringExtra("detail")) } }
         }
-        intent?.getStringExtra("go")?.let { StoreShots.curate(); go(it) }
+        intent?.getStringExtra("go")?.let { StoreShots.curate(if (it == "finds") 1 else 0); go(it) }
     }
 
     /** Navigation for the cloud launch test (adb shell am start ... --es go finds). It only moves between screens. */

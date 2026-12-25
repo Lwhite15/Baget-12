@@ -238,7 +238,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                     }
                     Txt("Stuck? Tap one to start your sentence:", size = T.caption, color = T.muted)
                     Flow {
-                        setupStarters.forEach { st -> Pill(st.trim(' ', ',', ':') + "…", false) { useStarter(st) } }
+                        setupStarters.filterNot { StoreShots.setup && "LEGO" in it }.forEach { st -> Pill(st.trim(' ', ',', ':') + "…", false) { useStarter(st) } }
                     }
                 }
                 if (working) Row(Modifier.fillMaxWidth().height(50.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {

@@ -46,12 +46,12 @@ enum StoreShots {
     static func deck(_ store: AppStore) -> [String] { store.state.finds.map(\.id) }
 
     /// Shows only the picked finds, their scouts and those scouts' newest texts. On this phone only: nothing is sent or saved.
-    private static func curate(_ store: AppStore) {
+    private static func curate(_ store: AppStore, lead: Int = 0) {
         guard !picks.isEmpty else { return }
         let byID = Dictionary(store.state.finds.map { ($0.id.lowercased(), $0) }, uniquingKeysWith: { a, _ in a })
         var finds = picks.compactMap { byID[$0] }
         guard !finds.isEmpty else { return }
-        for i in finds.indices { finds[i].score = max(61, 92 - i); finds[i].status = .open }
+        for i in finds.indices { finds[i].score = i == lead ? 95 : max(61, 92 - i); finds[i].status = .open }
         let scouts = Set(finds.map(\.agentID))
         store.state.finds = finds
         store.state.agents = store.state.agents.filter { scouts.contains($0.id) }
@@ -88,12 +88,13 @@ enum StoreShots {
         mark("stage-loaded")
         try? await Task.sleep(for: .seconds(3))
 
+        UserDefaults.standard.set(9, forKey: "baget.findsTips")
         curate(store)
         await store.prefetchPhotos(limit: 40)
         try? await Task.sleep(for: .seconds(2))
         NotificationCenter.default.post(name: newDeck, object: nil)
         await shot("1-today", router) { curate(store); router.sheet = nil; router.tab = .live }
-        await shot("2-finds", router) { curate(store); router.tab = .finds }
+        await shot("2-finds", router) { curate(store, lead: 1); router.tab = .finds }
         await shot("5-texts", router) { curate(store); router.sheet = .inbox }
         await shot("6-squad", router) { curate(store); router.sheet = nil; router.tab = .squad }
         // Setup shows for an account with no scouts yet (only this phone's copy is emptied, never the account).

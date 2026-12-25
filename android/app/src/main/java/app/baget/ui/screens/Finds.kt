@@ -216,7 +216,6 @@ fun FindsScreen() {
     LaunchedEffect(Router.focusFind) {
         val id = Router.focusFind ?: return@LaunchedEffect
         show = FindsShow.ALL
-        Router.focusFind = null
         groupFinds(ProductMatch.group(filterFinds(store.state.finds, FindsShow.ALL)).map { it.lead }, store.state.agents, sort)
             .firstOrNull { g -> g.finds.any { it.id == id } }?.let { collapsed.remove(it.id); if (it.id !in expanded) expanded.add(it.id) }
         delay(250)
@@ -239,9 +238,10 @@ fun FindsScreen() {
         if (i >= 0) runCatching { listState.animateScrollToItem(leading + i) }
         highlighted = id
         opened = id
-        delay(2200)
-        if (highlighted == id) highlighted = null
+        // Last: clearing it restarts this effect, so anything after it would never run (the find would never open).
+        Router.focusFind = null
     }
+    LaunchedEffect(highlighted) { if (highlighted != null) { delay(2200); highlighted = null } }
 
     LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -200,6 +200,13 @@ struct OnboardingView: View {
     /// The starts of sentences under the boxes, for anyone who freezes at an empty box: a tap drops one in and they write the rest.
     private static let starters = [String(localized: "Sneakers in size "), String(localized: "Fragrances like "), String(localized: "Vintage furniture, "),
                                    String(localized: "Pokémon and LEGO: "), String(localized: "Outdoor gear for ")]
+    /// No other company's name in the store pictures.
+    private static var shownStarters: [String] {
+        #if DEBUG
+        if StoreShots.enabled { return starters.filter { !$0.contains("LEGO") } }
+        #endif
+        return starters
+    }
     private var descriptions: [String] { scoutTexts.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { $0.count >= 2 } }
     private var firstReady: Bool { scoutTexts[0].trimmingCharacters(in: .whitespacesAndNewlines).count >= 3 }
 
@@ -258,7 +265,7 @@ struct OnboardingView: View {
                     scoutBox(1)
                     Text("Stuck? Tap one to start your sentence:").font(.caption).foregroundStyle(Theme.muted)
                     FlowRow {
-                        ForEach(Self.starters, id: \.self) { st in
+                        ForEach(Self.shownStarters, id: \.self) { st in
                             Button { useStarter(st) } label: { Pill(text: st.trimmingCharacters(in: CharacterSet(charactersIn: " ,:")) + "…", selected: false) }
                                 .buttonStyle(.plain)
                         }

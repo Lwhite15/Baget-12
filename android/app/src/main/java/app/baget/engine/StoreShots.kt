@@ -29,7 +29,7 @@ object StoreShots {
         if (!BuildConfig.DEBUG) return
         picks = finds.split(",").map { it.trim().lowercase() }.filter { it.isNotEmpty() }
         detail = open?.lowercase()
-        AppStore.context.getSharedPreferences("baget.ui", 0).edit().putBoolean("onboarded", true).putBoolean("howToSeen", true).apply()
+        AppStore.context.getSharedPreferences("baget.ui", 0).edit().putBoolean("onboarded", true).putBoolean("howToSeen", true).putInt("findsTips", 9).apply()
         Analytics.enabled = false
         Backend.signInWithEmail(email, password)
         AppStore.didSignIn(null)
@@ -37,11 +37,12 @@ object StoreShots {
         deck = AppStore.state.finds.map { it.id }
     }
 
-    fun curate() {
+    /** `lead`: which pick comes first (Today and Finds open on different things). */
+    fun curate(lead: Int = 0) {
         if (!enabled) return
         val s = AppStore.state
         val byID = s.finds.associateBy { it.id.lowercase() }
-        val finds = picks.mapNotNull { byID[it] }.mapIndexed { i, f -> f.copy(score = maxOf(61, 92 - i), status = FindStatus.OPEN) }
+        val finds = picks.mapNotNull { byID[it] }.mapIndexed { i, f -> f.copy(score = if (i == lead) 95 else maxOf(61, 92 - i), status = FindStatus.OPEN) }
         if (finds.isEmpty()) return
         val scouts = finds.map { it.agentID }.toSet()
         s.finds = finds.toMutableList()
