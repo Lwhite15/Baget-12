@@ -19,6 +19,8 @@ export interface Plan {
   focus: "interest" | "specific";
   /** What they said they don't want ("nothing too sweet" -> "sweet"); seeded as passes so the scout steers clear. */
   avoid: string[];
+  /** Exact products they said they already love or own: taste clues the scout never hands back to them. */
+  loves: string[];
   /** The most they said they'd spend for this interest in their own words; beats the budget chip. */
   budget: number | null;
 }
@@ -43,6 +45,7 @@ export function cleanPlan(raw: unknown, text: string, size?: string, focus: "int
     size: (size?.trim() || (typeof r.size === "string" ? r.size.trim() : "")).slice(0, 40),
     voice, intro: (typeof r.intro === "string" ? r.intro.trim() : "").slice(0, 240),
     focus, avoid: strs(r.avoid, 6, true),
+    loves: focus === "specific" ? [] : strs(r.loves, 6, true).filter((x) => !strs(r.makers, 8, true).includes(x)),
     budget: typeof r.budget === "number" && r.budget >= 5 && r.budget <= 1_000_000 ? Math.round(r.budget) : null,
   };
 }
@@ -53,6 +56,8 @@ const BRIEF_FIELDS = `{"name": "a short fun agent name (2-3 words, e.g. Oud Hunt
  "keywords": specific things to look for (models, product lines, 0-6 short lowercase terms),
  "makers": brands, houses, makers or dealers they named or clearly imply (0-6),
  "traits": styles, materials, notes, colors, specs they want (0-8 short lowercase terms),
+ "loves": exact products they say they already love, wear or own (e.g. "Love Tobacco Vanille" gives "tobacco vanille"; 0-6, product names only,
+   never a brand alone). Leave these out of "keywords": they're clues to taste, not things to buy. If they're asking you to FIND that product, it's a keyword instead,
  "creators": designers, perfumers, artists, collaborators (0-4),
  "size": their size if they said one, else "",
  "budget": the most they said they'd spend on one item for THIS interest in their own words (a number, e.g. "under $150 for sneakers" gives 150 on the sneaker brief only), else null,
@@ -68,6 +73,7 @@ async function insertAgent(userId: string, plan: Plan, budget: number | null = n
     ...((plan.budget ?? budget) && plan.category !== "cars" ? { price_note: plan.budget ?? budget } : {}),
     user_id: userId, name: plan.name, keywords: plan.keywords, traits: plan.traits, makers: plan.makers,
     creators: plan.creators, size: plan.size, voice: plan.voice, mode: "ask", focus: plan.focus,
+    ...(plan.loves.length ? { loves: plan.loves } : {}),
     ...(plan.avoid.length ? { learned: Object.fromEntries(plan.avoid.map((x) => [x, -2])) } : {}),
     ...(plan.category ? { mission_category: plan.category } : { mission_custom: plan.custom }),
   };

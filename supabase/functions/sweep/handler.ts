@@ -150,6 +150,7 @@ export function sweepPrompt(a: Agent, today: string, r: Reactions = { liked: [],
     a.keywords.length ? `${a.focus === "specific" ? "Must-have keywords" : "Kinds of things they're after"}: ${a.keywords.join(", ")}` : "",
     a.traits.length ? `Styles and traits they love: ${a.traits.join(", ")}` : "",
     a.makers.length ? `Brands and makers they like: ${a.makers.join(", ")}` : "",
+    a.focus !== "specific" && a.loves?.length ? `They already know and love these exact products, so never return them (any size or seller). Use them as the map to their taste and find what a friend with great taste would hand them next: ${a.loves.join(", ")}` : "",
     a.creators.length ? `Creators they follow: ${a.creators.join(", ")}` : "",
     a.size ? `Their size: ${a.size}` : "",
     r.wrongSize ? (a.size
@@ -213,8 +214,13 @@ ${a.mission_category === "fragrance" ? `- The world around fragrance counts too:
 - Their likes and buys are the strongest signal: find more in that spirit (same makers, materials, notes, silhouettes, eras), but not the same items again.` : ""}${r.passed.length ? `
 - Steer away from what they passed on as not their style.` : ""}${r.seen?.length ? `
 - Already shown to them (find different things): ${r.seen.slice(0, 30).join("; ")}` : ""}
-- For each product, write "pitch": one short sentence, in your own voice, on why it's for them, in plain words tied to what
-  they told you they like (a vibe, a style, a brand, something they liked). Write for someone who may not know the brand.
+- For each product, write "pitch": one or two short sentences, max 130 characters, the way a friend with great taste would
+  describe it out loud. Talk about the thing itself: what it's like and what sets it apart. Have an opinion.
+  Good: "Starts with citrus and iris, dries down to vetiver and suede. The everyday one."
+  Good: "The grey pair everyone skips. Better in person, and it goes with everything."
+  Never open with "You", "You've", "Since you", "If you", "This is", their name, or "Discovery pick". Never mention keywords, lists,
+  notes they like, budgets, or what they told you, saved or passed on. No "perfect for", "fits your", "in your lane", "a must".
+  Only facts from the page or well known facts about this exact product. Someone who doesn't know the brand should still get it.
 - For each product, write "about": 1-2 plain sentences (max 260 characters) about this product: what it actually is${a.mission_category === "fragrance" ? `. For fragrance, say what it smells like in everyday words (e.g. "fresh and clean, like
   soap and citrus" or "warm and sweet, like vanilla and wood"), its main notes, and when it's worn (daytime, night out, summer)` : ", what makes it special, and who or what it's for"}.
   No hype words, no jargon. Describe the product, not the brand (the brand is explained separately). Only facts from the page or well known facts about this exact product; if you're not sure, say less.
@@ -594,7 +600,7 @@ export async function sweepAgent(a: Candidate, trigger: "scheduled" | "manual", 
       if (!m || (!info && m.notInSize) || m.score < (l.discovery || info ? 35 : 45)) continue;
       const kind = kindFor(l, now.getTime());
       // No photo, no text: a find only buzzes your phone once Baget has its real photo. Intel and searches never text.
-      const wantNote = !info && (!groups || groups.includes(GROUP_OF[kind])) && !!l.image_url;
+      const wantNote = !info && !(l.sold_out && kind === "watch") && (!groups || groups.includes(GROUP_OF[kind])) && !!l.image_url;
       const both = l.tags.includes("both");
       const why = [...(l.pitch ? [l.pitch] : []), ...(both ? ["Both scouts found this on their own"] : []),
         ...(l.discovery ? ["Discovery: something new it found for you"] : []), ...m.why].slice(0, 6);

@@ -1236,3 +1236,25 @@ select t.ok(public.product_codes('LEGO Icons 10325 Alpine Lodge – Retired') = 
             and public.product_codes('New Balance 990 - U990TW4 (black suede)') = array['U990TW4']
             and public.product_codes('New Balance 990v6 Made in USA Gray') = '{}'
             and public.product_codes('2025 Chevrolet Corvette Z06') = '{}', 'product codes: set numbers and style codes, not models or years');
+
+-- Picks with taste.
+reset role;
+select t.ok(public.template_reason('Shares your perfume, men notes') and public.template_reason('From Nike, a brand you like')
+            and not public.template_reason('Dry and smoky. The everyday one.'), 'template reasons are told apart from written ones');
+select t.ok(public.about_reason('A rimfire toy. It weighs 5. 9 ounces. The listing says new.') = 'A rimfire toy. It weighs 5.9 ounces.'
+            and public.about_reason('Listed as new.') is null, 'a product description becomes a short reason');
+do $$
+declare ag public.agents; lid uuid; fid uuid;
+begin
+  select * into ag from public.agents where focus is distinct from 'specific' limit 1;
+  insert into public.listings (fingerprint, title, brand, category, source, url, about)
+    values ('taste|1', 'Taste Test Bosco', 'Tastehouse', 'fragrance', 'Shop', 'https://example.com/p/taste1', 'Vetiver and suede.') returning id into lid;
+  insert into public.finds (user_id, agent_id, listing_id, score, why)
+    values (ag.user_id, ag.id, lid, 98, array['Shares your perfume notes']) returning id into fid;
+  perform t.ok((select score = 59 and why[1] = 'Vetiver and suede.' from public.finds where id = fid), 'a template find stops at 59 and opens with what it is');
+  update public.listings set sold_out = true where id = lid;
+  perform t.ok((select score = 30 from public.finds where id = fid), 'selling out drops a find to the bottom');
+  update public.listings set sold_out = false where id = lid;
+  perform t.ok((select score = 59 and base_score is null from public.finds where id = fid), 'a restock brings its score back');
+  delete from public.listings where id = lid;
+end $$;

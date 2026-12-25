@@ -22,6 +22,8 @@ export interface Agent {
   /** Style details learned from "Not this product" passes (counts 1-3; see style_details in the database). */
   avoid?: Record<string, number>;
   price_note: number;
+  /** Exact products they said they already love or own: taste clues, never finds (interest scouts only). */
+  loves?: string[] | null;
   /** "interest" (default) hunts wide; "specific" stays tight on one thing. */
   focus?: "interest" | "specific";
 }
@@ -260,6 +262,24 @@ const detailsSeen = new Map<string, string[]>();
 
 /** Samples, decants, minis and travel sizes: not the product itself, unless that's what they're hunting. */
 const PARTIAL = /\b(samples?|decants?|decanted|vials?|minis?|miniatures?|travel[- ]size|travel spray|atomi[sz]ers?|sampler|discovery set|\d+\s?x\s?\d+(?:\.\d+)?\s?ml|[1-9](?:\.\d+)?\s?ml)\b/i;
+/** Words that describe a whole category, not a taste ("perfume", "men", "low top sneakers"): true of nearly everything
+ *  in it, so they say nothing about fit. Stores' own tags are full of them, and they were pushing plain catalog items to 98. */
+const CATEGORY_WORDS = new Set(["perfume", "perfumes", "perfume & cologne", "cologne", "colognes", "fragrance", "fragrances", "eau de parfum", "eau de toilette", "edp", "edt",
+  "men", "mens", "men's", "women", "womens", "women's", "unisex", "adult", "adults", "footwear", "shoe", "shoes", "sneaker", "sneakers", "low top sneaker", "low top sneakers",
+  "high top sneakers", "clothing", "clothes", "apparel", "accessories", "watch", "watches", "furniture", "collectible", "collectibles", "toy", "toys",
+  "primary", "inventory", "affordable", "top rated", "new release", "gift ready"]);
+export const genericWord = (t: string) => CATEGORY_WORDS.has(t.trim().toLowerCase());
+
+/** The very product they told us they already love: finding it for them isn't a find. */
+export function alreadyLoved(a: Agent, title: string): boolean {
+  if (a.focus === "specific" || !a.loves?.length) return false;
+  const have = new Set(norm(title).split(/[^\p{L}\p{N}]+/u));
+  return a.loves.some((p) => {
+    const w = norm(p).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    return (w.length >= 2 || (w[0]?.length ?? 0) >= 5) && w.every((x) => have.has(x));
+  });
+}
+
 export function partialProduct(a: Agent, title: string): boolean {
   if (!PARTIAL.test(title)) return false;
   return !PARTIAL.test([a.mission_custom ?? "", ...a.keywords, ...a.traits].join(" "));
@@ -294,17 +314,22 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
   const floor = minBudgetOf(a);
   if (floor && l.price && l.price < floor * 0.85) return null;
   // The page counts too: a store's "…-sample-decants" page shows the sample sizes first, whatever the title says.
-  if ((a.mission_category === "fragrance" || l.category === "fragrance") && partialProduct(a, `${l.title} ${pagePath(l.url)}`)) return null;
+  if ((a.mission_category === "fragrance" || l.category === "fragrance") && partialProduct(a, `${l.title} ${pagePath(l.url)} ${/decant/i.test(`${l.source} ${l.traits.join(" ")}`) ? "decant" : ""}`)) return null;
+  if (alreadyLoved(a, l.title)) return null;
   const inf = info(l.category);
   const why: string[] = [];
   let pts = 0;
   const hay = norm([l.title, l.brand, ...l.tags, ...l.traits].join(" "));
-  const hits = a.keywords.filter((k) => k && hay.includes(norm(k)));
+  const hits = a.keywords.filter((k) => k && !genericWord(k) && hay.includes(norm(k)));
   if (hits.length) { pts += hits.length * 12; why.push(`Matches your keywords: ${hits.slice(0, 3).join(", ")}`); }
   if (a.makers.some((m) => loose(m, l.brand))) { pts += 20; why.push(`From ${l.brand}, a ${inf.makerNoun} you like`); }
   if (l.creator && a.creators.some((c) => loose(c, l.creator!))) { pts += 18; why.push(`${inf.creatorVerb} ${l.creator}, ${inf.creatorNoun} you follow`); }
   // The word check comes first: it's remembered, and it rules out nearly every pair.
-  const shared = a.traits.filter((t) => l.traits.some((x) => traitMatch(t, x) && realTrait(x)) && realTrait(t));
+  const sharedAll = a.traits.filter((t) => l.traits.some((x) => traitMatch(t, x) && realTrait(x)) && realTrait(t));
+  const shared = sharedAll.filter((t) => !genericWord(t));
+  // Category words only prove it's the right kind of thing: a little credit once, and never a reason.
+  const rightKind = shared.length < sharedAll.length || a.keywords.some((k) => k && genericWord(k) && hay.includes(norm(k)));
+  if (rightKind) pts += 9;
   if (shared.length) {
     pts += shared.length * 9;
     const photo = new Set(photoTags.map(norm));
@@ -331,7 +356,8 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
     // Nothing about it matches what they told the scout. A scout with specific taste (Funko chase variants) shouldn't
     // be handed whatever else shares the category (vinyl records labeled "collectibles"); only a scout that knows
     // little yet takes broad matches.
-    if (specifics(a) >= 3) return null;
+    if (specifics(a) >= 3 && !rightKind) return null;
+    if (rightKind) return { score: Math.max(5, Math.min(98, Math.round(35 + pts * 0.55 + boost * 0.1))), why: ["Broad mission match only", ...why] };
     return { score: Math.round(28 + boost * 0.12), why: ["Broad mission match only", ...why] };
   }
   return { score: Math.max(5, Math.min(98, Math.round(35 + pts * 0.55 + boost * 0.1))), why };

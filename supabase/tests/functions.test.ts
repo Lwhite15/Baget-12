@@ -67,6 +67,18 @@ await test("match: strong fit with reasons and size", () => {
   assert.ok(m.why.includes("Shares your low top details"));
   assert.ok(m.why.includes("In stock in your size, US M 10.5"));
 });
+await test("match: category words aren't taste, and what they already love isn't a find", () => {
+  const scout = { ...jumpman, mission_category: "fragrance", mission_custom: null, keywords: [], makers: [], creators: [], size: "", learned: {},
+    traits: ["perfume", "men", "vetiver"], loves: ["encre noire"], focus: "interest" } as any;
+  const l = { title: "Elephant", brand: "Zoologist", category: "fragrance", price: 200, market: null, source: "Shop", creator: null, tags: [], traits: ["perfume", "men"] } as any;
+  const plain = M.match(scout, l)!, fits = M.match(scout, { ...l, traits: ["perfume", "men", "vetiver"] })!;
+  assert.ok(!plain.why.some((w) => /perfume|\bmen\b/.test(w)), plain.why.join());
+  assert.ok(fits.why.includes("Shares your vetiver notes"), fits.why.join());
+  assert.ok(fits.score > plain.score);
+  assert.equal(M.match(scout, { ...l, title: "Lalique Encre Noire Eau de Toilette", traits: ["vetiver"] }), null);
+  assert.ok(M.match({ ...scout, focus: "specific" }, { ...l, title: "Lalique Encre Noire", traits: ["vetiver"] }), "a scout hunting that exact item still finds it");
+  assert.equal(M.match(scout, { ...l, source: "Decant X" }), null, "sample shops are out");
+});
 await test("match: not in your size is excluded", () => {
   const m = M.match(jumpman, { ...ts, sizes_in_stock: ["8", "9"] })!;
   assert.equal(m.notInSize, true);
