@@ -31,6 +31,35 @@ enum StoreShots {
         await store.prefetchPhotos(limit: 60)
     }
 
+    static let newDeck = Notification.Name("BagetShotsDeck")
+    /// Setup's two boxes, already written (picture 3).
+    static let setupTexts = ["Smoky, woody perfume. I love Tobacco Vanille. Nothing sweet or fruity.",
+                             "Mid-century furniture, walnut and cane, for a small apartment."]
+    /// The finds in the pictures, best first: real ones in the demo account, picked by the workflow (find ids, commas).
+    private static var picks: [String] {
+        (ProcessInfo.processInfo.environment["BAGET_SHOT_FINDS"] ?? "").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
+    }
+    /// Texts left out of the pictures: old wording, sold out, or the same thing twice.
+    private static let skip = ["—", "Gypsy", "Lorier", "back in stock", "Autoportrait"]
+    private static var detail: String? { ProcessInfo.processInfo.environment["BAGET_SHOT_DETAIL"]?.lowercased() }
+    /// Today's cards, in the order above.
+    static func deck(_ store: AppStore) -> [String] { store.state.finds.map(\.id) }
+
+    /// Shows only the picked finds, their scouts and those scouts' newest texts. On this phone only: nothing is sent or saved.
+    private static func curate(_ store: AppStore) {
+        guard !picks.isEmpty else { return }
+        let byID = Dictionary(store.state.finds.map { ($0.id.lowercased(), $0) }, uniquingKeysWith: { a, _ in a })
+        var finds = picks.compactMap { byID[$0] }
+        guard !finds.isEmpty else { return }
+        for i in finds.indices { finds[i].score = max(61, 92 - i); finds[i].status = .open }
+        let scouts = Set(finds.map(\.agentID))
+        store.state.finds = finds
+        store.state.agents = store.state.agents.filter { scouts.contains($0.id) }
+        store.state.notes = Array(store.state.notes.filter { n in n.kind == .available && n.agentID.map { scouts.contains($0) } == true && !skip.contains(where: { n.body.contains($0) }) }
+            .sorted { $0.date > $1.date }.prefix(7))
+        for i in store.state.notes.indices { store.state.notes[i].read = i > 2 }
+    }
+
     private static var docs: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
     private static func mark(_ name: String, _ text: String = "") { FileManager.default.createFile(atPath: docs.appendingPathComponent(name).path, contents: Data(text.utf8)) }
     private static func exists(_ name: String) -> Bool { FileManager.default.fileExists(atPath: docs.appendingPathComponent(name).path) }
@@ -59,11 +88,24 @@ enum StoreShots {
         mark("stage-loaded")
         try? await Task.sleep(for: .seconds(3))
 
-        await shot("1-today", router) { router.sheet = nil; router.tab = .live }
-        await shot("2-finds", router) { router.sheet = nil; router.tab = .finds }
-        await shot("3-swipe", router) { router.sheet = .swipe }
-        await shot("4-texts", router) { router.sheet = .inbox }
-        await shot("5-squad", router) { router.sheet = nil; router.tab = .squad }
+        curate(store)
+        await store.prefetchPhotos(limit: 40)
+        try? await Task.sleep(for: .seconds(2))
+        NotificationCenter.default.post(name: newDeck, object: nil)
+        await shot("1-today", router) { curate(store); router.sheet = nil; router.tab = .live }
+        await shot("2-finds", router) { curate(store); router.tab = .finds }
+        await shot("5-texts", router) { curate(store); router.sheet = .inbox }
+        await shot("6-squad", router) { curate(store); router.sheet = nil; router.tab = .squad }
+        // Setup shows for an account with no scouts yet (only this phone's copy is emptied, never the account).
+        let scouts = store.state.agents
+        store.state.agents = []
+        UserDefaults.standard.set(true, forKey: "baget.howToSeen")
+        UserDefaults.standard.set(false, forKey: "baget.onboarded")
+        await shot("3-describe", router) {}
+        store.state.agents = scouts
+        UserDefaults.standard.set(true, forKey: "baget.onboarded")
+        try? await Task.sleep(for: .seconds(2))
+        await shot("4-find", router) { curate(store); router.tab = .finds; router.focusFind = detail }
         // No Pro screen: App Review rejects screenshots that show the app's price (Guideline 2.3.7).
         mark("shots-done")
     }

@@ -78,6 +78,7 @@ fun TodayScreen() {
         if (deckIDs.isEmpty() || deckIndex >= deckIDs.size) { deckIDs = freshDeck(); deckIndex = 0 }
         Analytics.track(AnalyticsEvent.TODAY_VIEWED, mapOf("toSwipe" to deckIDs.size, "layout" to layout))
     }
+    LaunchedEffect(StoreShots.deck) { if (StoreShots.deck.isNotEmpty()) { deckIDs = StoreShots.deck; deckIndex = 0 } }
     LaunchedEffect(s.finds.size) { if (deckIDs.isEmpty()) { deckIDs = freshDeck(); deckIndex = 0 } }
     LaunchedEffect(scroll) {
         snapshotFlow { scroll.maxValue > 0 && scroll.value >= scroll.maxValue - with(density) { 400.dp.toPx() } }

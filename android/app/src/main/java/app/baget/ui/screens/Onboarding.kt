@@ -111,7 +111,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val extras = remember { mutableStateListOf<String>() }
     var text by remember { mutableStateOf("") }
     // Setup's typed boxes: what each first scout should hunt, in their own words (Scout 1 required, Scout 2 optional).
-    val scoutFields = remember { mutableStateListOf(androidx.compose.ui.text.input.TextFieldValue(""), androidx.compose.ui.text.input.TextFieldValue("")) }
+    val scoutFields = remember { mutableStateListOf(*(if (StoreShots.setup) StoreShots.setupTexts else listOf("", "")).map { androidx.compose.ui.text.input.TextFieldValue(it) }.toTypedArray()) }
     val scoutTexts = scoutFields.map { it.text }
     val boxFocus = remember { List(2) { androidx.compose.ui.focus.FocusRequester() } }
     var focusedBox by remember { mutableIntStateOf(-1) }

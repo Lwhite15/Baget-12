@@ -73,6 +73,9 @@ struct TodayView: View {
             Analytics.track(.todayViewed, ["toSwipe": deckIDs.count, "layout": layout])
         }
         .onChange(of: store.state.finds.count) { if deckIDs.isEmpty { deckIDs = freshDeck(); deckIndex = 0 } }
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: StoreShots.newDeck)) { _ in deckIDs = StoreShots.deck(store); deckIndex = 0 }
+        #endif
         .onChange(of: deckIDs) { deckItemIDs = Set(deckIDs.compactMap { id in store.state.finds.first { $0.id == id }?.itemID }) }
     }
 

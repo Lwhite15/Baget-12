@@ -1,13 +1,25 @@
 # App Store screenshots on the 6.9" iPhone simulator, from the screenshots account (not the App Review demo account).
-# Makes a fresh random password each run (Supabase only ever gets its bcrypt hash), refills the account with real finds,
+# Makes a fresh random password each run (Supabase only ever gets its bcrypt hash), leaves the account's real finds alone (the Reels film it too),
 # then the app steps through its screens and this workflow photographs each one. The PNGs land on the "shots" branch
 # under store/. Changes nothing in App Store Connect.
 name: Store screenshots
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      finds:
+        description: "Find ids from the demo account to show, best first (commas)"
+        required: true
+      detail:
+        description: "Find id to open for the 'a find, opened' picture"
+        required: true
+      only:
+        description: "ios or android (blank: both)"
+        default: ""
 permissions:
   contents: write
 jobs:
   shots:
+    if: inputs.only != 'android'
     runs-on: macos-26
     env:
       PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
@@ -27,7 +39,7 @@ jobs:
           hash=$(PW="$pw" python3 -c "import bcrypt,os; print(bcrypt.hashpw(os.environ['PW'].encode(), bcrypt.gensalt(10)).decode())")
           echo "::add-mask::$hash"
           echo "SHOT_PW=$pw" >> "$GITHUB_ENV"
-          body=$(jq -nc --arg h "$hash" '{shots: {password_hash: $h}}')
+          body=$(jq -nc --arg h "$hash" '{shots: {password_hash: $h, keep: true}}')
           r=$(curl -sS -m 120 -w ' [HTTP %{http_code}]' -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/sweep" \
                 -H "Content-Type: application/json" -H "x-baget-secret: ${BAGET_CRON_SECRET}" -d "$body")
           echo "::notice::account: $r"
@@ -64,6 +76,7 @@ jobs:
           xcrun simctl privacy "$UDID" grant all "$BUNDLE" || true
           DATA=$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)
           mkdir -p shots
+          SIMCTL_CHILD_BAGET_SHOT_FINDS="${{ inputs.finds }}" SIMCTL_CHILD_BAGET_SHOT_DETAIL="${{ inputs.detail }}" \
           SIMCTL_CHILD_BAGET_SHOT_EMAIL="screenshots@example.com" SIMCTL_CHILD_BAGET_SHOT_PASSWORD="$SHOT_PW" \
             xcrun simctl launch "$UDID" "$BUNDLE" -BagetStoreShots
           for i in $(seq 1 240); do
@@ -94,3 +107,96 @@ jobs:
           git add store
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "App Store screenshots"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:shots
+
+  # The same pictures from the Android app, for Google Play. After the iPhone's, because each sets its own password.
+  android:
+    needs: shots
+    if: always() && inputs.only != 'ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" >/dev/null
+          cd android && chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug > build.log 2>&1 || true
+          { grep -E "^e: " build.log || true; } | sort -u | head -30 | while IFS= read -r l; do echo "::error::$l"; done
+          grep -q "BUILD SUCCESSFUL" build.log
+          cp app/build/outputs/apk/debug/app-debug.apk ../baget.apk
+      - name: A fresh password for the screenshots account
+        env:
+          BAGET_CRON_SECRET: ${{ secrets.BAGET_CRON_SECRET }}
+        run: |
+          pip install --quiet bcrypt
+          pw=$(openssl rand -hex 16); echo "::add-mask::$pw"
+          hash=$(PW="$pw" python3 -c "import bcrypt,os; print(bcrypt.hashpw(os.environ['PW'].encode(), bcrypt.gensalt(10)).decode())")
+          echo "::add-mask::$hash"
+          echo "SHOT_PW=$pw" >> "$GITHUB_ENV"
+          curl -sS -f -m 120 -o /dev/null -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/sweep" -H "Content-Type: application/json" \
+            -H "x-baget-secret: ${BAGET_CRON_SECRET}" -d "$(jq -nc --arg h "$hash" '{shots: {password_hash: $h, keep: true}}')"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Write the picture steps
+        env:
+          FINDS: ${{ inputs.finds }}
+          DETAIL: ${{ inputs.detail }}
+        run: |
+          echo "FINDS=$FINDS" >> "$GITHUB_ENV"; echo "DETAIL=$DETAIL" >> "$GITHUB_ENV"
+          cat > shots.sh <<'SH'
+          set -e
+          A=app.baget/app.baget.MainActivity
+          mkdir -p shots
+          adb shell setprop persist.sys.timezone America/New_York || true
+          adb install -r baget.apk
+          adb shell pm grant app.baget android.permission.POST_NOTIFICATIONS || true
+          adb shell cmd uimode night yes || true
+          adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural || true
+          adb shell settings put global sysui_demo_allowed 1
+          demo() { adb shell am broadcast -a com.android.systemui.demo "$@" >/dev/null; }
+          demo -e command enter
+          demo -e command clock -e hhmm 0941
+          demo -e command battery -e level 100 -e plugged false
+          demo -e command network -e wifi show -e level 4 -e fully true
+          demo -e command network -e mobile show -e datatype none -e level 4 -e fully true
+          demo -e command notifications -e visible false
+          adb shell am start -W -n $A >/dev/null; sleep 8
+          adb shell am start -n $A --es email screenshots@example.com --es password "$SHOT_PW" --es shots "$FINDS" --es detail "$DETAIL" >/dev/null
+          sleep 45
+          go() { adb shell am start -n $A --es go "$1" >/dev/null; sleep 9; adb exec-out screencap -p > "shots/$2.png"; }
+          go live warm; go finds warm; go squad warm; rm shots/warm.png
+          go live 1-today
+          go finds 2-finds
+          go sheet:inbox 5-texts
+          go close 0; go squad 6-squad; rm shots/0.png
+          go setup 3-describe
+          go detail 4-find
+          adb shell pidof app.baget >/dev/null || { echo "::error::Baget stopped"; adb logcat -d | grep -A20 "FATAL EXCEPTION" | head -30; exit 1; }
+          SH
+      - name: Take the pictures
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash shots.sh
+      - name: Put them on the shots-android branch
+        if: always()
+        run: |
+          ls shots/*.png >/dev/null 2>&1 || exit 0
+          cd shots && git init -q && git checkout -q -b shots-android && git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Google Play screenshots"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:shots-android

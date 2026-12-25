@@ -103,7 +103,12 @@ class MainActivity : ComponentActivity() {
             val ready = AppStore.isCloud && getSharedPreferences("baget.ui", MODE_PRIVATE).getBoolean("onboarded", false)
             app.baget.ui.Router.openLink(uri, ready)
         }
-        intent?.getStringExtra("go")?.let { go(it) }
+        if (BuildConfig.DEBUG) intent?.getStringExtra("shots")?.let { finds ->
+            val email = intent.getStringExtra("email") ?: return@let
+            val password = intent.getStringExtra("password") ?: return@let
+            AppStore.scope.launch { runCatching { StoreShots.signIn(email, password, finds, intent.getStringExtra("detail")) } }
+        }
+        intent?.getStringExtra("go")?.let { StoreShots.curate(); go(it) }
     }
 
     /** Navigation for the cloud launch test (adb shell am start ... --es go finds). It only moves between screens. */
@@ -115,6 +120,8 @@ class MainActivity : ComponentActivity() {
             "finds" -> { Router.closeAll(); Router.tab = app.baget.ui.AppTab.FINDS }
             "squad" -> { Router.closeAll(); Router.tab = app.baget.ui.AppTab.SQUAD }
             "friends" -> { Router.closeAll(); Router.tab = app.baget.ui.AppTab.FRIENDS }
+            "detail" -> { StoreShots.setup = false; Router.closeAll(); Router.tab = app.baget.ui.AppTab.FINDS; Router.focusFind = StoreShots.detail }
+            "setup" -> if (BuildConfig.DEBUG) { Router.closeAll(); StoreShots.setup = true }
             "close" -> Router.closeAll()
             else -> if (to.startsWith("sheet:")) {
                 val s = when (to.removePrefix("sheet:")) {

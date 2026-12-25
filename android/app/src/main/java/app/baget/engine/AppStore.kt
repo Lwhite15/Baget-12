@@ -156,6 +156,9 @@ object AppStore {
     /** Whether to show the welcome screen (sign in, or look around with samples). */
     val needsWelcome: Boolean get() { tick; return Backend.isConfigured && !isCloud && !state.exploringSamples }
 
+    /** Redraws without saving (the store pictures). */
+    fun redraw() { tick++ }
+
     /** Saves to the phone in the background: a burst of changes becomes one write, and the screen never waits on it. */
     fun save() {
         syncSettingsIfChanged()

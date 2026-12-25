@@ -88,6 +88,7 @@ fun RootScreen() {
         when {
             store.needsWelcome -> WelcomeScreen()
             // Once open, setup stays open until they finish: the new scouts arriving mid-setup mustn't close it before "Your scouts are hunting".
+            StoreShots.setup -> OnboardingScreen(onDone = { StoreShots.setup = false })
             !onboarded && ((setupOpen && store.isCloud) || (store.isCloud && s.agents.isEmpty() && s.lastSynced != null)) -> {
                 LaunchedEffect(Unit) { setupOpen = true }
                 OnboardingScreen(onDone = {

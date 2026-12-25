@@ -146,6 +146,9 @@ struct OnboardingView: View {
             .padding(24)
         }
         .preferredColorScheme(.dark)
+        #if DEBUG
+        .onAppear { if StoreShots.enabled { scoutTexts = StoreShots.setupTexts } }
+        #endif
         .sheet(isPresented: $editingWords) {
             OwnWordsEditor(text: $text).presentationDetents([.large]).presentationBackground(Theme.panel)
         }
