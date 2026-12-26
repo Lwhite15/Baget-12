@@ -1,0 +1,45 @@
+[  13s] snap 01-welcome
+[  16s] tap Sign in
+[  18s] snap 02-email-sheet
+[  22s] tap field Email
+[  31s] tap field Password
+[  40s] snap 03-email-filled
+[  43s] tap Sign in
+[  46s] TIME sign-in to setup 2s
+[  47s] snap 04-setup-boxes
+[  49s] tap field What should scout 1 hunt?
+[  67s] snap 05-setup-scout1
+[  69s] tap Sneakers in size
+[  80s] snap 06-setup-typed
+[  84s] tap Start hunting
+[  95s] TIME build scouts 9s
+[  96s] snap 07-first-hunt
+[  98s] scout rows on the first-hunt screen: 0
+[ 155s] TIME first finds 69s (in)
+[ 155s] snap 08-first-finds
+[ 157s] tap See my finds
+[ 162s] tap Next
+[ 167s] MISSING Next
+[ 170s] MISSING Got it
+[ 173s] MISSING Let's go
+[ 174s] tap Start exploring
+[ 179s] MISSING Next
+[ 182s] MISSING Got it
+[ 185s] MISSING Let's go
+[ 188s] MISSING Start exploring
+[ 190s] MISSING Start
+[ 191s] snap 09-today
+[ 196s] snap 10-finds
+[ 201s] snap 11-finds-scroll
+[ 203s] store buttons on screen: 3; 'See more' links: 0
+[ 205s] tap Pass
+[ 206s] snap 12-pass-reasons
+[ 208s] pass reasons shown: ['Too pricey', 'Not my style', 'Already have it', 'Not what I hunt', 'Wrong size']
+[ 210s] tap Not my style
+[ 213s] snap 13-after-pass
+[ 217s] snap 14-scouts
+[ 219s] tap Taste and settings
+[ 223s] snap 15-scouts-open
+[ 227s] snap 16-friends
+[ 232s] snap 17-profile
+[ 232s] TIME whole walkthrough 232s
