@@ -13,7 +13,7 @@ jobs:
           if [ "$code" = 200 ]; then
             title=$(grep -o '<title[^>]*>[^<]*' page.html | head -1 | sed 's/<[^>]*>//')
             echo "::notice::LIVE: $title"
-            grep -o '"1\.[0-9]\+\.[0-9]\+"' page.html | sort -u | head -3 | sed 's/^/::notice::Version seen: /'
+            grep -oE '\[\["1\.[0-9]+(\.[0-9]+)?"\]\]|"1\.[0-9]+\.[0-9]+"|Updated on|[A-Z][a-z]{2} [0-9]{1,2}, 2026' page.html | sort -u | head -12 | sed 's/^/::notice::Version seen: /'
           else
             echo "::notice::NOT LIVE YET (Google still reviewing, or not published)"
           fi
