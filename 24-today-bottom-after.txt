@@ -1,0 +1,222 @@
+Optional(Attributes: Application, 0x106055540, pid: 9310, label: 'Baget'
+Element subtree:
+ →Application, 0x106055540, pid: 9310, label: 'Baget'
+    Window (Main), 0x106056940, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x106055cc0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x106057d40, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x106057c00, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x106056800, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x106055b80, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x106055400, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x106054dc0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x106056440, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x106057700, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x106057340, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x106055680, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x106056e40, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x1060575c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106056300, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x106055e00, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x106057ac0, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x106056580, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x106054280, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Button, 0x106057200, {{16.0, 13.0}, {30.0, 30.0}}, label: 'You: icon, settings and account'
+                                      StaticText, 0x106056f80, {{16.0, 13.0}, {30.0, 30.0}}, label: 'CT'
+                                    StaticText, 0x106057980, {{134.7, 15.0}, {26.0, 26.0}}
+                                    StaticText, 0x1060557c0, {{168.5, 14.8}, {59.0, 26.3}}, label: 'Baget'
+                                    StaticText, 0x1060570c0, {{227.5, 14.8}, {6.0, 26.3}}, label: '.'
+                                    Button, 0x1060552c0, {{335.3, 11.0}, {28.7, 27.0}}, label: 'Notifications, 6 unread'
+                                      Image, 0x106056bc0, {{335.3, 18.3}, {17.7, 19.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                      StaticText, 0x106056a80, {{354.5, 11.5}, {6.3, 11.0}}, label: '6'
+                                    ScrollView, 0x106057840, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x106055a40, {{0.0, -3644.0}, {382.0, 22755.0}}
+                                        Other, 0x1060566c0, {{16.0, -2694.0}, {350.0, 21780.7}}
+                                          StaticText, 0x106055180, {{16.0, -2694.0}, {132.3, 25.3}}, label: 'More for you'
+                                          StaticText, 0x106056d00, {{16.0, -2656.7}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x106055900, {{16.0, -2630.3}, {350.0, 29.7}}
+                                            Other, 0x106057e80, {{16.0, -2630.3}, {218.7, 29.7}}
+                                              Button, 0x1060561c0, {{16.0, -2630.3}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x106054140, {{61.3, -2630.3}, {86.0, 29.7}}, label: 'Fragrance'
+                                              Button, 0x1071a9f40, {{154.3, -2630.3}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x1071a9540, {{16.0, -710.7}, {350.0, 2179.0}}
+                                            Button, 0x1071abc00, {{16.0, -710.7}, {169.0, 150.0}}, label: 'JJJJound x New Balance 990v3 Beige Suede (Made in USA), New Balance'
+                                              StaticText, 0x1071a83c0, {{28.0, -698.7}, {81.3, 15.7}}, label: 'New Balance'
+                                              Image, 0x1071ab980, {{30.0, -659.7}, {141.0, 74.0}}, label: 'JJJJound x New Balance 990v3 Beige Suede (Made in USA)'
+                                            Button, 0x1071aaa80, {{197.0, -710.7}, {169.0, 150.0}}, label: 'Wonderoud, Comme des Garçons'
+                                              StaticText, 0x1071abe80, {{209.0, -698.7}, {130.7, 15.7}}, label: 'Comme des Garçons'
+                                              Image, 0x1071a9400, {{252.3, -672.7}, {58.3, 100.0}}, label: 'Wonderoud'
+                                            StaticText, 0x1071a8140, {{16.0, -554.7}, {163.0, 33.7}}, label: 'JJJJound x New Balance 990v3 Beige Suede (Made in USA)'
+                                            StaticText, 0x1071a9e00, {{197.0, -554.7}, {73.0, 15.7}}, label: 'Wonderoud'
+                                            StaticText, 0x1071aa440, {{16.0, -514.7}, {105.0, 13.3}}, label: '$220 · New Balance'
+                                            StaticText, 0x1071abd40, {{197.0, -514.7}, {96.0, 13.3}}, label: '$160 · Luckyscent'
+                                            StaticText, 0x1071aa580, {{16.0, -495.3}, {164.0, 26.3}}, label: 'A New Balance 990v3 with the mesh swapped for an all-beige suede upper, black midsole and outsole, and JJJJound logos on the insoles. Made in USA.'
+                                            StaticText, 0x1071a8640, {{197.0, -495.3}, {166.0, 26.3}}, label: 'A woody oud scent with cedar and soft sweetness, quiet and calm rather than loud. It's a good all-day pick for cooler months.'
+                                            StaticText, 0x1071a8000, {{16.0, -463.0}, {167.7, 13.3}}, label: 'Like your Joe Freshgoods x New Balance 990v3 Made …'
+                                            StaticText, 0x1071aad00, {{197.0, -463.0}, {130.0, 13.3}}, label: 'For your fragrance taste'
+                                            Button, 0x1071a9a40, {{16.0, -443.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071aae40, {{104.7, -443.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071a97c0, {{197.0, -443.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071ab840, {{285.7, -443.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071aa800, {{16.0, -397.7}, {169.0, 150.0}}, label: 'Montblanc Explorer Extreme Parfum 100ml, Montblanc'
+                                              StaticText, 0x1071a8dc0, {{28.0, -385.7}, {67.0, 15.7}}, label: 'Montblanc'
+                                              Image, 0x1071a88c0, {{74.0, -359.7}, {53.0, 100.0}}, label: 'Montblanc Explorer Extreme Parfum 100ml'
+                                            Button, 0x1071ab340, {{197.0, -397.7}, {169.0, 150.0}}, label: 'Asics Japan Pro (Graphite Grey/Black), Asics'
+                                              StaticText, 0x1071abac0, {{209.0, -385.7}, {34.3, 15.7}}, label: 'Asics'
+                                              Image, 0x1071aa940, {{211.0, -341.3}, {141.0, 63.3}}, label: 'Asics Japan Pro (Graphite Grey/Black)'
+                                            StaticText, 0x1071a8780, {{16.0, -241.7}, {144.0, 33.7}}, label: 'Montblanc Explorer Extreme Parfum 100ml'
+                                            StaticText, 0x1071aa6c0, {{197.0, -241.7}, {167.3, 33.7}}, label: 'Asics Japan Pro (Graphite Grey/Black)'
+                                            StaticText, 0x1071a9cc0, {{16.0, -201.7}, {30.3, 13.3}}, label: 'Boots'
+                                            StaticText, 0x1071aa300, {{197.0, -201.7}, {134.0, 13.3}}, label: '$105 · 510 Skateboarding'
+                                            StaticText, 0x1071a8500, {{16.0, -182.3}, {165.7, 26.3}}, label: 'Dry woods and leather, with zesty citrus and a warm amber base. A bold scent for cooler evenings.'
+                                            StaticText, 0x1071a8b40, {{197.0, -182.3}, {165.7, 26.3}}, label: 'A sneaker in graphite grey with black accents.'
+                                            StaticText, 0x1071ab700, {{16.0, -150.0}, {126.7, 13.3}}, label: 'New to you · Montblanc'
+                                            StaticText, 0x1071aa080, {{197.0, -150.0}, {165.0, 13.3}}, label: 'Like your Asics Leggerezza FB (Tan/Black Coffee)'
+                                            Button, 0x1071a9680, {{16.0, -130.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071aaf80, {{104.7, -130.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071ab5c0, {{197.0, -130.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071aa1c0, {{285.7, -130.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071aabc0, {{16.0, -84.7}, {169.0, 150.0}}, label: 'Third Eye Fragrance NIGHTSHADE eau de parfum, Third Eye Fragrance'
+                                              StaticText, 0x1071a8280, {{28.0, -72.7}, {126.7, 15.7}}, label: 'Third Eye Fragrance'
+                                              Image, 0x103227c00, {{63.0, -46.7}, {75.0, 100.0}}, label: 'Third Eye Fragrance NIGHTSHADE eau de parfum'
+                                            Button, 0x103227d40, {{197.0, -84.7}, {169.0, 150.0}}, label: 'C Woody Leather Eau de Parfum, Clive Christian'
+                                              StaticText, 0x103227980, {{209.0, -72.7}, {91.7, 15.7}}, label: 'Clive Christian'
+                                              Image, 0x103225900, {{231.7, -46.7}, {100.0, 100.0}}, label: 'C Woody Leather Eau de Parfum'
+                                            StaticText, 0x1032257c0, {{16.0, 71.3}, {168.3, 33.7}}, label: 'Third Eye Fragrance NIGHTSHADE eau de parfum'
+                                            StaticText, 0x103227e80, {{197.0, 71.3}, {138.0, 33.7}}, label: 'C Woody Leather Eau de Parfum'
+                                            StaticText, 0x110f7b200, {{16.0, 111.3}, {112.3, 13.3}}, label: '$75 · Fragrance Vault'
+                                            StaticText, 0x110f78500, {{197.0, 111.3}, {108.3, 13.3}}, label: '$430 · Osswald NYC'
+                                            StaticText, 0x110f78000, {{16.0, 130.7}, {166.0, 26.3}}, label: 'A dark, smoky scent with tobacco and leather, softened by powdery orris and soft violet. Its main notes are leather, orris, tobacco and violet.'
+                                            StaticText, 0x110f7af80, {{197.0, 130.7}, {168.7, 26.3}}, label: 'A deep, warm woody perfume that features a signature smoky leather accord enhanced by saffron. It is rich, assertive, and lasts a long time on the skin.'
+                                            StaticText, 0x110f7ad00, {{16.0, 163.0}, {130.0, 13.3}}, label: 'For your fragrance taste'
+                                            StaticText, 0x110f79040, {{197.0, 163.0}, {147.7, 13.3}}, label: 'New to you · Clive Christian'
+                                            Button, 0x110f79e00, {{16.0, 182.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110f7a1c0, {{104.7, 182.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110f7a6c0, {{197.0, 182.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110f78640, {{285.7, 182.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110f78140, {{16.0, 228.3}, {169.0, 150.0}}, label: 'ASICS GEL-Nimbus 10.1 White/Forest Night, ASICS'
+                                              StaticText, 0x110f7b340, {{28.0, 240.3}, {39.7, 15.7}}, label: 'ASICS'
+                                              Image, 0x110f7be80, {{30.0, 280.7}, {141.0, 71.3}}, label: 'ASICS GEL-Nimbus 10.1 White/Forest Night'
+                                            Button, 0x110f7bd40, {{197.0, 228.3}, {169.0, 150.0}}, label: 'Le Notti di Goa - Sapna, Sasva'
+                                              StaticText, 0x110f7a800, {{209.0, 240.3}, {37.3, 15.7}}, label: 'Sasva'
+                                              Image, 0x110f78c80, {{231.7, 266.3}, {100.0, 100.0}}, label: 'Le Notti di Goa - Sapna'
+                                            StaticText, 0x110f7a080, {{16.0, 384.3}, {152.7, 33.7}}, label: 'ASICS GEL-Nimbus 10.1 White/Forest Night'
+                                            StaticText, 0x110f78f00, {{197.0, 384.3}, {145.3, 15.7}}, label: 'Le Notti di Goa - Sapna'
+                                            StaticText, 0x110f7a580, {{16.0, 424.3}, {32.7, 13.3}}, label: 'ASICS'
+                                            StaticText, 0x110f78dc0, {{197.0, 424.3}, {102.3, 13.3}}, label: '$210 · Perfumology'
+                                            StaticText, 0x110f7a440, {{16.0, 443.7}, {166.3, 26.3}}, label: 'A modern revival of the 2008 GEL-Nimbus 10 runner. Features breathable open mesh inserts and an updated, cushioned midsole.'
+                                            StaticText, 0x110f788c0, {{197.0, 443.7}, {167.3, 26.3}}, label: 'A warm, rich perfume with notes of sweet coconut, mango, and mandarin, along with jasmine, iris, and leather. Amber and cedarwood sit underneath, and the boozy notes add depth.'
+                                            StaticText, 0x110f78a00, {{16.0, 476.0}, {93.3, 13.3}}, label: 'From your scouts'
+                                            StaticText, 0x110f7b840, {{197.0, 476.0}, {144.0, 13.3}}, label: 'Like your Forbidden Words'
+                                            Button, 0x110f7b480, {{16.0, 495.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110f7ae40, {{104.7, 495.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110f7b980, {{197.0, 495.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110f79b80, {{285.7, 495.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110f783c0, {{16.0, 541.3}, {169.0, 150.0}}, label: 'Salomon XT-6 - Vanilla Ice/Almond Milk, Salomon'
+                                              StaticText, 0x110f78280, {{28.0, 553.3}, {55.0, 15.7}}, label: 'Salomon'
+                                              Image, 0x110f7b5c0, {{30.0, 593.0}, {141.0, 72.7}}, label: 'Salomon XT-6 - Vanilla Ice/Almond Milk'
+                                            Button, 0x110f7b0c0, {{197.0, 541.3}, {169.0, 150.0}}, label: 'Abaton CHINOTTO DARK eau de toilette, Abaton'
+                                              StaticText, 0x110f7a940, {{209.0, 553.3}, {45.7, 15.7}}, label: 'Abaton'
+                                              Image, 0x110f7b700, {{249.0, 579.3}, {65.0, 100.0}}, label: 'Abaton CHINOTTO DARK eau de toilette'
+                                            StaticText, 0x110f79540, {{16.0, 697.3}, {147.7, 33.7}}, label: 'Salomon XT-6 - Vanilla Ice/Almond Milk'
+                                            StaticText, 0x1114a1400, {{197.0, 697.3}, {161.0, 33.7}}, label: 'Abaton CHINOTTO DARK eau de toilette'
+                                            StaticText, 0x1114a1540, {{16.0, 737.3}, {119.3, 13.3}}, label: '$185 · Sneaker Politics'
+                                            StaticText, 0x1114a1680, {{197.0, 737.3}, {105.7, 13.3}}, label: '$7 · Fragrance Vault'
+                                            StaticText, 0x1114a1040, {{16.0, 756.7}, {167.0, 26.3}}, label: 'A sporty, trail-inspired sneaker in soft pale cream tones. It works well for casual wear and pairs with many outfits.'
+                                            StaticText, 0x1114a0000, {{197.0, 756.7}, {164.7, 26.3}}, label: 'A dark, bittersweet citrus, like chinotto soda, with smoky woods and balsam underneath. Spicy and warm, good for cooler days.'
+                                            StaticText, 0x1114a0640, {{16.0, 789.0}, {131.3, 13.3}}, label: 'Matches "salomon xt-6"'
+                                            StaticText, 0x1114a03c0, {{197.0, 789.0}, {108.3, 13.3}}, label: 'New to you · Abaton'
+                                            Button, 0x1114a0500, {{16.0, 808.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1114a0780, {{104.7, 808.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1114a0b40, {{197.0, 808.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1114a0280, {{285.7, 808.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1114a0140, {{16.0, 854.3}, {169.0, 150.0}}, label: 'HOKA Tor Summit FLD - Black / Antique olive, HOKA'
+                                              StaticText, 0x1114a0c80, {{28.0, 866.3}, {38.3, 15.7}}, label: 'HOKA'
+                                              Image, 0x1114a12c0, {{30.0, 905.7}, {141.0, 73.3}}, label: 'HOKA Tor Summit FLD - Black / Antique olive'
+                                            Button, 0x1114a0f00, {{197.0, 854.3}, {169.0, 150.0}}, label: 'Le Notti di Goa – Sapn, Sasva'
+                                              StaticText, 0x1114a1180, {{209.0, 866.3}, {37.3, 15.7}}, label: 'Sasva'
+                                              Image, 0x1114a0dc0, {{231.7, 892.3}, {100.0, 100.0}}, label: 'Le Notti di Goa – Sapn'
+                                            StaticText, 0x1114a0a00, {{16.0, 1010.3}, {154.7, 33.7}}, label: 'HOKA Tor Summit FLD - Black / Antique olive'
+                                            StaticText, 0x1114a08c0, {{197.0, 1010.3}, {139.7, 15.7}}, label: 'Le Notti di Goa – Sapn'
+                                            StaticText, 0x111461cc0, {{16.0, 1050.3}, {166.3, 13.3}}, label: '≈ $190 · Kith EU (ships from Europe)'
+                                            StaticText, 0x111461e00, {{197.0, 1050.3}, {102.3, 13.3}}, label: '$210 · Perfumology'
+                                            StaticText, 0x111462080, {{16.0, 1069.7}, {167.3, 26.3}}, label: 'A low-top HOKA sneaker in black with olive green accents, made for men. Its sturdy, cushioned build suits walking and outdoor trail use.'
+                                            StaticText, 0x1114621c0, {{197.0, 1069.7}, {168.0, 26.3}}, label: 'A sweet, tropical scent of mango, mandarin and coconut, with jasmine, leather and a boozy hint over warm woods. It is fruity and bold.'
+                                            StaticText, 0x111462300, {{16.0, 1102.0}, {165.0, 13.3}}, label: 'Like your Salomon XT-6 GORE TEX - White Pepper / S…'
+                                            StaticText, 0x111462440, {{197.0, 1102.0}, {130.0, 13.3}}, label: 'For your fragrance taste'
+                                            Button, 0x111462580, {{16.0, 1121.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1114626c0, {{104.7, 1121.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x111462800, {{197.0, 1121.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x111462940, {{285.7, 1121.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x111462a80, {{16.0, 1167.3}, {169.0, 150.0}}, label: 'Woody Bathing Gift Set, Molton Brown'
+                                              StaticText, 0x111462bc0, {{28.0, 1179.3}, {87.0, 15.7}}, label: 'Molton Brown'
+                                              Image, 0x111462d00, {{33.7, 1205.3}, {133.7, 100.0}}, label: 'Woody Bathing Gift Set'
+                                            Button, 0x1114630c0, {{197.0, 1167.3}, {169.0, 150.0}}, label: 'Off the Cuff by Jusbox, Jusbox'
+                                              StaticText, 0x111463200, {{209.0, 1179.3}, {45.3, 15.7}}, label: 'Jusbox'
+                                              Image, 0x111463340, {{254.3, 1205.3}, {54.3, 100.0}}, label: 'Off the Cuff by Jusbox'
+                                            StaticText, 0x111463480, {{16.0, 1323.3}, {147.0, 15.7}}, label: 'Woody Bathing Gift Set'
+                                            StaticText, 0x111463c00, {{197.0, 1323.3}, {142.7, 15.7}}, label: 'Off the Cuff by Jusbox'
+                                            StaticText, 0x111463e80, {{16.0, 1363.3}, {103.0, 13.3}}, label: '$90 · Molton Brown'
+                                            StaticText, 0x111463d40, {{197.0, 1363.3}, {137.7, 13.3}}, label: '$240 · Parfums De France'
+                                            StaticText, 0x111463ac0, {{16.0, 1382.7}, {169.0, 26.3}}, label: 'A set of woody body washes: a smoky leather, an energising black pepper and a tobacco absolute. Meant for bathing, with a gift-ready box.'
+                                            StaticText, 0x111463980, {{197.0, 1382.7}, {166.0, 26.3}}, label: 'A unisex scent built on citrus, woody and patchouli notes, giving a fresh, earthy smell that men and women can both wear.'
+                                            StaticText, 0x111463840, {{16.0, 1415.0}, {143.7, 13.3}}, label: 'New to you · Molton Brown'
+                                            StaticText, 0x1114635c0, {{197.0, 1415.0}, {166.7, 13.3}}, label: 'Like your Perseveranza by Xerjoff x Lamborghini'
+                                            Button, 0x111463700, {{16.0, 1434.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x111462e40, {{104.7, 1434.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x111462f80, {{197.0, 1434.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x111461f40, {{285.7, 1434.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x10719c280, {{16.0, 19014.3}, {350.0, 46.0}}, label: 'Loading…', value: 1, Disabled
+                                            ActivityIndicator, 0x10719e1c0, {{141.0, 19027.3}, {20.0, 20.0}}, value: 1, Disabled
+                                              ActivityIndicator, 0x10719df40, {{141.0, 19027.3}, {20.0, 20.0}}, value: 1
+                                            StaticText, 0x10719d7c0, {{168.8, 19028.3}, {72.3, 18.0}}, label: 'Loading…', Disabled
+                                          StaticText, 0x10719c8c0, {{117.5, 19072.3}, {147.0, 14.3}}, label: 'That's everything for now.'
+                                    Button, 0x10719cc80, {{318.0, 584.0}, {46.0, 46.0}}, identifier: 'arrow.up', label: 'Back to top'
+                Other, 0x10719da40, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10719cdc0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10719cb40, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10719d680, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10719e940, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10719d040, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10719d540, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x10719dcc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x10719de00, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x10719e6c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x10719ca00, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x10719c140, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10719e080, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x10719d2c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x111464000, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                                            Image, 0x111464140, {{403.7, 458.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                                          Button, 0x111464280, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'bag.fill', label: 'Finds', value: 32 items
+                                            Image, 0x1114643c0, {{405.0, 509.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                                          Button, 0x111464500, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                                            Image, 0x111464640, {{400.3, 560.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                                          Button, 0x111464780, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                                            Image, 0x1114648c0, {{404.3, 609.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                                        Other, 0x111464a00, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x111464b40, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x111464c80, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x111464dc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x111464f00, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x111465040, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x111465180, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x1114652c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                          Other, 0x111465400, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x111465540, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x111465680, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x1114657c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x111465900, {{396.0, 444.0}, {44.0, 58.0}}
+                                                  Other, 0x111465a40, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x111465b80, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x111465cc0, {{396.0, 444.0}, {44.0, 58.0}}
+    Window, 0x111465e00, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x111465f40, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x111466080, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x106055540, pid: 9310, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1114661c0, pid: 9310, label: 'Baget'
+  }
+)

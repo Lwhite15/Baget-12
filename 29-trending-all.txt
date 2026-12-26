@@ -1,0 +1,468 @@
+Optional(Attributes: Application, 0x107198c80, pid: 9310, label: 'Baget'
+Element subtree:
+ →Application, 0x107198c80, pid: 9310, label: 'Baget'
+    Window (Main), 0x107198dc0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x107198f00, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x107199040, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x107199180, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x1071992c0, {{-466.0, -678.0}, {1398.0, 2034.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+          Other, 0x107199400, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x107199540, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x107199680, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x1071997c0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x107199900, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x107199a40, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x107199b80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x107199cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x107199e00, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x107199f40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10719a080, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x10719a1c0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x10719a300, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x10719a440, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x10719a580, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Button, 0x10719a6c0, {{16.0, 13.0}, {30.0, 30.0}}, label: 'You: icon, settings and account'
+                                      StaticText, 0x10719a800, {{16.0, 13.0}, {30.0, 30.0}}, label: 'CT'
+                                    StaticText, 0x10719a940, {{134.7, 15.0}, {26.0, 26.0}}
+                                    StaticText, 0x10719aa80, {{168.5, 14.8}, {59.0, 26.3}}, label: 'Baget'
+                                    StaticText, 0x10719abc0, {{227.5, 14.8}, {6.0, 26.3}}, label: '.'
+                                    Button, 0x10719ad00, {{335.3, 11.0}, {28.7, 27.0}}, label: 'Notifications, 6 unread'
+                                      Image, 0x10719ae40, {{335.3, 18.3}, {17.7, 19.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                      StaticText, 0x10719af80, {{354.5, 11.5}, {6.3, 11.0}}, label: '6'
+                                    ScrollView, 0x10719b0c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x10719b200, {{0.0, 56.0}, {382.0, 31519.0}}
+                                        Other, 0x10719b340, {{16.0, 60.0}, {350.0, 31490.7}}
+                                          StaticText, 0x10719b480, {{16.0, 60.0}, {200.0, 67.3}}, label: 'Good evening, Claude'
+                                          Button, 0x10719b5c0, {{294.0, 114.0}, {36.0, 30.0}}, identifier: 'rectangle.portrait', label: 'Swipe cards', Selected
+                                          StaticText, 0x10719b700, {{16.0, 130.3}, {244.7, 15.7}}, label: '2 scouts hunting for you · Friday, Dec 25'
+                                          Button, 0x10719b840, {{342.0, 123.0}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x10719b980, {{16.0, 166.0}, {153.3, 24.0}}, label: 'Today's 12 picks'
+                                          Button, 0x10719bac0, {{293.3, 170.3}, {72.7, 18.0}}, label: 'See as list'
+                                          Other, 0x10719bc00, {{16.0, 198.0}, {350.0, 4.0}}
+                                          StaticText, 0x10719bd40, {{16.0, 214.0}, {350.0, 455.3}}, label: 'No 05 INCENSE EXTRÊME eau de parfum, Tauer Perfumes, Top pick, 1 of 12, from Smoke & Wood Scout, No 05 INCENSE EXTRÊME eau de parfum, Tauer Perfumes, Clear, dry incense smoke with a woody ambergris base. Intense without being heavy, and it holds its smoke all day.'
+                                            StaticText, 0x10719be80, {{28.0, 226.0}, {99.7, 15.7}}, label: 'Tauer Perfumes'
+                                            StaticText, 0x103227980, {{294.7, 229.0}, {52.3, 14.3}}, label: 'Top pick'
+                                            Image, 0x103227c00, {{104.0, 252.0}, {174.0, 230.0}}, label: 'No 05 INCENSE EXTRÊME eau de parfum'
+                                            StaticText, 0x103227e80, {{30.0, 506.0}, {39.7, 13.3}}, label: '1 of 12'
+                                            StaticText, 0x1071a83c0, {{206.3, 506.0}, {145.7, 13.3}}, label: 'from Smoke & Wood Scout'
+                                            StaticText, 0x1071a88c0, {{30.0, 523.3}, {295.7, 48.0}}, label: 'No 05 INCENSE EXTRÊME eau de parfum'
+                                            StaticText, 0x1071a8dc0, {{30.0, 575.3}, {108.0, 18.0}}, label: 'Tauer Perfumes'
+                                            StaticText, 0x1071a8780, {{30.0, 599.3}, {313.3, 58.0}}, label: 'Clear, dry incense smoke with a woody ambergris base. Intense without being heavy, and it holds its smoke all day.'
+                                          Other, 0x1071ab5c0, {{24.8, 237.4}, {332.5, 432.6}}
+                                          Button, 0x1071ab340, {{68.3, 685.3}, {52.0, 52.0}}, identifier: 'xmark', label: 'Pass'
+                                          Button, 0x1071aa6c0, {{136.3, 681.3}, {60.0, 60.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x1071aa300, {{212.3, 685.3}, {101.7, 52.0}}, label: 'Check'
+                                            Image, 0x1071a9cc0, {{230.0, 705.7}, {11.7, 11.7}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                            StaticText, 0x1071aa080, {{230.0, 702.3}, {67.8, 18.0}}, label: 'Check'
+                                          StaticText, 0x1071a8500, {{56.7, 753.3}, {268.7, 14.3}}, label: 'Swipe right to save, left to pass. Tap for details.'
+                                          Button, 0x1071ab700, {{16.0, 787.7}, {268.3, 30.3}}, label: 'Scouts resting · back at 9am, Go 24/7'
+                                            StaticText, 0x1071a8b40, {{39.0, 795.7}, {168.3, 14.3}}, label: 'Scouts resting · back at 9am'
+                                            StaticText, 0x1071a9680, {{220.3, 795.7}, {47.0, 14.3}}, label: 'Go 24/7'
+                                          Button, 0x1071abc00, {{16.0, 838.0}, {350.0, 70.0}}, label: 'New scout'
+                                            Image, 0x1071a9400, {{42.3, 864.3}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x1071abe80, {{84.0, 862.8}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x1071ab980, {{342.7, 865.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x111464000, {{16.0, 928.0}, {350.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            Image, 0x111464140, {{52.3, 941.0}, {21.3, 32.0}}, label: 'Palms Of Prestige 219'
+                                            Image, 0x111464280, {{67.3, 941.0}, {23.3, 32.0}}, label: 'Harvest Season'
+                                            Image, 0x1114643c0, {{31.0, 949.3}, {32.0, 15.3}}, label: 'Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White'
+                                            Image, 0x111464500, {{111.0, 942.3}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x111464640, {{127.3, 939.8}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            Image, 0x111464780, {{346.7, 951.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x1114648c0, {{110.0, 959.8}, {205.0, 14.3}}, label: 'Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White · Spotted by 6 scouts'
+                                          StaticText, 0x111464a00, {{16.0, 1006.0}, {132.3, 25.3}}, label: 'More for you'
+                                          StaticText, 0x111464b40, {{16.0, 1043.3}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x111464c80, {{16.0, 1069.7}, {350.0, 29.7}}
+                                            Other, 0x111464dc0, {{16.0, 1069.7}, {218.7, 29.7}}
+                                              Button, 0x111464f00, {{16.0, 1069.7}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x111465040, {{61.3, 1069.7}, {86.0, 29.7}}, label: 'Fragrance'
+                                              Button, 0x111465180, {{154.3, 1069.7}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x1114652c0, {{16.0, 1111.3}, {350.0, 301.0}}
+                                            Button, 0x111465400, {{16.0, 1111.3}, {169.0, 150.0}}, label: 'Xerjoff Alexandria II Parfum, Xerjoff'
+                                              StaticText, 0x111465540, {{28.0, 1123.3}, {43.0, 15.7}}, label: 'Xerjoff'
+                                              Image, 0x111465680, {{77.7, 1149.3}, {45.7, 100.0}}, label: 'Xerjoff Alexandria II Parfum'
+                                            Button, 0x1114657c0, {{197.0, 1111.3}, {169.0, 150.0}}, label: 'New Balance 990V3 Black Tan Made in USA M990BB3 Men's Size 10, New Balance'
+                                              StaticText, 0x111465900, {{209.0, 1123.3}, {81.3, 15.7}}, label: 'New Balance'
+                                              Image, 0x111465a40, {{211.0, 1163.3}, {141.0, 72.0}}, label: 'New Balance 990V3 Black Tan Made in USA M990BB3 Men's Size 10'
+                                            StaticText, 0x111465b80, {{16.0, 1267.3}, {116.7, 33.7}}, label: 'Xerjoff Alexandria II Parfum'
+                                            StaticText, 0x111465cc0, {{197.0, 1267.3}, {169.0, 33.7}}, label: 'New Balance 990V3 Black Tan Made in USA M990BB3 Men's Size 10'
+                                            StaticText, 0x111465e00, {{16.0, 1307.3}, {76.3, 13.3}}, label: '$380 · Redolia'
+                                            StaticText, 0x111465f40, {{197.0, 1307.3}, {34.7, 13.3}}, label: 'Depop'
+                                            StaticText, 0x111466080, {{16.0, 1326.7}, {162.7, 26.3}}, label: 'A warm woody perfume with agarwood, cedar, cinnamon and lavender, resting on amber and a touch of apple. It suits cold weather and evenings out.'
+                                            StaticText, 0x1114661c0, {{197.0, 1326.7}, {167.7, 26.3}}, label: 'A pre-owned Made in USA New Balance 990v3 in black and tan, listed in men's size 10 without its box.'
+                                            StaticText, 0x111466300, {{16.0, 1359.0}, {167.0, 13.3}}, label: 'Like your Xerjoff Fierezza Parfum'
+                                            StaticText, 0x111466440, {{197.0, 1359.0}, {95.3, 13.3}}, label: 'Matches "990v3"'
+                                            Button, 0x111466580, {{16.0, 1378.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1114666c0, {{104.7, 1378.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x111466800, {{197.0, 1378.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x111466940, {{285.7, 1378.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x111466a80, {{16.0, 31478.3}, {350.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x111466bc0, {{107.7, 31494.3}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x111466d00, {{128.2, 31492.3}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x111466e40, {{117.5, 31536.3}, {147.0, 14.3}}, label: 'That's everything for now.'
+                Other, 0x111466f80, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x1114670c0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x111467200, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x111467340, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x111467480, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x1114675c0, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x111467700, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x111467840, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x111467980, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x111467ac0, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x111467c00, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x111467d40, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x111467e80, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x111460000, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x111460140, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                                            Image, 0x111460280, {{403.7, 458.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                                          Button, 0x1114603c0, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'bag.fill', label: 'Finds', value: 32 items
+                                            Image, 0x111460500, {{405.0, 509.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                                          Button, 0x111460640, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                                            Image, 0x111460780, {{400.3, 560.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                                          Button, 0x1114608c0, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                                            Image, 0x111460a00, {{404.3, 609.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                                        Other, 0x111460b40, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x111460c80, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x111460dc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x111460f00, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x111461040, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x111461180, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x1114612c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                          Other, 0x111461400, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x111461540, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x111461680, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x1114617c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x111461900, {{396.0, 444.0}, {44.0, 58.0}}
+                                                  Other, 0x111461a40, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x111461b80, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x111461cc0, {{396.0, 444.0}, {44.0, 58.0}}
+      Other, 0x111461e00, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x111461f40, {{-466.0, -678.0}, {1398.0, 2034.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Other, 0x111462080, {{8.0, 8.0}, {450.0, 670.0}}
+          Other, 0x1114621c0, {{8.0, 8.0}, {450.0, 670.0}}
+          Other, 0x111462300, {{8.0, 8.0}, {450.0, 670.0}}
+            Other, 0x111462440, {{8.0, 8.0}, {450.0, 670.0}}
+              Other, 0x111462580, {{8.0, 8.0}, {450.0, 670.0}}
+                Other, 0x1114626c0, {{8.0, 8.0}, {450.0, 670.0}}
+                  Toolbar, 0x111462800, {{8.0, 8.0}, {450.0, 670.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x111462940, {{8.0, 8.0}, {450.0, 670.0}}
+                  NavigationBar, 0x111462a80, {{8.0, 24.0}, {450.0, 58.0}}, identifier: 'Trending in your world'
+                    StaticText, 0x111462bc0, {{24.0, 37.7}, {177.0, 20.7}}, label: 'Trending in your world'
+                    Other, 0x111462d00, {{312.3, 30.0}, {65.7, 36.0}}
+                      Other, 0x111462e40, {{312.3, 30.0}, {65.7, 36.0}}
+                        Button, 0x111462f80, {{312.3, 30.0}, {65.7, 36.0}}, label: 'Done'
+                  Other, 0x1114630c0, {{8.0, 8.0}, {450.0, 670.0}}
+                    Other, 0x111463200, {{8.0, 8.0}, {450.0, 670.0}}
+                      Other, 0x111463340, {{8.0, 8.0}, {450.0, 670.0}}
+                        Other, 0x111463480, {{8.0, 8.0}, {450.0, 670.0}}
+                          ScrollView, 0x1114635c0, {{8.0, 8.0}, {450.0, 670.0}}
+                            Other, 0x111463700, {{8.0, 8.0}, {450.0, 670.0}}
+                              Other, 0x111463840, {{8.0, 8.0}, {450.0, 114.0}}
+                            Other, 0x111463980, {{8.0, 8.0}, {450.0, 670.0}}
+                            Other, 0x111463ac0, {{8.0, 82.0}, {374.0, 3824.0}}
+                              StaticText, 0x111463c00, {{24.0, 98.0}, {308.0, 38.0}}, label: 'What people into the same things as you are going after this week.'
+                              ScrollView, 0x111463d40, {{24.0, 150.0}, {342.0, 31.7}}
+                                Other, 0x111463e80, {{24.0, 150.0}, {501.0, 31.7}}
+                                  Button, 0x10fbbc000, {{24.0, 150.0}, {41.0, 31.7}}, label: 'All', Selected
+                                  Button, 0x10fbbc140, {{72.0, 150.0}, {77.3, 31.7}}, label: 'Clothing'
+                                  Button, 0x10fbbc280, {{156.3, 150.0}, {98.7, 31.7}}, label: 'Collectibles'
+                                  Button, 0x10fbbc3c0, {{262.0, 150.0}, {88.0, 31.7}}, label: 'Fragrance'
+                                  Button, 0x10fbbc500, {{357.0, 150.0}, {82.3, 31.7}}, label: 'Sneakers'
+                                  Button, 0x10fbbc640, {{446.3, 150.0}, {78.7, 31.7}}, label: 'Watches'
+                              StaticText, 0x10fbbc780, {{24.0, 195.7}, {149.0, 14.3}}, label: 'HOT IN YOUR WORLD'
+                              Button, 0x10fbbc8c0, {{24.0, 224.0}, {342.0, 78.0}}, label: '1, Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White, Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White, $98 · Up There Store, Spotted by 6 scouts'
+                                StaticText, 0x10fbbca00, {{140.0, 237.7}, {177.7, 18.0}}, label: 'Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White'
+                                StaticText, 0x10fbbcb40, {{41.5, 252.8}, {9.0, 20.3}}, label: '1'
+                                Image, 0x10fbbcc80, {{73.0, 250.3}, {52.0, 25.3}}, label: 'Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White'
+                                StaticText, 0x10fbbcdc0, {{140.0, 257.7}, {119.3, 14.3}}, label: '$98 · Up There Store'
+                                Image, 0x10fbbcf00, {{348.7, 257.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbbd040, {{140.0, 274.0}, {121.0, 14.3}}, label: 'Spotted by 6 scouts'
+                              Button, 0x10fbbd180, {{24.0, 316.0}, {342.0, 78.0}}, label: '2, Palms Of Prestige 219, Palms Of Prestige 219, $55 · The Dua Brand, Spotted by 5 scouts'
+                                Image, 0x10fbbd2c0, {{81.3, 329.0}, {35.3, 52.0}}, label: 'Palms Of Prestige 219'
+                                StaticText, 0x10fbbd400, {{140.0, 329.7}, {161.0, 18.0}}, label: 'Palms Of Prestige 219'
+                                StaticText, 0x10fbbd540, {{40.5, 344.8}, {11.0, 20.3}}, label: '2'
+                                StaticText, 0x10fbbd680, {{140.0, 349.7}, {117.0, 14.3}}, label: '$55 · The Dua Brand'
+                                Image, 0x10fbbd7c0, {{348.7, 349.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbbd900, {{140.0, 366.0}, {121.0, 14.3}}, label: 'Spotted by 5 scouts'
+                              Button, 0x10fbbda40, {{24.0, 408.0}, {342.0, 78.0}}, label: '3, Harvest Season, Harvest Season, $160 · Ministry of Scent, Spotted by 5 scouts'
+                                Image, 0x10fbbdb80, {{80.0, 421.0}, {38.0, 52.0}}, label: 'Harvest Season'
+                                StaticText, 0x10fbbdcc0, {{140.0, 421.7}, {115.3, 18.0}}, label: 'Harvest Season'
+                                StaticText, 0x10fbbde00, {{40.3, 436.8}, {11.3, 20.3}}, label: '3'
+                                StaticText, 0x10fbbdf40, {{140.0, 441.7}, {134.7, 14.3}}, label: '$160 · Ministry of Scent'
+                                Image, 0x10fbbe080, {{348.7, 441.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbbe1c0, {{140.0, 458.0}, {121.0, 14.3}}, label: 'Spotted by 5 scouts'
+                              Button, 0x10fbbe300, {{24.0, 500.0}, {342.0, 78.0}}, label: '4, N, Nike Dunk Low Retro PRM - Black / Pink Rise, $68 · Kith, Spotted by 5 scouts'
+                                StaticText, 0x10fbbe440, {{140.0, 513.7}, {178.7, 18.0}}, label: 'Nike Dunk Low Retro PRM - Black / Pink Rise'
+                                StaticText, 0x10fbbe580, {{40.2, 528.8}, {11.7, 20.3}}, label: '4'
+                                StaticText, 0x10fbbe6c0, {{92.7, 528.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x10fbbe800, {{140.0, 533.7}, {55.7, 14.3}}, label: '$68 · Kith'
+                                Image, 0x10fbbe940, {{348.7, 533.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbbea80, {{140.0, 550.0}, {121.0, 14.3}}, label: 'Spotted by 5 scouts'
+                              Button, 0x10fbbebc0, {{24.0, 592.0}, {342.0, 78.0}}, label: '5, S5S, Seiko SSK033 White Dial GMT, $290 · Exquisite Timepieces, Spotted by 4 scouts'
+                                StaticText, 0x10fbbed00, {{140.0, 605.7}, {178.3, 18.0}}, label: 'Seiko SSK033 White Dial GMT'
+                                StaticText, 0x10fbbee40, {{40.3, 620.8}, {11.3, 20.3}}, label: '5'
+                                StaticText, 0x10fbbef80, {{82.5, 620.2}, {33.0, 21.7}}, label: 'S5S'
+                                StaticText, 0x10fbbf0c0, {{140.0, 625.7}, {159.3, 14.3}}, label: '$290 · Exquisite Timepieces'
+                                Image, 0x10fbbf200, {{348.7, 625.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbbf340, {{140.0, 642.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbbf480, {{24.0, 684.0}, {342.0, 78.0}}, label: '6, T, 2026 Tudor Ranger 36mm Stainless Steel M79930-0001, $3,395 · Reference in Time, Spotted by 4 scouts'
+                                StaticText, 0x10fbbf5c0, {{140.0, 697.7}, {179.3, 18.0}}, label: '2026 Tudor Ranger 36mm Stainless Steel M79930-0001'
+                                StaticText, 0x10fbbf700, {{40.2, 712.8}, {11.7, 20.3}}, label: '6'
+                                StaticText, 0x10fbbf840, {{93.7, 712.2}, {10.7, 21.7}}, label: 'T'
+                                StaticText, 0x10fbbf980, {{140.0, 717.7}, {152.7, 14.3}}, label: '$3,395 · Reference in Time'
+                                Image, 0x10fbbfac0, {{348.7, 717.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbbfc00, {{140.0, 734.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbbfd40, {{24.0, 776.0}, {342.0, 78.0}}, label: '7, CW, CARHARTT WIP - Unisex Ravon Knit Jacket Knitwear, $238 · Atelier New York, Spotted by 3 scouts'
+                                StaticText, 0x10fbbfe80, {{140.0, 789.7}, {177.3, 18.0}}, label: 'CARHARTT WIP - Unisex Ravon Knit Jacket Knitwear'
+                                StaticText, 0x10fbc0000, {{40.8, 804.8}, {10.3, 20.3}}, label: '7'
+                                StaticText, 0x10fbc0140, {{84.3, 804.2}, {29.3, 21.7}}, label: 'CW'
+                                StaticText, 0x10fbc0280, {{140.0, 809.7}, {133.7, 14.3}}, label: '$238 · Atelier New York'
+                                Image, 0x10fbc03c0, {{348.7, 809.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc0500, {{140.0, 826.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbc0640, {{24.0, 868.0}, {342.0, 78.0}}, label: '8, N, Air Sunshine Max Pant "Dark Cinder" CPFM145, $632 · Stadium Goods, Spotted by 3 scouts'
+                                StaticText, 0x10fbc0780, {{140.0, 881.7}, {177.7, 18.0}}, label: 'Air Sunshine Max Pant "Dark Cinder" CPFM145'
+                                StaticText, 0x10fbc08c0, {{40.0, 896.8}, {12.0, 20.3}}, label: '8'
+                                StaticText, 0x10fbc0a00, {{92.7, 896.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x10fbc0b40, {{140.0, 901.7}, {127.0, 14.3}}, label: '$632 · Stadium Goods'
+                                Image, 0x10fbc0c80, {{348.7, 901.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc0dc0, {{140.0, 918.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbc0f00, {{24.0, 960.0}, {342.0, 78.0}}, label: '9, P, Pokémon Black Bolt Booster Box - KOREAN, ≈ $64 · Danireon Cards & Games (ships from Canada), Spotted by 2 scouts'
+                                StaticText, 0x10fbc1040, {{140.0, 973.7}, {182.0, 18.0}}, label: 'Pokémon Black Bolt Booster Box - KOREAN'
+                                StaticText, 0x10fbc1180, {{40.2, 988.8}, {11.7, 20.3}}, label: '9'
+                                StaticText, 0x10fbc12c0, {{93.3, 988.2}, {11.3, 21.7}}, label: 'P'
+                                StaticText, 0x10fbc1400, {{140.0, 993.7}, {172.0, 14.3}}, label: '≈ $64 · Danireon Cards & Games (ships from Canada)'
+                                Image, 0x10fbc1540, {{348.7, 993.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc1680, {{140.0, 1010.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x10fbc17c0, {{24.0, 1052.0}, {342.0, 78.0}}, label: '10, TPC, Pitch Black Single Pack Blister, $8 · Gamer's Gauntlet, Spotted by 2 scouts'
+                                StaticText, 0x10fbc1900, {{140.0, 1065.7}, {175.3, 18.0}}, label: 'Pitch Black Single Pack Blister'
+                                StaticText, 0x10fbc1a40, {{35.7, 1080.8}, {20.7, 20.3}}, label: '10'
+                                StaticText, 0x10fbc1b80, {{82.0, 1080.2}, {34.0, 21.7}}, label: 'TPC'
+                                StaticText, 0x10fbc1cc0, {{140.0, 1085.7}, {124.7, 14.3}}, label: '$8 · Gamer's Gauntlet'
+                                Image, 0x10fbc1e00, {{348.7, 1085.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc1f40, {{140.0, 1102.0}, {120.7, 14.3}}, label: 'Spotted by 2 scouts'
+                              Button, 0x10fbc2080, {{24.0, 1144.0}, {342.0, 78.0}}, label: '11, NS, Nike SB Dunk Low Pro Premium "Champagne" Skate Shoes, $130 · Mainland Skate and Surf, Spotted by 5 scouts'
+                                StaticText, 0x10fbc21c0, {{140.0, 1157.7}, {174.0, 18.0}}, label: 'Nike SB Dunk Low Pro Premium "Champagne" Skate Shoes'
+                                StaticText, 0x10fbc2300, {{37.2, 1172.8}, {17.7, 20.3}}, label: '11'
+                                StaticText, 0x10fbc2440, {{87.2, 1172.2}, {23.7, 21.7}}, label: 'NS'
+                                StaticText, 0x10fbc2580, {{140.0, 1177.7}, {176.7, 14.3}}, label: '$130 · Mainland Skate and Surf'
+                                Image, 0x10fbc26c0, {{348.7, 1177.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc2800, {{140.0, 1194.0}, {121.0, 14.3}}, label: 'Spotted by 5 scouts'
+                              Button, 0x10fbc2940, {{24.0, 1236.0}, {342.0, 78.0}}, label: '12, NB, 530 - White/Silver Metallic, $110 · Feature, Spotted by 4 scouts'
+                                StaticText, 0x10fbc2a80, {{140.0, 1249.7}, {179.0, 18.0}}, label: '530 - White/Silver Metallic'
+                                StaticText, 0x10fbc2bc0, {{36.2, 1264.8}, {19.7, 20.3}}, label: '12'
+                                StaticText, 0x10fbc2d00, {{87.0, 1264.2}, {24.0, 21.7}}, label: 'NB'
+                                StaticText, 0x10fbc2e40, {{140.0, 1269.7}, {79.7, 14.3}}, label: '$110 · Feature'
+                                Image, 0x10fbc2f80, {{348.7, 1269.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc30c0, {{140.0, 1286.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc3200, {{24.0, 1328.0}, {342.0, 78.0}}, label: '13, N, Nike G.T. Future 'Wheat' - Wheat/Metallic Copper, $200 · Sneaker Politics, Spotted by 4 scouts'
+                                StaticText, 0x10fbc3340, {{140.0, 1341.7}, {180.0, 18.0}}, label: 'Nike G.T. Future 'Wheat' - Wheat/Metallic Copper'
+                                StaticText, 0x10fbc3480, {{35.8, 1356.8}, {20.3, 20.3}}, label: '13'
+                                StaticText, 0x10fbc35c0, {{92.7, 1356.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x10fbc3700, {{140.0, 1361.7}, {130.3, 14.3}}, label: '$200 · Sneaker Politics'
+                                Image, 0x10fbc3840, {{348.7, 1361.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc3980, {{140.0, 1378.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc3ac0, {{24.0, 1420.0}, {342.0, 78.0}}, label: '14, N, Nike Dunk Low Retro SE - White / Hyper Royal, $60 · Kith, Spotted by 4 scouts'
+                                StaticText, 0x10fbc3c00, {{140.0, 1433.7}, {178.7, 18.0}}, label: 'Nike Dunk Low Retro SE - White / Hyper Royal'
+                                StaticText, 0x10fbc3d40, {{35.7, 1448.8}, {20.7, 20.3}}, label: '14'
+                                StaticText, 0x10fbc3e80, {{92.7, 1448.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x10fbc4000, {{140.0, 1453.7}, {55.7, 14.3}}, label: '$60 · Kith'
+                                Image, 0x10fbc4140, {{348.7, 1453.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc4280, {{140.0, 1470.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc43c0, {{24.0, 1512.0}, {342.0, 78.0}}, label: '15, N, Nike x Street Souk Air Force 1 - Rage Green / White, ≈ $256 · Kith UK, Spotted by 4 scouts'
+                                StaticText, 0x10fbc4500, {{140.0, 1525.7}, {173.3, 18.0}}, label: 'Nike x Street Souk Air Force 1 - Rage Green / White'
+                                StaticText, 0x10fbc4640, {{36.0, 1540.8}, {20.0, 20.3}}, label: '15'
+                                StaticText, 0x10fbc4780, {{92.7, 1540.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x10fbc48c0, {{140.0, 1545.7}, {93.7, 14.3}}, label: '≈ $256 · Kith UK'
+                                Image, 0x10fbc4a00, {{348.7, 1545.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc4b40, {{140.0, 1562.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc4c80, {{24.0, 1604.0}, {342.0, 78.0}}, label: '16, NB, New Balance 983 - Thunder Brown / Tornado, $160 · Kith, Spotted by 4 scouts'
+                                StaticText, 0x10fbc4dc0, {{140.0, 1617.7}, {175.3, 18.0}}, label: 'New Balance 983 - Thunder Brown / Tornado'
+                                StaticText, 0x10fbc4f00, {{35.8, 1632.8}, {20.3, 20.3}}, label: '16'
+                                StaticText, 0x10fbc5040, {{87.0, 1632.2}, {24.0, 21.7}}, label: 'NB'
+                                StaticText, 0x10fbc5180, {{140.0, 1637.7}, {61.0, 14.3}}, label: '$160 · Kith'
+                                Image, 0x10fbc52c0, {{348.7, 1637.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc5400, {{140.0, 1654.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc5540, {{24.0, 1696.0}, {342.0, 78.0}}, label: '17, A, Asics GEL-1130, $110 · ASICS, Spotted by 4 scouts'
+                                StaticText, 0x10fbc5680, {{140.0, 1709.7}, {113.3, 18.0}}, label: 'Asics GEL-1130'
+                                StaticText, 0x10fbc57c0, {{36.5, 1724.8}, {19.0, 20.3}}, label: '17'
+                                StaticText, 0x10fbc5900, {{92.8, 1724.2}, {12.3, 21.7}}, label: 'A'
+                                StaticText, 0x10fbc5a40, {{140.0, 1729.7}, {72.0, 14.3}}, label: '$110 · ASICS'
+                                Image, 0x10fbc5b80, {{348.7, 1729.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc5cc0, {{140.0, 1746.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc5e00, {{24.0, 1788.0}, {342.0, 78.0}}, label: '18, N, Nike Air Zoom Huarache 2K4 "Black/Black", $110 · Sneaker Politics, Spotted by 4 scouts'
+                                StaticText, 0x10fbc5f40, {{140.0, 1801.7}, {182.0, 18.0}}, label: 'Nike Air Zoom Huarache 2K4 "Black/Black"'
+                                StaticText, 0x10fbc6080, {{35.7, 1816.8}, {20.7, 20.3}}, label: '18'
+                                StaticText, 0x10fbc61c0, {{92.7, 1816.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x10fbc6300, {{140.0, 1821.7}, {126.7, 14.3}}, label: '$110 · Sneaker Politics'
+                                Image, 0x10fbc6440, {{348.7, 1821.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc6580, {{140.0, 1838.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc66c0, {{24.0, 1880.0}, {342.0, 78.0}}, label: '19, NB, 530 - Turtledove/Angora/Mushroom/Dark Mushroom, $110 · Feature, Spotted by 4 scouts'
+                                StaticText, 0x10fbc6800, {{140.0, 1893.7}, {179.7, 18.0}}, label: '530 - Turtledove/Angora/Mushroom/Dark Mushroom'
+                                StaticText, 0x10fbc6940, {{35.8, 1908.8}, {20.3, 20.3}}, label: '19'
+                                StaticText, 0x10fbc6a80, {{87.0, 1908.2}, {24.0, 21.7}}, label: 'NB'
+                                StaticText, 0x10fbc6bc0, {{140.0, 1913.7}, {79.7, 14.3}}, label: '$110 · Feature'
+                                Image, 0x10fbc6d00, {{348.7, 1913.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc6e40, {{140.0, 1930.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc6f80, {{24.0, 1972.0}, {342.0, 78.0}}, label: '20, N, Nike Dunk Low Retro - Cave Stone / Pure Platinum / Summit White, $58 · Kith, Spotted by 4 scouts'
+                                StaticText, 0x10fbc70c0, {{140.0, 1985.7}, {175.7, 18.0}}, label: 'Nike Dunk Low Retro - Cave Stone / Pure Platinum / Summit White'
+                                StaticText, 0x10fbc7200, {{34.7, 2000.8}, {22.7, 20.3}}, label: '20'
+                                StaticText, 0x10fbc7340, {{92.7, 2000.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x10fbc7480, {{140.0, 2005.7}, {55.3, 14.3}}, label: '$58 · Kith'
+                                Image, 0x10fbc75c0, {{348.7, 2005.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbc7700, {{140.0, 2022.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbc7840, {{24.0, 2064.0}, {342.0, 78.0}}, label: '21, NS, Nike SB Air Force 1 SE 'City Pack' Skate Shoes, $120 · Mainland Skate and Surf, Spotted by 4 scouts'
+                                StaticText, 0x10fbc7980, {{140.0, 2077.7}, {182.3, 18.0}}, label: 'Nike SB Air Force 1 SE 'City Pack' Skate Shoes'
+                                StaticText, 0x10fbc7ac0, {{36.2, 2092.8}, {19.7, 20.3}}, label: '21'
+                                StaticText, 0x10fbc7c00, {{87.2, 2092.2}, {23.7, 21.7}}, label: 'NS'
+                                StaticText, 0x10fbc7d40, {{140.0, 2097.7}, {176.3, 14.3}}, label: '$120 · Mainland Skate and Surf'
+                                Image, 0x10fbc7e80, {{348.7, 2097.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbcc000, {{140.0, 2114.0}, {121.0, 14.3}}, label: 'Spotted by 4 scouts'
+                              Button, 0x10fbcc140, {{24.0, 2156.0}, {342.0, 78.0}}, label: '22, DDL, Error 448, $33 · The Dua Brand, Spotted by 3 scouts'
+                                StaticText, 0x10fbcc280, {{140.0, 2169.7}, {71.0, 18.0}}, label: 'Error 448'
+                                StaticText, 0x10fbcc3c0, {{35.0, 2184.8}, {22.0, 20.3}}, label: '22'
+                                StaticText, 0x10fbcc500, {{82.0, 2184.2}, {34.0, 21.7}}, label: 'DDL'
+                                StaticText, 0x10fbcc640, {{140.0, 2189.7}, {117.0, 14.3}}, label: '$33 · The Dua Brand'
+                                Image, 0x10fbcc780, {{348.7, 2189.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbcc8c0, {{140.0, 2206.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbcca00, {{24.0, 2248.0}, {342.0, 78.0}}, label: '23, AO, adidas Originals SAMBA OG, ≈ $128 · afew (ships from Europe), Spotted by 3 scouts'
+                                StaticText, 0x10fbccb40, {{140.0, 2261.7}, {180.0, 18.0}}, label: 'adidas Originals SAMBA OG'
+                                StaticText, 0x10fbccc80, {{34.8, 2276.8}, {22.3, 20.3}}, label: '23'
+                                StaticText, 0x10fbccdc0, {{86.7, 2276.2}, {24.7, 21.7}}, label: 'AO'
+                                StaticText, 0x10fbccf00, {{140.0, 2281.7}, {182.3, 14.3}}, label: '≈ $128 · afew (ships from Europe)'
+                                Image, 0x10fbcd040, {{348.7, 2281.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbcd180, {{140.0, 2298.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbcd2c0, {{24.0, 2340.0}, {342.0, 78.0}}, label: '24, SC, QXM606NLH, $330 · Seiko USA, Spotted by 3 scouts'
+                                StaticText, 0x10fbcd400, {{140.0, 2353.7}, {97.0, 18.0}}, label: 'QXM606NLH'
+                                StaticText, 0x10fbcd540, {{34.7, 2368.8}, {22.7, 20.3}}, label: '24'
+                                StaticText, 0x10fbcd680, {{87.3, 2368.2}, {23.3, 21.7}}, label: 'SC'
+                                StaticText, 0x10fbcd7c0, {{140.0, 2373.7}, {99.3, 14.3}}, label: '$330 · Seiko USA'
+                                Image, 0x10fbcd900, {{348.7, 2373.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbcda40, {{140.0, 2390.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbcdb80, {{24.0, 2432.0}, {342.0, 78.0}}, label: '25, Man In Indigo, Man In Indigo, $33 · The Dua Brand, Spotted by 3 scouts'
+                                Image, 0x10fbcdcc0, {{81.3, 2445.0}, {35.3, 52.0}}, label: 'Man In Indigo'
+                                StaticText, 0x10fbcde00, {{140.0, 2445.7}, {98.0, 18.0}}, label: 'Man In Indigo'
+                                StaticText, 0x10fbcdf40, {{34.8, 2460.8}, {22.3, 20.3}}, label: '25'
+                                StaticText, 0x10fbce080, {{140.0, 2465.7}, {117.0, 14.3}}, label: '$33 · The Dua Brand'
+                                Image, 0x10fbce1c0, {{348.7, 2465.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbce300, {{140.0, 2482.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbce440, {{24.0, 2524.0}, {342.0, 78.0}}, label: '26, Sunset Hour Dark Peach by Goldfield & Banks, Sunset Hour Dark Peach by Goldfield & Banks, $240 · Parfums De France, Spotted by 3 scouts'
+                                Image, 0x10fbce580, {{73.0, 2537.0}, {52.0, 52.0}}, label: 'Sunset Hour Dark Peach by Goldfield & Banks'
+                                StaticText, 0x10fbce6c0, {{140.0, 2537.7}, {174.0, 18.0}}, label: 'Sunset Hour Dark Peach by Goldfield & Banks'
+                                StaticText, 0x10fbce800, {{34.7, 2552.8}, {22.7, 20.3}}, label: '26'
+                                StaticText, 0x10fbce940, {{140.0, 2557.7}, {148.3, 14.3}}, label: '$240 · Parfums De France'
+                                Image, 0x10fbcea80, {{348.7, 2557.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbcebc0, {{140.0, 2574.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbced00, {{24.0, 2616.0}, {342.0, 78.0}}, label: '27, DF, Devotion Of Pear, $55 · The Dua Brand, Spotted by 3 scouts'
+                                StaticText, 0x10fbcee40, {{140.0, 2629.7}, {123.3, 18.0}}, label: 'Devotion Of Pear'
+                                StaticText, 0x10fbcef80, {{35.3, 2644.8}, {21.3, 20.3}}, label: '27'
+                                StaticText, 0x10fbcf0c0, {{88.0, 2644.2}, {22.0, 21.7}}, label: 'DF'
+                                StaticText, 0x10fbcf200, {{140.0, 2649.7}, {117.0, 14.3}}, label: '$55 · The Dua Brand'
+                                Image, 0x10fbcf340, {{348.7, 2649.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbcf480, {{140.0, 2666.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbcf5c0, {{24.0, 2708.0}, {342.0, 78.0}}, label: '28, N, Vomero Plus SP x Gyakusou - Black, $169 · Up There Store, Spotted by 3 scouts'
+                                StaticText, 0x10fbcf700, {{140.0, 2721.7}, {182.0, 18.0}}, label: 'Vomero Plus SP x Gyakusou - Black'
+                                StaticText, 0x10fbcf840, {{34.5, 2736.8}, {23.0, 20.3}}, label: '28'
+                                StaticText, 0x10fbcf980, {{92.7, 2736.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x10fbcfac0, {{140.0, 2741.7}, {125.0, 14.3}}, label: '$169 · Up There Store'
+                                Image, 0x10fbcfc00, {{348.7, 2741.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x10fbcfd40, {{140.0, 2758.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x10fbcfe80, {{24.0, 2800.0}, {342.0, 78.0}}, label: '29, CP, Bright Ash 2023 — Creed Aventus Absolu 2023 Alternative Cologne, $29 · CA Perfume, Spotted by 3 scouts'
+                                StaticText, 0x111aac000, {{140.0, 2813.7}, {179.7, 18.0}}, label: 'Bright Ash 2023 — Creed Aventus Absolu 2023 Alternative Cologne'
+                                StaticText, 0x111aac140, {{34.7, 2828.8}, {22.7, 20.3}}, label: '29'
+                                StaticText, 0x111aac280, {{87.3, 2828.2}, {23.3, 21.7}}, label: 'CP'
+                                StaticText, 0x111aac3c0, {{140.0, 2833.7}, {100.7, 14.3}}, label: '$29 · CA Perfume'
+                                Image, 0x111aac500, {{348.7, 2833.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111aac640, {{140.0, 2850.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111aac780, {{24.0, 2892.0}, {342.0, 78.0}}, label: '30, NB, MR993NV, $200 · Up There Store, Spotted by 3 scouts'
+                                StaticText, 0x111aac8c0, {{140.0, 2905.7}, {75.3, 18.0}}, label: 'MR993NV'
+                                StaticText, 0x111aaca00, {{34.5, 2920.8}, {23.0, 20.3}}, label: '30'
+                                StaticText, 0x111aacb40, {{87.0, 2920.2}, {24.0, 21.7}}, label: 'NB'
+                                StaticText, 0x111aacc80, {{140.0, 2925.7}, {126.3, 14.3}}, label: '$200 · Up There Store'
+                                Image, 0x111aacdc0, {{348.7, 2925.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111aacf00, {{140.0, 2942.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111aad040, {{24.0, 2984.0}, {342.0, 78.0}}, label: '31, NB, New Balance 1890A (Dark Night), $140 · Concepts, Spotted by 3 scouts'
+                                StaticText, 0x111aad180, {{140.0, 2997.7}, {181.0, 18.0}}, label: 'New Balance 1890A (Dark Night)'
+                                StaticText, 0x111aad2c0, {{35.8, 3012.8}, {20.3, 20.3}}, label: '31'
+                                StaticText, 0x111aad400, {{87.0, 3012.2}, {24.0, 21.7}}, label: 'NB'
+                                StaticText, 0x111aad540, {{140.0, 3017.7}, {93.0, 14.3}}, label: '$140 · Concepts'
+                                Image, 0x111aad680, {{348.7, 3017.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111aad7c0, {{140.0, 3034.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111aad900, {{24.0, 3076.0}, {342.0, 78.0}}, label: '32, NB, New Balance 204L - Silver Metallic / Garter Snake, $33 · Kith, Spotted by 3 scouts'
+                                StaticText, 0x111aada40, {{140.0, 3089.7}, {178.3, 18.0}}, label: 'New Balance 204L - Silver Metallic / Garter Snake'
+                                StaticText, 0x111aadb80, {{34.8, 3104.8}, {22.3, 20.3}}, label: '32'
+                                StaticText, 0x111aadcc0, {{87.0, 3104.2}, {24.0, 21.7}}, label: 'NB'
+                                StaticText, 0x111aade00, {{140.0, 3109.7}, {55.3, 14.3}}, label: '$33 · Kith'
+                                Image, 0x111aadf40, {{348.7, 3109.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111aae080, {{140.0, 3126.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111aae1c0, {{24.0, 3168.0}, {342.0, 78.0}}, label: '33, N, Nike Ja 4 "Wheat" in Desert Ochre / Baroque Brown, $130 · Oneness, Spotted by 3 scouts'
+                                StaticText, 0x111aae300, {{140.0, 3181.7}, {180.7, 18.0}}, label: 'Nike Ja 4 "Wheat" in Desert Ochre / Baroque Brown'
+                                StaticText, 0x111aae440, {{34.7, 3196.8}, {22.7, 20.3}}, label: '33'
+                                StaticText, 0x111aae580, {{92.7, 3196.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x111aae6c0, {{140.0, 3201.7}, {88.0, 14.3}}, label: '$130 · Oneness'
+                                Image, 0x111aae800, {{348.7, 3201.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111aae940, {{140.0, 3218.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111aaea80, {{24.0, 3260.0}, {342.0, 78.0}}, label: '34, S, HGH005, $525 · Seiko USA, Spotted by 3 scouts'
+                                StaticText, 0x111aaebc0, {{140.0, 3273.7}, {64.0, 18.0}}, label: 'HGH005'
+                                StaticText, 0x111aaed00, {{34.5, 3288.8}, {23.0, 20.3}}, label: '34'
+                                StaticText, 0x111aaee40, {{93.3, 3288.2}, {11.3, 21.7}}, label: 'S'
+                                StaticText, 0x111aaef80, {{140.0, 3293.7}, {99.0, 14.3}}, label: '$525 · Seiko USA'
+                                Image, 0x111aaf0c0, {{348.7, 3293.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111aaf200, {{140.0, 3310.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111aaf340, {{24.0, 3352.0}, {342.0, 78.0}}, label: '35, NB, New Balance 204L (Quicksand), $72 · Concepts, Spotted by 3 scouts'
+                                StaticText, 0x111aaf480, {{140.0, 3365.7}, {180.7, 18.0}}, label: 'New Balance 204L (Quicksand)'
+                                StaticText, 0x111aaf5c0, {{34.7, 3380.8}, {22.7, 20.3}}, label: '35'
+                                StaticText, 0x111aaf700, {{87.0, 3380.2}, {24.0, 21.7}}, label: 'NB'
+                                StaticText, 0x111aaf840, {{140.0, 3385.7}, {86.3, 14.3}}, label: '$72 · Concepts'
+                                Image, 0x111aaf980, {{348.7, 3385.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111aafac0, {{140.0, 3402.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111aafc00, {{24.0, 3444.0}, {342.0, 78.0}}, label: '36, S+F, Calm 100 ml Linen Spray, $13 · Sand + Fog, Spotted by 3 scouts'
+                                StaticText, 0x111aafd40, {{140.0, 3457.7}, {180.0, 18.0}}, label: 'Calm 100 ml Linen Spray'
+                                StaticText, 0x111aafe80, {{34.5, 3472.8}, {23.0, 20.3}}, label: '36'
+                                StaticText, 0x111ab0000, {{83.2, 3472.2}, {31.7, 21.7}}, label: 'S+F'
+                                StaticText, 0x111ab0140, {{140.0, 3477.7}, {95.3, 14.3}}, label: '$13 · Sand + Fog'
+                                Image, 0x111ab0280, {{348.7, 3477.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111ab03c0, {{140.0, 3494.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111ab0500, {{24.0, 3536.0}, {342.0, 78.0}}, label: '37, CW, CARHARTT WIP - Unisex Helston Jacket, $171 · Atelier New York, Spotted by 3 scouts'
+                                StaticText, 0x111ab0640, {{140.0, 3549.7}, {177.3, 18.0}}, label: 'CARHARTT WIP - Unisex Helston Jacket'
+                                StaticText, 0x111ab0780, {{35.2, 3564.8}, {21.7, 20.3}}, label: '37'
+                                StaticText, 0x111ab08c0, {{84.3, 3564.2}, {29.3, 21.7}}, label: 'CW'
+                                StaticText, 0x111ab0a00, {{140.0, 3569.7}, {129.0, 14.3}}, label: '$171 · Atelier New York'
+                                Image, 0x111ab0b40, {{348.7, 3569.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111ab0c80, {{140.0, 3586.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111ab0dc0, {{24.0, 3628.0}, {342.0, 78.0}}, label: '38, N, Nike WMNS Dunk Low - Pearl White / Pale Ivory / Metallic Silver, ≈ $118 · Kith EU (ships from Europe), Spotted by 3 scouts'
+                                StaticText, 0x111ab0f00, {{140.0, 3641.7}, {174.7, 18.0}}, label: 'Nike WMNS Dunk Low - Pearl White / Pale Ivory / Metallic Silver'
+                                StaticText, 0x111ab1040, {{34.3, 3656.8}, {23.3, 20.3}}, label: '38'
+                                StaticText, 0x111ab1180, {{92.7, 3656.2}, {12.7, 21.7}}, label: 'N'
+                                StaticText, 0x111ab12c0, {{140.0, 3661.7}, {177.0, 14.3}}, label: '≈ $118 · Kith EU (ships from Europe)'
+                                Image, 0x111ab1400, {{348.7, 3661.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111ab1540, {{140.0, 3678.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111ab1680, {{24.0, 3720.0}, {342.0, 78.0}}, label: '39, Asics Japan Pro (Graphite Grey/Black), Asics Japan Pro (Graphite Grey/Black), $105 · 510 Skateboarding, Spotted by 3 scouts'
+                                StaticText, 0x111ab17c0, {{140.0, 3733.7}, {176.0, 18.0}}, label: 'Asics Japan Pro (Graphite Grey/Black)'
+                                StaticText, 0x111ab1900, {{34.5, 3748.8}, {23.0, 20.3}}, label: '39'
+                                Image, 0x111ab1a40, {{73.0, 3747.3}, {52.0, 23.3}}, label: 'Asics Japan Pro (Graphite Grey/Black)'
+                                StaticText, 0x111ab1b80, {{140.0, 3753.7}, {144.3, 14.3}}, label: '$105 · 510 Skateboarding'
+                                Image, 0x111ab1cc0, {{348.7, 3753.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111ab1e00, {{140.0, 3770.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                              Button, 0x111ab1f40, {{24.0, 3812.0}, {342.0, 78.0}}, label: '40, A, Asics Gel-Stratus Mc Electric - Indigo/ Silver, $110 · Undefeated, Spotted by 3 scouts'
+                                StaticText, 0x111ab2080, {{140.0, 3825.7}, {181.0, 18.0}}, label: 'Asics Gel-Stratus Mc Electric - Indigo/ Silver'
+                                StaticText, 0x111ab21c0, {{34.2, 3840.8}, {23.7, 20.3}}, label: '40'
+                                StaticText, 0x111ab2300, {{92.8, 3840.2}, {12.3, 21.7}}, label: 'A'
+                                StaticText, 0x111ab2440, {{140.0, 3845.7}, {103.0, 14.3}}, label: '$110 · Undefeated'
+                                Image, 0x111ab2580, {{348.7, 3845.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                StaticText, 0x111ab26c0, {{140.0, 3862.0}, {121.0, 14.3}}, label: 'Spotted by 3 scouts'
+                            Other, 0x111ab2800, {{425.0, 82.0}, {30.0, 570.0}}, label: 'Vertical scroll bar, 7 pages', value: 0%
+                              Other, 0x111ab2940, {{452.0, 85.0}, {3.0, 92.0}}
+                            Other, 0x111ab2a80, {{425.0, 82.0}, {30.0, 570.0}}, label: 'Vertical scroll bar, 7 pages', value: 0%
+                              Other, 0x111ab2bc0, {{452.0, 85.0}, {3.0, 92.0}}
+    Window, 0x111ab2d00, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x111ab2e40, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x111ab2f80, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x107198c80, pid: 9310, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x111ab30c0, pid: 9310, label: 'Baget'
+  }
+)

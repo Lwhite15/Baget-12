@@ -1,0 +1,104 @@
+[01] snap 01-welcome
+[02] snap 02-welcome-scrolled
+[02] tap Have an email account? Sign in
+[03] snap 03-email-sheet
+[04] snap 04-email-filled
+[04] submit at y=395 enabled=true
+[05] snap 05-after-submit
+[05] TIME sign-up to setup 1.2s
+[06] snap 06-setup-1-boxes
+[07] snap 07-setup-1-scout1
+[07] tap keyboard Done (after Scout 1)
+[08] snap 08-setup-1-keyboard-closed
+[08] tap ~Sneakers in size
+[09] snap 09-setup-1-typed
+[09] tap keyboard Done (after Scout 2)
+[10] snap 10-setup-1-ready
+[11] snap 11-setup-4-photos
+[11] tap Skip and build my scouts
+[12] snap 12-setup-5-building
+[12] TIME build squad 10.7s
+[13] snap 13-setup-5-first-hunt
+[14] snap 14-setup-5-wait-45s
+[14] TIME first finds appeared 90.3s
+[15] snap 15-setup-5-end
+[15] tap Not now, see my finds
+[16] snap 16-howto-1
+[16] tap Next
+[17] snap 17-howto-2
+[17] tap Start exploring
+[18] snap 18-today
+[19] snap 19-today-scroll-1
+[20] snap 20-today-scroll-2
+[21] snap 21-today-scroll-3
+[21] TIME scroll to bottom of Today (4 swipes) 21.9s
+[21] bottom button: Check for new picks
+[22] snap 22-today-bottom
+[22] tap Check for new picks
+[23] snap 23-today-bottom-loading
+[23] TIME bottom button finished 16.3s
+[23] stayed at the bottom after the button
+[24] snap 24-today-bottom-after
+[25] snap 25-today-bottom-more
+[26] snap 26-today-pull-up
+[26] TIME pull-up finished 13.0s
+[26] still at the bottom after pull-up
+[26] tap Today
+[27] snap 27-today-back-top
+[27] MISSING Send a new scout
+[27] MISSING Send a new scout
+[28] snap 28-trending-door
+[29] snap 29-trending-all
+[30] snap 30-trending-detail
+[30] tap Send a scout after it
+[31] snap 31-trending-sent
+[31] close via Done
+[31] close via Done
+[31] close via swipe
+[31] PROBLEM: Trending wouldn't close
+[31] tap Today
+[31] MISSING See all
+[31] tap Finds
+[32] snap 32-finds
+[33] snap 33-finds-new
+[34] snap 34-finds-♥ saved
+[35] snap 35-finds-coming soon
+[36] snap 36-finds-all
+[36] tap Grid
+[37] snap 37-finds-grid
+[37] tap Photos
+[38] snap 38-finds-photos
+[38] tap List
+[39] snap 39-finds-mixed-scroll
+[39] MISSING New
+[39] MISSING product card image
+[40] snap 40-finds-after-detail
+[40] tap (forced) Pass
+[41] snap 41-pass-reasons
+[41] MISSING Wrong size
+[41] MISSING Wrong size (this find may not be clothing or shoes)
+[41] close via Close
+[41] tap Scouts
+[42] snap 42-squad
+[42] tap Taste and settings
+[43] snap 43-squad-open
+[44] snap 44-squad-scroll
+[44] tap Friends
+[45] snap 45-friends
+[45] tap ~Notifications
+[46] snap 46-inbox
+[46] close via Done
+[46] tap You: icon, settings and account
+[47] snap 47-profile
+[48] snap 48-profile-baget-icons
+[49] snap 49-profile-scroll-1
+[50] snap 50-profile-scroll-2
+[50] close via Done
+[50] tap Scouts
+[50] MISSING ~Go Pro
+[50] MISSING ~Pro
+[50] tap Today
+[51] snap 51-today-later
+[51] tap Finds
+[52] snap 52-finds-later
+[52] TIME whole session 739.3s

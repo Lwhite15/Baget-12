@@ -1,0 +1,186 @@
+Optional(Attributes: Application, 0x106057480, pid: 9310, label: 'Baget'
+Element subtree:
+ →Application, 0x106057480, pid: 9310, label: 'Baget'
+    Window (Main), 0x106057700, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x1060561c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x106055b80, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x106056a80, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x106057c00, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x106056800, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x106057340, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x106057ac0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x106057d40, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x106056300, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x106055e00, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x1060575c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x106056e40, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x106057e80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106057840, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x106055680, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x106055400, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x106056440, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x106056580, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Button, 0x106056d00, {{16.0, 13.0}, {30.0, 30.0}}, label: 'You: icon, settings and account'
+                                      StaticText, 0x106055900, {{16.0, 13.0}, {30.0, 30.0}}, label: 'CT'
+                                    StaticText, 0x106054140, {{134.7, 15.0}, {26.0, 26.0}}
+                                    StaticText, 0x1060552c0, {{168.5, 14.8}, {59.0, 26.3}}, label: 'Baget'
+                                    StaticText, 0x106056bc0, {{227.5, 14.8}, {6.0, 26.3}}, label: '.'
+                                    Button, 0x1060566c0, {{335.3, 11.0}, {28.7, 27.0}}, label: 'Notifications, 6 unread'
+                                      Image, 0x1060557c0, {{335.3, 18.3}, {17.7, 19.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                      StaticText, 0x106055180, {{354.5, 11.5}, {6.3, 11.0}}, label: '6'
+                                    ScrollView, 0x106057980, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x106057200, {{0.0, -625.0}, {382.0, 4914.0}}
+                                        Other, 0x1060570c0, {{16.0, -621.0}, {350.0, 4885.7}}
+                                          StaticText, 0x106056940, {{16.0, -621.0}, {200.0, 67.3}}, label: 'Good evening, Claude'
+                                          Button, 0x106055cc0, {{294.0, -567.0}, {36.0, 30.0}}, identifier: 'rectangle.portrait', label: 'Swipe cards', Selected
+                                          StaticText, 0x106055a40, {{16.0, -550.7}, {244.7, 15.7}}, label: '2 scouts hunting for you · Friday, Dec 25'
+                                          Button, 0x106054280, {{342.0, -558.0}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x106056f80, {{16.0, -515.0}, {153.3, 24.0}}, label: 'Today's 12 picks'
+                                          Button, 0x106055540, {{293.3, -510.7}, {72.7, 18.0}}, label: 'See as list'
+                                          Other, 0x10719e1c0, {{16.0, -483.0}, {350.0, 4.0}}
+                                          StaticText, 0x10719d400, {{16.0, -467.0}, {350.0, 455.3}}, label: 'No 05 INCENSE EXTRÊME eau de parfum, Tauer Perfumes, Top pick, 1 of 12, from Smoke & Wood Scout, No 05 INCENSE EXTRÊME eau de parfum, Tauer Perfumes, Clear, dry incense smoke with a woody ambergris base. Intense without being heavy, and it holds its smoke all day.'
+                                            StaticText, 0x10719d2c0, {{28.0, -455.0}, {99.7, 15.7}}, label: 'Tauer Perfumes'
+                                            StaticText, 0x10719df40, {{294.7, -452.0}, {52.3, 14.3}}, label: 'Top pick'
+                                            Image, 0x10719d7c0, {{104.0, -429.0}, {174.0, 230.0}}, label: 'No 05 INCENSE EXTRÊME eau de parfum'
+                                            StaticText, 0x10719c280, {{30.0, -175.0}, {39.7, 13.3}}, label: '1 of 12'
+                                            StaticText, 0x10719db80, {{206.3, -175.0}, {145.7, 13.3}}, label: 'from Smoke & Wood Scout'
+                                            StaticText, 0x10719e300, {{30.0, -157.7}, {295.7, 48.0}}, label: 'No 05 INCENSE EXTRÊME eau de parfum'
+                                            StaticText, 0x10719e440, {{30.0, -105.7}, {108.0, 18.0}}, label: 'Tauer Perfumes'
+                                            StaticText, 0x10719c640, {{30.0, -81.7}, {313.3, 58.0}}, label: 'Clear, dry incense smoke with a woody ambergris base. Intense without being heavy, and it holds its smoke all day.'
+                                          Other, 0x10719c000, {{24.8, -443.6}, {332.5, 432.6}}
+                                          Button, 0x10719ea80, {{68.3, 4.3}, {52.0, 52.0}}, identifier: 'xmark', label: 'Pass'
+                                          Button, 0x10719d900, {{136.3, 0.3}, {60.0, 60.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x10719d180, {{212.3, 4.3}, {101.7, 52.0}}, label: 'Check'
+                                            Image, 0x10719f200, {{230.0, 24.7}, {11.7, 11.7}}, identifier: 'arrow.up.right', label: 'Up-Right Diagonal Arrow'
+                                            StaticText, 0x10719f340, {{230.0, 21.3}, {67.8, 18.0}}, label: 'Check'
+                                          StaticText, 0x10719f0c0, {{56.7, 72.3}, {268.7, 14.3}}, label: 'Swipe right to save, left to pass. Tap for details.'
+                                          Button, 0x10719ee40, {{16.0, 106.7}, {268.3, 30.3}}, label: 'Scouts resting · back at 9am, Go 24/7'
+                                            StaticText, 0x10719ebc0, {{39.0, 114.7}, {168.3, 14.3}}, label: 'Scouts resting · back at 9am'
+                                            StaticText, 0x10719ef80, {{220.3, 114.7}, {47.0, 14.3}}, label: 'Go 24/7'
+                                          Button, 0x10719e580, {{16.0, 157.0}, {350.0, 70.0}}, label: 'New scout'
+                                            Image, 0x10719c780, {{42.3, 183.3}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x10719c3c0, {{84.0, 181.8}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x10719cf00, {{342.7, 184.7}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x10719e940, {{16.0, 247.0}, {350.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            Image, 0x10719c500, {{52.3, 260.0}, {21.3, 32.0}}, label: 'Palms Of Prestige 219'
+                                            Image, 0x10719e800, {{67.3, 260.0}, {23.3, 32.0}}, label: 'Harvest Season'
+                                            Image, 0x10719c8c0, {{31.0, 268.3}, {32.0, 15.3}}, label: 'Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White'
+                                            Image, 0x10719cc80, {{111.0, 261.3}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x10719da40, {{127.3, 258.8}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            Image, 0x10719cdc0, {{346.7, 270.7}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x10719d680, {{110.0, 278.8}, {205.0, 14.3}}, label: 'Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White · Spotted by 6 scouts'
+                                          StaticText, 0x10719cb40, {{16.0, 325.0}, {132.3, 25.3}}, label: 'More for you'
+                                          StaticText, 0x10719d540, {{16.0, 362.3}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x10719de00, {{16.0, 388.7}, {350.0, 29.7}}
+                                            Other, 0x10719dcc0, {{16.0, 388.7}, {218.7, 29.7}}
+                                              Button, 0x10719c140, {{16.0, 388.7}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x10719d040, {{61.3, 388.7}, {86.0, 29.7}}, label: 'Fragrance'
+                                              Button, 0x10719e080, {{154.3, 388.7}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x10719ca00, {{16.0, 430.3}, {350.0, 927.0}}
+                                            Button, 0x10719e6c0, {{16.0, 430.3}, {169.0, 150.0}}, label: 'New Balance 990v6 4E Sneaker in Navy Suede | Men Low-Top, Sneakers'
+                                              StaticText, 0x1071a8140, {{28.0, 442.3}, {58.3, 15.7}}, label: 'Sneakers'
+                                              Image, 0x1071aa440, {{30.0, 479.7}, {141.0, 77.3}}, label: 'New Balance 990v6 4E Sneaker in Navy Suede | Men Low-Top'
+                                            Button, 0x1071a9400, {{197.0, 430.3}, {169.0, 150.0}}, label: 'New Balance 990v3 Bodega Here To Stay, New Balance'
+                                              StaticText, 0x1071a9e00, {{209.0, 442.3}, {81.3, 15.7}}, label: 'New Balance'
+                                              Image, 0x1071aaa80, {{222.3, 468.3}, {118.3, 100.0}}, label: 'New Balance 990v3 Bodega Here To Stay'
+                                            StaticText, 0x1071abe80, {{16.0, 586.3}, {163.3, 33.7}}, label: 'New Balance 990v6 4E Sneaker in Navy Suede | Men Low-Top'
+                                            StaticText, 0x1071ab980, {{197.0, 586.3}, {131.7, 33.7}}, label: 'New Balance 990v3 Bodega Here To Stay'
+                                            StaticText, 0x1071abc00, {{16.0, 626.3}, {68.7, 13.3}}, label: '$166 · Simon'
+                                            StaticText, 0x1071a9540, {{197.0, 626.3}, {37.7, 13.3}}, label: 'StockX'
+                                            StaticText, 0x1071a83c0, {{16.0, 645.7}, {163.3, 26.3}}, label: 'A men's low-top sneaker in navy suede, cut in extra-wide 4E width for a roomier fit. It suits people who need more space in the toe and forefoot.'
+                                            StaticText, 0x1071abd40, {{197.0, 645.7}, {166.7, 26.3}}, label: 'Celebrating Bodega's 15th anniversary, this 990v3 combines earthy olive and chocolate brown tones. It is a highly sought-after collaboration known for its premium material quality.'
+                                            StaticText, 0x1071aa580, {{16.0, 678.0}, {152.0, 13.3}}, label: 'Matches "new balance 990"'
+                                            StaticText, 0x1071a9f40, {{197.0, 678.0}, {139.0, 13.3}}, label: 'New to you · New Balance'
+                                            Button, 0x1071a8000, {{16.0, 697.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071a9a40, {{104.7, 697.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071aad00, {{197.0, 697.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071a8640, {{285.7, 697.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071a97c0, {{16.0, 743.3}, {169.0, 150.0}}, label: 'Men's Air Force 1 '07 LV8 Shoes, Sneakers'
+                                              StaticText, 0x1071aae40, {{28.0, 755.3}, {58.3, 15.7}}, label: 'Sneakers'
+                                              Image, 0x1071aa800, {{30.0, 795.0}, {141.0, 72.7}}, label: 'Men's Air Force 1 '07 LV8 Shoes'
+                                            Button, 0x1071a8dc0, {{197.0, 743.3}, {169.0, 150.0}}, label: 'Starlight by Xerjoff, Xerjoff'
+                                              StaticText, 0x1071ab840, {{209.0, 755.3}, {43.0, 15.7}}, label: 'Xerjoff'
+                                              Image, 0x1071ab340, {{231.7, 781.3}, {100.0, 100.0}}, label: 'Starlight by Xerjoff'
+                                            StaticText, 0x1071a88c0, {{16.0, 899.3}, {135.3, 33.7}}, label: 'Men's Air Force 1 '07 LV8 Shoes'
+                                            StaticText, 0x1071abac0, {{197.0, 899.3}, {119.7, 15.7}}, label: 'Starlight by Xerjoff'
+                                            StaticText, 0x1071a8780, {{16.0, 939.3}, {68.0, 13.3}}, label: '$125 · Simon'
+                                            StaticText, 0x1071aa6c0, {{197.0, 939.3}, {137.3, 13.3}}, label: '$250 · Parfums De France'
+                                            StaticText, 0x1071aa940, {{16.0, 958.7}, {168.0, 26.3}}, label: 'Men's sneakers in the Air Force 1 line, a classic everyday shoe for casual wear.'
+                                            StaticText, 0x1071a8500, {{197.0, 958.7}, {167.0, 26.3}}, label: 'A warm, spicy scent with almond, amber and cinnamon, plus a smoky, woody edge. It suits anyone who likes rich, cozy fragrances, men or women.'
+                                            StaticText, 0x1071a8b40, {{16.0, 991.0}, {126.3, 13.3}}, label: 'For your sneakers taste'
+                                            StaticText, 0x1071a9cc0, {{197.0, 991.0}, {106.3, 13.3}}, label: 'New to you · Xerjoff'
+                                            Button, 0x1071aa300, {{16.0, 1010.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071aa080, {{104.7, 1010.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071a9680, {{197.0, 1010.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071ab700, {{285.7, 1010.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071ab5c0, {{16.0, 1056.3}, {169.0, 150.0}}, label: 'Grenadille d'Afrique 100 ml EDP New in Box, Aedes de Venustas'
+                                              StaticText, 0x1071aaf80, {{28.0, 1068.3}, {120.3, 15.7}}, label: 'Aedes de Venustas'
+                                              Image, 0x1071aabc0, {{63.0, 1094.3}, {75.0, 100.0}}, label: 'Grenadille d'Afrique 100 ml EDP New in Box'
+                                            Button, 0x1071a8280, {{197.0, 1056.3}, {169.0, 150.0}}, label: 'C Woody Leather, Osswald NYC (Clive Christian)'
+                                              StaticText, 0x1071aa1c0, {{209.0, 1068.3}, {143.3, 12.7}}, label: 'Osswald NYC (Clive Christian)'
+                                              Image, 0x103227c00, {{261.7, 1094.3}, {39.7, 100.0}}, label: 'C Woody Leather'
+                                            StaticText, 0x103227d40, {{16.0, 1212.3}, {155.7, 33.7}}, label: 'Grenadille d'Afrique 100 ml EDP New in Box'
+                                            StaticText, 0x103227980, {{197.0, 1212.3}, {108.0, 15.7}}, label: 'C Woody Leather'
+                                            StaticText, 0x1032257c0, {{16.0, 1252.3}, {141.7, 13.3}}, label: '$285 · eBay (RichandLuxe)'
+                                            StaticText, 0x103227e80, {{197.0, 1252.3}, {108.3, 13.3}}, label: '$430 · Osswald NYC'
+                                            StaticText, 0x103225900, {{16.0, 1271.7}, {168.7, 26.3}}, label: 'Smoky, dry woods with a bright citrus and mint opening, then incense and ginger, ending in vetiver, sandalwood and cedar. Best for cooler evenings.'
+                                            StaticText, 0x110f7af80, {{197.0, 1271.7}, {168.3, 26.3}}, label: 'A deep, warm woody perfume with a smoky edge from saffron and tobacco, plus leather and amber. It's a cooler-weather, evening scent.'
+                                            StaticText, 0x110f78500, {{16.0, 1304.0}, {165.0, 13.3}}, label: 'New to you · Aedes de Venustas'
+                                            StaticText, 0x110f78000, {{197.0, 1304.0}, {166.7, 13.3}}, label: 'New to you · Osswald NYC (Clive Christian)'
+                                            Button, 0x110f79040, {{16.0, 1323.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110f79e00, {{104.7, 1323.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110f7ad00, {{197.0, 1323.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110f7a1c0, {{285.7, 1323.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x110f78640, {{16.0, 4192.3}, {350.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x110f78140, {{107.7, 4208.3}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x110f7a6c0, {{128.2, 4206.3}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x110f7b340, {{117.5, 4250.3}, {147.0, 14.3}}, label: 'That's everything for now.'
+                Other, 0x110f788c0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x110f78dc0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x110f7a580, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x110f7a440, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x110f7a080, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x110f78f00, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x110f7a800, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x110f78c80, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x110f7ae40, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x110f78a00, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x110f7b840, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x110f7bd40, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x110f7be80, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x110f783c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x110f7b700, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                                            Image, 0x110f79540, {{403.7, 458.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                                          Button, 0x110f7b5c0, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'bag.fill', label: 'Finds', value: 32 items
+                                            Image, 0x110f7a940, {{405.0, 509.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                                          Button, 0x110f7b0c0, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                                            Image, 0x110f78280, {{400.3, 560.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                                          Button, 0x110f7b980, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                                            Image, 0x110f79b80, {{404.3, 609.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                                        Other, 0x110f7b200, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x110f7b480, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x1114a0000, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x1114a0140, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x1114a0280, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x1114a03c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x1114a0500, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x1114a0640, {{396.0, 444.0}, {44.0, 58.0}}
+                                          Other, 0x1114a0780, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x1114a08c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x1114a0a00, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x1114a0b40, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x1114a0c80, {{396.0, 444.0}, {44.0, 58.0}}
+                                                  Other, 0x1114a0dc0, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x1114a0f00, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x1114a1040, {{396.0, 444.0}, {44.0, 58.0}}
+    Window, 0x1114a1180, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x1114a12c0, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x1114a1400, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x106057480, pid: 9310, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1114a1540, pid: 9310, label: 'Baget'
+  }
+)

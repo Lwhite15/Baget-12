@@ -1,0 +1,189 @@
+Optional(Attributes: Application, 0x103227980, pid: 9310, label: 'Baget'
+Element subtree:
+ →Application, 0x103227980, pid: 9310, label: 'Baget'
+    Window (Main), 0x103227c00, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x103227d40, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x103227e80, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x103225900, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x1032257c0, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x106054dc0, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x106055b80, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x106055180, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x106055400, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x1060552c0, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x106055540, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x106055680, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x1060557c0, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x106055900, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x106055a40, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x106055cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x1060561c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x106055e00, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x106056300, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Button, 0x106056580, {{16.0, 13.0}, {30.0, 30.0}}, label: 'You: icon, settings and account'
+                                      StaticText, 0x106056440, {{16.0, 13.0}, {30.0, 30.0}}, label: 'B'
+                                    StaticText, 0x1060566c0, {{134.7, 15.0}, {26.0, 26.0}}
+                                    StaticText, 0x106056800, {{168.5, 14.8}, {59.0, 26.3}}, label: 'Baget'
+                                    StaticText, 0x106056940, {{227.5, 14.8}, {6.0, 26.3}}, label: '.'
+                                    Button, 0x106056bc0, {{335.3, 18.3}, {17.7, 19.7}}, identifier: 'bell.fill', label: 'Notifications, 0 unread'
+                                    ScrollView, 0x106056a80, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x106056d00, {{0.0, 56.0}, {382.0, 4204.0}}
+                                        Other, 0x106056e40, {{16.0, 60.0}, {350.0, 4176.0}}
+                                          StaticText, 0x1060570c0, {{16.0, 60.0}, {186.7, 33.7}}, label: 'Good evening'
+                                          StaticText, 0x106056f80, {{16.0, 96.7}, {245.0, 15.7}}, label: '0 scouts hunting for you · Friday, Dec 25'
+                                          Button, 0x106057200, {{16.0, 132.3}, {350.0, 70.0}}, label: 'New scout'
+                                            Image, 0x106057480, {{42.3, 158.7}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x1060575c0, {{84.0, 157.2}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x106057340, {{342.7, 160.0}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x106057700, {{16.0, 222.3}, {350.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            Image, 0x106057980, {{35.0, 235.3}, {24.0, 32.0}}, label: 'Air Jordan 1 Retro High OG 'Red Suede''
+                                            Image, 0x106057ac0, {{47.0, 240.0}, {32.0, 22.7}}, label: 'Air Jordan 1 Mid 'Black Gum''
+                                            Image, 0x106057840, {{63.0, 243.7}, {32.0, 15.3}}, label: 'New Balance 990v6 Made in USA'
+                                            Image, 0x106057c00, {{111.0, 236.7}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x106057e80, {{127.3, 234.2}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            Image, 0x106057d40, {{346.7, 246.0}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                            StaticText, 0x106054280, {{110.0, 254.2}, {208.3, 14.3}}, label: 'Air Jordan 1 Retro High OG 'Red Suede' · Popular on Baget'
+                                          StaticText, 0x106054140, {{16.0, 300.3}, {132.3, 25.3}}, label: 'More for you'
+                                          StaticText, 0x107198000, {{16.0, 337.7}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x107198140, {{16.0, 364.0}, {350.0, 29.7}}
+                                            Other, 0x107198280, {{16.0, 364.0}, {739.3, 29.7}}
+                                              Button, 0x1071983c0, {{16.0, 364.0}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x107198500, {{61.3, 364.0}, {98.7, 29.7}}, label: 'Accessories'
+                                              Button, 0x107198640, {{167.0, 364.0}, {51.3, 29.7}}, label: 'Cars'
+                                              Button, 0x107198780, {{225.3, 364.0}, {75.3, 29.7}}, label: 'Clothing'
+                                              Button, 0x1071988c0, {{307.7, 364.0}, {96.7, 29.7}}, label: 'Collectibles'
+                                              Button, 0x107198a00, {{411.3, 364.0}, {86.0, 29.7}}, label: 'Fragrance'
+                                              Button, 0x107198b40, {{504.3, 364.0}, {80.0, 29.7}}, label: 'Furniture'
+                                              Button, 0x107198c80, {{591.3, 364.0}, {80.3, 29.7}}, label: 'Sneakers'
+                                              Button, 0x107198dc0, {{678.7, 364.0}, {76.7, 29.7}}, label: 'Watches'
+                                          Other, 0x107198f00, {{16.0, 405.7}, {350.0, 2427.0}}
+                                            Button, 0x107199040, {{16.0, 405.7}, {169.0, 150.0}}, label: 'Amouage Outlands, 100ml, Amouage'
+                                              StaticText, 0x107199180, {{28.0, 417.7}, {60.0, 15.7}}, label: 'Amouage'
+                                              Image, 0x1071992c0, {{78.0, 443.7}, {45.0, 100.0}}, label: 'Amouage Outlands, 100ml'
+                                            Button, 0x107199400, {{197.0, 405.7}, {169.0, 150.0}}, label: 'Air Jordan 1 Retro High OG 'Red Suede', Jordan'
+                                              StaticText, 0x107199540, {{209.0, 417.7}, {44.0, 15.7}}, label: 'Jordan'
+                                              Image, 0x107199680, {{244.0, 443.7}, {75.0, 100.0}}, label: 'Air Jordan 1 Retro High OG 'Red Suede''
+                                            StaticText, 0x1071997c0, {{16.0, 561.7}, {166.7, 15.7}}, label: 'Amouage Outlands, 100ml'
+                                            StaticText, 0x107199900, {{197.0, 561.7}, {169.0, 33.7}}, label: 'Air Jordan 1 Retro High OG 'Red Suede''
+                                            StaticText, 0x107199a40, {{16.0, 601.7}, {100.0, 13.3}}, label: '$404 · Twisted Lily'
+                                            StaticText, 0x107199b80, {{197.0, 601.7}, {99.3, 13.3}}, label: '$180 · Nike SNKRS'
+                                            StaticText, 0x107199cc0, {{16.0, 621.0}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x107199e00, {{197.0, 621.0}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x107199f40, {{16.0, 653.0}, {115.0, 13.3}}, label: 'Something new to try'
+                                            StaticText, 0x10719a080, {{197.0, 653.0}, {115.0, 13.3}}, label: 'Something new to try'
+                                            Button, 0x10719a1c0, {{16.0, 672.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x10719a300, {{104.7, 672.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x10719a440, {{197.0, 672.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x10719a580, {{285.7, 672.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x10719a6c0, {{16.0, 2532.0}, {169.0, 150.0}}, label: 'ASICS, A'
+                                              StaticText, 0x10719a800, {{28.0, 2544.0}, {39.7, 15.7}}, label: 'ASICS'
+                                              StaticText, 0x10719a940, {{28.0, 2622.0}, {27.3, 48.0}}, label: 'A'
+                                            Button, 0x10719aa80, {{16.0, 2532.0}, {169.0, 150.0}}, label: 'Lemaire, L'
+                                              StaticText, 0x10719abc0, {{28.0, 2544.0}, {50.3, 15.7}}, label: 'Lemaire'
+                                              StaticText, 0x10719ad00, {{28.0, 2622.0}, {20.7, 48.0}}, label: 'L'
+                                            Button, 0x10719ae40, {{197.0, 2532.0}, {169.0, 150.0}}, label: 'Frédéric Malle, FM'
+                                              StaticText, 0x10719af80, {{209.0, 2544.0}, {89.7, 15.7}}, label: 'Frédéric Malle'
+                                              StaticText, 0x10719b0c0, {{209.0, 2622.0}, {54.3, 48.0}}, label: 'FM'
+                                            Button, 0x10719b200, {{197.0, 2532.0}, {169.0, 150.0}}, label: 'Jens Risom, JR'
+                                              StaticText, 0x10719b340, {{209.0, 2544.0}, {72.3, 15.7}}, label: 'Jens Risom'
+                                              StaticText, 0x10719b480, {{209.0, 2622.0}, {47.0, 48.0}}, label: 'JR'
+                                            StaticText, 0x10719b5c0, {{16.0, 2688.0}, {138.0, 15.7}}, label: 'ASICS GEL-Kayano 14'
+                                            StaticText, 0x10719b700, {{16.0, 2688.0}, {146.7, 33.7}}, label: 'Lemaire Mini Soft Gear Bag, Black'
+                                            StaticText, 0x10719b840, {{197.0, 2688.0}, {169.0, 33.7}}, label: 'Frédéric Malle Portrait of a Lady, Limited Edition'
+                                            StaticText, 0x10719b980, {{197.0, 2688.0}, {123.0, 33.7}}, label: 'Jens Risom Walnut Lounge Chairs, Pair'
+                                            StaticText, 0x10719bac0, {{16.0, 2728.0}, {87.7, 13.3}}, label: '$160 · JD Sports'
+                                            StaticText, 0x10719bc00, {{16.0, 2728.0}, {88.3, 13.3}}, label: '$1,680 · SSENSE'
+                                            StaticText, 0x10719bd40, {{197.0, 2728.0}, {111.3, 13.3}}, label: '$470 · Frédéric Malle'
+                                            StaticText, 0x10719be80, {{197.0, 2728.0}, {167.3, 13.3}}, label: '$2,795 · Midcentury Warehouse'
+                                            StaticText, 0x10719c000, {{16.0, 2747.3}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x10719c140, {{16.0, 2747.3}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x10719c280, {{197.0, 2747.3}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x10719c3c0, {{197.0, 2747.3}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x10719c500, {{16.0, 2779.3}, {115.0, 13.3}}, label: 'Something new to try'
+                                            StaticText, 0x10719c640, {{16.0, 2779.3}, {115.0, 13.3}}, label: 'Something new to try'
+                                            StaticText, 0x10719c780, {{197.0, 2779.3}, {115.0, 13.3}}, label: 'Something new to try'
+                                            StaticText, 0x10719c8c0, {{197.0, 2779.3}, {115.0, 13.3}}, label: 'Something new to try'
+                                            Button, 0x10719ca00, {{16.0, 2798.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x10719cb40, {{16.0, 2798.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x10719cc80, {{104.7, 2798.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x10719cdc0, {{104.7, 2798.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x10719cf00, {{197.0, 2798.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x10719d040, {{197.0, 2798.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x10719d180, {{285.7, 2798.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x10719d2c0, {{285.7, 2798.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x10719d400, {{16.0, 4163.7}, {350.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x10719d540, {{107.7, 4179.7}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x10719d680, {{128.2, 4177.7}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x10719d7c0, {{117.5, 4221.7}, {147.0, 14.3}}, label: 'That's everything for now.'
+                Other, 0x10719d900, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10719da40, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10719db80, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10719dcc0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10719de00, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10719df40, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10719e080, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x10719e1c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x10719e300, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x10719e440, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x10719e580, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x10719e6c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10719e800, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x10719e940, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x10719ea80, {{396.0, 444.0}, {44.0, 58.0}}, label: 'Today', Selected
+                                            Image, 0x10719ebc0, {{403.7, 458.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                                          Button, 0x10719ed00, {{396.0, 494.0}, {44.0, 58.0}}, label: 'Finds'
+                                            Image, 0x10719ee40, {{405.0, 509.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                                          Button, 0x10719ef80, {{396.0, 544.0}, {44.0, 58.0}}, label: 'Scouts'
+                                            Image, 0x10719f0c0, {{400.3, 560.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                                          Button, 0x10719f200, {{396.0, 594.0}, {44.0, 58.0}}, label: 'Friends'
+                                            Image, 0x10719f340, {{404.3, 609.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                                        Other, 0x10719f480, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10719f5c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x10719f700, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x10719f840, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10719f980, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x10719fac0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x10719fc00, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10719fd40, {{396.0, 444.0}, {44.0, 58.0}}
+                                          Other, 0x10719fe80, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x1071a8000, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x1071a8140, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x1071a8280, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x1071a83c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                                  Other, 0x1071a8500, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x1071a8640, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x1071a8780, {{396.0, 444.0}, {44.0, 58.0}}
+      Other, 0x1071a88c0, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x1071a8a00, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x1071a8b40, {{0.0, 0.0}, {466.0, 678.0}}
+            Button, 0x1071a8c80, {{0.0, 0.0}, {382.0, 360.7}}, label: 'Baget, ., Home, Found for a home with character, Tavola Queen Bed Camila Oyster, A queen bed with a stained walnut frame, rounded edges and an upholstered headboard and footboard in an oyster-toned fabric. CB2 says it draws on California mid, Found on cb2.com'
+              Other, 0x1071a8dc0, {{14.0, 58.0}, {354.0, 3.0}}
+              StaticText, 0x1071a8f00, {{18.0, 73.0}, {55.0, 24.0}}, label: 'Baget'
+              StaticText, 0x1071a9040, {{73.0, 73.0}, {6.0, 24.0}}, label: '.'
+              StaticText, 0x1071a9180, {{319.3, 77.8}, {34.7, 14.3}}, label: 'Home'
+              Image, 0x1071a92c0, {{131.7, 104.0}, {118.7, 118.7}}
+              StaticText, 0x1071a9400, {{26.0, 246.3}, {191.3, 14.3}}, label: 'Found for a home with character'
+              StaticText, 0x1071a9540, {{26.0, 263.6}, {257.7, 20.3}}, label: 'Tavola Queen Bed Camila Oyster'
+              StaticText, 0x1071a9680, {{26.0, 287.0}, {325.7, 30.3}}, label: 'A queen bed with a stained walnut frame, rounded edges and an upholstered headboard and footboard in an oyster-toned fabric. CB2 says it draws on California mid'
+              StaticText, 0x1071a97c0, {{26.0, 321.3}, {97.3, 13.3}}, label: 'Found on cb2.com'
+            ScrollView, 0x1071a9900, {{0.0, 360.7}, {466.0, 317.3}}
+              Other, 0x1071a9a40, {{0.0, 360.7}, {382.0, 330.3}}
+                StaticText, 0x1071a9b80, {{24.0, 380.7}, {309.7, 101.0}}, label: 'Things you'll love. Including ones you didn't know to look for.'
+                StaticText, 0x1071a9cc0, {{24.0, 489.7}, {175.3, 18.0}}, label: 'Your AI personal shopper.'
+                Button, 0x1071a9e00, {{24.0, 527.7}, {334.0, 52.0}}, label: 'Continue with Apple'
+                StaticText, 0x1071a9f40, {{30.5, 591.7}, {321.0, 39.3}}, label: 'Your scouts run on AI from Anthropic and Google. They get what you share with your scouts, never your email. By continuing, you agree to the Terms of Use and Privacy Policy.'
+                  Link, 0x1071aa080, {{180.9, 617.8}, {69.4, 13.0}}, identifier: 'https://shopbaget.com/terms/', label: 'Terms of Use'
+                  Link, 0x1071aa1c0, {{276.1, 617.8}, {72.0, 13.0}}, identifier: 'https://shopbaget.com/privacy/', label: 'Privacy Policy'
+                Button, 0x1071aa300, {{24.0, 643.0}, {334.0, 36.0}}, label: 'Have an email account? Sign in'
+              Other, 0x1071aa440, {{433.0, 360.7}, {30.0, 258.3}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                Other, 0x1071aa580, {{460.0, 363.7}, {3.0, 219.7}}
+              Other, 0x1071aa6c0, {{433.0, 360.7}, {30.0, 258.3}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                Other, 0x1071aa800, {{460.0, 363.7}, {3.0, 219.7}}
+Path to element:
+ →Application, 0x103227980, pid: 9310, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1071aa940, pid: 9310, label: 'Baget'
+  }
+)

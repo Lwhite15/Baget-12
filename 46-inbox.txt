@@ -1,0 +1,186 @@
+Optional(Attributes: Application, 0x1071aa800, pid: 9310, label: 'Baget'
+Element subtree:
+ →Application, 0x1071aa800, pid: 9310, label: 'Baget'
+    Window (Main), 0x1071aaf80, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x1071a8b40, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x1071a8280, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x1071a8000, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x1071aaa80, {{-466.0, -678.0}, {1398.0, 2034.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+          Other, 0x1071a9400, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x1071a8500, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x1071aabc0, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x1071a9a40, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x1071a83c0, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x1071aad00, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x1071abe80, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x1071aa940, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x1071ab700, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x1071a8dc0, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x1071a9f40, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x1071aa080, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x1071abc00, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x1071a97c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x1071aa6c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Button, 0x1071aa440, {{16.0, 13.0}, {30.0, 30.0}}, label: 'You: icon, settings and account'
+                                      StaticText, 0x1071a9680, {{16.0, 13.0}, {30.0, 30.0}}, label: 'CT'
+                                    StaticText, 0x1071a8780, {{134.7, 15.0}, {26.0, 26.0}}
+                                    StaticText, 0x1071ab980, {{168.5, 14.8}, {59.0, 26.3}}, label: 'Baget'
+                                    StaticText, 0x1071ab340, {{227.5, 14.8}, {6.0, 26.3}}, label: '.'
+                                    Button, 0x1071a9540, {{335.3, 11.3}, {28.7, 26.7}}, label: 'Notifications, 7 unread'
+                                      Image, 0x1071aae40, {{335.3, 18.3}, {17.7, 19.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                      StaticText, 0x1071abac0, {{355.2, 11.5}, {5.7, 11.0}}, label: '7'
+                                    ScrollView, 0x1071a8640, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x1071abd40, {{0.0, 56.0}, {382.0, 906.0}}
+                                        StaticText, 0x1071aa580, {{20.0, 56.0}, {125.0, 43.0}}, label: 'Friends'
+                                        StaticText, 0x1071a9e00, {{20.0, 105.0}, {330.7, 18.0}}, label: 'Hunting's better with people who get your taste.'
+                                        Image, 0x1071ab5c0, {{90.3, 183.3}, {13.7, 13.7}}, identifier: 'plus', label: 'Add'
+                                        Image, 0x1071aa300, {{124.3, 183.3}, {13.7, 13.7}}, identifier: 'plus', label: 'Add'
+                                        Image, 0x1071ab840, {{158.0, 183.3}, {13.7, 13.7}}, identifier: 'plus', label: 'Add'
+                                        StaticText, 0x1071a8140, {{40.0, 227.0}, {192.3, 86.7}}, label: 'Bring your crew.
+See who shares your taste.'
+                                        StaticText, 0x1071aa1c0, {{40.0, 319.7}, {290.0, 38.0}}, label: 'When a friend joins, Baget compares your taste and unlocks:'
+                                        Image, 0x1071a9cc0, {{48.3, 384.3}, {13.7, 12.7}}, identifier: 'percent', label: 'Percent Sign'
+                                        StaticText, 0x1071a88c0, {{81.0, 371.7}, {235.3, 38.0}}, label: 'Your taste match how close your styles are'
+                                        Image, 0x10719d900, {{47.3, 425.7}, {16.0, 18.0}}, identifier: 'rectangle.portrait.on.rectangle.portrait.angled.fill', label: 'Portrait Rectangle On Another Portrait Rectangle, Angled, Filled'
+                                        StaticText, 0x10719d040, {{81.0, 425.7}, {215.7, 18.0}}, label: 'Taste Cards swap your style ID'
+                                        Image, 0x10719c780, {{48.7, 467.7}, {13.0, 14.0}}, identifier: 'gift.fill', label: 'Gift'
+                                        StaticText, 0x10719ee40, {{81.0, 465.7}, {228.3, 18.0}}, label: 'Gift radar picks for their birthday'
+                                        Image, 0x10719e300, {{47.7, 511.7}, {14.0, 14.0}}, identifier: 'paperplane.fill', label: 'Send'
+                                        StaticText, 0x10719d180, {{81.0, 499.7}, {235.7, 38.0}}, label: 'Send finds "saw this and thought of you"'
+                                        Button, 0x10719dcc0, {{40.0, 553.7}, {146.0, 44.0}}, label: 'Invite friends'
+                                        Button, 0x10719cdc0, {{196.0, 553.7}, {146.0, 44.0}}, label: 'Add by username'
+                                        StaticText, 0x10719d680, {{63.8, 614.7}, {91.0, 15.7}}, label: 'Your username'
+                                        StaticText, 0x10719d540, {{172.8, 614.7}, {94.0, 15.7}}, label: '@claudetester'
+                                        Button, 0x10719da40, {{284.8, 614.7}, {33.3, 15.7}}, label: 'Copy'
+                                        StaticText, 0x10719e940, {{20.0, 675.3}, {108.0, 25.3}}, label: 'Sent to you'
+                                        StaticText, 0x10719e580, {{86.0, 728.7}, {119.0, 18.0}}, label: 'Nothing here yet'
+                                        Image, 0x10719db80, {{44.0, 746.0}, {19.7, 19.3}}, identifier: 'tray.and.arrow.down.fill', label: 'Inbox'
+                                        StaticText, 0x10719c280, {{86.0, 748.7}, {193.0, 33.7}}, label: 'Friends' finds and picks for you land here.'
+                                        StaticText, 0x10719ea80, {{36.0, 834.3}, {137.7, 20.3}}, label: 'What friends see'
+                                        Button, 0x10719df40, {{317.3, 835.5}, {28.7, 18.0}}, label: 'Edit'
+                                        Image, 0x10719e080, {{50.0, 886.7}, {16.7, 15.3}}, identifier: 'heart', label: 'Love'
+                                        StaticText, 0x10719cf00, {{78.7, 877.7}, {40.0, 18.0}}, label: 'Taste'
+                                        Image, 0x10719d2c0, {{210.3, 886.3}, {11.3, 16.3}}, identifier: 'lock.fill', label: 'Lock'
+                                        StaticText, 0x10719c500, {{234.0, 877.7}, {77.0, 18.0}}, label: 'Purchases'
+                                        StaticText, 0x10719f0c0, {{78.7, 896.7}, {40.0, 14.3}}, label: 'Shared'
+                                        StaticText, 0x10719ef80, {{234.0, 896.7}, {39.3, 14.3}}, label: 'Private'
+                Other, 0x10719de00, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x10719cc80, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10719c140, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10719e6c0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10719d400, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10719c000, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x10719e1c0, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x10719f340, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x10719ebc0, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x10719c640, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x10719c3c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x10719e800, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x10719d7c0, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x10719e440, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x10719cb40, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'sun.max.fill', label: 'Today'
+                                            Image, 0x10719ca00, {{403.7, 458.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                                          Button, 0x10719c8c0, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'bag.fill', label: 'Finds', value: 33 items
+                                            Image, 0x103227e80, {{405.0, 509.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                                          Button, 0x103227c00, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                                            Image, 0x103227980, {{400.3, 560.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                                          Button, 0x103225900, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'heart.circle.fill', label: 'Friends', Selected
+                                            Image, 0x1032257c0, {{404.3, 609.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                                        Other, 0x1114a0b40, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x110f7b5c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x110f7a440, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x110f79e00, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x110f78a00, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x110f783c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x110f7b840, {{396.0, 594.0}, {44.0, 58.0}}
+                                          Other, 0x110f7a940, {{396.0, 594.0}, {44.0, 58.0}}
+                                            Other, 0x110f78000, {{396.0, 594.0}, {44.0, 58.0}}
+                                            Other, 0x110f7a080, {{396.0, 594.0}, {44.0, 58.0}}
+                                              Other, 0x110f7b200, {{396.0, 594.0}, {44.0, 58.0}}
+                                                Other, 0x110f78140, {{396.0, 594.0}, {44.0, 58.0}}
+                                                  Other, 0x110f7b340, {{396.0, 594.0}, {44.0, 58.0}}
+                                                Other, 0x110f7a800, {{396.0, 594.0}, {44.0, 58.0}}
+                                              Other, 0x110f7b700, {{396.0, 594.0}, {44.0, 58.0}}
+      Other, 0x110f7af80, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x110f78280, {{-466.0, -678.0}, {1398.0, 2034.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Other, 0x110f7b480, {{8.0, 8.0}, {450.0, 670.0}}
+          Other, 0x110f78dc0, {{8.0, 8.0}, {450.0, 670.0}}
+          Other, 0x110f79b80, {{8.0, 8.0}, {450.0, 670.0}}
+            Other, 0x110f78640, {{8.0, 8.0}, {450.0, 670.0}}
+              Other, 0x110f7a580, {{8.0, 8.0}, {450.0, 670.0}}
+                Other, 0x110f78f00, {{8.0, 8.0}, {450.0, 670.0}}
+                  Toolbar, 0x110f7ae40, {{8.0, 8.0}, {450.0, 670.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x110f7be80, {{8.0, 8.0}, {450.0, 670.0}}
+                      Other, 0x110f7ad00, {{8.0, 8.0}, {450.0, 670.0}}
+                        Other, 0x110f7bd40, {{8.0, 8.0}, {450.0, 670.0}}
+                          Other, 0x110f78500, {{8.0, 8.0}, {0.0, 0.0}}
+                            Other, 0x110f7a1c0, {{394.0, 174.0}, {48.0, 48.0}}
+                              Other, 0x110f78c80, {{394.0, 174.0}, {48.0, 48.0}}
+                                Other, 0x110f79540, {{399.0, 179.0}, {38.0, 38.0}}
+                                  Other, 0x111460000, {{399.0, 179.0}, {38.0, 38.0}}
+                                    Button, 0x111460140, {{399.0, 179.0}, {38.0, 38.0}}, label: 'Done'
+                  NavigationBar, 0x111460280, {{8.0, 24.0}, {450.0, 58.0}}, identifier: 'Notifications'
+                    Other, 0x1114603c0, {{28.0, 30.0}, {124.3, 36.0}}
+                      Other, 0x111460500, {{28.0, 30.0}, {124.3, 36.0}}
+                        Button, 0x111460640, {{28.0, 30.0}, {124.3, 36.0}}, label: 'Mark all read'
+                    StaticText, 0x111460780, {{168.3, 37.7}, {101.3, 20.7}}, label: 'Notifications'
+                  Other, 0x1114608c0, {{8.0, 8.0}, {450.0, 670.0}}
+                    Other, 0x111460a00, {{8.0, 8.0}, {450.0, 670.0}}
+                      Other, 0x111460b40, {{8.0, 8.0}, {450.0, 670.0}}
+                        Other, 0x111460c80, {{8.0, 8.0}, {450.0, 670.0}}
+                          SegmentedControl, 0x111460dc0, {{24.0, 92.0}, {342.0, 31.0}}
+                            Button, 0x111460f00, {{24.0, 92.0}, {171.0, 32.0}}, label: 'Inbox', Selected
+                            Button, 0x111461040, {{195.0, 92.0}, {171.0, 32.0}}, label: 'Background and alerts'
+                          ScrollView, 0x111461180, {{8.0, 133.0}, {450.0, 545.0}}
+                            Other, 0x1114612c0, {{8.0, 133.0}, {374.0, 869.0}}
+                              Other, 0x111461400, {{24.0, 133.0}, {342.0, 844.7}}
+                                Button, 0x111461540, {{24.0, 133.0}, {342.0, 60.7}}, label: 'Earth Tone Kicks, 2m, Noted. More Nike coming up.'
+                                  StaticText, 0x111461680, {{36.0, 145.0}, {36.0, 36.0}}, label: '👟'
+                                  StaticText, 0x1114617c0, {{83.0, 145.0}, {105.3, 15.7}}, label: 'Earth Tone Kicks'
+                                  StaticText, 0x111461900, {{337.3, 146.2}, {16.7, 13.3}}, label: '2m'
+                                  StaticText, 0x111461a40, {{83.0, 163.7}, {199.7, 18.0}}, label: 'Noted. More Nike coming up.'
+                                Button, 0x111461b80, {{24.0, 203.7}, {342.0, 100.7}}, label: 'Smoke & Wood Scout, 6m · held for morning, Claude, Tauer's Incense Extrême is in stock on the brand site for CHF 155. Ships to the US.'
+                                  StaticText, 0x111461cc0, {{36.0, 215.7}, {36.0, 36.0}}, label: '🧴'
+                                  StaticText, 0x111461e00, {{83.0, 215.7}, {135.3, 15.7}}, label: 'Smoke & Wood Scout'
+                                  StaticText, 0x111461f40, {{241.0, 216.8}, {113.0, 13.3}}, label: '6m · held for morning'
+                                  StaticText, 0x111462080, {{83.0, 234.3}, {258.7, 58.0}}, label: 'Claude, Tauer's Incense Extrême is in stock on the brand site for CHF 155. Ships to the US.'
+                                Button, 0x1114621c0, {{24.0, 314.3}, {342.0, 100.7}}, label: 'Smoke & Wood Scout, 6m · held for morning, Black Afgano extrait, 1 oz, brand new, listed on eBay. Dark smoky resin from Nasomatto.'
+                                  StaticText, 0x111462300, {{36.0, 326.3}, {36.0, 36.0}}, label: '🧴'
+                                  StaticText, 0x111462440, {{83.0, 326.3}, {135.3, 15.7}}, label: 'Smoke & Wood Scout'
+                                  StaticText, 0x111462580, {{241.0, 327.5}, {113.0, 13.3}}, label: '6m · held for morning'
+                                  StaticText, 0x1114626c0, {{83.0, 345.0}, {261.0, 58.0}}, label: 'Black Afgano extrait, 1 oz, brand new, listed on eBay. Dark smoky resin from Nasomatto.'
+                                Button, 0x111462800, {{24.0, 425.0}, {342.0, 100.7}}, label: 'Earth Tone Kicks, 6m · held for morning, Joe Freshgoods 990v3 Made in USA, used pairs from $130 on GOAT. Brown suede over blue mesh.'
+                                  StaticText, 0x111462940, {{36.0, 437.0}, {36.0, 36.0}}, label: '👟'
+                                  StaticText, 0x111462a80, {{83.0, 437.0}, {105.3, 15.7}}, label: 'Earth Tone Kicks'
+                                  StaticText, 0x111462bc0, {{241.0, 438.2}, {113.0, 13.3}}, label: '6m · held for morning'
+                                  StaticText, 0x111462d00, {{83.0, 455.7}, {264.0, 58.0}}, label: 'Joe Freshgoods 990v3 Made in USA, used pairs from $130 on GOAT. Brown suede over blue mesh.'
+                                Button, 0x111462e40, {{24.0, 535.7}, {342.0, 100.7}}, label: 'Earth Tone Kicks, 6m · held for morning, JJJJound 990v3 Made in USA in olive. Used pairs from $174 on GOAT, new is $297.'
+                                  StaticText, 0x111462f80, {{36.0, 547.7}, {36.0, 36.0}}, label: '👟'
+                                  StaticText, 0x1114630c0, {{83.0, 547.7}, {105.3, 15.7}}, label: 'Earth Tone Kicks'
+                                  StaticText, 0x111463200, {{241.0, 548.8}, {113.0, 13.3}}, label: '6m · held for morning'
+                                  StaticText, 0x111463340, {{83.0, 566.3}, {267.0, 58.0}}, label: 'JJJJound 990v3 Made in USA in olive. Used pairs from $174 on GOAT, new is $297.'
+                                Button, 0x111463480, {{24.0, 646.3}, {342.0, 160.7}}, label: 'Smoke & Wood Scout, 7m, Hey Claude, Smoke & Wood Scout here. I'll sniff out niche woody, smoky fragrances with dark, dry character, steering clear of anything sugary. I'm searching now; my first finds usually land within a few minutes.'
+                                  StaticText, 0x1114635c0, {{36.0, 658.3}, {36.0, 36.0}}, label: '🧴'
+                                  StaticText, 0x111463700, {{83.0, 658.3}, {135.3, 15.7}}, label: 'Smoke & Wood Scout'
+                                  StaticText, 0x111463840, {{338.0, 659.5}, {16.0, 13.3}}, label: '7m'
+                                  StaticText, 0x111463980, {{83.0, 677.0}, {260.7, 118.0}}, label: 'Hey Claude, Smoke & Wood Scout here. I'll sniff out niche woody, smoky fragrances with dark, dry character, steering clear of anything sugary. I'm searching now; my first finds usually land within a few minutes.'
+                                Button, 0x111463ac0, {{24.0, 817.0}, {342.0, 160.7}}, label: 'Earth Tone Kicks, 7m, Hey Claude, Earth Tone Kicks here. I'll hunt size 10.5 New Balance 990s and Salomon trail runners in earthy colors, no Jordans in sight. I'm searching now; my first finds usually land within a few minutes.'
+                                  StaticText, 0x111463c00, {{36.0, 829.0}, {36.0, 36.0}}, label: '👟'
+                                  StaticText, 0x111463d40, {{83.0, 829.0}, {105.3, 15.7}}, label: 'Earth Tone Kicks'
+                                  StaticText, 0x111463e80, {{338.0, 830.2}, {16.0, 13.3}}, label: '7m'
+                                  StaticText, 0x111ab0000, {{83.0, 847.7}, {270.3, 118.0}}, label: 'Hey Claude, Earth Tone Kicks here. I'll hunt size 10.5 New Balance 990s and Salomon trail runners in earthy colors, no Jordans in sight. I'm searching now; my first finds usually land within a few minutes.'
+                            Other, 0x111ab0140, {{425.0, 133.0}, {30.0, 519.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x111ab0280, {{452.0, 136.0}, {3.0, 294.7}}
+                            Other, 0x111ab03c0, {{425.0, 133.0}, {30.0, 519.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x111ab0500, {{452.0, 136.0}, {3.0, 294.7}}
+    Window, 0x111ab0640, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x111ab0780, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x111ab08c0, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x1071aa800, pid: 9310, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x111ab0a00, pid: 9310, label: 'Baget'
+  }
+)

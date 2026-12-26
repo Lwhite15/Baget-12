@@ -1,0 +1,167 @@
+Optional(Attributes: Application, 0x10719c280, pid: 9310, label: 'Baget'
+Element subtree:
+ →Application, 0x10719c280, pid: 9310, label: 'Baget'
+    Window (Main), 0x10719e1c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10719d2c0, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x10719df40, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x10719d7c0, {{0.0, 0.0}, {466.0, 678.0}}
+          Other, 0x10719c8c0, {{0.0, 0.0}, {466.0, 678.0}}
+            Other, 0x10719cc80, {{0.0, 0.0}, {466.0, 678.0}}
+              Other, 0x10719da40, {{0.0, 0.0}, {466.0, 678.0}}
+                Other, 0x10719cdc0, {{0.0, 0.0}, {466.0, 678.0}}
+                  Other, 0x10719cb40, {{0.0, 0.0}, {466.0, 678.0}}
+                    Other, 0x10719d680, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x10719e940, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x10719d040, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x10719d540, {{0.0, 0.0}, {466.0, 678.0}}
+                            Toolbar, 0x10719c140, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10719e080, {{0.0, 0.0}, {466.0, 678.0}}
+                            Other, 0x10719dcc0, {{0.0, 0.0}, {466.0, 678.0}}
+                              Other, 0x10719de00, {{0.0, 0.0}, {466.0, 678.0}}
+                                Other, 0x10719e6c0, {{0.0, 0.0}, {466.0, 678.0}}
+                                  Other, 0x10719ca00, {{0.0, 0.0}, {466.0, 678.0}}
+                                    Button, 0x1060561c0, {{16.0, 13.0}, {30.0, 30.0}}, label: 'You: icon, settings and account'
+                                      StaticText, 0x106054140, {{16.0, 13.0}, {30.0, 30.0}}, label: 'CT'
+                                    StaticText, 0x106057e80, {{134.7, 15.0}, {26.0, 26.0}}
+                                    StaticText, 0x106055900, {{168.5, 14.8}, {59.0, 26.3}}, label: 'Baget'
+                                    StaticText, 0x106056d00, {{227.5, 14.8}, {6.0, 26.3}}, label: '.'
+                                    Button, 0x106056940, {{335.3, 11.0}, {28.7, 27.0}}, label: 'Notifications, 6 unread'
+                                      Image, 0x106055180, {{335.3, 18.3}, {17.7, 19.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                      StaticText, 0x1060566c0, {{354.5, 11.5}, {6.3, 11.0}}, label: '6'
+                                    ScrollView, 0x106055cc0, {{0.0, 0.0}, {466.0, 678.0}}
+                                      Other, 0x106055a40, {{0.0, -4270.0}, {382.0, 4914.0}}
+                                        Other, 0x106054280, {{16.0, -3320.0}, {350.0, 3939.7}}
+                                          StaticText, 0x106055540, {{16.0, -3320.0}, {132.3, 25.3}}, label: 'More for you'
+                                          StaticText, 0x106056f80, {{16.0, -3282.7}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x106055400, {{16.0, -3256.3}, {350.0, 29.7}}
+                                            Other, 0x106056440, {{16.0, -3256.3}, {218.7, 29.7}}
+                                              Button, 0x106055b80, {{16.0, -3256.3}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x106054dc0, {{61.3, -3256.3}, {86.0, 29.7}}, label: 'Fragrance'
+                                              Button, 0x106057700, {{154.3, -3256.3}, {80.3, 29.7}}, label: 'Sneakers'
+                                          Other, 0x106056a80, {{16.0, -710.7}, {350.0, 1240.0}}
+                                            Button, 0x106057c00, {{16.0, -710.7}, {169.0, 150.0}}, label: 'Wonderoud, Comme des Garçons'
+                                              StaticText, 0x106056800, {{28.0, -698.7}, {130.7, 15.7}}, label: 'Comme des Garçons'
+                                              Image, 0x106057340, {{71.3, -672.7}, {58.3, 100.0}}, label: 'Wonderoud'
+                                            Button, 0x106057ac0, {{197.0, -710.7}, {169.0, 150.0}}, label: 'Neroli Portofino by Tom Ford, Tom Ford'
+                                              StaticText, 0x106057d40, {{209.0, -698.7}, {59.0, 15.7}}, label: 'Tom Ford'
+                                              Image, 0x106056300, {{231.7, -672.7}, {100.0, 100.0}}, label: 'Neroli Portofino by Tom Ford'
+                                            StaticText, 0x106055e00, {{16.0, -554.7}, {73.0, 15.7}}, label: 'Wonderoud'
+                                            StaticText, 0x1060575c0, {{197.0, -554.7}, {121.7, 33.7}}, label: 'Neroli Portofino by Tom Ford'
+                                            StaticText, 0x106056e40, {{16.0, -514.7}, {96.0, 13.3}}, label: '$160 · Luckyscent'
+                                            StaticText, 0x106055680, {{197.0, -514.7}, {138.0, 13.3}}, label: '$460 · Parfums De France'
+                                            StaticText, 0x106056580, {{16.0, -495.3}, {166.0, 26.3}}, label: 'A woody oud scent with cedar and soft sweetness, quiet and calm rather than loud. It's a good all-day pick for cooler months.'
+                                            StaticText, 0x106057980, {{197.0, -495.3}, {169.0, 26.3}}, label: 'A fresh, citrusy perfume with bergamot and lavender, softened by amber and hints of almond and leather. Main notes: almond, amber, bergamot, lavender, leather.'
+                                            StaticText, 0x106057200, {{16.0, -463.0}, {164.7, 13.3}}, label: 'New to you · Comme des Garçons'
+                                            StaticText, 0x1060570c0, {{197.0, -463.0}, {120.0, 13.3}}, label: 'New to you · Tom Ford'
+                                            Button, 0x1060557c0, {{16.0, -443.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106056bc0, {{104.7, -443.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1060552c0, {{197.0, -443.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x106057840, {{285.7, -443.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071a8140, {{16.0, -397.7}, {169.0, 150.0}}, label: 'Wildly Fig, Regime des Fleurs'
+                                              StaticText, 0x1071aa440, {{28.0, -385.7}, {115.7, 15.7}}, label: 'Regime des Fleurs'
+                                              Image, 0x1071a9e00, {{77.3, -359.7}, {46.3, 100.0}}, label: 'Wildly Fig'
+                                            Button, 0x1071aaa80, {{197.0, -397.7}, {169.0, 150.0}}, label: 'C Woody Leather Eau de Parfum, Clive Christian'
+                                              StaticText, 0x1071a9400, {{209.0, -385.7}, {91.7, 15.7}}, label: 'Clive Christian'
+                                              Image, 0x1071abe80, {{231.7, -359.7}, {100.0, 100.0}}, label: 'C Woody Leather Eau de Parfum'
+                                            StaticText, 0x1071ab980, {{16.0, -241.7}, {61.7, 15.7}}, label: 'Wildly Fig'
+                                            StaticText, 0x1071a83c0, {{197.0, -241.7}, {138.0, 33.7}}, label: 'C Woody Leather Eau de Parfum'
+                                            StaticText, 0x1071abc00, {{16.0, -201.7}, {60.0, 13.3}}, label: 'Luckyscent'
+                                            StaticText, 0x1071a9540, {{197.0, -201.7}, {108.3, 13.3}}, label: '$430 · Osswald NYC'
+                                            StaticText, 0x1071a9f40, {{16.0, -182.3}, {162.7, 26.3}}, label: 'A bright, green fragrance opening with tart citrus and spice, softening into a creamy fig and pistachio heart.'
+                                            StaticText, 0x1071abd40, {{197.0, -182.3}, {168.7, 26.3}}, label: 'A deep, warm woody perfume that features a signature smoky leather accord enhanced by saffron. It is rich, assertive, and lasts a long time on the skin.'
+                                            StaticText, 0x1071aa580, {{16.0, -150.0}, {168.3, 13.3}}, label: 'New to you · Regime des Fleurs'
+                                            StaticText, 0x1071a8000, {{197.0, -150.0}, {147.7, 13.3}}, label: 'New to you · Clive Christian'
+                                            Button, 0x1071a9a40, {{16.0, -130.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071aad00, {{104.7, -130.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071a8640, {{197.0, -130.7}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071aae40, {{285.7, -130.7}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071aa800, {{16.0, -84.7}, {169.0, 150.0}}, label: 'London Black Edition by Widian, Widian'
+                                              StaticText, 0x1071a97c0, {{28.0, -72.7}, {43.3, 15.7}}, label: 'Widian'
+                                              Image, 0x1071ab840, {{69.7, -46.7}, {61.7, 100.0}}, label: 'London Black Edition by Widian'
+                                            Button, 0x1071ab340, {{197.0, -84.7}, {169.0, 150.0}}, label: 'Floraïku AO Eau de Parfum, Floraïku'
+                                              StaticText, 0x1071a8dc0, {{209.0, -72.7}, {50.7, 15.7}}, label: 'Floraïku'
+                                              Image, 0x1071a88c0, {{252.0, -46.7}, {59.0, 100.0}}, label: 'Floraïku AO Eau de Parfum'
+                                            StaticText, 0x1071abac0, {{16.0, 71.3}, {135.7, 33.7}}, label: 'London Black Edition by Widian'
+                                            StaticText, 0x1071aa940, {{197.0, 71.3}, {168.0, 15.7}}, label: 'Floraïku AO Eau de Parfum'
+                                            StaticText, 0x1071a8780, {{16.0, 111.3}, {136.0, 13.3}}, label: '$415 · Parfums De France'
+                                            StaticText, 0x1071aa6c0, {{197.0, 111.3}, {76.3, 13.3}}, label: '$395 · Redolia'
+                                            StaticText, 0x1071a9cc0, {{16.0, 130.7}, {168.7, 26.3}}, label: 'A dark, woody perfume for men with leather, oud, patchouli, musk and lily of the valley notes, plus a touch of pink pepper.'
+                                            StaticText, 0x1071a8500, {{197.0, 130.7}, {167.3, 26.3}}, label: 'A fruity floral perfume for everyday daytime wear. Listed notes include blackcurrant, fig, jasmine sambac, and a touch of amber and incense.'
+                                            StaticText, 0x1071a8b40, {{16.0, 163.0}, {106.7, 13.3}}, label: 'New to you · Widian'
+                                            StaticText, 0x1071aa300, {{197.0, 163.0}, {112.7, 13.3}}, label: 'New to you · Floraïku'
+                                            Button, 0x1071aa080, {{16.0, 182.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071a9680, {{104.7, 182.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071ab700, {{197.0, 182.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x1071aaf80, {{285.7, 182.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1071aabc0, {{16.0, 228.3}, {169.0, 150.0}}, label: 'Uguisu by ONE DAY, ONE DAY'
+                                              StaticText, 0x1071ab5c0, {{28.0, 240.3}, {57.3, 15.7}}, label: 'ONE DAY'
+                                              Image, 0x1071aa1c0, {{76.0, 266.3}, {49.0, 100.0}}, label: 'Uguisu by ONE DAY'
+                                            Button, 0x1071a8280, {{197.0, 228.3}, {169.0, 150.0}}, label: 'Pomelo Malindi, New Notes'
+                                              StaticText, 0x103227c00, {{209.0, 240.3}, {68.7, 15.7}}, label: 'New Notes'
+                                              Image, 0x103227d40, {{231.7, 266.3}, {99.7, 100.0}}, label: 'Pomelo Malindi'
+                                            StaticText, 0x103227980, {{16.0, 384.3}, {123.7, 15.7}}, label: 'Uguisu by ONE DAY'
+                                            StaticText, 0x103225900, {{197.0, 384.3}, {96.0, 15.7}}, label: 'Pomelo Malindi'
+                                            StaticText, 0x1032257c0, {{16.0, 424.3}, {95.0, 13.3}}, label: '$175 · Luckyscent'
+                                            StaticText, 0x103227e80, {{197.0, 424.3}, {108.0, 13.3}}, label: '$200 · Osswald NYC'
+                                            StaticText, 0x110f7b200, {{16.0, 443.7}, {169.0, 26.3}}, label: 'An independent niche fragrance that balances bright, airy elements with grounded woody undertones. Designed for those who appreciate understated, artistic compositions.'
+                                            StaticText, 0x110f78000, {{197.0, 443.7}, {163.7, 26.3}}, label: 'A vibrant, energizing blend of sun-drenched pomelo and crisp citrus zest balanced by a grounded, sophisticated woody base.'
+                                            StaticText, 0x110f7af80, {{16.0, 476.0}, {118.7, 13.3}}, label: 'New to you · ONE DAY'
+                                            StaticText, 0x110f78500, {{197.0, 476.0}, {128.3, 13.3}}, label: 'New to you · New Notes'
+                                            Button, 0x110f79040, {{16.0, 495.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110f79e00, {{104.7, 495.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x110f7ad00, {{197.0, 495.3}, {80.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x110f7a1c0, {{285.7, 495.3}, {80.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x110f78140, {{16.0, 547.3}, {350.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x110f7a6c0, {{107.7, 563.3}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x110f78640, {{128.2, 561.3}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x110f7b340, {{117.5, 605.3}, {147.0, 14.3}}, label: 'That's everything for now.'
+                                    Button, 0x110f7be80, {{318.0, 584.0}, {46.0, 46.0}}, identifier: 'arrow.up', label: 'Back to top'
+                Other, 0x110f79540, {{0.0, 0.0}, {466.0, 678.0}}
+                  Toolbar, 0x110f7b700, {{0.0, 0.0}, {466.0, 678.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x110f7a940, {{0.0, 0.0}, {466.0, 678.0}}
+                      Other, 0x110f7b0c0, {{0.0, 0.0}, {466.0, 678.0}}
+                        Other, 0x110f7b5c0, {{0.0, 0.0}, {466.0, 678.0}}
+                          Other, 0x110f78280, {{0.0, 0.0}, {0.0, 0.0}}
+                            Other, 0x110f783c0, {{394.0, 442.0}, {48.0, 212.0}}
+                              Other, 0x110f79b80, {{394.0, 442.0}, {48.0, 212.0}}
+                                Other, 0x110f7b980, {{394.0, 442.0}, {48.0, 212.0}}
+                                  Other, 0x110f7ae40, {{394.0, 442.0}, {48.0, 212.0}}
+                                    Other, 0x110f78a00, {{394.0, 442.0}, {48.0, 212.0}}
+                                      Other, 0x110f7b480, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x110f7bd40, {{394.0, 442.0}, {44.0, 58.0}}
+                                        Other, 0x110f7b840, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Button, 0x110f78c80, {{396.0, 444.0}, {44.0, 58.0}}, identifier: 'sun.max.fill', label: 'Today', Selected
+                                            Image, 0x110f7a800, {{403.7, 458.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                                          Button, 0x110f78f00, {{396.0, 494.0}, {44.0, 58.0}}, identifier: 'bag.fill', label: 'Finds', value: 32 items
+                                            Image, 0x110f7a080, {{405.0, 509.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                                          Button, 0x110f7a440, {{396.0, 544.0}, {44.0, 58.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                                            Image, 0x110f7a580, {{400.3, 560.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'Binoculars, filled'
+                                          Button, 0x110f78dc0, {{396.0, 594.0}, {44.0, 58.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                                            Image, 0x110f788c0, {{404.3, 609.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                                        Other, 0x1114a0000, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x1114a0140, {{394.0, 442.0}, {48.0, 212.0}}
+                                          Other, 0x1114a0280, {{394.0, 442.0}, {48.0, 212.0}}
+                                            Other, 0x1114a03c0, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x1114a0500, {{394.0, 442.0}, {48.0, 212.0}}
+                                                Other, 0x1114a0640, {{394.0, 442.0}, {48.0, 212.0}}
+                                              Other, 0x1114a0780, {{394.0, 442.0}, {48.0, 212.0}}
+                                        Other, 0x1114a08c0, {{396.0, 444.0}, {44.0, 58.0}}
+                                          Other, 0x1114a0a00, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x1114a0b40, {{396.0, 444.0}, {44.0, 58.0}}
+                                            Other, 0x1114a0c80, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x1114a0dc0, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x1114a0f00, {{396.0, 444.0}, {44.0, 58.0}}
+                                                  Other, 0x1114a1040, {{396.0, 444.0}, {44.0, 58.0}}
+                                                Other, 0x1114a1180, {{396.0, 444.0}, {44.0, 58.0}}
+                                              Other, 0x1114a12c0, {{396.0, 444.0}, {44.0, 58.0}}
+    Window, 0x1114a1400, {{0.0, 0.0}, {466.0, 678.0}}
+      Other, 0x1114a1540, {{0.0, 0.0}, {466.0, 678.0}}
+        Other, 0x1114a1680, {{0.0, 0.0}, {466.0, 678.0}}
+Path to element:
+ →Application, 0x10719c280, pid: 9310, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1114a17c0, pid: 9310, label: 'Baget'
+  }
+)

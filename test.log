@@ -1,0 +1,1111 @@
+Command line invocation:
+    /Applications/Xcode_27.3_Release_Candidate.app/Contents/Developer/usr/bin/xcodebuild test-without-building "-only-testing:BagetUITests/QAWalkthrough/testNewCustomer" -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build -destination id=76F23A9A-4125-41F1-BB30-303F85A79E46 -resultBundlePath /Users/runner/work/_temp/qa.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/qa.xcresult
+
+2026-12-25 23:52:23.335 xcodebuild[7223:26203] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-25 23:52:48.479336+0000 BagetUITests-Runner[8765:30452] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 23:53:03.653.
+Test Suite 'BagetUITests.xctest' started at 2026-12-25 23:53:03.659.
+Test Suite 'QAWalkthrough' started at 2026-12-25 23:53:03.660.
+Test Case '-[BagetUITests.QAWalkthrough testNewCustomer]' started.
+    t =     0.07s Start Test at 2026-12-25 23:53:03.726
+    t =     1.27s Set Up
+    t =     1.28s Open app.baget.ios
+    t =     1.28s     Launch app.baget.ios
+2026-12-25 23:53:08.264 xcodebuild[7223:26203] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-25 23:53:08.264 xcodebuild[7223:26203] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[8765]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.9YewzC/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106584310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.9YewzC/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106634398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-25 23:53:09.736 xcodebuild[7223:26203] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =    13.10s         Setting up automation session
+    t =    19.91s         Wait for app.baget.ios to idle
+    t =    27.90s Added attachment named '01-welcome'
+    t =    27.90s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =    30.84s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [01] snap 01-welcome
+    t =    31.36s Swipe up Target Application 'app.baget.ios'
+    t =    31.36s     Wait for app.baget.ios to idle
+    t =    31.37s     Find the Target Application 'app.baget.ios'
+    t =    31.64s     Check for interrupting elements affecting "Baget" Application
+    t =    32.09s         Wait for com.apple.springboard to idle
+    t =    32.39s     Synthesize event
+    t =    33.10s     Wait for app.baget.ios to idle
+<unknown>:0: warning: -[BagetUITests.QAWalkthrough testNewCustomer] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
+    t =    34.88s Added attachment named '02-welcome-scrolled'
+    t =    34.88s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =    36.02s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [02] snap 02-welcome-scrolled
+    t =    36.23s Get number of matches for: Elements matching predicate 'label == "Have an email account? Sign in"'
+    t =    38.68s Checking existence of `Button (Element at index 0)`
+    t =    39.88s Find the Button (Element at index 0)
+    t =    40.25s Find the "Have an email account? Sign in" Button
+    t =    40.57s Tap "Have an email account? Sign in" Button
+    t =    40.57s     Wait for app.baget.ios to idle
+    t =    40.58s     Find the "Have an email account? Sign in" Button
+    t =    40.91s     Check for interrupting elements affecting "Have an email account? Sign in" Button
+    t =    41.04s         Wait for com.apple.springboard to idle
+    t =    41.10s     Synthesize event
+    t =    41.46s     Wait for app.baget.ios to idle
+QA: [02] tap Have an email account? Sign in
+    t =    47.06s Added attachment named '03-email-sheet'
+    t =    47.07s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =    48.23s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [03] snap 03-email-sheet
+    t =    48.67s Waiting 6.0s for "Email" TextField to exist
+    t =    49.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Email" TextField`
+    t =    49.74s         Checking existence of `"Email" TextField`
+    t =    52.36s Tap "Email" TextField
+    t =    52.36s     Wait for app.baget.ios to idle
+    t =    52.37s     Find the "Email" TextField
+    t =    52.69s     Check for interrupting elements affecting "Email" TextField
+    t =    53.37s         Wait for com.apple.springboard to idle
+    t =    53.49s     Synthesize event
+    t =    53.92s     Wait for app.baget.ios to idle
+    t =    53.92s Type 'qa-51865391644@exa...' into "Email" TextField
+    t =    53.92s     Wait for app.baget.ios to idle
+    t =    53.92s     Find the "Email" TextField
+    t =    57.85s     Check for interrupting elements affecting "Email" TextField
+    t =    58.52s         Wait for com.apple.springboard to idle
+    t =    58.68s     Synthesize event
+    t =    59.51s     Wait for app.baget.ios to idle
+    t =    59.55s Waiting 6.0s for SecureTextField (First Match) to exist
+    t =    60.58s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =    60.58s         Checking existence of `SecureTextField (First Match)`
+    t =    62.23s Tap SecureTextField (First Match)
+    t =    62.23s     Wait for app.baget.ios to idle
+    t =    62.23s     Find the SecureTextField (First Match)
+    t =    62.73s     Check for interrupting elements affecting "Your password" SecureTextField
+    t =    62.99s         Wait for com.apple.springboard to idle
+    t =    63.10s     Synthesize event
+    t =    63.49s     Wait for app.baget.ios to idle
+    t =    63.88s Type 'Qa-fxC5zaVm5KHajFz...' into "Your password" SecureTextField
+    t =    63.88s     Wait for app.baget.ios to idle
+    t =    64.40s     Find the "Your password" SecureTextField
+    t =    68.39s     Check for interrupting elements affecting "Your password" SecureTextField
+    t =    69.07s         Wait for com.apple.springboard to idle
+    t =    69.21s     Synthesize event
+    t =    69.97s     Wait for app.baget.ios to idle
+    t =    69.97s Waiting 3.0s for "Welcome back." StaticText to exist
+    t =    71.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Welcome back." StaticText`
+    t =    71.01s         Checking existence of `"Welcome back." StaticText`
+    t =    72.48s Tap "Welcome back." StaticText
+    t =    72.48s     Wait for app.baget.ios to idle
+    t =    72.49s     Find the "Welcome back." StaticText
+    t =    73.94s     Check for interrupting elements affecting "Welcome back." StaticText
+    t =    74.69s         Wait for com.apple.springboard to idle
+    t =    74.80s     Synthesize event
+    t =    75.29s     Wait for app.baget.ios to idle
+    t =    76.17s Added attachment named '04-email-filled'
+    t =    76.17s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =    77.38s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [04] snap 04-email-filled
+    t =    77.66s Get all elements bound by index for: Elements matching predicate 'label == "Sign in"'
+    t =    78.38s Find the Button (Element at index 0)
+    t =    78.87s Find the "Sign in" Button
+    t =    79.32s Find the "Sign in" Button
+QA: [04] submit at y=395 enabled=true
+    t =    79.74s Tap "Sign in" Button
+    t =    79.74s     Wait for app.baget.ios to idle
+    t =    79.75s     Find the "Sign in" Button
+    t =    80.48s     Check for interrupting elements affecting "Sign in" Button
+    t =    80.72s         Wait for com.apple.springboard to idle
+    t =    80.80s     Synthesize event
+    t =    80.84s         Scroll element to visible
+    t =    80.84s         Find the "Sign in" Button
+    t =    81.25s         Computed hit point {195, 228.00000000000009} after scrolling to visible
+    t =    81.57s     Wait for app.baget.ios to idle
+    t =    82.58s Checking existence of `"Email" TextField`
+    t =    85.73s Checking existence of `"Sign in" Button`
+    t =    93.46s Added attachment named '05-after-submit'
+    t =    93.46s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =    93.97s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [05] snap 05-after-submit
+    t =    94.10s Waiting 25.0s for "Tell your scouts what you're into" StaticText to exist
+    t =    95.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Tell your scouts what you're into" StaticText`
+    t =    95.14s         Checking existence of `"Tell your scouts what you're into" StaticText`
+QA: [05] TIME sign-up to setup 1.2s
+    t =    97.46s Added attachment named '06-setup-1-boxes'
+    t =    97.47s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =    98.04s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [06] snap 06-setup-1-boxes
+    t =    98.48s Waiting 5.0s for "scoutText1" TextView to exist
+    t =    99.49s     Checking `Expect predicate `existsNoRetry == 1` for object "scoutText1" TextView`
+    t =    99.49s         Checking existence of `"scoutText1" TextView`
+    t =    99.58s Tap "scoutText1" TextView
+    t =    99.58s     Wait for app.baget.ios to idle
+    t =    99.59s     Find the "scoutText1" TextView
+    t =    99.69s     Check for interrupting elements affecting "scoutText1" TextView
+    t =    99.80s         Wait for com.apple.springboard to idle
+    t =    99.90s     Synthesize event
+    t =   100.25s     Wait for app.baget.ios to idle
+<unknown>:0: warning: -[BagetUITests.QAWalkthrough testNewCustomer] : Invalid frame dimension (negative or non-finite).
+    t =   100.99s Type 'Niche fragrances, ...' into "scoutText1" TextView
+    t =   100.99s     Wait for app.baget.ios to idle
+    t =   101.30s     Find the "scoutText1" TextView
+    t =   101.71s     Check for interrupting elements affecting "scoutText1" TextView
+    t =   101.85s         Wait for com.apple.springboard to idle
+    t =   101.96s     Synthesize event
+    t =   103.74s     Wait for app.baget.ios to idle
+    t =   104.56s Added attachment named '07-setup-1-scout1'
+    t =   104.56s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   105.62s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [07] snap 07-setup-1-scout1
+    t =   105.91s Waiting 3.0s for "keyboardDone" Button to exist
+    t =   106.94s     Checking `Expect predicate `existsNoRetry == 1` for object "keyboardDone" Button`
+    t =   106.94s         Checking existence of `"keyboardDone" Button`
+    t =   107.54s Tap "keyboardDone" Button
+    t =   107.54s     Wait for app.baget.ios to idle
+    t =   107.56s     Find the "keyboardDone" Button
+    t =   108.40s     Check for interrupting elements affecting "keyboardDone" Button
+    t =   108.66s         Wait for com.apple.springboard to idle
+    t =   108.75s     Synthesize event
+    t =   109.36s     Wait for app.baget.ios to idle
+QA: [07] tap keyboard Done (after Scout 1)
+    t =   110.52s Get number of matches for: Descendants matching type Keyboard
+    t =   111.29s Added attachment named '08-setup-1-keyboard-closed'
+    t =   111.29s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   111.75s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [08] snap 08-setup-1-keyboard-closed
+    t =   111.93s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Sneakers in size"'
+    t =   112.30s Find the Button (Element at index 0)
+    t =   112.87s Tap Button (Element at index 0)
+    t =   112.87s     Wait for app.baget.ios to idle
+    t =   112.98s     Find the Button (Element at index 0)
+    t =   113.51s     Check for interrupting elements affecting "Sneakers in size…" Button
+    t =   113.68s         Wait for com.apple.springboard to idle
+    t =   113.77s     Synthesize event
+    t =   114.35s     Wait for app.baget.ios to idle
+QA: [08] tap ~Sneakers in size
+    t =   115.03s Waiting 3.0s for "scoutText2" TextView to exist
+    t =   116.07s     Checking `Expect predicate `existsNoRetry == 1` for object "scoutText2" TextView`
+    t =   116.07s         Checking existence of `"scoutText2" TextView`
+    t =   116.57s Type '10.5, New Balance ...' into "scoutText2" TextView
+    t =   116.57s     Wait for app.baget.ios to idle
+    t =   116.62s     Find the "scoutText2" TextView
+    t =   116.93s     Check for interrupting elements affecting "scoutText2" TextView
+    t =   117.15s         Wait for com.apple.springboard to idle
+    t =   117.25s     Synthesize event
+    t =   118.81s     Wait for app.baget.ios to idle
+    t =   119.61s Added attachment named '09-setup-1-typed'
+    t =   119.61s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   120.43s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [09] snap 09-setup-1-typed
+    t =   120.68s Waiting 3.0s for "keyboardDone" Button to exist
+    t =   121.69s     Checking `Expect predicate `existsNoRetry == 1` for object "keyboardDone" Button`
+    t =   121.69s         Checking existence of `"keyboardDone" Button`
+    t =   122.20s Tap "keyboardDone" Button
+    t =   122.20s     Wait for app.baget.ios to idle
+    t =   122.24s     Find the "keyboardDone" Button
+    t =   122.80s     Check for interrupting elements affecting "keyboardDone" Button
+    t =   123.32s         Wait for com.apple.springboard to idle
+    t =   123.43s     Synthesize event
+    t =   123.96s     Wait for app.baget.ios to idle
+QA: [09] tap keyboard Done (after Scout 2)
+    t =   125.48s Get number of matches for: Descendants matching type Keyboard
+    t =   126.17s Added attachment named '10-setup-1-ready'
+    t =   126.17s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   126.70s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [10] snap 10-setup-1-ready
+    t =   126.84s Waiting 3.0s for "addPhotos" Button to exist
+    t =   127.87s     Checking `Expect predicate `existsNoRetry == 1` for object "addPhotos" Button`
+    t =   127.88s         Checking existence of `"addPhotos" Button`
+    t =   128.04s Find the "addPhotos" Button
+    t =   128.23s Tap "addPhotos" Button
+    t =   128.23s     Wait for app.baget.ios to idle
+    t =   128.24s     Find the "addPhotos" Button
+    t =   128.47s     Check for interrupting elements affecting "addPhotos" Button
+    t =   128.65s         Wait for com.apple.springboard to idle
+    t =   128.76s     Synthesize event
+    t =   129.12s     Wait for app.baget.ios to idle
+    t =   131.51s Added attachment named '11-setup-4-photos'
+    t =   131.51s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   131.91s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [11] snap 11-setup-4-photos
+    t =   132.07s Get number of matches for: Elements matching predicate 'label == "Skip and build my scouts"'
+    t =   132.25s Checking existence of `Button (Element at index 0)`
+    t =   132.34s Find the Button (Element at index 0)
+    t =   132.55s Find the "Skip and build my scouts" Button
+    t =   132.74s Tap "Skip and build my scouts" Button
+    t =   132.74s     Wait for app.baget.ios to idle
+    t =   132.75s     Find the "Skip and build my scouts" Button
+    t =   132.87s     Check for interrupting elements affecting "Skip and build my scouts" Button
+    t =   132.94s         Wait for com.apple.springboard to idle
+    t =   133.01s     Synthesize event
+    t =   133.36s     Wait for app.baget.ios to idle
+QA: [11] tap Skip and build my scouts
+    t =   133.37s Checking existence of `"Tell your scouts what you're into" StaticText`
+    t =   134.77s Added attachment named '12-setup-5-building'
+    t =   134.78s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   135.34s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [12] snap 12-setup-5-building
+    t =   135.45s Waiting 60.0s for "Your scouts are hunting" StaticText to exist
+    t =   136.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Your scouts are hunting" StaticText`
+    t =   136.51s         Checking existence of `"Your scouts are hunting" StaticText`
+    t =   136.63s         Capturing element debug description
+    t =   137.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Your scouts are hunting" StaticText`
+    t =   137.48s         Checking existence of `"Your scouts are hunting" StaticText`
+    t =   137.59s         Capturing element debug description
+    t =   138.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Your scouts are hunting" StaticText`
+    t =   138.54s         Checking existence of `"Your scouts are hunting" StaticText`
+    t =   138.63s         Capturing element debug description
+    t =   139.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Your scouts are hunting" StaticText`
+    t =   139.46s         Checking existence of `"Your scouts are hunting" StaticText`
+    t =   139.56s         Capturing element debug description
+    t =   140.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Your scouts are hunting" StaticText`
+    t =   140.49s         Checking existence of `"Your scouts are hunting" StaticText`
+    t =   140.62s         Capturing element debug description
+    t =   141.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Your scouts are hunting" StaticText`
+    t =   141.47s         Checking existence of `"Your scouts are hunting" StaticText`
+    t =   142.01s         Capturing element debug description
+    t =   142.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Your scouts are hunting" StaticText`
+    t =   142.51s         Checking existence of `"Your scouts are hunting" StaticText`
+QA: [12] TIME build squad 10.7s
+    t =   144.69s Added attachment named '13-setup-5-first-hunt'
+    t =   144.91s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   147.77s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [13] snap 13-setup-5-first-hunt
+    t =   177.07s Checking existence of `"First finds are in" StaticText`
+    t =   177.52s Added attachment named '14-setup-5-wait-45s'
+    t =   177.52s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   178.34s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [14] snap 14-setup-5-wait-45s
+    t =   222.07s Checking existence of `"First finds are in" StaticText`
+QA: [14] TIME first finds appeared 90.3s
+    t =   223.80s Added attachment named '15-setup-5-end'
+    t =   223.81s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   224.74s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [15] snap 15-setup-5-end
+    t =   224.95s Get number of matches for: Elements matching predicate 'label == "Not now, see my finds"'
+    t =   225.10s Checking existence of `Button (Element at index 0)`
+    t =   225.26s Find the Button (Element at index 0)
+    t =   225.40s Find the "Not now, see my finds" Button
+    t =   225.58s Tap "Not now, see my finds" Button
+    t =   225.58s     Wait for app.baget.ios to idle
+    t =   225.59s     Find the "Not now, see my finds" Button
+    t =   225.72s     Check for interrupting elements affecting "Not now, see my finds" Button
+    t =   226.02s         Wait for com.apple.springboard to idle
+    t =   226.27s     Synthesize event
+    t =   226.70s     Wait for app.baget.ios to idle
+QA: [15] tap Not now, see my finds
+    t =   226.99s Waiting 6.0s for "How Baget works" StaticText to exist
+    t =   228.00s     Checking `Expect predicate `existsNoRetry == 1` for object "How Baget works" StaticText`
+    t =   228.05s         Checking existence of `"How Baget works" StaticText`
+    t =   229.84s Added attachment named '16-howto-1'
+    t =   229.84s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   230.55s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [16] snap 16-howto-1
+    t =   230.75s Get number of matches for: Elements matching predicate 'label == "Next"'
+    t =   230.90s Checking existence of `Button (Element at index 0)`
+    t =   231.01s Find the Button (Element at index 0)
+    t =   231.17s Find the "Next" Button
+    t =   231.31s Tap "Next" Button
+    t =   231.31s     Wait for app.baget.ios to idle
+    t =   231.31s     Find the "Next" Button
+    t =   231.44s     Check for interrupting elements affecting "Next" Button
+    t =   231.56s         Wait for com.apple.springboard to idle
+    t =   231.66s     Synthesize event
+    t =   231.99s     Wait for app.baget.ios to idle
+QA: [16] tap Next
+    t =   233.49s Added attachment named '17-howto-2'
+    t =   233.49s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   234.17s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [17] snap 17-howto-2
+    t =   234.30s Get number of matches for: Elements matching predicate 'label == "Start exploring"'
+    t =   234.41s Checking existence of `Button (Element at index 0)`
+    t =   234.55s Find the Button (Element at index 0)
+    t =   234.69s Find the "Start exploring" Button
+    t =   234.83s Tap "Start exploring" Button
+    t =   234.83s     Wait for app.baget.ios to idle
+    t =   234.83s     Find the "Start exploring" Button
+    t =   234.96s     Check for interrupting elements affecting "Start exploring" Button
+    t =   235.04s         Wait for com.apple.springboard to idle
+    t =   235.11s     Synthesize event
+    t =   235.44s     Wait for app.baget.ios to idle
+QA: [17] tap Start exploring
+    t =   240.04s Added attachment named '18-today'
+    t =   240.05s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   240.68s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [18] snap 18-today
+    t =   240.83s Swipe up Target Application 'app.baget.ios'
+    t =   240.83s     Wait for app.baget.ios to idle
+    t =   240.84s     Find the Target Application 'app.baget.ios'
+    t =   240.90s     Check for interrupting elements affecting "Baget" Application
+    t =   240.99s         Wait for com.apple.springboard to idle
+    t =   241.09s     Synthesize event
+    t =   241.54s     Wait for app.baget.ios to idle
+    t =   243.75s Added attachment named '19-today-scroll-1'
+    t =   243.76s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   244.29s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [19] snap 19-today-scroll-1
+    t =   244.45s Swipe up Target Application 'app.baget.ios'
+    t =   244.45s     Wait for app.baget.ios to idle
+    t =   244.46s     Find the Target Application 'app.baget.ios'
+    t =   244.52s     Check for interrupting elements affecting "Baget" Application
+    t =   244.63s         Wait for com.apple.springboard to idle
+    t =   244.71s     Synthesize event
+    t =   245.18s     Wait for app.baget.ios to idle
+    t =   249.66s Added attachment named '20-today-scroll-2'
+    t =   249.66s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   250.39s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [20] snap 20-today-scroll-2
+    t =   250.58s Swipe up Target Application 'app.baget.ios'
+    t =   250.58s     Wait for app.baget.ios to idle
+    t =   250.58s     Find the Target Application 'app.baget.ios'
+    t =   250.67s     Check for interrupting elements affecting "Baget" Application
+    t =   250.81s         Wait for com.apple.springboard to idle
+    t =   250.91s     Synthesize event
+    t =   251.36s     Wait for app.baget.ios to idle
+    t =   255.86s Added attachment named '21-today-scroll-3'
+    t =   255.87s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   256.61s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [21] snap 21-today-scroll-3
+    t =   258.27s Checking existence of `Button (First Match)`
+    t =   258.90s Find the Button (First Match)
+    t =   259.68s Swipe up Target Application 'app.baget.ios'
+    t =   259.68s     Wait for app.baget.ios to idle
+    t =   259.70s     Find the Target Application 'app.baget.ios'
+    t =   259.97s     Check for interrupting elements affecting "Baget" Application
+    t =   260.17s         Wait for com.apple.springboard to idle
+    t =   260.26s     Synthesize event
+    t =   260.71s     Wait for app.baget.ios to idle
+    t =   262.94s Checking existence of `Button (First Match)`
+    t =   265.82s Find the Button (First Match)
+    t =   266.45s Swipe up Target Application 'app.baget.ios'
+    t =   266.45s     Wait for app.baget.ios to idle
+    t =   266.45s     Find the Target Application 'app.baget.ios'
+    t =   266.60s     Check for interrupting elements affecting "Baget" Application
+    t =   266.74s         Wait for com.apple.springboard to idle
+    t =   266.80s     Synthesize event
+    t =   267.28s     Wait for app.baget.ios to idle
+    t =   269.49s Checking existence of `Button (First Match)`
+    t =   271.94s Find the Button (First Match)
+    t =   274.07s Swipe up Target Application 'app.baget.ios'
+    t =   274.07s     Wait for app.baget.ios to idle
+    t =   274.11s     Find the Target Application 'app.baget.ios'
+    t =   274.27s     Check for interrupting elements affecting "Baget" Application
+    t =   274.51s         Wait for com.apple.springboard to idle
+    t =   274.63s     Synthesize event
+    t =   275.07s     Wait for app.baget.ios to idle
+    t =   277.33s Checking existence of `Button (First Match)`
+    t =   278.07s Find the Button (First Match)
+    t =   278.28s Swipe up Target Application 'app.baget.ios'
+    t =   278.28s     Wait for app.baget.ios to idle
+    t =   278.29s     Find the Target Application 'app.baget.ios'
+    t =   278.39s     Check for interrupting elements affecting "Baget" Application
+    t =   278.49s         Wait for com.apple.springboard to idle
+    t =   278.55s     Synthesize event
+    t =   278.99s     Wait for app.baget.ios to idle
+    t =   279.75s Checking existence of `Button (First Match)`
+    t =   280.02s Find the Button (First Match)
+QA: [21] TIME scroll to bottom of Today (4 swipes) 21.9s
+    t =   280.21s Checking existence of `Button (First Match)`
+    t =   280.38s Find the Button (First Match)
+    t =   280.69s Find the "Check for new picks" Button
+QA: [21] bottom button: Check for new picks
+    t =   282.24s Added attachment named '22-today-bottom'
+    t =   282.24s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   282.69s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [22] snap 22-today-bottom
+    t =   282.89s Tap "Check for new picks" Button
+    t =   282.89s     Wait for app.baget.ios to idle
+    t =   282.90s     Find the "Check for new picks" Button
+    t =   283.55s     Check for interrupting elements affecting "Check for new picks" Button
+    t =   283.88s         Wait for com.apple.springboard to idle
+    t =   283.99s     Synthesize event
+    t =   284.33s     Wait for app.baget.ios to idle
+QA: [22] tap Check for new picks
+    t =   285.14s Added attachment named '23-today-bottom-loading'
+    t =   285.14s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   285.76s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [23] snap 23-today-bottom-loading
+    t =   285.95s Waiting 40.0s for Button (First Match) to exist
+    t =   287.06s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   287.06s         Checking existence of `Button (First Match)`
+    t =   293.09s         Capturing element debug description
+    t =   293.95s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   293.96s         Checking existence of `Button (First Match)`
+    t =   295.78s         Capturing element debug description
+    t =   295.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   295.97s         Checking existence of `Button (First Match)`
+    t =   296.69s         Capturing element debug description
+    t =   296.99s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   297.00s         Checking existence of `Button (First Match)`
+    t =   297.57s         Capturing element debug description
+    t =   297.98s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   297.98s         Checking existence of `Button (First Match)`
+    t =   298.76s         Capturing element debug description
+    t =   298.95s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   298.96s         Checking existence of `Button (First Match)`
+QA: [23] TIME bottom button finished 16.3s
+    t =   299.23s Checking existence of `"Back to top" Button`
+QA: [23] stayed at the bottom after the button
+    t =   300.46s Added attachment named '24-today-bottom-after'
+    t =   300.46s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   301.79s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [24] snap 24-today-bottom-after
+    t =   302.04s Swipe up Target Application 'app.baget.ios'
+    t =   302.04s     Wait for app.baget.ios to idle
+    t =   302.05s     Find the Target Application 'app.baget.ios'
+    t =   302.13s     Check for interrupting elements affecting "Baget" Application
+    t =   302.32s         Wait for com.apple.springboard to idle
+    t =   302.44s     Synthesize event
+    t =   303.02s     Wait for app.baget.ios to idle
+    t =   306.82s Added attachment named '25-today-bottom-more'
+    t =   306.83s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   307.74s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [25] snap 25-today-bottom-more
+    t =   308.08s Swipe up Target Application 'app.baget.ios'
+    t =   308.08s     Wait for app.baget.ios to idle
+    t =   308.08s     Find the Target Application 'app.baget.ios'
+    t =   308.20s     Check for interrupting elements affecting "Baget" Application
+    t =   308.32s         Wait for com.apple.springboard to idle
+    t =   308.42s     Synthesize event
+    t =   309.02s     Wait for app.baget.ios to idle
+    t =   311.34s Swipe up Target Application 'app.baget.ios'
+    t =   311.34s     Wait for app.baget.ios to idle
+    t =   312.02s     Find the Target Application 'app.baget.ios'
+    t =   314.16s     Check for interrupting elements affecting "Baget" Application
+    t =   314.43s         Wait for com.apple.springboard to idle
+    t =   314.52s     Synthesize event
+    t =   314.95s     Wait for app.baget.ios to idle
+    t =   317.97s Added attachment named '26-today-pull-up'
+    t =   317.98s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   319.38s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [26] snap 26-today-pull-up
+    t =   319.78s Waiting 40.0s for Button (First Match) to exist
+    t =   320.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   320.83s         Checking existence of `Button (First Match)`
+QA: [26] TIME pull-up finished 13.0s
+    t =   321.08s Checking existence of `"Back to top" Button`
+QA: [26] still at the bottom after pull-up
+    t =   321.21s Get number of matches for: Elements matching predicate 'label == "Today"'
+    t =   321.33s Checking existence of `Button (Element at index 0)`
+    t =   321.47s Find the Button (Element at index 0)
+    t =   321.58s Find the "sun.max.fill" Button
+    t =   321.73s Tap "sun.max.fill" Button
+    t =   321.73s     Wait for app.baget.ios to idle
+    t =   321.73s     Find the "sun.max.fill" Button
+    t =   321.84s     Check for interrupting elements affecting "sun.max.fill" Button
+    t =   321.95s         Wait for com.apple.springboard to idle
+    t =   322.04s     Synthesize event
+    t =   322.36s     Wait for app.baget.ios to idle
+QA: [26] tap Today
+    t =   325.51s Added attachment named '27-today-back-top'
+    t =   325.51s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   326.10s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [27] snap 27-today-back-top
+    t =   326.84s Get number of matches for: Elements matching predicate 'label == "Send a new scout"'
+    t =   328.09s Get number of matches for: Elements matching predicate 'label == "Send a new scout"'
+    t =   328.94s Get number of matches for: Elements matching predicate 'label == "Send a new scout"'
+    t =   329.76s Get number of matches for: Elements matching predicate 'label == "Send a new scout"'
+    t =   329.91s Get number of matches for: Elements matching predicate 'label == "Send a new scout"'
+    t =   330.13s Get number of matches for: Elements matching predicate 'label == "Send a new scout"'
+QA: [27] MISSING Send a new scout
+QA: [27] MISSING Send a new scout
+    t =   330.81s Checking existence of `"trending-door" Button`
+    t =   330.99s Find the "trending-door" Button
+    t =   331.20s Press Target Application 'app.baget.ios'[0.50, 0.88] for 0.1 seconds, then drag to Target Application 'app.baget.ios'[0.50, 0.55] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   331.20s     Wait for app.baget.ios to idle
+    t =   331.21s     Find the Target Application 'app.baget.ios'
+    t =   331.30s     Check for interrupting elements affecting "Baget" Application
+    t =   331.39s         Wait for com.apple.springboard to idle
+    t =   331.50s     Synthesize event
+    t =   331.51s         Find the Target Application 'app.baget.ios'
+    t =   331.59s         Find the Target Application 'app.baget.ios'
+    t =   331.69s         Find the Target Application 'app.baget.ios'
+    t =   331.77s         Find the Target Application 'app.baget.ios'
+    t =   331.85s         Find the Target Application 'app.baget.ios'
+    t =   332.69s     Wait for app.baget.ios to idle
+    t =   334.32s Checking existence of `"trending-door" Button`
+    t =   334.53s Find the "trending-door" Button
+    t =   334.77s Checking existence of `"trending-door" Button`
+    t =   334.89s Find the "trending-door" Button
+    t =   336.85s Added attachment named '28-trending-door'
+    t =   336.85s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   337.40s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [28] snap 28-trending-door
+    t =   337.58s Tap "trending-door" Button
+    t =   337.58s     Wait for app.baget.ios to idle
+    t =   337.59s     Find the "trending-door" Button
+    t =   337.73s     Check for interrupting elements affecting "trending-door" Button
+    t =   337.89s         Wait for com.apple.springboard to idle
+    t =   338.02s     Synthesize event
+    t =   338.38s     Wait for app.baget.ios to idle
+    t =   344.10s Added attachment named '29-trending-all'
+    t =   344.11s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   349.08s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [29] snap 29-trending-all
+    t =   357.68s Waiting 3.0s for Button (First Match) to exist
+    t =   358.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   358.87s         Checking existence of `Button (First Match)`
+    t =   360.97s         Capturing element debug description
+    t =   360.97s     Checking existence of `Button (First Match)`
+    t =   392.07s     Checking existence of `Button (First Match)` (retry 1)
+    t =   423.26s     Checking existence of `Button (First Match)` (retry 2)
+    t =   448.12s Find the Button (First Match)
+    t =   451.00s Tap "1, Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White, Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White, $98 · Up There Store, Spotted by 6 scouts" Button
+    t =   451.00s     Wait for app.baget.ios to idle
+    t =   451.02s     Find the "1, Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White, Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White, $98 · Up There Store, Spotted by 6 scouts" Button
+    t =   453.78s     Check for interrupting elements affecting "1, Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White, Air Jordan 1 Retro Low OG - Black/Varsity Red-Summit White, $98 · Up There Store, Spotted by 6 scouts" Button
+    t =   455.98s         Wait for com.apple.springboard to idle
+    t =   456.26s     Synthesize event
+    t =   456.78s     Wait for app.baget.ios to idle
+    t =   461.54s Added attachment named '30-trending-detail'
+    t =   461.55s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   462.72s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [30] snap 30-trending-detail
+    t =   463.16s Get number of matches for: Elements matching predicate 'label == "Send a scout after it"'
+    t =   465.48s Checking existence of `Button (Element at index 0)`
+    t =   466.90s Find the Button (Element at index 0)
+    t =   469.03s Find the "Send a scout after it" Button
+    t =   470.94s Tap "Send a scout after it" Button
+    t =   470.94s     Wait for app.baget.ios to idle
+    t =   471.06s     Find the "Send a scout after it" Button
+    t =   471.84s     Check for interrupting elements affecting "Send a scout after it" Button
+    t =   472.93s         Wait for com.apple.springboard to idle
+    t =   473.00s     Synthesize event
+    t =   476.41s     Wait for app.baget.ios to idle
+QA: [30] tap Send a scout after it
+    t =   479.98s Added attachment named '31-trending-sent'
+    t =   480.21s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   482.33s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [31] snap 31-trending-sent
+    t =   483.92s Checking existence of `"Trending in your world" StaticText`
+    t =   484.99s Checking existence of `"Done" Button`
+    t =   485.88s Find the "Done" Button
+    t =   486.23s Tap "Done" Button
+    t =   486.23s     Wait for app.baget.ios to idle
+    t =   486.24s     Find the "Done" Button
+    t =   486.48s     Check for interrupting elements affecting "Done" Button
+    t =   486.74s         Wait for com.apple.springboard to idle
+    t =   486.81s     Synthesize event
+    t =   487.23s     Wait for app.baget.ios to idle
+QA: [31] close via Done
+    t =   488.72s Checking existence of `"Trending in your world" StaticText`
+    t =   489.28s Checking existence of `"Done" Button`
+    t =   489.88s Find the "Done" Button
+    t =   490.82s Tap "Done" Button
+    t =   490.82s     Wait for app.baget.ios to idle
+    t =   490.82s     Find the "Done" Button
+    t =   491.33s     Check for interrupting elements affecting "Done" Button
+    t =   491.89s         Wait for com.apple.springboard to idle
+    t =   491.95s     Synthesize event
+    t =   492.30s     Wait for app.baget.ios to idle
+QA: [31] close via Done
+    t =   493.98s Checking existence of `"Trending in your world" StaticText`
+    t =   494.12s Checking existence of `"Done" Button`
+    t =   494.21s Checking existence of `"Close" Button`
+    t =   494.28s Checking existence of `"Cancel" Button`
+    t =   494.39s Swipe down Target Application 'app.baget.ios'
+    t =   494.39s     Wait for app.baget.ios to idle
+    t =   494.39s     Find the Target Application 'app.baget.ios'
+    t =   494.45s     Check for interrupting elements affecting "Baget" Application
+    t =   494.58s         Wait for com.apple.springboard to idle
+    t =   494.70s     Synthesize event
+    t =   495.20s     Wait for app.baget.ios to idle
+QA: [31] close via swipe
+    t =   495.23s Checking existence of `"Trending in your world" StaticText`
+QA: [31] PROBLEM: Trending wouldn't close
+    t =   495.56s Get number of matches for: Elements matching predicate 'label == "Today"'
+    t =   496.05s Checking existence of `Button (Element at index 0)`
+    t =   496.15s Find the Button (Element at index 0)
+    t =   496.25s Find the "sun.max.fill" Button
+    t =   496.38s Tap "sun.max.fill" Button
+    t =   496.38s     Wait for app.baget.ios to idle
+    t =   496.38s     Find the "sun.max.fill" Button
+    t =   496.48s     Check for interrupting elements affecting "sun.max.fill" Button
+    t =   496.68s         Wait for com.apple.springboard to idle
+    t =   496.78s     Synthesize event
+    t =   497.47s     Wait for app.baget.ios to idle
+QA: [31] tap Today
+    t =   498.72s Get number of matches for: Elements matching predicate 'label == "See all"'
+    t =   499.07s Get number of matches for: Elements matching predicate 'label == "See all"'
+    t =   499.47s Get number of matches for: Elements matching predicate 'label == "See all"'
+    t =   500.56s Get number of matches for: Elements matching predicate 'label == "See all"'
+    t =   500.70s Get number of matches for: Elements matching predicate 'label == "See all"'
+    t =   500.77s Get number of matches for: Elements matching predicate 'label == "See all"'
+QA: [31] MISSING See all
+    t =   501.36s Get number of matches for: Elements matching predicate 'label == "Finds"'
+    t =   501.50s Checking existence of `Button (Element at index 0)`
+    t =   501.69s Find the Button (Element at index 0)
+    t =   501.94s Find the "bag.fill" Button
+    t =   502.18s Tap "bag.fill" Button
+    t =   502.18s     Wait for app.baget.ios to idle
+    t =   502.19s     Find the "bag.fill" Button
+    t =   502.33s     Check for interrupting elements affecting "bag.fill" Button
+    t =   502.50s         Wait for com.apple.springboard to idle
+    t =   502.59s     Synthesize event
+    t =   503.02s     Wait for app.baget.ios to idle
+QA: [31] tap Finds
+    t =   509.30s Added attachment named '32-finds'
+    t =   509.57s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   511.94s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [32] snap 32-finds
+    t =   512.28s Waiting 2.0s for Button (First Match) to exist
+    t =   513.35s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   513.38s         Checking existence of `Button (First Match)`
+    t =   514.54s         Capturing element debug description
+    t =   514.54s     Checking existence of `Button (First Match)`
+    t =   520.26s Find the Button (First Match)
+    t =   523.28s Tap "New · 32" Button
+    t =   523.28s     Wait for app.baget.ios to idle
+    t =   523.29s     Find the "New · 32" Button
+    t =   526.38s     Check for interrupting elements affecting "New · 32" Button
+    t =   526.53s         Wait for com.apple.springboard to idle
+    t =   526.61s     Synthesize event
+    t =   527.01s     Wait for app.baget.ios to idle
+    t =   528.72s Added attachment named '33-finds-new'
+    t =   528.72s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   529.07s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [33] snap 33-finds-new
+    t =   529.24s Waiting 2.0s for Button (First Match) to exist
+    t =   530.27s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   530.27s         Checking existence of `Button (First Match)`
+    t =   530.79s Find the Button (First Match)
+    t =   531.31s Tap "♥ Saved · 1" Button
+    t =   531.31s     Wait for app.baget.ios to idle
+    t =   531.32s     Find the "♥ Saved · 1" Button
+    t =   533.38s     Check for interrupting elements affecting "♥ Saved · 1" Button
+    t =   533.52s         Wait for com.apple.springboard to idle
+    t =   533.66s     Synthesize event
+    t =   534.18s     Wait for app.baget.ios to idle
+    t =   536.03s Added attachment named '34-finds-♥ saved'
+    t =   536.03s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   536.56s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [34] snap 34-finds-♥ saved
+    t =   536.65s Waiting 2.0s for Button (First Match) to exist
+    t =   537.67s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   537.67s         Checking existence of `Button (First Match)`
+    t =   538.13s Find the Button (First Match)
+    t =   538.61s Tap "Coming soon" Button
+    t =   538.61s     Wait for app.baget.ios to idle
+    t =   538.61s     Find the "Coming soon" Button
+    t =   539.08s     Check for interrupting elements affecting "Coming soon" Button
+    t =   539.19s         Wait for com.apple.springboard to idle
+    t =   539.30s     Synthesize event
+    t =   539.66s     Wait for app.baget.ios to idle
+    t =   541.45s Added attachment named '35-finds-coming soon'
+    t =   541.46s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   542.01s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [35] snap 35-finds-coming soon
+    t =   542.16s Waiting 2.0s for Button (First Match) to exist
+    t =   543.21s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   543.21s         Checking existence of `Button (First Match)`
+    t =   543.52s Find the Button (First Match)
+    t =   543.78s Tap "All" Button
+    t =   543.78s     Wait for app.baget.ios to idle
+    t =   543.78s     Find the "All" Button
+    t =   544.08s     Check for interrupting elements affecting "All" Button
+    t =   544.19s         Wait for com.apple.springboard to idle
+    t =   544.28s     Synthesize event
+    t =   544.64s     Wait for app.baget.ios to idle
+    t =   546.38s Added attachment named '36-finds-all'
+    t =   546.39s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   547.13s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [36] snap 36-finds-all
+    t =   547.29s Get number of matches for: Elements matching predicate 'label == "Grid"'
+    t =   547.40s Checking existence of `Button (Element at index 0)`
+    t =   547.48s Find the Button (Element at index 0)
+    t =   547.58s Find the "square.grid.2x2" Button
+    t =   547.72s Tap "square.grid.2x2" Button
+    t =   547.72s     Wait for app.baget.ios to idle
+    t =   547.73s     Find the "square.grid.2x2" Button
+    t =   547.83s     Check for interrupting elements affecting "square.grid.2x2" Button
+    t =   547.91s         Wait for com.apple.springboard to idle
+    t =   547.98s     Synthesize event
+    t =   548.31s     Wait for app.baget.ios to idle
+QA: [36] tap Grid
+    t =   550.56s Added attachment named '37-finds-grid'
+    t =   550.56s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   551.01s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [37] snap 37-finds-grid
+    t =   551.16s Get number of matches for: Elements matching predicate 'label == "Photos"'
+    t =   551.31s Checking existence of `Button (Element at index 0)`
+    t =   551.43s Find the Button (Element at index 0)
+    t =   551.60s Find the "rectangle.grid.1x2" Button
+    t =   551.87s Tap "rectangle.grid.1x2" Button
+    t =   551.87s     Wait for app.baget.ios to idle
+    t =   551.87s     Find the "rectangle.grid.1x2" Button
+    t =   551.98s     Check for interrupting elements affecting "rectangle.grid.1x2" Button
+    t =   552.13s         Wait for com.apple.springboard to idle
+    t =   552.25s     Synthesize event
+    t =   552.60s     Wait for app.baget.ios to idle
+QA: [37] tap Photos
+    t =   554.89s Added attachment named '38-finds-photos'
+    t =   554.89s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   555.38s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [38] snap 38-finds-photos
+    t =   555.56s Get number of matches for: Elements matching predicate 'label == "List"'
+    t =   555.76s Checking existence of `Button (Element at index 0)`
+    t =   555.89s Find the Button (Element at index 0)
+    t =   556.08s Find the "list.bullet" Button
+    t =   556.27s Tap "list.bullet" Button
+    t =   556.27s     Wait for app.baget.ios to idle
+    t =   556.27s     Find the "list.bullet" Button
+    t =   556.46s     Check for interrupting elements affecting "list.bullet" Button
+    t =   556.60s         Wait for com.apple.springboard to idle
+    t =   556.73s     Synthesize event
+    t =   557.09s     Wait for app.baget.ios to idle
+QA: [38] tap List
+    t =   557.13s Swipe up Target Application 'app.baget.ios'
+    t =   557.13s     Wait for app.baget.ios to idle
+    t =   557.17s     Find the Target Application 'app.baget.ios'
+    t =   557.41s     Check for interrupting elements affecting "Baget" Application
+    t =   557.58s         Wait for com.apple.springboard to idle
+    t =   557.69s     Synthesize event
+    t =   558.16s     Wait for app.baget.ios to idle
+    t =   562.64s Added attachment named '39-finds-mixed-scroll'
+    t =   562.64s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   563.32s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [39] snap 39-finds-mixed-scroll
+    t =   563.50s Swipe down Target Application 'app.baget.ios'
+    t =   563.50s     Wait for app.baget.ios to idle
+    t =   563.50s     Find the Target Application 'app.baget.ios'
+    t =   563.59s     Check for interrupting elements affecting "Baget" Application
+    t =   563.71s         Wait for com.apple.springboard to idle
+    t =   563.79s     Synthesize event
+    t =   564.26s     Wait for app.baget.ios to idle
+    t =   566.36s Get number of matches for: Elements matching predicate 'label == "New"'
+    t =   566.51s Get number of matches for: Elements matching predicate 'label == "New"'
+    t =   566.69s Get number of matches for: Elements matching predicate 'label == "New"'
+    t =   567.33s Get number of matches for: Elements matching predicate 'label == "New"'
+    t =   567.52s Get number of matches for: Elements matching predicate 'label == "New"'
+    t =   567.74s Get number of matches for: Elements matching predicate 'label == "New"'
+QA: [39] MISSING New
+    t =   568.39s Waiting 4.0s for StaticText (First Match) to exist
+    t =   569.43s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   569.43s         Checking existence of `StaticText (First Match)`
+    t =   569.86s         Capturing element debug description
+    t =   570.47s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   570.47s         Checking existence of `StaticText (First Match)`
+    t =   570.86s         Capturing element debug description
+    t =   571.40s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   571.40s         Checking existence of `StaticText (First Match)`
+    t =   571.94s         Capturing element debug description
+    t =   572.39s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   572.39s         Checking existence of `StaticText (First Match)`
+    t =   572.67s         Capturing element debug description
+    t =   572.67s     Checking existence of `StaticText (First Match)`
+    t =   573.12s Collecting debug information to assist test failure triage
+    t =   573.12s     Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [39] MISSING product card image
+    t =   574.61s Added attachment named '40-finds-after-detail'
+    t =   574.62s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   575.12s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [40] snap 40-finds-after-detail
+    t =   575.22s Get number of matches for: Elements matching predicate 'label == "Pass"'
+    t =   575.36s Checking existence of `Button (Element at index 0)`
+    t =   575.47s Find the Button (Element at index 0)
+    t =   575.56s Checking existence of `Button (Element at index 1)`
+    t =   575.67s Find the Button (Element at index 1)
+    t =   575.76s Checking existence of `Button (Element at index 2)`
+    t =   575.85s Find the Button (Element at index 2)
+    t =   575.93s Checking existence of `Button (Element at index 3)`
+    t =   576.03s Find the Button (Element at index 3)
+    t =   576.14s Checking existence of `Button (Element at index 4)`
+    t =   576.25s Find the Button (Element at index 4)
+    t =   576.37s Find the "xmark" Button
+    t =   576.49s Find the "xmark" Button
+    t =   576.64s Find the "xmark" Button
+    t =   576.76s Find the "xmark" Button
+    t =   576.87s Find the "xmark" Button
+    t =   577.01s Tap "xmark" Button[0.50, 0.50]
+    t =   577.01s     Wait for app.baget.ios to idle
+    t =   577.01s     Find the "xmark" Button
+    t =   577.09s     Check for interrupting elements affecting "xmark" Button
+    t =   577.16s         Wait for com.apple.springboard to idle
+    t =   577.23s     Synthesize event
+    t =   577.25s         Find the "xmark" Button
+    t =   577.40s         Find the "xmark" Button
+    t =   577.50s         Find the "xmark" Button
+    t =   577.90s     Wait for app.baget.ios to idle
+QA: [40] tap (forced) Pass
+    t =   579.55s Added attachment named '41-pass-reasons'
+    t =   579.55s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   580.12s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [41] snap 41-pass-reasons
+    t =   580.26s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   580.39s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   580.50s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   581.11s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   581.26s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   581.36s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   581.96s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   582.06s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   582.16s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   582.80s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   582.96s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+    t =   583.09s Get number of matches for: Elements matching predicate 'label == "Wrong size"'
+QA: [41] MISSING Wrong size
+QA: [41] MISSING Wrong size (this find may not be clothing or shoes)
+    t =   583.70s Checking existence of `"Done" Button`
+    t =   583.86s Checking existence of `"Close" Button`
+    t =   583.97s Find the "Close" Button
+    t =   584.12s Tap "Close" Button
+    t =   584.12s     Wait for app.baget.ios to idle
+    t =   584.12s     Find the "Close" Button
+    t =   584.25s     Check for interrupting elements affecting "xmark" Button
+    t =   584.35s         Wait for com.apple.springboard to idle
+    t =   584.41s     Synthesize event
+    t =   584.74s     Wait for app.baget.ios to idle
+QA: [41] close via Close
+    t =   585.20s Get number of matches for: Elements matching predicate 'label == "Scouts"'
+    t =   585.31s Checking existence of `Button (Element at index 0)`
+    t =   585.39s Find the Button (Element at index 0)
+    t =   585.51s Find the "binoculars.fill" Button
+    t =   585.65s Tap "binoculars.fill" Button
+    t =   585.65s     Wait for app.baget.ios to idle
+    t =   585.65s     Find the "binoculars.fill" Button
+    t =   585.74s     Check for interrupting elements affecting "binoculars.fill" Button
+    t =   585.80s         Wait for com.apple.springboard to idle
+    t =   585.86s     Synthesize event
+    t =   586.18s     Wait for app.baget.ios to idle
+QA: [41] tap Scouts
+    t =   591.21s Added attachment named '42-squad'
+    t =   591.21s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   591.74s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [42] snap 42-squad
+    t =   591.88s Get number of matches for: Elements matching predicate 'label == "Taste and settings"'
+    t =   592.04s Checking existence of `Button (Element at index 0)`
+    t =   592.17s Find the Button (Element at index 0)
+    t =   592.27s Checking existence of `Button (Element at index 1)`
+    t =   592.40s Find the Button (Element at index 1)
+    t =   592.63s Find the "Taste and settings" Button
+    t =   592.86s Find the "Taste and settings" Button
+    t =   592.98s Tap "Taste and settings" Button
+    t =   592.98s     Wait for app.baget.ios to idle
+    t =   592.99s     Find the "Taste and settings" Button
+    t =   593.07s     Check for interrupting elements affecting "Taste and settings" Button
+    t =   593.17s         Wait for com.apple.springboard to idle
+    t =   593.26s     Synthesize event
+    t =   593.61s     Wait for app.baget.ios to idle
+QA: [42] tap Taste and settings
+    t =   593.77s Swipe up Target Application 'app.baget.ios'
+    t =   593.77s     Wait for app.baget.ios to idle
+    t =   593.78s     Find the Target Application 'app.baget.ios'
+    t =   593.93s     Check for interrupting elements affecting "Baget" Application
+    t =   594.08s         Wait for com.apple.springboard to idle
+    t =   594.18s     Synthesize event
+    t =   594.65s     Wait for app.baget.ios to idle
+    t =   598.53s Added attachment named '43-squad-open'
+    t =   598.53s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   599.22s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [43] snap 43-squad-open
+    t =   599.44s Swipe up Target Application 'app.baget.ios'
+    t =   599.44s     Wait for app.baget.ios to idle
+    t =   599.44s     Find the Target Application 'app.baget.ios'
+    t =   599.52s     Check for interrupting elements affecting "Baget" Application
+    t =   599.70s         Wait for com.apple.springboard to idle
+    t =   599.78s     Synthesize event
+    t =   600.23s     Wait for app.baget.ios to idle
+    t =   602.37s Added attachment named '44-squad-scroll'
+    t =   602.37s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   602.74s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [44] snap 44-squad-scroll
+    t =   602.88s Swipe down Target Application 'app.baget.ios'
+    t =   602.88s     Wait for app.baget.ios to idle
+    t =   602.88s     Find the Target Application 'app.baget.ios'
+    t =   602.97s     Check for interrupting elements affecting "Baget" Application
+    t =   603.06s         Wait for com.apple.springboard to idle
+    t =   603.11s     Synthesize event
+    t =   603.54s     Wait for app.baget.ios to idle
+    t =   605.66s Get number of matches for: Elements matching predicate 'label == "Friends"'
+    t =   605.83s Checking existence of `Button (Element at index 0)`
+    t =   605.93s Find the Button (Element at index 0)
+    t =   606.05s Find the "heart.circle.fill" Button
+    t =   606.19s Tap "heart.circle.fill" Button
+    t =   606.19s     Wait for app.baget.ios to idle
+    t =   606.20s     Find the "heart.circle.fill" Button
+    t =   606.39s     Check for interrupting elements affecting "heart.circle.fill" Button
+    t =   606.51s         Wait for com.apple.springboard to idle
+    t =   606.58s     Synthesize event
+    t =   607.01s     Wait for app.baget.ios to idle
+QA: [44] tap Friends
+    t =   612.27s Added attachment named '45-friends'
+    t =   612.27s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   612.86s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [45] snap 45-friends
+    t =   613.00s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Notifications"'
+    t =   613.22s Find the Button (Element at index 0)
+    t =   613.73s Tap Button (Element at index 0)
+    t =   613.73s     Wait for app.baget.ios to idle
+    t =   613.74s     Find the Button (Element at index 0)
+    t =   613.86s     Check for interrupting elements affecting "Notifications, 7 unread" Button
+    t =   613.96s         Wait for com.apple.springboard to idle
+    t =   614.05s     Synthesize event
+    t =   614.82s     Wait for app.baget.ios to idle
+QA: [45] tap ~Notifications
+    t =   618.52s Added attachment named '46-inbox'
+    t =   618.53s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   619.35s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [46] snap 46-inbox
+    t =   619.53s Checking existence of `"Done" Button`
+    t =   619.67s Find the "Done" Button
+    t =   619.83s Tap "Done" Button
+    t =   619.83s     Wait for app.baget.ios to idle
+    t =   619.83s     Find the "Done" Button
+    t =   619.96s     Check for interrupting elements affecting "Done" Button
+    t =   620.06s         Wait for com.apple.springboard to idle
+    t =   620.14s     Synthesize event
+    t =   620.48s     Wait for app.baget.ios to idle
+QA: [46] close via Done
+    t =   621.10s Get number of matches for: Elements matching predicate 'label == "You: icon, settings and account"'
+    t =   621.19s Checking existence of `Button (Element at index 0)`
+    t =   621.26s Find the Button (Element at index 0)
+    t =   621.37s Find the "You: icon, settings and account" Button
+    t =   621.50s Tap "You: icon, settings and account" Button
+    t =   621.50s     Wait for app.baget.ios to idle
+    t =   621.51s     Find the "You: icon, settings and account" Button
+    t =   621.62s     Check for interrupting elements affecting "You: icon, settings and account" Button
+    t =   621.71s         Wait for com.apple.springboard to idle
+    t =   621.76s     Synthesize event
+    t =   622.10s     Wait for app.baget.ios to idle
+QA: [46] tap You: icon, settings and account
+    t =   626.17s Added attachment named '47-profile'
+    t =   626.17s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   627.08s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [47] snap 47-profile
+    t =   627.26s Waiting 3.0s for "Baget" Button to exist
+    t =   628.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Baget" Button`
+    t =   628.27s         Checking existence of `"Baget" Button`
+    t =   628.39s Tap "Baget" Button
+    t =   628.39s     Wait for app.baget.ios to idle
+    t =   628.39s     Find the "Baget" Button
+    t =   628.52s     Check for interrupting elements affecting "Baget" Button
+    t =   628.63s         Wait for com.apple.springboard to idle
+    t =   628.73s     Synthesize event
+    t =   629.09s     Wait for app.baget.ios to idle
+    t =   632.82s Added attachment named '48-profile-baget-icons'
+    t =   632.82s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   633.52s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [48] snap 48-profile-baget-icons
+    t =   633.69s Swipe up Target Application 'app.baget.ios'
+    t =   633.69s     Wait for app.baget.ios to idle
+    t =   633.70s     Find the Target Application 'app.baget.ios'
+    t =   633.86s     Check for interrupting elements affecting "Baget" Application
+    t =   633.97s         Wait for com.apple.springboard to idle
+    t =   634.07s     Synthesize event
+    t =   634.51s     Wait for app.baget.ios to idle
+    t =   638.66s Added attachment named '49-profile-scroll-1'
+    t =   638.66s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   639.62s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [49] snap 49-profile-scroll-1
+    t =   639.83s Swipe up Target Application 'app.baget.ios'
+    t =   639.83s     Wait for app.baget.ios to idle
+    t =   639.84s     Find the Target Application 'app.baget.ios'
+    t =   639.96s     Check for interrupting elements affecting "Baget" Application
+    t =   640.11s         Wait for com.apple.springboard to idle
+    t =   640.22s     Synthesize event
+    t =   640.67s     Wait for app.baget.ios to idle
+    t =   644.60s Added attachment named '50-profile-scroll-2'
+    t =   644.60s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   645.71s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [50] snap 50-profile-scroll-2
+    t =   645.91s Checking existence of `"Done" Button`
+    t =   646.05s Find the "Done" Button
+    t =   646.24s Tap "Done" Button
+    t =   646.24s     Wait for app.baget.ios to idle
+    t =   646.24s     Find the "Done" Button
+    t =   646.45s     Check for interrupting elements affecting "Done" Button
+    t =   646.61s         Wait for com.apple.springboard to idle
+    t =   646.70s     Synthesize event
+    t =   647.06s     Wait for app.baget.ios to idle
+QA: [50] close via Done
+    t =   647.83s Get number of matches for: Elements matching predicate 'label == "Scouts"'
+    t =   647.93s Checking existence of `Button (Element at index 0)`
+    t =   648.02s Find the Button (Element at index 0)
+    t =   648.11s Find the "binoculars.fill" Button
+    t =   648.20s Tap "binoculars.fill" Button
+    t =   648.20s     Wait for app.baget.ios to idle
+    t =   648.20s     Find the "binoculars.fill" Button
+    t =   648.27s     Check for interrupting elements affecting "binoculars.fill" Button
+    t =   648.35s         Wait for com.apple.springboard to idle
+    t =   648.42s     Synthesize event
+    t =   648.81s     Wait for app.baget.ios to idle
+QA: [50] tap Scouts
+    t =   650.06s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+    t =   650.84s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+    t =   651.61s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+    t =   652.33s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+    t =   652.96s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+    t =   653.69s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+    t =   654.31s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+    t =   654.97s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+    t =   655.62s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Go Pro"'
+QA: [50] MISSING ~Go Pro
+    t =   656.27s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+    t =   657.09s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+    t =   657.79s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+    t =   658.49s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+    t =   659.17s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+    t =   659.85s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+    t =   660.49s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+    t =   661.12s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+    t =   661.77s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Pro"'
+QA: [50] MISSING ~Pro
+    t =   722.44s Get number of matches for: Elements matching predicate 'label == "Today"'
+    t =   722.72s Checking existence of `Button (Element at index 0)`
+    t =   722.84s Find the Button (Element at index 0)
+    t =   723.03s Find the "sun.max.fill" Button
+    t =   723.21s Tap "sun.max.fill" Button
+    t =   723.21s     Wait for app.baget.ios to idle
+    t =   723.22s     Find the "sun.max.fill" Button
+    t =   723.39s     Check for interrupting elements affecting "sun.max.fill" Button
+    t =   723.51s         Wait for com.apple.springboard to idle
+    t =   723.61s     Synthesize event
+    t =   724.00s     Wait for app.baget.ios to idle
+QA: [50] tap Today
+    t =   726.20s Swipe down Target Application 'app.baget.ios'
+    t =   726.20s     Wait for app.baget.ios to idle
+    t =   726.21s     Find the Target Application 'app.baget.ios'
+    t =   726.35s     Check for interrupting elements affecting "Baget" Application
+    t =   726.46s         Wait for com.apple.springboard to idle
+    t =   726.57s     Synthesize event
+    t =   727.02s     Wait for app.baget.ios to idle
+    t =   732.92s Added attachment named '51-today-later'
+    t =   732.93s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   733.53s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [51] snap 51-today-later
+    t =   733.68s Get number of matches for: Elements matching predicate 'label == "Finds"'
+    t =   733.84s Checking existence of `Button (Element at index 0)`
+    t =   733.95s Find the Button (Element at index 0)
+    t =   734.07s Find the "bag.fill" Button
+    t =   734.19s Tap "bag.fill" Button
+    t =   734.19s     Wait for app.baget.ios to idle
+    t =   734.19s     Find the "bag.fill" Button
+    t =   734.28s     Check for interrupting elements affecting "bag.fill" Button
+    t =   734.37s         Wait for com.apple.springboard to idle
+    t =   734.47s     Synthesize event
+    t =   734.86s     Wait for app.baget.ios to idle
+QA: [51] tap Finds
+    t =   739.74s Added attachment named '52-finds-later'
+    t =   739.75s Requesting snapshot of accessibility hierarchy for app with pid 9310
+    t =   740.40s Requesting snapshot of accessibility hierarchy for app with pid 9310
+QA: [52] snap 52-finds-later
+QA: [52] TIME whole session 739.3s
+    t =   740.65s Tear Down
+Test Case '-[BagetUITests.QAWalkthrough testNewCustomer]' passed (744.491 seconds).
+Test Suite 'QAWalkthrough' passed at 2026-12-26 00:05:28.221.
+	 Executed 1 test, with 0 failures (0 unexpected) in 744.491 (744.561) seconds
+Test Suite 'BagetUITests.xctest' passed at 2026-12-26 00:05:28.228.
+	 Executed 1 test, with 0 failures (0 unexpected) in 744.491 (744.569) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 00:05:28.228.
+	 Executed 1 test, with 0 failures (0 unexpected) in 744.491 (744.576) seconds
+2026-12-26 00:05:29.514 xcodebuild[7223:26203] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 00:05:29.521 xcodebuild[7223:26203] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 00:05:29.598 xcodebuild[7223:26203] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 00:05:29.721 xcodebuild[7223:26203] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 00:05:29.722 xcodebuild[7223:26203] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 00:05:29.750 xcodebuild[7223:26203] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-26 00:06:17.973 xcodebuild[7223:26203] [MT] IDETestOperationsObserverDebug: 836.310 elapsed -- Testing started completed.
+2026-12-26 00:06:17.974 xcodebuild[7223:26203] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 00:06:17.974 xcodebuild[7223:26203] [MT] IDETestOperationsObserverDebug: 836.311 sec, +836.311 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/qa.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
