@@ -127,7 +127,16 @@ jobs:
           name: duo-shots
           path: ${{ runner.temp }}/duo
           if-no-files-found: ignore
+      - name: Close the simulators
+        # Left running, they starve the Mac and the last steps can hang.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          xcrun simctl shutdown all || true
+          killall -9 Simulator 2>/dev/null || true
       - name: Keep the paywall screenshot
+        if: ${{ !inputs.upload }}
         # Informational: a stuck artifact upload must never hold up the build.
         continue-on-error: true
         timeout-minutes: 5
