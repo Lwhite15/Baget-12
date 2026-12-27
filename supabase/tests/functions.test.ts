@@ -2095,6 +2095,8 @@ await test("tandem: grounded Gemini while the free allowance lasts, then Flash-L
   const r: any = await G.geminiHunt("Mission: niche fragrance");
   assert.equal(r.listings[0].title, "Ataraxia Lumen");
   assert.match(logged[0].model, /\(grounded\)$/);
+  assert.equal(logged[0].searches, 2, "every search is counted, not every call");
+  assert.equal(G.searchCount({ candidates: [{ content: { parts: [{ text: json }] } }] }), 0, "answered without searching");
   used = 4800;
   G.resetGrounded();
   const r2: any = await G.geminiHunt("Mission: niche fragrance", 4);

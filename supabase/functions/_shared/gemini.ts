@@ -70,16 +70,10 @@ async function call(body: Record<string, unknown>, fetchFn: FetchFn): Promise<{ 
 const tokens = (u: Reply["usageMetadata"]) => ({ i: u?.promptTokenCount ?? 0, o: (u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0) });
 const textOfReply = (r: Reply | null) => (r?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
 
-/** Google bills every search a grounded call makes, not the call. When a reply leaves the list out, its shape is logged
- *  (no content) and the call counts as UNLISTED searches, so the monthly switch errs on the safe side. */
-const UNLISTED = 3;
+/** Google bills every search a grounded call makes, not the call. A reply with no grounding data at all means the model
+ *  answered without searching (seen Dec 27 2026 on 3.1 Flash-Lite), so nothing was billed for search. */
 export function searchCount(j: Reply): number {
-  const lists = (j.candidates ?? []).map((c) => c.groundingMetadata?.webSearchQueries).filter(Array.isArray) as string[][];
-  if (lists.length) return lists.reduce((n, l) => n + l.length, 0);
-  const c = j.candidates?.[0];
-  console.log("gemini grounded reply without a search list", JSON.stringify({ reply: Object.keys(j), candidate: Object.keys(c ?? {}),
-    grounding: Object.keys(c?.groundingMetadata ?? {}), parts: (c?.content?.parts ?? []).map((p) => Object.keys(p).join("+")), usage: j.usageMetadata }));
-  return UNLISTED;
+  return (j.candidates ?? []).reduce((n, c) => n + (c.groundingMetadata ? c.groundingMetadata.webSearchQueries?.length ?? 1 : 0), 0);
 }
 
 /** Gemini Flash with Google Search grounding: one call. */
