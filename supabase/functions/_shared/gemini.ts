@@ -70,6 +70,18 @@ async function call(body: Record<string, unknown>, fetchFn: FetchFn): Promise<{ 
 const tokens = (u: Reply["usageMetadata"]) => ({ i: u?.promptTokenCount ?? 0, o: (u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0) });
 const textOfReply = (r: Reply | null) => (r?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
 
+/** Google bills every search a grounded call makes, not the call. When a reply leaves the list out, its shape is logged
+ *  (no content) and the call counts as UNLISTED searches, so the monthly switch errs on the safe side. */
+const UNLISTED = 3;
+export function searchCount(j: Reply): number {
+  const lists = (j.candidates ?? []).map((c) => c.groundingMetadata?.webSearchQueries).filter(Array.isArray) as string[][];
+  if (lists.length) return lists.reduce((n, l) => n + l.length, 0);
+  const c = j.candidates?.[0];
+  console.log("gemini grounded reply without a search list", JSON.stringify({ reply: Object.keys(j), candidate: Object.keys(c ?? {}),
+    grounding: Object.keys(c?.groundingMetadata ?? {}), parts: (c?.content?.parts ?? []).map((p) => Object.keys(p).join("+")), usage: j.usageMetadata }));
+  return UNLISTED;
+}
+
 /** Gemini Flash with Google Search grounding: one call. */
 async function groundedHunt(prompt: string, fetchFn: FetchFn) {
   const res = await call({ contents: [{ role: "user", parts: [{ text: TANDEM_NOTE + prompt }] }], tools: [{ google_search: {} }],
@@ -77,7 +89,7 @@ async function groundedHunt(prompt: string, fetchFn: FetchFn) {
   if (!res) return null;
   const { j, model } = res;
   const t = tokens(j.usageMetadata);
-  const searches = j.candidates?.[0]?.groundingMetadata?.webSearchQueries?.length ?? 1;
+  const searches = searchCount(j);
   await logUsage("sweep (tandem)", `${model} (grounded)`, { input_tokens: t.i, output_tokens: t.o, server_tool_use: { web_search_requests: searches } } as never);
   if (grounded) grounded.n += searches;
   return parseJSON(textOfReply(j));
