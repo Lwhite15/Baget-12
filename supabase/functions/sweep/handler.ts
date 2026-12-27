@@ -1219,11 +1219,12 @@ export const handler = handle(async (req) => {
   if (isScheduler(req)) {
     trigger = "scheduled";
     // Dispatcher: claim the next scouts due and start each hunt as its own request, so one slow hunt can't hold up the
-    // rest. Every 5 minutes × SWEEP_BATCH (4) = up to 1,152 hunts a day. With 20 at once, the 9 AM rush ran out of the
+    // rest. Every minute × SWEEP_BATCH (3) = up to 180 an hour, about 3 running at a time (a hunt takes about a minute),
+    // and claim_sweeps never lets more than 6 run. With 20 at once, the 9 AM rush ran out of the
     // CPU allowance its hunts share and up to 12 were cut off midway and had to start over (Dec 14, 2026).
     // Release reminders people set are due on the minute they picked, so they're checked every tick.
     const reminders = await db.rpc<number>("send_release_reminders", {}).catch((e) => { console.error("reminders", e); return 0; });
-    const due = await db.rpc<Candidate[]>("claim_sweeps", { p_limit: num("SWEEP_BATCH", 4), p_daily_cap: dailyCap });
+    const due = await db.rpc<Candidate[]>("claim_sweeps", { p_limit: num("SWEEP_BATCH", 3), p_daily_cap: dailyCap });
     const results = await Promise.allSettled(due.map((a) => dispatchOne(a)));
     const failed = results.filter((r) => r.status === "rejected").length;
     if (failed) console.error("dispatch", `${failed} of ${due.length} hunts didn't start`);

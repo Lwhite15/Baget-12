@@ -200,7 +200,7 @@ await test("scheduled hunt (one scout, own worker): web search, continue a pause
 await test("scheduler claims due scouts and starts each hunt in its own worker", async () => {
   const started: any[] = [];
   reset([
-    [/rpc\/claim_sweeps/, (_u, _i, b) => { assert.equal(b.p_limit, 4, "a few at a time: hunts can share one worker's CPU allowance"); return ok([{ ...jumpman, id: "a1" }, { ...jumpman, id: "a2" }]); }],
+    [/rpc\/claim_sweeps/, (_u, _i, b) => { assert.equal(b.p_limit, 3, "a few at a time: hunts can share one worker's CPU allowance"); return ok([{ ...jumpman, id: "a1" }, { ...jumpman, id: "a2" }]); }],
     [/rpc\/send_release_reminders/, () => ok(2)],
     [/POST .*functions\/v1\/sweep/, (_u, init, b) => { started.push({ b, secret: (init.headers as any)["x-baget-secret"] }); return ok({ swept: 1, found: 0 }); }],
   ]);

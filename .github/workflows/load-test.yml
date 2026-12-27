@@ -1,0 +1,40 @@
+# How many people can use Baget at once. Read-only, short, and stops by itself when the server struggles.
+# Run by hand, late at night: real people share the same database.
+name: Load test
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "People at once, step by step"
+        default: "5,10,20,40"
+      seconds:
+        description: "Seconds per step"
+        default: "25"
+permissions:
+  contents: read
+concurrency: { group: load-test }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: A fresh password for the screenshots account
+        env:
+          BAGET_CRON_SECRET: ${{ secrets.BAGET_CRON_SECRET }}
+        run: |
+          pip install --quiet bcrypt
+          pw=$(openssl rand -hex 16); echo "::add-mask::$pw"
+          hash=$(PW="$pw" python3 -c "import bcrypt,os; print(bcrypt.hashpw(os.environ['PW'].encode(), bcrypt.gensalt(10)).decode())")
+          echo "::add-mask::$hash"
+          echo "SHOT_PW=$pw" >> "$GITHUB_ENV"
+          curl -sS -f -m 120 -o /dev/null -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/sweep" -H "Content-Type: application/json" \
+            -H "x-baget-secret: ${BAGET_CRON_SECRET}" -d "$(jq -nc --arg h "$hash" '{shots: {password_hash: $h, keep: true}}')"
+      - name: Load test
+        env:
+          STEPS: ${{ inputs.steps }}
+          SECONDS_EACH: ${{ inputs.seconds }}
+        run: python3 scripts/load_test.py "$STEPS" "$SECONDS_EACH"

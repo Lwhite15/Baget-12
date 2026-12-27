@@ -389,6 +389,7 @@ insert into public.listing_seen (user_id, listing_id)
   union all select '0a99e1e0-5eed-4d3e-8a00-00000000d3e0'::uuid, id from public.listings where fingerprint = 'fy|house';
 set role authenticated;
 select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+select set_config('baget.for_you_minutes', '0', false);   -- the ranking tests below want a fresh build every time
 select t.ok(t.n('select * from public.for_you(10)') >= 2, 'For You has picks');
 reset role;
 insert into auth.users (id, email, raw_user_meta_data) values ('cccccccc-0000-0000-0000-000000000003', 'new@example.com', '{"full_name":"New Person"}') on conflict do nothing;
@@ -487,6 +488,33 @@ select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001
 select t.ok(exists (select 1 from public.for_you(60) x where x -> 'listing' ->> 'title' = 'Catalog Suede Runner'), 'store catalogs feed For You in what they hunt');
 select t.ok(not exists (select 1 from public.for_you(60) x where x -> 'listing' ->> 'title' = 'Catalog Sofa'), 'but not unrelated categories');
 select t.ok(not exists (select 1 from public.for_you(60) x where x -> 'listing' ->> 'title' = 'Bob Secret Grail Sneaker'), 'and never what another person''s scouts found');
+
+-- For You is reused for a few minutes, but never shows what they've since passed on, and never another person's.
+select set_config('baget.for_you_minutes', '', false);
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+create temp table fyc as select x from public.for_you(30) x;
+select t.ok((select count(*) from fyc) >= 4, 'For You has a feed to keep');
+select t.ok((select array_agg(x order by x::text) from public.for_you(30) x) = (select array_agg(x order by x::text) from fyc), 'opened again: the same feed');
+reset role;
+select t.ok((select count(*) from public.for_you_cache where user_id = 'aaaaaaaa-0000-0000-0000-000000000001' and lim = 30) = 1, 'kept once per person');
+update public.for_you_cache set rows = jsonb_set(rows, '{0,reason}', '"from the kept copy"') where user_id = 'aaaaaaaa-0000-0000-0000-000000000001' and lim = 30;
+set role authenticated;
+select t.ok(exists (select 1 from public.for_you(30) x where x ->> 'reason' = 'from the kept copy'), 'the kept copy is what they get');
+select t.err($$select * from public.for_you_cache$$, 'nobody can read kept feeds directly');
+select t.err($$select * from public.for_you_build(10)$$, 'nor skip the kept copy');
+insert into public.feed_reactions (listing_id, action) select (x -> 'listing' ->> 'id')::uuid, 'dismiss' from fyc where x ->> 'kind' <> 'yours' limit 1;
+select t.ok(not exists (select 1 from public.for_you(30) x join public.feed_reactions r on r.listing_id = (x -> 'listing' ->> 'id')::uuid and r.action = 'dismiss'), 'passed on: gone at once');
+select set_config('request.jwt.claim.sub', 'cccccccc-0000-0000-0000-000000000003', false);
+select t.ok(t.n('select * from public.for_you(30)') = 0, 'and never someone else''s feed');
+reset role;
+update public.agents set keywords = keywords || array['brand new keyword'] where user_id = 'aaaaaaaa-0000-0000-0000-000000000001';
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+select t.ok(not exists (select 1 from public.for_you(30) x where x ->> 'reason' = 'from the kept copy'), 'a changed scout builds a new feed right away');
+reset role;
+select set_config('baget.for_you_minutes', '0', false);
+set role authenticated;
 select t.ok(public.brand_key('Marc-Antoine Barrois US') = public.brand_key('Marc-Antoine Barrois')
         and public.brand_key('The House of Amouage') = 'amouage' and public.brand_key('ROJA') = public.brand_key('Roja Parfums')
         and public.brand_key('Nike') = 'nike' and public.brand_key('') = '', 'one brand, one name');
@@ -1279,3 +1307,10 @@ begin
   delete from public.listings where id = lid;
 end $$;
 select t.ok(public.clean_traits(array['all fragrances', '#shipping-2', '1.67 oz', 'finalsale', 'vetiver', 'men']) = array['vetiver', 'men'], 'store bookkeeping never becomes a taste');
+
+-- Hunts: never more than 6 going at once.
+update public.agents set sweep_claimed_at = null;
+create temp table six as select id from public.agents limit 6;
+update public.agents set sweep_claimed_at = now(), last_swept_at = now() - interval '2 days' where id in (select id from six);
+select t.ok((select count(*) from six) < 6 or (select count(*) from public.claim_sweeps(20, 30)) = 0, 'six running: no more start');
+select t.ok(position('''baget-sweep'', ''* * * * *''' in pg_get_functiondef('public.configure_scheduler(text, text)'::regprocedure)) > 0, 'hunts are handed out every minute');
