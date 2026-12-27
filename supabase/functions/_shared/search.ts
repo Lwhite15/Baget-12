@@ -15,13 +15,13 @@ export const SEARCH_TOOL = {
 let healthy: { ok: boolean; at: number } | null = null;
 
 /** One Google search through Serper. Throws when Serper refuses (out of credits, bad key). */
-export async function serperSearch(query: string, fetchFn: FetchFn = fetch, opts: { month?: boolean; max?: number } = {}): Promise<WebHit[]> {
+export async function serperSearch(query: string, fetchFn: FetchFn = fetch, opts: { within?: "m" | "y"; max?: number } = {}): Promise<WebHit[]> {
   const key = env("SERPER_API_KEY");
   if (!key) throw new Error("no Serper key");
   const r = await fetchFn("https://google.serper.dev/search", {
     method: "POST", signal: AbortSignal.timeout(10000),
     headers: { "X-API-KEY": key, "Content-Type": "application/json" },
-    body: JSON.stringify({ q: query.slice(0, 300), gl: "us", hl: "en", num: 10, ...(opts.month ? { tbs: "qdr:m" } : {}) }),
+    body: JSON.stringify({ q: query.slice(0, 300), gl: "us", hl: "en", num: 10, ...(opts.within ? { tbs: `qdr:${opts.within}` } : {}) }),
   });
   if (!r.ok) {
     const text = (await r.text()).slice(0, 200);

@@ -1,6 +1,6 @@
 // The second scout, hunting in tandem with Claude on every hunt from the same brief, steered toward what the first
 // scout is likely to miss. Its picks go through every check Claude's do. Off unless GEMINI_API_KEY is set.
-//  * First choice: it picks from Google results of the past month that Baget searched for this hunt (fresh.ts). The two
+//  * First choice: it picks from fresh Google results that Baget searched for this hunt (fresh.ts). The two
 //    below are only for when that search is down.
 //  * While Google's free monthly allowance for Search grounding lasts (5,000 searches, shared across Gemini 3 models):
 //    Gemini with Google Search built in.

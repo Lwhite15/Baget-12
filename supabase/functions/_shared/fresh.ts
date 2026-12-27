@@ -1,4 +1,4 @@
-// What the second scout (Gemini) picks from: Google results from the past month, searched by Baget on every hunt.
+// What the second scout (Gemini) picks from: fresh Google results, searched by Baget on every hunt.
 // Left to decide for itself, Gemini skipped searching and answered from memory: repeats, old models and dead links.
 import { type Agent, missionLabel, norm } from "./match.ts";
 import { serperSearch, type WebHit } from "./search.ts";
@@ -6,21 +6,23 @@ import { queriesFor } from "./sources.ts";
 
 type FetchFn = typeof fetch;
 
-/** Four ways to look; each hunt starts from a different one and uses different terms, so no two hunts search the same. */
-const PAGE = "(inurl:products OR inurl:product OR inurl:itm OR inurl:listing)";   // a product's own page, not a guide or a category
-const LOOKS: ((term: string) => string)[] = [
-  (t) => `${t} new ${PAGE}`,
-  (t) => `${t} independent ${PAGE}`,
-  (t) => `${t} in stock ${PAGE}`,
-  (t) => `${t} limited edition ${PAGE}`,
-  (t) => `${t} ${PAGE}`,
-  (t) => `${t} handmade OR "small batch" ${PAGE}`,
+export interface FreshQuery { q: string; within: "m" | "y" }
+/** Ways to look; each hunt starts from a different one and uses different terms, so no two hunts search the same.
+ *  Google has few product pages dated in the past month, so half look there and half at product pages from the past year. */
+const PAGE = "(inurl:products OR inurl:product OR inurl:itm)";
+const LOOKS: ((term: string) => FreshQuery)[] = [
+  (t) => ({ q: `new ${t}`, within: "m" }),
+  (t) => ({ q: `${t} ${PAGE}`, within: "y" }),
+  (t) => ({ q: `buy ${t}`, within: "m" }),
+  (t) => ({ q: `${t} limited edition ${PAGE}`, within: "y" }),
+  (t) => ({ q: `${t} just released`, within: "m" }),
+  (t) => ({ q: `${t} independent ${PAGE}`, within: "y" }),
 ];
 
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
 
 /** This hunt's searches. The order is shuffled by scout and hour, so terms rotate instead of the first few winning. */
-export function freshQueries(a: Agent, liked: string[], now: Date, max = 4): string[] {
+export function freshQueries(a: Agent, liked: string[], now: Date, max = 4): FreshQuery[] {
   const seed = `${a.id}|${Math.floor(now.getTime() / 3600_000)}`;
   const label = missionLabel(a).split(/[,.;\n]/)[0].split(/\s+/).slice(0, 6).join(" ").toLowerCase();
   const short = (t: string) => t.trim().split(/\s+/).length <= 4;
@@ -32,7 +34,8 @@ export function freshQueries(a: Agent, liked: string[], now: Date, max = 4): str
   return terms.map((t, i) => {
     // A style alone says nothing ("walnut"): it always goes with what they're after.
     const full = (a.mission_category || a.traits.includes(t)) && label && !norm(t).includes(norm(label)) ? `${t} ${label}` : t;
-    return LOOKS[(start + i) % LOOKS.length](full).replace(/\s+/g, " ").trim().slice(0, 200);
+    const look = LOOKS[(start + i) % LOOKS.length](full);
+    return { ...look, q: look.q.replace(/\s+/g, " ").trim().slice(0, 200) };
   });
 }
 
@@ -48,8 +51,8 @@ export function pageKey(url: string): string {
 export interface Fresh { hits: WebHit[]; searches: number }
 
 /** Runs the searches and keeps the product pages, one of each. Throws only when every search failed (Serper is down). */
-export async function freshHits(queries: string[], isProduct: (url: string) => boolean, fetchFn: FetchFn = fetch): Promise<Fresh> {
-  const got = await Promise.allSettled(queries.map((q) => serperSearch(q, fetchFn, { month: true, max: 10 })));
+export async function freshHits(queries: FreshQuery[], isProduct: (url: string) => boolean, fetchFn: FetchFn = fetch): Promise<Fresh> {
+  const got = await Promise.allSettled(queries.map((q) => serperSearch(q.q, fetchFn, { within: q.within, max: 10 })));
   if (queries.length && got.every((g) => g.status === "rejected")) throw new Error("every fresh search failed");
   const seen = new Set<string>(), hits: WebHit[] = [];
   let raw = 0;
@@ -59,7 +62,7 @@ export async function freshHits(queries: string[], isProduct: (url: string) => b
     if (!k || seen.has(k) || !isProduct(h.link)) continue;
     seen.add(k); hits.push(h);
   }
-  console.log("fresh search", JSON.stringify({ queries, raw, pages: hits.length }));
+  console.log("fresh search", JSON.stringify({ each: queries.map((q, i) => { const g = got[i]; return `${q.within} ${g.status === "fulfilled" ? g.value.length : "failed"} ${q.q}`; }), raw, pages: hits.length }));
   return { hits, searches: queries.length };
 }
 
@@ -76,7 +79,7 @@ export function onlyFromHits(j: unknown, hits: WebHit[]): { listings: Record<str
 export function freshNote(hits: WebHit[], seen: string[]): string {
   return `
 
-You can't search on this hunt. Instead, here are product pages Google indexed in the past month, searched for this brief just now:
+You can't search on this hunt. Instead, here are product pages Google has now, searched for this brief just now:
 ${hits.map((h, i) => `${i + 1}. ${h.title}\n   ${h.link}${h.date ? ` (${h.date})` : ""}\n   ${h.snippet}`).join("\n")}
 
 Pick every one that genuinely fits the brief, up to 12. Return only products from this list, and copy the link exactly.
