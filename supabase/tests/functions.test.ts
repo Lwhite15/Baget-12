@@ -2093,6 +2093,11 @@ await test("second scout picks only from this hunt's fresh Google results", asyn
   assert.match(asked.contents[0].parts[0].text, /Santal 33/);
   assert.doesNotMatch(asked.contents[0].parts[0].text, /blog\.com/);
   assert.match(logged[0].model, /\(serper\)$/); assert.equal(logged[0].searches, 2);
+  const mix = F.withShelf({ hits: [{ title: "x", link: "https://a.com/products/one?utm=1", snippet: "" }], searches: 1 },
+    [{ title: "One", link: "https://a.com/products/one", snippet: "", item: { title: "One EDP", brand: "A", price: 90, source: "A" } }]);
+  assert.equal(mix.hits.length, 1, "the same page once");
+  const kept: any = F.onlyFromHits({ listings: [{ title: "one (new!)", url: "https://a.com/products/one", price: 12, pitch: "p" }] }, mix.hits).listings[0];
+  assert.deepEqual([kept.title, kept.price, kept.pitch], ["One EDP", 90, "p"], "the store's own name and price win");
   down = true;
   await go();
   assert.ok(asked.tools?.[0].google_search, "search down: the old way still works");

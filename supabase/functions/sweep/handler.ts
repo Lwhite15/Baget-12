@@ -10,7 +10,7 @@ import { type Block, type ClaudeMessage, HttpError, MODEL, batchResults, batchSt
 import { addImages, linkIsDead, pageProduct, plausiblePrice, smaller, traceImage } from "../_shared/images.ts";
 import { setupDemo, setupShots } from "./demo.ts";
 import { restockCheck } from "../_shared/daily.ts";
-import { freshHits, freshQueries } from "../_shared/fresh.ts";
+import { type FreshHit, freshHits, freshQueries, withShelf } from "../_shared/fresh.ts";
 import { blockedDomains, notAProduct, pageKind, releaseLeads, seenRows, storeFeeds, storeLeads } from "../_shared/stores.ts";
 import { geminiHunt, geminiOn } from "../_shared/gemini.ts";
 import { SEARCH_TOOL, hitsText, serperSearch, serperUsable } from "../_shared/search.ts";
@@ -433,6 +433,28 @@ export async function catalogFinds(a: Candidate, skip: Set<string>, pro: boolean
   return out;
 }
 
+/** New arrivals for the second scout: read from stores' catalogs in the past two weeks, in stock, fits this scout, and never
+ *  shown to this person. Shuffled a little each hunt, a few per maker, so it isn't the same shelf twice. */
+export async function newShelf(a: Candidate, now = new Date(), max = 40): Promise<FreshHit[]> {
+  if (!a.mission_category) return [];
+  const since = new Date(now.getTime() - 14 * 86400_000).toISOString();
+  const [pool, had] = await Promise.all([
+    db.select<Listing & { id: string }>("listings",
+      `select=id,title,brand,category,price,market,source,url,image_url,traits,tags,sizes_in_stock,sold_out,drop_at,creator` +
+      `&category=eq.${a.mission_category}&tags=cs.{catalog}&image_url=not.is.null&url=not.is.null&sold_out=is.false` +
+      `&first_seen_at=gte.${since}&order=first_seen_at.desc&limit=600`),
+    db.select<{ listing_id: string }>("finds", `select=listing_id&user_id=eq.${a.user_id}&limit=5000`),
+  ]);
+  const seen = new Set(had.map((f) => f.listing_id)), perMaker = new Map<string, number>(), dept = deptOf(a.settings);
+  return pool.filter((l) => !seen.has(l.id)).map((l) => ({ l, m: match(a, l, [], { own: true, dept }) }))
+    .filter((x) => x.m && !x.m.notInSize && x.m.score >= 35)
+    .map((x) => ({ l: x.l, r: x.m!.score + Math.random() * 25 })).sort((x, y) => y.r - x.r)
+    .filter(({ l }) => { const k = norm(l.brand || l.source), n = perMaker.get(k) ?? 0; perMaker.set(k, n + 1); return n < 3; })
+    .slice(0, max).map(({ l }) => ({ title: `${l.brand && !norm(l.title).includes(norm(l.brand)) ? l.brand + " " : ""}${l.title}`, link: l.url!,
+      snippet: `${l.price ? `$${l.price} ` : ""}at ${l.source}. In stock.${l.traits?.length ? ` ${l.traits.slice(0, 6).join(", ")}` : ""}`,
+      item: { title: l.title, brand: l.brand, price: l.price ?? null, source: l.source } }));
+}
+
 export async function sweepAgent(a: Candidate, trigger: "scheduled" | "manual", now = new Date(),
                                  opts: { model?: string; provider?: "serper" | "claude" } = {}) {
   const run = { user_id: a.user_id, agent_id: a.id, trigger, searches: 0, listings: 0, finds: 0, tandem: 0, input_tokens: 0, output_tokens: 0, cache_write_tokens: 0, cache_read_tokens: 0, fetches: 0, error: null as string | null };
@@ -472,7 +494,11 @@ export async function sweepAgent(a: Candidate, trigger: "scheduled" | "manual", 
       seen: reactions?.seen ?? [],
       find: async () => {
         const blocked = await blockedDomains();
-        return freshHits(freshQueries(a, reactions?.liked ?? [], now, num("FRESH_SEARCHES", 4)), (u) => !notAProduct(u, blocked));
+        // Scouts outside the store map's categories have no shelf, so they search a little more.
+        const shelf = await newShelf(a, now).catch((e) => { console.error("new shelf", e); return [] as FreshHit[]; });
+        const web = await freshHits(freshQueries(a, reactions?.liked ?? [], now, num("FRESH_SEARCHES", 4) + (a.mission_category ? 0 : 2)), (u) => !notAProduct(u, blocked))
+          .catch((e) => { if (!shelf.length) throw e; return { hits: [], searches: 0 }; });
+        return withShelf(web, shelf);
       },
     }) : Promise.resolve(null);
     // Searching: through Serper (Google, ~10x cheaper) when it's working, else Claude's built-in web search.

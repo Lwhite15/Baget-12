@@ -1,4 +1,5 @@
 // What the second scout (Gemini) picks from: fresh Google results, searched by Baget on every hunt.
+// Plus the new-arrivals shelf: items Baget read from stores' own catalogs in the past two weeks that this person hasn't seen.
 // Left to decide for itself, Gemini skipped searching and answered from memory: repeats, old models and dead links.
 import { type Agent, missionLabel, norm } from "./match.ts";
 import { serperSearch, type WebHit } from "./search.ts";
@@ -48,7 +49,15 @@ export function pageKey(url: string): string {
   } catch { return ""; }
 }
 
-export interface Fresh { hits: WebHit[]; searches: number }
+/** A product page to pick from. `item` is what the store's own catalog says; it wins over what the model writes. */
+export type FreshHit = WebHit & { item?: { title: string; brand: string; price: number | null; source: string } };
+export interface Fresh { hits: FreshHit[]; searches: number }
+
+/** Search pages and shelf together, one of each page. The shelf comes second so its exact names and prices win. */
+export function withShelf(f: Fresh, shelf: FreshHit[]): Fresh {
+  const by = new Map([...f.hits, ...shelf].map((h) => [pageKey(h.link), h]));
+  return { hits: [...by.values()], searches: f.searches };
+}
 
 /** Runs the searches and keeps the product pages, one of each. Throws only when every search failed (Serper is down). */
 export async function freshHits(queries: FreshQuery[], isProduct: (url: string) => boolean, fetchFn: FetchFn = fetch): Promise<Fresh> {
@@ -67,19 +76,19 @@ export async function freshHits(queries: FreshQuery[], isProduct: (url: string) 
 }
 
 /** Keeps only the listings whose page was really in the results. */
-export function onlyFromHits(j: unknown, hits: WebHit[]): { listings: Record<string, unknown>[] } {
-  const by = new Map(hits.map((h) => [pageKey(h.link), h.link]));
+export function onlyFromHits(j: unknown, hits: FreshHit[]): { listings: Record<string, unknown>[] } {
+  const by = new Map(hits.map((h) => [pageKey(h.link), h]));
   const rows = (j as { listings?: Record<string, unknown>[] } | null)?.listings;
   return { listings: (Array.isArray(rows) ? rows : []).flatMap((l) => {
-    const link = by.get(pageKey(String(l?.url ?? "")));
-    return link ? [{ ...l, url: link }] : [];
+    const h = by.get(pageKey(String(l?.url ?? "")));
+    return h ? [{ ...l, ...(h.item ?? {}), url: h.link }] : [];
   }) };
 }
 
 export function freshNote(hits: WebHit[], seen: string[]): string {
   return `
 
-You can't search on this hunt. Instead, here are product pages Google has now, searched for this brief just now:
+You can't search on this hunt. Instead, here are product pages found for this brief just now, on Google and in stores' new arrivals:
 ${hits.map((h, i) => `${i + 1}. ${h.title}\n   ${h.link}${h.date ? ` (${h.date})` : ""}\n   ${h.snippet}`).join("\n")}
 
 Pick every one that genuinely fits the brief, up to 12. Return only products from this list, and copy the link exactly.
