@@ -1,10 +1,13 @@
 // The second scout, hunting in tandem with Claude on every hunt from the same brief, steered toward what the first
 // scout is likely to miss. Its picks go through every check Claude's do. Off unless GEMINI_API_KEY is set.
+//  * First choice: it picks from Google results of the past month that Baget searched for this hunt (fresh.ts). The two
+//    below are only for when that search is down.
 //  * While Google's free monthly allowance for Search grounding lasts (5,000 searches, shared across Gemini 3 models):
 //    Gemini with Google Search built in.
 //  * After that (or if grounding fails): the same model searching through Baget's own search (Serper, ~$0.001 each).
 // Google retires models for new accounts; each mode tries a short list and remembers the first one that answers.
 import { alertOwner, db, env, logUsage, parseJSON } from "./platform.ts";
+import { type Fresh, freshNote, onlyFromHits } from "./fresh.ts";
 import { hitsText, serperSearch } from "./search.ts";
 
 type FetchFn = typeof fetch;
@@ -123,10 +126,28 @@ async function liteHunt(prompt: string, maxSearches: number, fetchFn: FetchFn) {
   return parseJSON(text);
 }
 
+/** Gemini picks from this hunt's own fresh Google results: one call, no search of its own. */
+async function freshHunt(prompt: string, fresh: Fresh, seen: string[], fetchFn: FetchFn) {
+  const res = await call({ contents: [{ role: "user", parts: [{ text: TANDEM_NOTE + prompt + freshNote(fresh.hits, seen) }] }],
+    generationConfig: { temperature: 0.4, maxOutputTokens: 8192 } }, fetchFn);
+  const t = tokens(res?.j.usageMetadata);
+  await logUsage("sweep (tandem)", `${res?.model ?? "gemini"} (fresh) (serper)`, { input_tokens: t.i, output_tokens: t.o, server_tool_use: { web_search_requests: fresh.searches } } as never);
+  if (!res) return null;
+  const out = onlyFromHits(parseJSON(textOfReply(res.j)), fresh.hits);
+  console.log("fresh hunt", JSON.stringify({ searches: fresh.searches, pages: fresh.hits.length, picks: out.listings.length }));
+  return out;
+}
+
 /** One tandem hunt. Returns the parsed {listings:[...]} JSON (or null) and never throws. */
-export async function geminiHunt(prompt: string, maxSearches = 6, fetchFn: FetchFn = fetch): Promise<unknown | null> {
+export async function geminiHunt(prompt: string, maxSearches = 6, fetchFn: FetchFn = fetch,
+                                 fresh?: { find: () => Promise<Fresh>; seen: string[] }): Promise<unknown | null> {
   if (!env("GEMINI_API_KEY")) return null;
   try {
+    if (fresh && env("GEMINI_FRESH") !== "off") {
+      const f = await fresh.find().catch((e) => { console.error("fresh search", (e as Error).message); return null; });
+      // Searched and found no product pages: nothing new this time, which beats an answer from memory.
+      if (f) return f.hits.length ? await freshHunt(prompt, f, fresh.seen, fetchFn) : null;
+    }
     if (await groundedThisMonth() < GROUNDED_MONTHLY()) {
       const r = await groundedHunt(prompt, fetchFn).catch((e) => { console.error("gemini grounded", (e as Error).message); return null; });
       if (r) return r;

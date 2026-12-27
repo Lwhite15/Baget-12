@@ -2065,6 +2065,40 @@ await test("typed-in missions: a color word alone doesn't make a match", async (
   assert.equal(M.missionCovers("vinyl records", "carpet vinyl flooring"), false);
 });
 
+await test("second scout picks only from this hunt's fresh Google results", async () => {
+  const G = await import("../functions/_shared/gemini.ts");
+  const F = await import("../functions/_shared/fresh.ts");
+  const a: any = { id: "s1", mission_category: "fragrance", mission_custom: null, focus: "interest", keywords: ["niche fragrance", "vetiver"], traits: ["woody", "smoky"], makers: ["Le Labo", "Byredo"], creators: [] };
+  const at = (h: number) => F.freshQueries(a, [], new Date(Date.UTC(2026, 11, 27, h)));
+  assert.equal(at(1).length, 4);
+  assert.ok(at(1).every((q) => /fragrance/i.test(q)), "every search names the kind of thing");
+  assert.ok(new Set([...at(1), ...at(7), ...at(13), ...at(19)]).size >= 10, "each hunt searches differently");
+  assert.ok(F.freshQueries({ ...a, mission_category: null, mission_custom: "camping and outdoor gear", keywords: [], traits: [], makers: [] }, [], new Date()).length > 0);
+  process.env.GEMINI_API_KEY = "g-key"; process.env.SERPER_API_KEY = "serp";
+  const logged: any[] = []; let asked: any = null, down = false;
+  const pick = (url: string) => ({ title: "T", url, price: 100 });
+  reset([
+    [/google\.serper\.dev/, (_u, _i, b) => { if (down) return new Response("no", { status: 500 }); assert.equal(b.tbs, "qdr:m", "past month only");
+      return ok({ organic: [{ title: "Lumen", link: "https://www.ataraxia.com/products/lumen/?utm_source=g", snippet: "$180" }, { title: "Best perfumes", link: "https://blog.com/best", snippet: "" }] }); }],
+    [/rpc\/gemini_grounded_month/, () => ok(0)],
+    [/generativelanguage/, (_u, _i, b) => { asked = b; return ok({ candidates: [{ content: { parts: [{ text: JSON.stringify({ listings: [pick("https://ataraxia.com/products/lumen"), pick("https://madeup.com/products/x")] }) }] } }], usageMetadata: { promptTokenCount: 9, candidatesTokenCount: 5 } }); }],
+    [/rest\/v1\/claude_usage/, (_u, _i, b) => { logged.push(b); return ok([]); }],
+  ]);
+  G.resetGrounded();
+  const go = () => G.geminiHunt("Mission: niche", 4, fetch, { seen: ["Santal 33"], find: () => F.freshHits(["a", "b"], (u) => !u.includes("blog")) });
+  const r: any = await go();
+  assert.equal(r.listings.length, 1, "a product from memory is dropped");
+  assert.equal(r.listings[0].url, "https://www.ataraxia.com/products/lumen/?utm_source=g");
+  assert.ok(!asked.tools, "it can't wander off");
+  assert.match(asked.contents[0].parts[0].text, /Santal 33/);
+  assert.doesNotMatch(asked.contents[0].parts[0].text, /blog\.com/);
+  assert.match(logged[0].model, /\(serper\)$/); assert.equal(logged[0].searches, 2);
+  down = true;
+  await go();
+  assert.ok(asked.tools?.[0].google_search, "search down: the old way still works");
+  delete process.env.GEMINI_API_KEY; delete process.env.SERPER_API_KEY;
+});
+
 await test("tandem: grounded Gemini while the free allowance lasts, then Flash-Lite with Baget's own search", async () => {
   const G = await import("../functions/_shared/gemini.ts");
   assert.ok(sweep.sameProduct("Byredo Bal d'Afrique Eau de Parfum 50ml", "BYREDO Bal d'Afrique 50 ml"));

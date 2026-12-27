@@ -10,6 +10,7 @@ import { type Block, type ClaudeMessage, HttpError, MODEL, batchResults, batchSt
 import { addImages, linkIsDead, pageProduct, plausiblePrice, smaller, traceImage } from "../_shared/images.ts";
 import { setupDemo, setupShots } from "./demo.ts";
 import { restockCheck } from "../_shared/daily.ts";
+import { freshHits, freshQueries } from "../_shared/fresh.ts";
 import { blockedDomains, notAProduct, pageKind, releaseLeads, seenRows, storeFeeds, storeLeads } from "../_shared/stores.ts";
 import { geminiHunt, geminiOn } from "../_shared/gemini.ts";
 import { SEARCH_TOOL, hitsText, serperSearch, serperUsable } from "../_shared/search.ts";
@@ -52,7 +53,7 @@ export async function reactionsFor(agentId: string): Promise<Reactions> {
     db.select<{ status: string; pass_reason: string | null; listing: { title: string; brand: string } | null }>(
       "finds", `select=status,pass_reason,listing:listings(title,brand)&agent_id=eq.${agentId}&status=in.(liked,acquired,passed)&order=created_at.desc&limit=40`),
     db.select<{ listing: { title: string } | null }>(
-      "finds", `select=listing:listings(title)&agent_id=eq.${agentId}&order=created_at.desc&limit=30`).catch(() => []),
+      "finds", `select=listing:listings(title)&agent_id=eq.${agentId}&order=created_at.desc&limit=100`).catch(() => []),
   ]);
   const name = (r: typeof rows[number]) => r.listing ? (r.listing.brand && !r.listing.title.includes(r.listing.brand) ? `${r.listing.brand} ${r.listing.title}` : r.listing.title) : "";
   return {
@@ -467,7 +468,13 @@ export async function sweepAgent(a: Candidate, trigger: "scheduled" | "manual", 
     const messages: ClaudeMessage[] = [{ role: "user", content: (rotation.text ? rotation.text + "\n\n" : "") + (releases.text ? releases.text + "\n\n" : "") + sweepPrompt(a, now.toISOString().slice(0, 10), reactions, (DROP_CATEGORIES.has(a.mission_category ?? "") ? [UPCOMING_ANGLE, ...anglesFor(a.id, now)] : anglesFor(a.id, now)).slice(0, depth.angles), leads,
       firstName(a.display_name), sourcesFor(a.mission_category, a.id, now, depth.sources), depth) }];
     // The second scout (Gemini + Google Search) hunts the same brief at the same time; its picks are merged below.
-    const tandem = geminiOn() ? geminiHunt(String(messages[0].content), Math.ceil(depth.searches / 2)) : Promise.resolve(null);
+    const tandem = geminiOn() ? geminiHunt(String(messages[0].content), Math.ceil(depth.searches / 2), fetch, {
+      seen: reactions?.seen ?? [],
+      find: async () => {
+        const blocked = await blockedDomains();
+        return freshHits(freshQueries(a, reactions?.liked ?? [], now, num("FRESH_SEARCHES", 4)), (u) => !notAProduct(u, blocked));
+      },
+    }) : Promise.resolve(null);
     // Searching: through Serper (Google, ~10x cheaper) when it's working, else Claude's built-in web search.
     const useSerper = opts.provider ? opts.provider === "serper" : await serperUsable();
     const tools: Record<string, unknown>[] = useSerper ? [SEARCH_TOOL]

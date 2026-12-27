@@ -15,13 +15,13 @@ export const SEARCH_TOOL = {
 let healthy: { ok: boolean; at: number } | null = null;
 
 /** One Google search through Serper. Throws when Serper refuses (out of credits, bad key). */
-export async function serperSearch(query: string, fetchFn: FetchFn = fetch): Promise<WebHit[]> {
+export async function serperSearch(query: string, fetchFn: FetchFn = fetch, opts: { month?: boolean; max?: number } = {}): Promise<WebHit[]> {
   const key = env("SERPER_API_KEY");
   if (!key) throw new Error("no Serper key");
   const r = await fetchFn("https://google.serper.dev/search", {
     method: "POST", signal: AbortSignal.timeout(10000),
     headers: { "X-API-KEY": key, "Content-Type": "application/json" },
-    body: JSON.stringify({ q: query.slice(0, 300), gl: "us", hl: "en", num: 10 }),
+    body: JSON.stringify({ q: query.slice(0, 300), gl: "us", hl: "en", num: 10, ...(opts.month ? { tbs: "qdr:m" } : {}) }),
   });
   if (!r.ok) {
     const text = (await r.text()).slice(0, 200);
@@ -33,7 +33,7 @@ export async function serperSearch(query: string, fetchFn: FetchFn = fetch): Pro
     throw new Error(`serper ${r.status}: ${text}`);
   }
   const j = await r.json() as { organic?: { title?: string; link?: string; snippet?: string; date?: string }[] };
-  return (j.organic ?? []).filter((o) => o.title && o.link).slice(0, 8)
+  return (j.organic ?? []).filter((o) => o.title && o.link).slice(0, opts.max ?? 8)
     .map((o) => ({ title: o.title!.slice(0, 160), link: o.link!.slice(0, 400), snippet: (o.snippet ?? "").slice(0, 280), ...(o.date ? { date: o.date } : {}) }));
 }
 
