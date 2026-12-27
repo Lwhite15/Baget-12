@@ -7,13 +7,14 @@ import { queriesFor } from "./sources.ts";
 type FetchFn = typeof fetch;
 
 /** Four ways to look; each hunt starts from a different one and uses different terms, so no two hunts search the same. */
+const PAGE = "(inurl:products OR inurl:product OR inurl:itm OR inurl:listing)";   // a product's own page, not a guide or a category
 const LOOKS: ((term: string) => string)[] = [
-  (t) => `new ${t}`,
-  (t) => `${t} independent brand shop`,
-  (t) => `${t} in stock add to cart`,
-  (t) => `${t} limited edition release`,
-  (t) => `${t} just arrived`,
-  (t) => `${t} small batch OR handmade shop`,
+  (t) => `${t} new ${PAGE}`,
+  (t) => `${t} independent ${PAGE}`,
+  (t) => `${t} in stock ${PAGE}`,
+  (t) => `${t} limited edition ${PAGE}`,
+  (t) => `${t} ${PAGE}`,
+  (t) => `${t} handmade OR "small batch" ${PAGE}`,
 ];
 
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
@@ -51,11 +52,14 @@ export async function freshHits(queries: string[], isProduct: (url: string) => b
   const got = await Promise.allSettled(queries.map((q) => serperSearch(q, fetchFn, { month: true, max: 10 })));
   if (queries.length && got.every((g) => g.status === "rejected")) throw new Error("every fresh search failed");
   const seen = new Set<string>(), hits: WebHit[] = [];
+  let raw = 0;
   for (const g of got) for (const h of g.status === "fulfilled" ? g.value : []) {
+    raw++;
     const k = pageKey(h.link);
     if (!k || seen.has(k) || !isProduct(h.link)) continue;
     seen.add(k); hits.push(h);
   }
+  console.log("fresh search", JSON.stringify({ queries, raw, pages: hits.length }));
   return { hits, searches: queries.length };
 }
 
