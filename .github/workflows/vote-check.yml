@@ -1,0 +1,39 @@
+# The real "Should I get this?" page, start to finish: the screenshots account asks, a phone-sized browser opens the link on
+# shopbaget.com, votes, says why and plays the taste match, and the account sees the vote. Deletes the ask and its text after.
+# Don't run it with another job that uses the screenshots login (Daily reel, Store screenshots, Load test).
+name: Vote page check
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: { group: load-test }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: A fresh password for the screenshots account
+        env:
+          BAGET_CRON_SECRET: ${{ secrets.BAGET_CRON_SECRET }}
+        run: |
+          pip install --quiet bcrypt
+          pw=$(openssl rand -hex 16); echo "::add-mask::$pw"
+          hash=$(PW="$pw" python3 -c "import bcrypt,os; print(bcrypt.hashpw(os.environ['PW'].encode(), bcrypt.gensalt(10)).decode())")
+          echo "::add-mask::$hash"
+          echo "SHOT_PW=$pw" >> "$GITHUB_ENV"
+          curl -sS -f -m 120 -o /dev/null -X POST "https://${PROJECT_REF}.supabase.co/functions/v1/sweep" -H "Content-Type: application/json" \
+            -H "x-baget-secret: ${BAGET_CRON_SECRET}" -d "$(jq -nc --arg h "$hash" '{shots: {password_hash: $h, keep: true}}')"
+      - name: Ask, vote, check
+        run: |
+          pip install --quiet playwright
+          playwright install --with-deps chromium >/dev/null
+          python3 scripts/vote_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vote-page
+          path: shots
+          if-no-files-found: ignore
