@@ -275,6 +275,13 @@ def main():
         adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity", "--es", "go", go)
         time.sleep(4)
         shot(name)
+        if name == "friends":
+            if tap("Ask: should I get this?", timeout=5):
+                time.sleep(2)
+                shot("ask-sheet")
+                adb("shell", "input", "keyevent", "4")
+            else:
+                problems.append("no Ask button on the Friends tab")
         if name == "scouts":
             if tap("Taste and settings", timeout=4):
                 scroll()

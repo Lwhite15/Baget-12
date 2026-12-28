@@ -441,12 +441,13 @@ fun TasteCardSwap(friendName: String, theirs: TasteCard?, mine: TasteCard?, matc
     }
 }
 
-private fun shareCardImage(context: Context, bitmap: android.graphics.Bitmap) {
+internal fun shareCardImage(context: Context, bitmap: android.graphics.Bitmap, text: String? = null) {
     val dir = File(context.cacheDir, "camera").also { it.mkdirs() }
     val f = File(dir, "taste-card.png")
     f.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
     val uri = FileProvider.getUriForFile(context, context.packageName + ".files", f)
     val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    if (text != null) send.putExtra(Intent.EXTRA_TEXT, text)
     context.startActivity(Intent.createChooser(send, "Taste Card").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
 

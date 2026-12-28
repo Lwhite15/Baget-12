@@ -772,7 +772,7 @@ private fun DetailActions(find: Find, item: Item, agent: Agent?, onPass: () -> U
                 if (!was) Router.say("${agent?.name ?: "Your scout"} will text you on a price drop, restock or release")
             }
             SmallAction(Icons.Outlined.Forum, "Ask scout", null, Modifier.weight(1f)) { Router.open(Sheet.Chat(find.agentID, find.id)) }
-            SmallAction(Icons.Outlined.Share, "Share", null, Modifier.weight(1f)) { Router.open(Sheet.ShareItem(item.id, null, false)) }
+            SmallAction(Icons.Outlined.Group, "Ask a friend", null, Modifier.weight(1f)) { Router.open(Sheet.AskFriend(item.id)) }
             if (find.status == FindStatus.OPEN) SmallAction(Icons.Filled.Close, "Pass", null, Modifier.weight(1f), onPass)
             else SmallAction(Icons.Outlined.Delete, "Remove", null, Modifier.weight(1f)) {
                 store.removeFinds(listOf(find.id)); Router.say("Removed"); close()

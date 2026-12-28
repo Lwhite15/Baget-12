@@ -85,31 +85,40 @@ fun FriendsScreen() {
     val requests = s.friends.filter { it.isPending && it.incoming }
     val shares = s.shares.filter { Catalog.item(it.itemID) != null }
     val accepted = circle.filter { !it.isPending }
+    val context = LocalContext.current
+    // Something to ask about, or already asked: the tab opens on that, friends here or not.
+    val askable = store.findsToAsk().isNotEmpty() || AsksState.mine.isNotEmpty()
 
+    // Votes come in while you're elsewhere: fresh each time you open the tab. What you answered then leaves.
+    LaunchedEffect(Unit) { store.seedSampleAsks(); store.loadIncomingAsks(); store.loadMyAsks() }
+    DisposableEffect(Unit) { onDispose { AsksState.incoming = AsksState.incoming.filter { it.answer == null } } }
     LaunchedEffect(accepted.size, s.settings.shareTasteWithFriends) {
         matches = store.friendMatches()
         birthdays = store.upcomingBirthdays()
+        if (accepted.isEmpty()) AsksState.love = null else store.loadLoveTogether()
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).tap { focus.clearFocus() }
         .padding(horizontal = 20.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Column(Modifier.padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Txt("Friends", size = 36.sp, weight = FontWeight.Bold)
-            Txt("Hunting's better with people who get your taste.", color = T.muted)
+        if (circle.isEmpty() && askable) Column(Modifier.padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Txt("Get a second opinion", size = 34.sp, weight = FontWeight.Black)
+            Txt("Text a find to anyone. They vote in one tap, no app needed.", size = T.body, color = T.muted)
+        } else Row(Modifier.padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt("Friends", size = 34.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
+            if (circle.isNotEmpty()) Box(Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(13.dp)).background(Color.White.copy(alpha = 0.1f)).clickable { shareInvite(context) }
+                .padding(horizontal = 16.dp), contentAlignment = Alignment.Center) { Txt("Invite", weight = FontWeight.Bold) }
         }
 
         if (requests.isNotEmpty()) RequestList(requests)
 
-        birthdays.forEach { b ->
-            key(b.friendId) {
-                val f = accepted.firstOrNull { it.id == b.friendId }
-                BirthdayCard(b, f) { open = f }
-            }
-        }
-
-        if (circle.isEmpty()) InviteHero { adding = true }
-        else {
-            SectionHead("Your circle", if (accepted.isEmpty()) null else if (accepted.size == 1) "1 friend" else "${accepted.size} friends")
+        if (circle.isEmpty()) {
+            if (askable) {
+                AskHero()
+                if (AsksState.mine.isNotEmpty()) YouAsked()
+                TasteCardBanner()
+                InviteStrip({ shareInvite(context) }) { adding = true }
+            } else InviteHero { adding = true }
+        } else {
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.Top) {
                 circle.forEach { f ->
@@ -130,25 +139,23 @@ fun FriendsScreen() {
                     Txt("Add", size = T.caption, weight = FontWeight.SemiBold, color = T.cyan)
                 }
             }
-            if (accepted.size < 8) InviteBanner()
-        }
 
-        if (store.isCloud) Box(Modifier.padding(top = 6.dp)) { TasteCardsRow() }
+            AsksState.incoming.forEach { a -> key(a.id) { IncomingAskCard(a) } }
 
-        SectionHead("Sent to you", if (suggestions.isEmpty()) null else "${suggestions.size} new")
-        if (suggestions.isEmpty()) {
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(T.glass).border(1.dp, T.line, RoundedCornerShape(18.dp)).padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(T.warn.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.MoveToInbox, null, tint = T.warn)
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Txt(if (s.friends.isEmpty()) "Nothing here yet" else "Nothing new right now", weight = FontWeight.SemiBold)
-                    Txt("Friends' finds and picks for you land here.", size = T.footnote, color = T.muted)
+            birthdays.forEach { b ->
+                key(b.friendId) {
+                    val f = accepted.firstOrNull { it.id == b.friendId }
+                    BirthdayCard(b, f) { open = f }
                 }
             }
+
+            if (AsksState.mine.isNotEmpty()) Box(Modifier.padding(top = 6.dp)) { YouAsked() }
+            else if (askable) { SectionHead("Get a second opinion"); AskHero() }
+            AsksState.love?.let { Box(Modifier.padding(top = 6.dp)) { LoveTogetherCard(it) } }
+            if (store.isCloud) Box(Modifier.padding(top = 6.dp)) { TasteCardsRow() }
         }
+
+        if (suggestions.isNotEmpty()) SectionHead("Sent to you", "${suggestions.size} new")
         suggestions.forEach { key(it.id) { SuggestionCard(it) } }
 
         if (shares.isNotEmpty()) {
@@ -231,20 +238,17 @@ private fun Perk(icon: ImageVector, tint: Color, title: String, detail: String) 
     }
 }
 
-/** A slim nudge to invite more people, once you have a few friends. */
+/** Two ways to add people, for someone with no friends on Baget yet. */
 @Composable
-private fun InviteBanner() {
-    val context = LocalContext.current
-    val shape = RoundedCornerShape(18.dp)
-    Row(Modifier.fillMaxWidth().clip(shape).background(T.glass)
-        .border(1.dp, Color.White.copy(alpha = 0.14f), shape).padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Txt("Who else hunts like you?", weight = FontWeight.Bold)
-            Txt("Invite a friend and see your match.", size = T.caption, color = T.ink.copy(alpha = 0.7f))
-        }
-        Spacer(Modifier.width(8.dp))
-        Box(Modifier.clip(CircleShape).background(T.fill).clickable { shareInvite(context) }.padding(horizontal = 16.dp, vertical = 9.dp)) {
-            Txt("Invite", weight = FontWeight.Black, color = T.accentInk)
+private fun InviteStrip(onInvite: () -> Unit, onAdd: () -> Unit) {
+    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Txt("Got friends on Baget?", size = 19.sp, weight = FontWeight.Black)
+        Txt("See how close your taste is and send each other finds.", size = T.footnote, color = T.muted)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            listOf("Invite a friend" to onInvite, "Add by username" to onAdd).forEach { (t, go) ->
+                Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.08f)).clickable(onClick = go),
+                    contentAlignment = Alignment.Center) { Txt(t, weight = FontWeight.Bold) }
+            }
         }
     }
 }

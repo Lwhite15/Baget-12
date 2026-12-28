@@ -182,7 +182,7 @@ fun openNote(noteID: String) {
     store.markRead(listOf(noteID))
     Analytics.track(AnalyticsEvent.NOTIFICATION_OPENED, mapOf("kind" to n.kind.raw))
     Router.closeAll()
-    if (n.friendID != null) { Router.tab = AppTab.FRIENDS; return }
+    if (n.friendID != null || n.kind == NoteKind.FRIEND) { Router.tab = AppTab.FRIENDS; return }
     if (n.kind == NoteKind.DIGEST) { Router.tab = AppTab.LIVE; return }
     val fid = n.findID
     if (fid != null && store.state.finds.any { it.id == fid }) {
@@ -204,7 +204,7 @@ private fun MainTabs() {
                 tabItem(AppTab.LIVE, "Today", Icons.Filled.WbSunny, 0)
                 tabItem(AppTab.FINDS, "Finds", Icons.Filled.ShoppingBag, s.finds.count { it.status == FindStatus.OPEN && Catalog.item(it.itemID)?.showsInFinds == true })
                 tabItem(AppTab.SQUAD, "Scouts", Icons.Filled.Groups, 0)
-                tabItem(AppTab.FRIENDS, "Friends", Icons.Filled.Favorite, s.suggestions.count { it.status == SuggestionStatus.NEW })
+                tabItem(AppTab.FRIENDS, "Friends", Icons.Filled.Favorite, s.suggestions.count { it.status == SuggestionStatus.NEW } + AsksState.incoming.count { it.answer == null })
             }
         },
     ) { pad ->
@@ -307,6 +307,7 @@ private fun SheetDialog(sheet: Sheet) {
                 Sheet.Profile -> ProfileSheet()
                 is Sheet.Checkout -> CheckoutSheet(sheet.findID)
                 is Sheet.ShareItem -> ShareSheet(sheet.itemID, sheet.friendID, sheet.suggestion)
+                is Sheet.AskFriend -> AskFriendSheet(sheet.itemID)
                 is Sheet.SuggestFor -> SuggestForSheet(sheet.friendID)
                 is Sheet.TastePhoto -> TastePhotoSheet(sheet.agentID)
                 is Sheet.Chat -> {

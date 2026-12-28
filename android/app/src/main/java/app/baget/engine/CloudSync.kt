@@ -199,6 +199,7 @@ fun AppStore.resetToWelcome() {
  * fresh ones; their own reload isn't enough, because a section scrolled off screen misses it.
  */
 fun AppStore.clearFeeds() {
+    AsksState.clear()
     forYou = emptyList()
     tasteTop = emptyList()
     forYouLoadedAt = null
@@ -302,6 +303,7 @@ suspend fun AppStore.pull() {
             applyProfile(profile)
             // Friends' icons, rings and palettes (server: friend_icons), and your rings.
             scope.launch { refreshFriendIcons(); refreshRings() }
+            scope.launch { loadIncomingAsks() }
             state.lastSynced = now()
             save()
         }

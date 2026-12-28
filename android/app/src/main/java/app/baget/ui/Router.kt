@@ -28,6 +28,7 @@ sealed class Sheet {
     data object Profile : Sheet()
     data class Checkout(val findID: String) : Sheet()
     data class ShareItem(val itemID: String, val friendID: String?, val suggestion: Boolean) : Sheet()
+    data class AskFriend(val itemID: String) : Sheet()
     data class SuggestFor(val friendID: String) : Sheet()
     data class TastePhoto(val agentID: String) : Sheet()
     data class Chat(val agentID: String, val aboutFindID: String? = null) : Sheet()
