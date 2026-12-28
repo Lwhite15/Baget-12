@@ -36,7 +36,10 @@ def requests_for(kind):
 
 def pct(v, p): return sorted(v)[min(len(v) - 1, int(len(v) * p))] if v else 0.0
 
-for kind in ("open again", "first open"):
+KINDS = [k for k in ("open again", "first open") if len(sys.argv) < 4 or not sys.argv[3] or k == sys.argv[3]]
+for kind in KINDS:
+    if kind == "open again":   # the kept feed has to exist first, or everyone in step one builds it at the same moment
+        call("POST", "/rest/v1/rpc/for_you", {"p_limit": 24}, TOKEN); time.sleep(2)
     for n in STEPS:
         out, end = [], time.time() + SECONDS
         def person():

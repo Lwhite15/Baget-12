@@ -10,6 +10,9 @@ on:
       seconds:
         description: "Seconds per step"
         default: "25"
+      kind:
+        description: "'open again' or 'first open' (blank: both). First open uses the demo account, 4-5x heavier than most people's"
+        default: ""
 permissions:
   contents: read
 concurrency: { group: load-test }
@@ -37,4 +40,5 @@ jobs:
         env:
           STEPS: ${{ inputs.steps }}
           SECONDS_EACH: ${{ inputs.seconds }}
-        run: python3 scripts/load_test.py "$STEPS" "$SECONDS_EACH"
+          KIND: ${{ inputs.kind }}
+        run: python3 scripts/load_test.py "$STEPS" "$SECONDS_EACH" "$KIND"
