@@ -9,7 +9,6 @@ struct RootView: View {
     @AppStorage("baget.onboarded") private var onboarded = false
     @AppStorage("baget.howToSeen") private var howToSeen = false
     @State private var showHowTo = false
-    @State private var sizeText = ""
     /// iPhone Duo, and whether its window is wider than tall (the inner display turned on its side).
     @State private var duo = false
     @State private var wide = false
@@ -31,7 +30,7 @@ struct RootView: View {
                 .badge(store.state.finds.filter { $0.status == .open }.count)
             screen(SquadView()).tabItem { Label("Scouts", systemImage: "binoculars.fill") }.tag(AppTab.squad)
             screen(FriendsView()).tabItem { Label("Friends", systemImage: "heart.circle.fill") }.tag(AppTab.friends)
-                .badge(store.state.suggestions.filter { $0.status == .new }.count + store.incomingAsks.filter { $0.answer == nil }.count)
+                .badge(friendsWaiting)
         }
         .tint(Theme.accent)
         .environment(\.duoWide, wide)
@@ -41,34 +40,7 @@ struct RootView: View {
         .overlay(alignment: .bottom) { toastView }
         .sheet(item: $router.sheet) { sheet in
             Group {
-                switch sheet {
-                case .inbox: InboxView()
-                case .deploy: DeployAgentView(prefill: router.deployPrefill)
-                case .customizeBar: CustomizeBarView()
-                case .profile: ProfileView()
-                case .checkout(let id): CheckoutView(findID: id)
-                case .share(let itemID, let friendID, let suggestion): ShareView(itemID: itemID, preselect: friendID, isSuggestion: suggestion)
-                case .askFriend(let itemID): AskFriendView(itemID: itemID)
-                case .suggestFor(let fid): SuggestForView(friendID: fid)
-                case .tastePhoto(let aid): TastePhotoView(agentID: aid)
-                case .chat(let aid): ChatView(agentID: aid)
-                case .agentIcon(let aid): AgentIconView(agentID: aid)
-                case .swipe: SwipeDeckView()
-                case .taste: TasteView()
-                case .pro: PaywallView()
-                case .feedback: FeedbackView()
-                case .newScout: NewScoutSheet()
-                case .forYou: ForYouScreen()
-                case .trending: TrendingScreen()
-                case .notifyAsk(let fid): NotifyAskSheet(findID: fid)
-                case .trendingItem(let id): NavigationStack { TrendingDetail(itemID: id) }
-                case .ask(let fid):
-                    if let f = store.state.finds.first(where: { $0.id == fid }) {
-                        // The scout that found it may have been deleted: ask whichever current scout fits best.
-                        if let a = store.scoutFor(f) { ChatView(agentID: a.id, aboutFindID: fid) }
-                        else { NoScoutView() }
-                    }
-                }
+                sheetContent(sheet)
             }
             .environment(store)
             .environment(router)
@@ -132,20 +104,7 @@ struct RootView: View {
         } message: {
             Text("Your scout learns the most from what you actually buy.")
         }
-        .alert(String(localized: "What size should \(store.agent(router.askSize ?? "")?.name ?? "your scout") look for?"),
-               isPresented: Binding(get: { router.askSize != nil }, set: { if !$0 { router.askSize = nil } })) {
-            TextField(String(localized: "e.g. M, 32x30, 10.5"), text: $sizeText)
-            Button("Save") {
-                if let id = router.askSize, !sizeText.trimmingCharacters(in: .whitespaces).isEmpty {
-                    store.setSize(id, sizeText)
-                    router.say(String(localized: "Got it. \(store.agent(id)?.name ?? "Your scout") will stick to size \(store.agent(id)?.size ?? sizeText)"))
-                }
-                router.askSize = nil; sizeText = ""
-            }
-            Button("Skip", role: .cancel) { router.askSize = nil; sizeText = "" }
-        } message: {
-            Text("It'll only bring you things that come in your size. You can change it any time.")
-        }
+        .modifier(SizeAlert())
         .modifier(InviteAlert())
         // First run after signing in with no agents yet: the 30-second setup.
         // Once open, it stays open until they finish: the new scouts arriving mid-setup mustn't close it before "Your scouts are hunting".
@@ -189,6 +148,42 @@ struct RootView: View {
         .onChange(of: store.isCloud && onboarded && !store.needsWelcome, initial: true) { _, ready in
             if ready, let url = router.pendingLink {
                 Task { @MainActor in try? await Task.sleep(for: .seconds(0.8)); router.open(url, ready: true) }
+            }
+        }
+    }
+
+    /// What friends sent you, and who's asking you something.
+    private var friendsWaiting: Int {
+        store.state.suggestions.filter { $0.status == .new }.count + store.incomingAsks.filter { $0.answer == nil }.count
+    }
+
+    @ViewBuilder private func sheetContent(_ sheet: ActiveSheet) -> some View {
+        switch sheet {
+        case .inbox: InboxView()
+        case .deploy: DeployAgentView(prefill: router.deployPrefill)
+        case .customizeBar: CustomizeBarView()
+        case .profile: ProfileView()
+        case .checkout(let id): CheckoutView(findID: id)
+        case .share(let itemID, let friendID, let suggestion): ShareView(itemID: itemID, preselect: friendID, isSuggestion: suggestion)
+        case .askFriend(let itemID): AskFriendView(itemID: itemID)
+        case .suggestFor(let fid): SuggestForView(friendID: fid)
+        case .tastePhoto(let aid): TastePhotoView(agentID: aid)
+        case .chat(let aid): ChatView(agentID: aid)
+        case .agentIcon(let aid): AgentIconView(agentID: aid)
+        case .swipe: SwipeDeckView()
+        case .taste: TasteView()
+        case .pro: PaywallView()
+        case .feedback: FeedbackView()
+        case .newScout: NewScoutSheet()
+        case .forYou: ForYouScreen()
+        case .trending: TrendingScreen()
+        case .notifyAsk(let fid): NotifyAskSheet(findID: fid)
+        case .trendingItem(let id): NavigationStack { TrendingDetail(itemID: id) }
+        case .ask(let fid):
+            if let f = store.state.finds.first(where: { $0.id == fid }) {
+                // The scout that found it may have been deleted: ask whichever current scout fits best.
+                if let a = store.scoutFor(f) { ChatView(agentID: a.id, aboutFindID: fid) }
+                else { NoScoutView() }
             }
         }
     }
@@ -408,6 +403,31 @@ private struct InviteAlert: ViewModifier {
             Button("Not now", role: .cancel) {}
         } message: {
             Text("Once they accept, you can see how close your taste is and send each other finds.")
+        }
+    }
+}
+
+/// "Not my size" on a scout that doesn't know your size yet: asks once.
+private struct SizeAlert: ViewModifier {
+    @Environment(AppStore.self) private var store
+    @Environment(Router.self) private var router
+    @State private var sizeText = ""
+
+    func body(content: Content) -> some View {
+        content
+        .alert(String(localized: "What size should \(store.agent(router.askSize ?? "")?.name ?? "your scout") look for?"),
+               isPresented: Binding(get: { router.askSize != nil }, set: { if !$0 { router.askSize = nil } })) {
+            TextField(String(localized: "e.g. M, 32x30, 10.5"), text: $sizeText)
+            Button("Save") {
+                if let id = router.askSize, !sizeText.trimmingCharacters(in: .whitespaces).isEmpty {
+                    store.setSize(id, sizeText)
+                    router.say(String(localized: "Got it. \(store.agent(id)?.name ?? "Your scout") will stick to size \(store.agent(id)?.size ?? sizeText)"))
+                }
+                router.askSize = nil; sizeText = ""
+            }
+            Button("Skip", role: .cancel) { router.askSize = nil; sizeText = "" }
+        } message: {
+            Text("It'll only bring you things that come in your size. You can change it any time.")
         }
     }
 }
