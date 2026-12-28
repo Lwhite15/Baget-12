@@ -100,10 +100,10 @@ fun FriendsScreen() {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).tap { focus.clearFocus() }
         .padding(horizontal = 20.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        if (circle.isEmpty() && askable) Column(Modifier.padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        if (circle.isEmpty() && askable) Column(Modifier.padding(top = 10.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Txt("Get a second opinion", size = 34.sp, weight = FontWeight.Black)
             Txt("Text a find to anyone. They vote in one tap, no app needed.", size = T.body, color = T.muted)
-        } else Row(Modifier.padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        } else Row(Modifier.padding(top = 10.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt("Friends", size = 34.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
             if (circle.isNotEmpty()) Box(Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(13.dp)).background(Color.White.copy(alpha = 0.1f)).clickable { shareInvite(context) }
                 .padding(horizontal = 16.dp), contentAlignment = Alignment.Center) { Txt("Invite", weight = FontWeight.Bold) }
