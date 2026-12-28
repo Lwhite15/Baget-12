@@ -1368,6 +1368,8 @@ select t.ok((select x ->> 'name' = 'Larry' from public.asks_for_me() x), 'the fr
 select t.ok((select count(*) = 1 from public.notes where friend_id = 'a5000000-0000-4000-8000-000000000001' and body like 'Larry wants to know%'), 'told once');
 select public.vote_ask((select (j ->> 'id')::uuid from ask1), true, 'Looks like more than $400. See https://spam.example/x');
 select t.ok(t.n('select * from public.asks_for_me()') = 0, 'answered: gone from the list');
+select public.vote_ask((select (j ->> 'id')::uuid from ask1), true, 'Worth it');
+
 reset role;
 select t.ok(public.web_vote((select j ->> 'code' from ask1), 'browser-key-0000001', false), 'anyone with the link can vote');
 select t.ok(public.web_vote((select j ->> 'code' from ask1), 'browser-key-0000001', true), 'and change their mind');
@@ -1380,6 +1382,7 @@ select t.ok((select m ->> 'agreed' = '5' and m ->> 'of' = '5' from public.web_ma
 set role authenticated;
 select set_config('request.jwt.claim.sub', 'a5000000-0000-4000-8000-000000000001', false);
 select t.ok((select (x ->> 'yes')::int = 2 and (x ->> 'total')::int = 2 from public.my_asks() x), 'the asker sees 2 of 2');
+select t.ok((select count(*) = 2 from public.notes where user_id = 'a5000000-0000-4000-8000-000000000001' and body like '% says get it: Alpha Watch' or body like '% says pass: Alpha Watch'), 'one note per voter, however often they change it');
 select t.ok((select bool_and(v ->> 'why' !~ 'spam') and bool_or(v ->> 'why' = 'Go for it visit') and bool_or(v ->> 'name' = 'Nia') and bool_or(v ->> 'name' = 'Dre') from public.my_asks() x, jsonb_array_elements(x -> 'votes') v), 'names and reasons, with links taken out');
 select public.clear_vote_comment((select (v ->> 'id')::uuid from public.my_asks() x, jsonb_array_elements(x -> 'votes') v where v ->> 'name' = 'Nia'));
 select t.ok((select (x ->> 'total')::int = 2 and x::text not like '%Go for it%' from public.my_asks() x), 'a comment can be removed; the vote still counts');
