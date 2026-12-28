@@ -2338,6 +2338,32 @@ await test("the website's found feed clamps its inputs and only answers GET", as
   assert.equal(r.status, 405);
 });
 
+await test("the vote page checks its link, key and answers before touching the database", async () => {
+  const v = await import("../functions/vote/handler.ts");
+  const calls: { fn: string; args: Record<string, unknown> }[] = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (u: string | URL | Request, init?: RequestInit) => {
+    calls.push({ fn: String(u).split("/rpc/")[1] ?? String(u), args: JSON.parse(String(init?.body ?? "{}")) });
+    return new Response("true", { status: 200, headers: { "Content-Type": "application/json" } });
+  }) as typeof fetch;
+  try {
+    const post = (b: unknown) => v.handler(new Request("https://proj.supabase.co/functions/v1/vote", { method: "POST", body: typeof b === "string" ? b : JSON.stringify(b) }));
+    const c = "AbCdEf12_-xy", k = "0123456789abcdef-0";
+    assert.equal((await v.handler(new Request("https://proj.supabase.co/functions/v1/vote?c=bad"))).status, 404);
+    assert.equal((await post({ c, k: "short", yes: true })).status, 400);
+    assert.equal((await post("null")).status, 404);
+    assert.equal((await post("{")).status, 400);
+    assert.equal((await post("x".repeat(3000))).status, 413);
+    assert.equal(calls.length, 0);
+    assert.equal((await post({ c, k, yes: false })).status, 200);
+    assert.deepEqual(calls.at(-1), { fn: "web_vote", args: { p_code: c, p_key: k, p_yes: false } });
+    await post({ c, k, name: "Nia", why: "yes!" });
+    assert.equal(calls.at(-1)!.fn, "web_why");
+    await post({ c, likes: ["nope", "a5100000-0000-4000-8000-000000000002"] });
+    assert.deepEqual(calls.at(-1)!.args.p_likes, ["a5100000-0000-4000-8000-000000000002"]);
+  } finally { globalThis.fetch = real; }
+});
+
 await test("test report fixes: kids' pairs, store tags, gone pages, store search", async () => {
   const m = await import("../functions/_shared/match.ts");
   assert.equal(m.kidsItem("Vans x Supercross Old Skool (Youth)"), true);

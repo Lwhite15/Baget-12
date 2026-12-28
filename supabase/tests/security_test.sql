@@ -1329,3 +1329,72 @@ create temp table six as select id from public.agents limit 6;
 update public.agents set sweep_claimed_at = now(), last_swept_at = now() - interval '2 days' where id in (select id from six);
 select t.ok((select count(*) from six) < 6 or (select count(*) from public.claim_sweeps(20, 30)) = 0, 'six running: no more start');
 select t.ok(position('''baget-sweep'', ''* * * * *''' in pg_get_functiondef('public.configure_scheduler(text, text)'::regprocedure)) > 0, 'hunts are handed out every minute');
+
+-- "Should I get this?": asks, votes and the web page behind them.
+reset role;
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('a5000000-0000-4000-8000-000000000001', 'asker@example.com', '{"full_name":"Larry Asker"}'),
+  ('a5000000-0000-4000-8000-000000000002', 'pal@example.com', '{"full_name":"Dre Pal"}'),
+  ('a5000000-0000-4000-8000-000000000003', 'stranger@example.com', '{"full_name":"Sam Stranger"}');
+update public.profiles set display_name = 'Larry Asker', share_taste = true where id = 'a5000000-0000-4000-8000-000000000001';
+update public.profiles set display_name = 'Dre Pal', share_taste = true where id = 'a5000000-0000-4000-8000-000000000002';
+insert into public.friendships (requester, addressee, status) values ('a5000000-0000-4000-8000-000000000001', 'a5000000-0000-4000-8000-000000000002', 'accepted');
+insert into public.agents (id, user_id, name, mission_category, mission_custom) values
+  ('a5000000-0000-4000-8000-00000000000a', 'a5000000-0000-4000-8000-000000000001', 'Watch Scout', 'watches', null),
+  ('a5000000-0000-4000-8000-00000000000b', 'a5000000-0000-4000-8000-000000000001', 'Mom Scout', null, 'Gifts for my mom');
+insert into public.listings (id, fingerprint, title, brand, category, source, url, image_url, price)
+  select ('a5100000-0000-4000-8000-00000000000' || g)::uuid, 'ask|' || g, (array['Alpha','Bravo','Cedar','Delta','Ember','Frost','Grove','Haven','Ivory'])[g] || ' Watch', 'Maker' || g, 'watches', 'Shop', 'https://ask.example/p/' || g, 'https://img.example/a' || g || '.jpg', 400
+    from generate_series(1, 9) g;
+insert into public.finds (user_id, agent_id, listing_id, score, why, status, pass_reason)
+  select 'a5000000-0000-4000-8000-000000000001', case when g = 8 then 'a5000000-0000-4000-8000-00000000000b'::uuid else 'a5000000-0000-4000-8000-00000000000a'::uuid end,
+         ('a5100000-0000-4000-8000-00000000000' || g)::uuid, 80, '{}',
+         case when g = 1 then 'open' when g in (2, 3, 4, 8) then 'liked' else 'passed' end, case when g = 7 then 'Not my size' when g > 4 and g <> 8 then 'Not my style' end
+    from generate_series(1, 8) g;
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'a5000000-0000-4000-8000-000000000001', false);
+select t.err($$select public.create_ask('a5100000-0000-4000-8000-000000000009')$$, 'can only ask about something you were shown');
+create temp table ask1 as select public.create_ask('a5100000-0000-4000-8000-000000000001', array['a5000000-0000-4000-8000-000000000002', 'a5000000-0000-4000-8000-000000000003']::uuid[]) as j;
+grant select on ask1 to public;
+select t.ok((select (j ->> 'sent')::int = 1 and length(j ->> 'code') = 12 from ask1), 'an ask goes to friends only, never strangers');
+select t.ok((select public.create_ask('a5100000-0000-4000-8000-000000000001', array['a5000000-0000-4000-8000-000000000002']::uuid[]) ->> 'code' = j ->> 'code' from ask1), 'asking again gives the same link');
+select t.err($$select * from public.asks$$, 'asks are not readable directly');
+select t.err($$select public.web_ask('x')$$, 'the web page functions are for the server only');
+select set_config('request.jwt.claim.sub', 'a5000000-0000-4000-8000-000000000003', false);
+select t.err(format('select public.vote_ask(%L, true)', (select j ->> 'id' from ask1)), 'a stranger can''t vote in the app');
+select t.ok(t.n('select * from public.asks_for_me()') = 0, 'nor see it');
+select public.close_ask((select (j ->> 'id')::uuid from ask1));
+select set_config('request.jwt.claim.sub', 'a5000000-0000-4000-8000-000000000002', false);
+select t.ok((select x ->> 'name' = 'Larry' from public.asks_for_me() x), 'the friend sees who''s asking, first name only (and a stranger couldn''t close it)');
+select t.ok((select count(*) = 1 from public.notes where friend_id = 'a5000000-0000-4000-8000-000000000001' and body like 'Larry wants to know%'), 'told once');
+select public.vote_ask((select (j ->> 'id')::uuid from ask1), true, 'Looks like more than $400. See https://spam.example/x');
+select t.ok(t.n('select * from public.asks_for_me()') = 0, 'answered: gone from the list');
+reset role;
+select t.ok(public.web_vote((select j ->> 'code' from ask1), 'browser-key-0000001', false), 'anyone with the link can vote');
+select t.ok(public.web_vote((select j ->> 'code' from ask1), 'browser-key-0000001', true), 'and change their mind');
+select t.ok(not public.web_vote((select j ->> 'code' from ask1), 'short', true) and not public.web_vote('nope', 'browser-key-0000001', true), 'bad link or key: no vote');
+select t.ok(public.web_why((select j ->> 'code' from ask1), 'browser-key-0000001', 'Nia www.spam.com', E'Go for it\nvisit spam.shop/now @me'), 'and say why');
+select t.ok((select w ->> 'name' = 'Larry' and not (w ? 'user_id') and (w ->> 'compare')::int = 5 from public.web_ask((select j ->> 'code' from ask1)) w), 'the page: first name only, and a taste game without gift finds or size passes');
+select t.ok((select jsonb_array_length(c) = 5 and c::text not like '%liked%' and c::text not like '%Haven%' from public.web_compare((select j ->> 'code' from ask1)) c), 'the game never gives the answers away');
+select t.ok((select m ->> 'agreed' = '5' and m ->> 'of' = '5' from public.web_match((select j ->> 'code' from ask1),
+  array['a5100000-0000-4000-8000-000000000002', 'a5100000-0000-4000-8000-000000000003', 'a5100000-0000-4000-8000-000000000004']::uuid[]) m), 'same taste: a full match');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'a5000000-0000-4000-8000-000000000001', false);
+select t.ok((select (x ->> 'yes')::int = 2 and (x ->> 'total')::int = 2 from public.my_asks() x), 'the asker sees 2 of 2');
+select t.ok((select bool_and(v ->> 'why' !~ 'spam') and bool_or(v ->> 'why' = 'Go for it visit') and bool_or(v ->> 'name' = 'Nia') and bool_or(v ->> 'name' = 'Dre') from public.my_asks() x, jsonb_array_elements(x -> 'votes') v), 'names and reasons, with links taken out');
+select public.clear_vote_comment((select (v ->> 'id')::uuid from public.my_asks() x, jsonb_array_elements(x -> 'votes') v where v ->> 'name' = 'Nia'));
+select t.ok((select (x ->> 'total')::int = 2 and x::text not like '%Go for it%' from public.my_asks() x), 'a comment can be removed; the vote still counts');
+reset role;
+update public.profiles set share_taste = false where id = 'a5000000-0000-4000-8000-000000000001';
+select t.ok((select (w ->> 'compare')::int = 0 from public.web_ask((select j ->> 'code' from ask1)) w), 'taste sharing off: no game');
+update public.profiles set share_taste = true where id = 'a5000000-0000-4000-8000-000000000001';
+insert into public.for_you_cache (user_id, lim, stamp, rows) select 'a5000000-0000-4000-8000-000000000001', 24, 'x', jsonb_build_array(jsonb_build_object('kind', 'match', 'listing', to_jsonb(l))) from public.listings l where fingerprint = 'ask|9';
+insert into public.agents (user_id, name, mission_category, makers) values ('a5000000-0000-4000-8000-000000000002', 'Dre Scout', 'watches', array['Maker9']);
+set role authenticated;
+select t.ok((select x ->> 'name' = 'Dre' and x -> 'listing' ->> 'title' = 'Ivory Watch' from public.love_together() x), 'something you''d both love');
+reset role;
+update public.asks set expires_at = now() - interval '1 minute';
+select t.ok(public.web_ask((select j ->> 'code' from ask1)) is null and not public.web_vote((select j ->> 'code' from ask1), 'browser-key-0000002', true), 'after 7 days the link is closed');
+set role authenticated;
+select public.close_ask((select (j ->> 'id')::uuid from ask1));
+select t.ok(t.n('select * from public.my_asks()') = 0, 'and an ask can be deleted');
+reset role;
