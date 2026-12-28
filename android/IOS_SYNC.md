@@ -3,7 +3,7 @@
 The Android app mirrors the iPhone app. Every Monday a scheduled task ports the iPhone changes made since the
 commit below, then moves this marker forward.
 
-last-synced-ios-commit: 647de8928464b4a7efd7de24b7086d2a8ea4f635
+last-synced-ios-commit: 91eacbc01f8d91146b741543cb0d3b9eaa779ef3
 
 ## Not ported, on purpose
 
@@ -35,6 +35,10 @@ iOS widgets and the notification extension) are covered by their Android counter
 - Trending line loading while empty: an iPhone SwiftUI fix; Android's strip already loads before it has anything to show.
 - Welcome cover holding still under UI tests, and the feed-clearing check in SmokeTest: iPhone test plumbing.
 - Settings "Language" row: it opens iOS's per-app language picker; see "Still to do" below.
+- Setup's 'Next scout' / 'Done' bar above the keyboard: an iPhone fix for the keyboard covering Scout 2 and the
+  starters. Android's setup already moves above the keyboard (imePadding) and the starters fill the next empty box.
+- Store pictures jobs (single retakes, Xcode version, Finds leading with another scout, Google Play pictures job):
+  listing plumbing, no app behavior change; Android's StoreShots got its own share of these in the same commits.
 
 ## Still to do
 
@@ -43,7 +47,7 @@ iOS widgets and the notification extension) are covered by their Android counter
   "lang": "en" to the server. Porting means moving every screen's text into res/values*/strings.xml and adding
   Android's per-app language setting. Everything else up to the marker above is ported.
 - iPhone app translations (11 languages for the welcome, notification ask, swipe Today, taste setup and test-report
-  fixes, and the magazine-cover first screen): the Android app is English-only so far, so there is no strings catalog to add them to.
+  fixes, the magazine-cover first screen, and the 1.7 new look): the Android app is English-only so far, so there is no strings catalog to add them to.
 - Rating/notification prompt "test run" guard (screenshot, demo and smoke-test launch flags, debug builds only):
   iPhone QA plumbing; Android has none of those launch modes.
 - Duo open (Baget's own top bar, Duo layouts with the inner display sideways, Today card left of the fold with
