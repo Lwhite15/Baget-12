@@ -13,18 +13,24 @@ on:
         description: "Friend profile preview instead (sample data)"
         type: boolean
         default: false
+      mac:
+        description: "Which Macs: xcode-27, or macos-26 (Xcode 26) when GitHub has run out of those"
+        default: "xcode-27"
 permissions:
   contents: write
 jobs:
   walk:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.mac || 'xcode-27' }}
     timeout-minutes: 100
     env:
       PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
     steps:
       - uses: actions/checkout@v5
       - name: Use Xcode 27 (iOS 27.1 SDK for iPhone Duo)
-        run: bash scripts/use-xcode.sh
+        run: |
+          if [ "${{ inputs.mac }}" != "macos-26" ]; then bash scripts/use-xcode.sh; exit; fi
+          X=$(ls -d /Applications/Xcode_26*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"; echo "BAGET_DUO_FLAG=" >> "$GITHUB_ENV"; echo "::notice::$(xcodebuild -version | tr '\n' ' ')"
       - name: Build
         env:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
