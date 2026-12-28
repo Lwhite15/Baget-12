@@ -328,25 +328,26 @@ final class QAWalkthrough: XCTestCase {
     /// Friend profile and Taste Card with sample data (QA_FRIENDS=1).
     func testFriendPreview() throws {
         guard ProcessInfo.processInfo.environment["QA_FRIENDS"] == "1" else { throw XCTSkip("no QA_FRIENDS") }
+        // The sample tour's Friends tab: a friend asking, a vote, and the rest of the tab.
+        app.launchArguments += ["-BagetSampleTour"]
+        app.launch()
+        Thread.sleep(forTimeInterval: 4)
+        if tap("Friends", timeout: 5) {
+            snap("friends-1", wait: 2)
+            tap("Get it", timeout: 3); snap("friends-voted", wait: 1)
+            for i in 2...4 { app.swipeUp(); snap("friends-\(i)", wait: 1.2) }
+            for _ in 0..<4 { app.swipeDown() }
+            if tap("More options for this vote", timeout: 3), tap("Ask someone else", timeout: 3) { snap("ask-sheet", wait: 2) }
+        }
+        app.terminate()
+        // The friend profile, Taste Cards and the birthday card.
         app.launchArguments += ["-BagetFriendPreview"]
         app.launch()
-        if let look = app.buttons.allElementsBoundByIndex.filter({ $0.isHittable }).last { look.tap() }   // sample tour
         Thread.sleep(forTimeInterval: 3)
         snap("friend-1", wait: 2)
-        for i in 2...6 { app.swipeUp(); snap("friend-\(i)", wait: 1.2) }
-        if tap("Swap Taste Cards", timeout: 3) { snap("card-theirs", wait: 2); tap("See mine", timeout: 2); snap("card-mine", wait: 1.5); tap("Close", timeout: 2) }
-        // The ✕ closes the profile; then the Friends tab with a birthday coming up, and Settings' birthday row.
+        for i in 2...4 { app.swipeUp(); snap("friend-\(i)", wait: 1.2) }
         if tap("Close", timeout: 3) { snap("friend-closed", wait: 1.5) }
-        if tap("Friends", timeout: 3) {
-            snap("friends-1", wait: 2)
-            tap("Get it", timeout: 2); snap("friends-voted", wait: 1)
-            for i in 2...4 { app.swipeUp(); snap("friends-\(i)", wait: 1.2) }
-        }
-        if tap("Finds", timeout: 3) {
-            Thread.sleep(forTimeInterval: 1)
-            app.scrollViews.firstMatch.images.element(boundBy: 0).tap()
-            if tap("Ask a friend", timeout: 4) { snap("ask-sheet", wait: 2) }
-        }
+        if tap("Friends", timeout: 3) { snap("friends-birthday", wait: 2) }
     }
 
     // MARK: Demo reel
