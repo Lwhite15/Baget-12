@@ -72,6 +72,10 @@ final class AppStore {
     /// The ring each friend shows, and their taste palette (for the "taste palette" icon color), by friend id.
     var friendRings: [String: String] = [:]
     var friendPalettes: [String: [String]] = [:]
+    /// "Should I get this?": what you asked, who's asking you, and something you and a friend would both love (AskView).
+    var myAsks: [Ask] = []
+    var incomingAsks: [IncomingAsk] = []
+    var loveTogether: LoveTogether?
     /// Your rings (server: my_rings), and a ring you just earned (shown once as a toast).
     var rings: RingState?
     var ringEarned: String?

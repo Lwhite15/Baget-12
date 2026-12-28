@@ -31,7 +31,7 @@ struct RootView: View {
                 .badge(store.state.finds.filter { $0.status == .open }.count)
             screen(SquadView()).tabItem { Label("Scouts", systemImage: "binoculars.fill") }.tag(AppTab.squad)
             screen(FriendsView()).tabItem { Label("Friends", systemImage: "heart.circle.fill") }.tag(AppTab.friends)
-                .badge(store.state.suggestions.filter { $0.status == .new }.count)
+                .badge(store.state.suggestions.filter { $0.status == .new }.count + store.incomingAsks.filter { $0.answer == nil }.count)
         }
         .tint(Theme.accent)
         .environment(\.duoWide, wide)
@@ -48,6 +48,7 @@ struct RootView: View {
                 case .profile: ProfileView()
                 case .checkout(let id): CheckoutView(findID: id)
                 case .share(let itemID, let friendID, let suggestion): ShareView(itemID: itemID, preselect: friendID, isSuggestion: suggestion)
+                case .askFriend(let itemID): AskFriendView(itemID: itemID)
                 case .suggestFor(let fid): SuggestForView(friendID: fid)
                 case .tastePhoto(let aid): TastePhotoView(agentID: aid)
                 case .chat(let aid): ChatView(agentID: aid)
@@ -307,7 +308,7 @@ struct RootView: View {
         guard let n = store.state.notes.first(where: { $0.id == noteID }) else { return }
         store.markRead([noteID])
         Analytics.track(.notificationOpened, ["kind": n.kind.rawValue])
-        if n.friendID != nil { router.tab = .friends; return }
+        if n.friendID != nil || n.kind == .friend { router.tab = .friends; return }
         if n.kind == .digest { router.tab = .live; return }   // Today's Drop
         if let fid = n.findID, store.state.finds.contains(where: { $0.id == fid }) {
             router.focusFind = fid

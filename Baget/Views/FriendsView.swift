@@ -47,28 +47,42 @@ struct FriendsView: View {
         let requests = store.state.friends.filter { $0.isPending && $0.incoming }
         let shares = store.state.shares.filter { Catalog.item($0.itemID) != nil }
         let accepted = circle.filter { !$0.isPending }
+        // Something to ask about, or already asked: the tab opens on that, friends here or not.
+        let askable = !store.findsToAsk().isEmpty || !store.myAsks.isEmpty
 
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Friends").font(FriendsStyle.serif(36)).foregroundStyle(Theme.ink)
-                    Text("Hunting's better with people who get your taste.").font(.subheadline).foregroundStyle(Theme.muted)
+                if circle.isEmpty && askable {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("Get a second opinion").font(.heading(35)).foregroundStyle(Theme.ink)
+                        Text("Text a find to anyone. They vote in one tap, no app needed.").font(.callout).foregroundStyle(Theme.muted)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 4)
+                } else {
+                    HStack {
+                        Text("Friends").font(.heading(35)).foregroundStyle(Theme.ink)
+                        Spacer()
+                        if !circle.isEmpty {
+                            InviteLink {
+                                Text("Invite").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
+                                    .padding(.horizontal, 16).frame(height: 44).background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                            }
+                        }
+                    }
+                    .padding(.bottom, 4)
                 }
-                .padding(.bottom, 4)
 
                 if !requests.isEmpty { RequestList(requests: requests) }
 
-                ForEach(birthdays) { b in
-                    BirthdayCard(birthday: b, friend: accepted.first { $0.id == b.friendId }) {
-                        open = accepted.first { $0.id == b.friendId }
-                    }
-                }
-
                 if circle.isEmpty {
-                    InviteHero(adding: $adding)
+                    if askable {
+                        AskHero()
+                        if !store.myAsks.isEmpty { YouAsked() }
+                        TasteCardBanner()
+                        InviteStrip(adding: $adding)
+                    } else { InviteHero(adding: $adding) }
                 } else {
-                    SectionHead(title: String(localized: "Your circle"),
-                                trailing: accepted.isEmpty ? nil : (accepted.count == 1 ? String(localized: "1 friend") : String(localized: "\(accepted.count) friends")))
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(alignment: .top, spacing: 16) {
                             ForEach(circle) { f in
@@ -91,28 +105,25 @@ struct FriendsView: View {
                         }
                         .padding(.vertical, 2)
                     }
-                    if accepted.count < 8 { InviteBanner(adding: $adding) }
-                }
 
-                if store.isCloud { TasteCardsRow().padding(.top, 6) }
+                    ForEach(store.incomingAsks) { a in IncomingAskCard(ask: a) }
 
-                SectionHead(title: String(localized: "Sent to you"), trailing: suggestions.isEmpty ? nil : String(localized: "\(suggestions.count) new"))
-                if suggestions.isEmpty {
-                    HStack(spacing: 12) {
-                        Image(systemName: "tray.and.arrow.down.fill").font(.body).foregroundStyle(Theme.warn)
-                            .frame(width: 40, height: 40)
-                            .background(Theme.warn.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(store.state.friends.isEmpty ? String(localized: "Nothing here yet") : String(localized: "Nothing new right now"))
-                                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                            Text("Friends' finds and picks for you land here.").font(.footnote).foregroundStyle(Theme.muted)
+                    ForEach(birthdays) { b in
+                        BirthdayCard(birthday: b, friend: accepted.first { $0.id == b.friendId }) {
+                            open = accepted.first { $0.id == b.friendId }
                         }
-                        Spacer(minLength: 0)
                     }
-                    .padding(14)
-                    .background(Theme.glass, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Theme.line))
+
+                    if !store.myAsks.isEmpty { YouAsked().padding(.top, 6) }
+                    else if askable {
+                        SectionHead(title: String(localized: "Get a second opinion")).padding(.top, 6)
+                        AskHero()
+                    }
+                    if let love = store.loveTogether { LoveTogetherCard(love: love).padding(.top, 6) }
+                    if store.isCloud { TasteCardsRow().padding(.top, 6) }
                 }
+
+                if !suggestions.isEmpty { SectionHead(title: String(localized: "Sent to you"), trailing: String(localized: "\(suggestions.count) new")) }
                 ForEach(suggestions) { s in SuggestionCard(suggestion: s) }
 
                 if !shares.isEmpty {
@@ -133,8 +144,11 @@ struct FriendsView: View {
         .dismissKeyboardOnTap()
         .scrollIndicators(.hidden)
         .task(id: "\(accepted.count)-\(store.state.settings.shareTasteWithFriends)") {
+            store.seedSampleAsks()
+            await store.loadMyAsks()
             matches = await store.friendMatches()
             birthdays = await store.upcomingBirthdays()
+            if accepted.isEmpty { store.loveTogether = nil } else { await store.loadLoveTogether() }
             #if DEBUG
             if FriendPreview.enabled {
                 var a = Avatar(); a.style = .emoji; a.emoji = "🦍"; a.color = 3
@@ -150,6 +164,10 @@ struct FriendsView: View {
             }
             #endif
         }
+        // Votes come in while you're elsewhere: fresh each time you open the tab. What you answered then leaves.
+        .onAppear { Task { await store.loadIncomingAsks(); await store.loadMyAsks() } }
+        .onDisappear { store.incomingAsks.removeAll { $0.answer != nil } }
+        .refreshable { await store.pull(); await store.loadMyAsks() }
         .sheet(item: $open) { f in
             Group {
                 if f.isPending || f.isSample { FriendSheet(friend: f) } else { FriendProfileView(friend: f) }
@@ -278,26 +296,39 @@ private struct InviteHero: View {
     }
 }
 
-/// A slim nudge to invite more people, once you have a few friends.
-private struct InviteBanner: View {
+/// Two ways to add people, for someone with no friends on Baget yet.
+private struct InviteStrip: View {
     @Binding var adding: Bool
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Who else hunts like you?").font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink)
-                Text("Invite a friend and see your match.").font(.caption).foregroundStyle(Theme.ink.opacity(0.7))
-            }
-            Spacer(minLength: 8)
-            InviteLink {
-                Text("Invite").font(.subheadline.weight(.heavy)).foregroundStyle(Theme.accentInk)
-                    .padding(.horizontal, 16).padding(.vertical, 9).background(Capsule().fill(Theme.fill))
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Got friends on Baget?").font(.heading(19)).foregroundStyle(Theme.ink)
+            Text("See how close your taste is and send each other finds.").font(.footnote).foregroundStyle(Theme.muted)
+            HStack(spacing: 10) {
+                InviteLink { label("Invite a friend") }
+                Button { adding = true } label: { label("Add by username") }.buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 16).padding(.vertical, 14)
-        .background(Theme.glass,
-                    in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.white.opacity(0.14)))
-        .contextMenu { Button("Add by username") { adding = true } }
+        .padding(.top, 8)
+    }
+    private func label(_ t: LocalizedStringKey) -> some View {
+        Text(t).font(.subheadline.weight(.bold)).foregroundStyle(Theme.ink).frame(maxWidth: .infinity, minHeight: 48)
+            .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+/// Your votes so far, newest first.
+private struct YouAsked: View {
+    @Environment(AppStore.self) private var store
+    @State private var all = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SectionHead(title: String(localized: "You asked"))
+            ForEach(all ? store.myAsks : Array(store.myAsks.prefix(3))) { MyAskRow(ask: $0) }
+            if store.myAsks.count > 3 && !all {
+                Button("Show all \(store.myAsks.count)") { withAnimation { all = true } }
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.cyan).buttonStyle(.plain).frame(minHeight: 36)
+            }
+        }
     }
 }
 

@@ -337,7 +337,16 @@ final class QAWalkthrough: XCTestCase {
         if tap("Swap Taste Cards", timeout: 3) { snap("card-theirs", wait: 2); tap("See mine", timeout: 2); snap("card-mine", wait: 1.5); tap("Close", timeout: 2) }
         // The ✕ closes the profile; then the Friends tab with a birthday coming up, and Settings' birthday row.
         if tap("Close", timeout: 3) { snap("friend-closed", wait: 1.5) }
-        if tap("Friends", timeout: 3) { snap("friends-birthday", wait: 2) }
+        if tap("Friends", timeout: 3) {
+            snap("friends-1", wait: 2)
+            tap("Get it", timeout: 2); snap("friends-voted", wait: 1)
+            for i in 2...4 { app.swipeUp(); snap("friends-\(i)", wait: 1.2) }
+        }
+        if tap("Finds", timeout: 3) {
+            Thread.sleep(forTimeInterval: 1)
+            app.scrollViews.firstMatch.images.element(boundBy: 0).tap()
+            if tap("Ask a friend", timeout: 4) { snap("ask-sheet", wait: 2) }
+        }
     }
 
     // MARK: Demo reel

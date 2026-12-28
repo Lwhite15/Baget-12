@@ -999,7 +999,7 @@ struct FindDetailView: View {
                     if !find.watching { router.say(String(localized: "\(agent?.name ?? "Your scout") will text you on a price drop, restock or release")) }
                 }
                 small("bubble.left.and.text.bubble.right", String(localized: "Ask scout")) { router.sheet = .ask(find.id) }
-                small("square.and.arrow.up", String(localized: "Share")) { router.sheet = .share(itemID: item.id, friendID: nil, suggestion: false) }
+                small("person.2", String(localized: "Ask a friend")) { router.sheet = .askFriend(itemID: item.id) }
                 if find.status == .open { small("xmark", String(localized: "Pass")) { askingWhy = true } }
                 else { small("trash", String(localized: "Remove")) { withAnimation { store.removeFinds([find.id]) }; router.say(String(localized: "Removed")); dismiss() } }
             }

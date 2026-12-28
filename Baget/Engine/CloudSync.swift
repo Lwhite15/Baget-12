@@ -279,6 +279,9 @@ extension AppStore {
     /// changes, so tour picks (ids like "s9", which the server refuses) never show to someone signed in. The views load
     /// fresh ones; their own reload isn't enough, because Today is lazy and a section scrolled off screen misses it.
     func clearFeeds() {
+        myAsks = []
+        incomingAsks = []
+        loveTogether = nil
         forYou = []
         tasteTop = []
         forYouLoadedAt = nil
@@ -328,6 +331,7 @@ extension AppStore {
             friendRings = Dictionary(icons.compactMap { r in r.ring.map { (r.friendId, $0) } }, uniquingKeysWith: { a, _ in a })
             friendPalettes = Dictionary(icons.compactMap { r in r.palette.map { (r.friendId, $0) } }, uniquingKeysWith: { a, _ in a })
             Task { await self.refreshRings() }
+            Task { await self.loadIncomingAsks() }
             state.reminders = Dictionary(reminders.map { ($0.listingId, ReleaseReminder(remindAt: $0.remindAt, offsetMinutes: $0.offsetMinutes)) },
                                          uniquingKeysWith: { a, _ in a })
 

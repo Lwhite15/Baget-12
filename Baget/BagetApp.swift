@@ -102,6 +102,7 @@ enum ActiveSheet: Identifiable, Hashable {
     case inbox, deploy, customizeBar, profile
     case checkout(String)
     case share(itemID: String, friendID: String?, suggestion: Bool)
+    case askFriend(itemID: String)
     case suggestFor(String)
     case tastePhoto(String)
     case chat(String)
@@ -123,6 +124,7 @@ enum ActiveSheet: Identifiable, Hashable {
         case .profile: return "profile"
         case .checkout(let f): return "checkout-\(f)"
         case .share(let i, let f, let s): return "share-\(i)-\(f ?? "")-\(s)"
+        case .askFriend(let i): return "ask-friend-\(i)"
         case .suggestFor(let f): return "suggest-\(f)"
         case .tastePhoto(let a): return "photo-\(a)"
         case .chat(let a): return "chat-\(a)"

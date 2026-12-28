@@ -72,7 +72,7 @@ struct InboxView: View {
     private func open(_ n: AppNote) {
         store.markRead([n.id])
         Analytics.track(.notificationOpened, ["kind": n.kind.rawValue, "inApp": true])
-        if n.friendID != nil { router.tab = .friends; dismiss(); return }
+        if n.friendID != nil || n.kind == .friend { router.tab = .friends; dismiss(); return }
         if n.kind == .digest { router.tab = .live; dismiss(); return }   // Today's Drop
         if let fid = n.findID, store.state.finds.contains(where: { $0.id == fid }) {
             router.focusFind = fid
