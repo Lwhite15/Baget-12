@@ -67,6 +67,8 @@ object Router {
     var todayTop by mutableIntStateOf(0)
     /** "Not my size" on a scout that doesn't know your size yet: Baget asks once (the dialog lives in Root). */
     var askSize by mutableStateOf<String?>(null)
+    /** Someone's invite you opened: their username, until you say whether to add them (the dialog lives in Root). */
+    var addFriend by mutableStateOf<String?>(null)
     /** Words to start "Send a new scout" with (from a link like baget://gift). */
     var newScoutPrefill by mutableStateOf<String?>(null)
     /** Open Finds on Saved (from "See your saves" when Today's picks are done). */
@@ -99,12 +101,20 @@ object Router {
         return null to (if (key == "finds") AppTab.FINDS else AppTab.LIVE)
     }
 
+    /** The username in a friend's invite (baget://add?u=maya or shopbaget.com/add/?u=maya). Null for any other link. */
+    fun inviteFrom(uri: android.net.Uri): String? {
+        val site = (uri.host == "shopbaget.com" || uri.host == "www.shopbaget.com") && uri.pathSegments.firstOrNull() == "add"
+        if (!site && !(uri.scheme == "baget" && uri.host == "add")) return null
+        return uri.getQueryParameter("u")?.trim('@', ' ')?.lowercase()?.takeIf { Regex("[a-z0-9._]{3,24}").matches(it) }
+    }
+
     /** Opens a link now if you're signed in and set up, otherwise once you are. */
     fun openLink(uri: android.net.Uri, ready: Boolean) {
         val target = linkTarget(uri) ?: return
         if (!ready) { pendingLink = uri; return }
         pendingLink = null
         app.baget.engine.Analytics.track(app.baget.engine.AnalyticsEvent.LINK_OPENED, mapOf("to" to (if (uri.scheme == "baget") uri.host ?: "" else uri.pathSegments.firstOrNull() ?: "home")))
+        inviteFrom(uri)?.let { closeAll(); tab = AppTab.FRIENDS; addFriend = it; return }
         target.first?.let { newScoutPrefill = it; open(Sheet.NewScout); return }
         target.second?.let { closeAll(); tab = it }
     }

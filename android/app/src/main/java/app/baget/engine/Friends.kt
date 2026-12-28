@@ -199,11 +199,14 @@ val AppStore.inviteMessage: String get() {
     val h = state.profile?.handle ?: ""
     val line = if (h.isEmpty()) "I'm hunting on Baget. Add me so we can compare our taste."
     else "I'm hunting on Baget. Add me, @$h, so we can compare our taste."
-    // The download link, so a friend without the app can get it in one tap.
-    return "$line $PLAY_STORE_LINK"
+    return "$line ${inviteLink(h)}"
 }
 
-const val PLAY_STORE_LINK = "https://play.google.com/store/apps/details?id=app.baget"
+/** A page that gets a friend the app (iPhone or Android), then adds you: shopbaget.com/add/?u=you. */
+fun inviteLink(handle: String): String =
+    if (handle.isEmpty()) "https://shopbaget.com/add/"
+    // A username can end in a dot, which messaging apps would leave out of the link.
+    else "https://shopbaget.com/add/?u=" + (if (handle.endsWith(".")) handle.dropLast(1) + "%2E" else handle)
 
 // MARK: Report and block. A block ends the friendship, removes what they sent you, and stops them finding, adding or
 // sending you anything, both ways. Reports go to the Baget team, reviewed within 24 hours.

@@ -182,11 +182,15 @@ extension AppStore {
         let h = state.profile?.handle ?? ""
         let line = h.isEmpty ? String(localized: "I'm hunting on Baget. Add me so we can compare our taste.")
                              : String(localized: "I'm hunting on Baget. Add me, @\(h), so we can compare our taste.")
-        // The download link, so a friend without the app can get it in one tap.
-        return "\(line) \(Self.appStoreLink)"
+        return "\(line) \(Self.inviteLink(h))"
     }
 
-    static let appStoreLink = "https://apps.apple.com/app/id6820232083"
+    /// A page that gets a friend the app (iPhone or Android), then adds you: shopbaget.com/add/?u=you.
+    static func inviteLink(_ handle: String) -> String {
+        guard !handle.isEmpty else { return "https://shopbaget.com/add/" }
+        // A username can end in a dot, which Messages would leave out of the link.
+        return "https://shopbaget.com/add/?u=" + (handle.hasSuffix(".") ? handle.dropLast() + "%2E" : handle)
+    }
 }
 
 /// Opens the share sheet with the invite (Messages, WhatsApp, Instagram...).

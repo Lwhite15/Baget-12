@@ -428,6 +428,21 @@ update public.listings set title = 'Seed Runner Suede', brand = 'Seedco' where f
 set role authenticated;
 select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
 select t.ok((select x ->> 'kind' = 'yours' from public.for_you(24) x limit 1), 'their scouts'' finds lead');
+-- A very big pile (over 2,000 candidates) is cut to the best fits first: an old item from a loved brand still makes it.
+reset role;
+begin;
+insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price, first_seen_at)
+  select 'big|' || g, 'Plainitem' || md5(g::text) || ' Trainer' || g, 'Plainco' || g, 'sneakers', 'https://big.example/p/' || g, 'https://img.example/b' || g || '.jpg', '{}', 90, now()
+    from generate_series(1, 2100) g;
+update public.listings set first_seen_at = now() - interval '19 days' where fingerprint = 'fy|twin';
+insert into public.listing_seen (user_id, listing_id) select 'aaaaaaaa-0000-0000-0000-000000000001', id from public.listings where fingerprint like 'big|%';
+set local role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+select t.ok((select count(*) from public.for_you(24)) between 8 and 24, 'a very big pile still makes a full feed');
+select t.ok(exists (select 1 from public.for_you(24) x where x -> 'listing' ->> 'title' = 'Seedco Trail Suede'), 'and keeps an older item from a brand they like');
+rollback;
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
 -- "Like your …" stops once its row is full, and still shows the same product from two stores once.
 reset role;
 insert into public.listings (fingerprint, title, brand, category, url, image_url, traits, price, source)

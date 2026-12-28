@@ -145,6 +145,7 @@ struct RootView: View {
         } message: {
             Text("It'll only bring you things that come in your size. You can change it any time.")
         }
+        .modifier(InviteAlert())
         // First run after signing in with no agents yet: the 30-second setup.
         // Once open, it stays open until they finish: the new scouts arriving mid-setup mustn't close it before "Your scouts are hunting".
         .fullScreenCover(isPresented: Binding(get: { needsSetup },
@@ -387,6 +388,25 @@ private struct BrandBar<A: View, B: View, C: View>: ViewModifier {
                     ToolbarItemGroup(placement: .topBarTrailing) { bell }
                 }
                 .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
+        }
+    }
+}
+
+/// Opened a friend's invite link: asks before sending them a request.
+private struct InviteAlert: ViewModifier {
+    @Environment(AppStore.self) private var store
+    @Environment(Router.self) private var router
+
+    func body(content: Content) -> some View {
+        content.alert(String(localized: "Add @\(router.addFriend ?? "") as a friend?"),
+                      isPresented: Binding(get: { router.addFriend != nil }, set: { if !$0 { router.addFriend = nil } })) {
+            Button("Add") {
+                guard let h = router.addFriend else { return }
+                Task { @MainActor in router.say(await store.addFriendCloud(h).message) }
+            }
+            Button("Not now", role: .cancel) {}
+        } message: {
+            Text("Once they accept, you can see how close your taste is and send each other finds.")
         }
     }
 }

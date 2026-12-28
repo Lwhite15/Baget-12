@@ -162,6 +162,8 @@ final class Router {
     var askSize: String?
     /// Words to start "Send a new scout" with (from a link like baget://gift or a website gift guide).
     var newScoutPrefill: String?
+    /// Someone's invite you opened: their username, until you say whether to add them (the alert lives in RootView).
+    var addFriend: String?
     /// A link that arrived before you were signed in and set up; it opens once you are.
     var pendingLink: URL?
     /// Open Finds on Saved (from "See your saves" when Today's picks are done).
@@ -173,6 +175,15 @@ final class Router {
     @MainActor func showPro(from: String) {
         paywallFrom = from
         sheet = .pro
+    }
+
+    /// The username in a friend's invite (baget://add?u=maya or shopbaget.com/add/?u=maya). Nil for any other link.
+    nonisolated static func inviteFrom(_ url: URL) -> String? {
+        let site = ["shopbaget.com", "www.shopbaget.com"].contains(url.host ?? "") && url.pathComponents.dropFirst().first == "add"
+        guard site || (url.scheme == "baget" && url.host == "add") else { return nil }
+        let u = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "u" }?.value ?? ""
+        let h = u.trimmingCharacters(in: CharacterSet(charactersIn: "@ ")).lowercased()
+        return h.range(of: "^[a-z0-9._]{3,24}$", options: .regularExpression) == nil ? nil : h
     }
 
     /// What a link asks for: a new scout to start (with its first words), or a tab. Handles baget:// links and
@@ -204,7 +215,15 @@ final class Router {
         guard ready else { pendingLink = url; return }
         pendingLink = nil
         Analytics.track(.linkOpened, ["to": url.scheme == "baget" ? (url.host ?? "") : (url.pathComponents.dropFirst().first ?? "home")])
-        if let p = target.prefill {
+        if let friend = Self.inviteFrom(url) {
+            sheet = nil
+            tab = .friends
+            // Once any open sheet has closed: an alert can't show while one is leaving.
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(600))
+                self.addFriend = friend
+            }
+        } else if let p = target.prefill {
             newScoutPrefill = p
             sheet = .newScout
         } else if let t = target.tab {

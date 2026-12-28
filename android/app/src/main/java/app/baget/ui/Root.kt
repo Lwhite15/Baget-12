@@ -160,6 +160,20 @@ fun RootScreen() {
             },
             dismissButton = { TextButton(onClick = { router.askSize = null }) { Txt("Skip", color = T.muted) } })
     }
+
+    // Opened a friend's invite link: asks before sending them a request.
+    val friend = router.addFriend
+    if (friend != null) AlertDialog(onDismissRequest = { router.addFriend = null },
+        containerColor = T.panel,
+        title = { Txt("Add @$friend as a friend?", size = T.body, weight = FontWeight.Bold) },
+        text = { Txt("Once they accept, you can see how close your taste is and send each other finds.", color = T.muted) },
+        confirmButton = {
+            TextButton(onClick = {
+                router.addFriend = null
+                store.scope.launch { router.say(store.addFriendCloud(friend).second) }
+            }) { Txt("Add", color = T.accent, weight = FontWeight.Bold) }
+        },
+        dismissButton = { TextButton(onClick = { router.addFriend = null }) { Txt("Not now", color = T.muted) } })
 }
 
 fun openNote(noteID: String) {
