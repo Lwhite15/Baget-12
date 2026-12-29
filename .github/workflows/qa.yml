@@ -77,7 +77,10 @@ jobs:
           TEST_RUNNER_QA_EMAIL="qa-${GITHUB_RUN_ID}@example.com" TEST_RUNNER_QA_PASSWORD="$pw" TEST_RUNNER_QA_OUT="$RUNNER_TEMP/out" \
             TEST_RUNNER_QA_LANG="${{ inputs.lang }}" TEST_RUNNER_QA_FRIENDS="${{ inputs.friends && '1' || '' }}" perl -e 'alarm shift; exec @ARGV' 2700 xcodebuild test-without-building $ONLY -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build \
             -destination "id=$UDID" -resultBundlePath "$RUNNER_TEMP/qa.xcresult" > test.log 2>&1 || echo "::warning::The walkthrough reported failures or ran past 45 minutes (see steps.txt)"
-          if [ -n "${REC:-}" ]; then kill -INT $REC; for _ in $(seq 30); do kill -0 $REC 2>/dev/null || break; sleep 1; done; kill -9 $REC 2>/dev/null || true; fi
+          if [ -n "${REC:-}" ]; then kill -INT $REC; for _ in $(seq 30); do kill -0 $REC 2>/dev/null || break; sleep 1; done; kill -9 $REC 2>/dev/null || true
+            # GitHub takes files up to 100 MB; the raw film is bigger.
+            avconvert --preset Preset960x540 --source "$RUNNER_TEMP/out/qa/film.mp4" --output "$RUNNER_TEMP/out/qa/film-small.mov" --replace >/dev/null 2>&1 || echo "::warning::Couldn't shrink the film"
+            rm -f "$RUNNER_TEMP/out/qa/film.mp4"; fi
           # Clean up: delete the test account the way a person would (the app's Delete account path).
           tok=$(curl -sS -X POST "https://${PROJECT_REF}.supabase.co/auth/v1/token?grant_type=password" -H "apikey: ${SUPABASE_ANON_KEY}" \
                 -H "Content-Type: application/json" -d "$(jq -nc --arg e "qa-${GITHUB_RUN_ID}@example.com" --arg p "$pw" '{email:$e,password:$p}')" | jq -r '.access_token // empty')
