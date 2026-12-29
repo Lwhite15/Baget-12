@@ -684,6 +684,8 @@ struct OnboardingView: View {
             withAnimation { step = 4 }
             Task { pushOn = await store.pushAllowed }
             Task { await store.loadForYou() }
+            // Trending first loaded at sign-in, before there were scouts: it knew nothing they just typed ("no Jordans").
+            Task { await store.loadTrending() }
             Task { await store.loadProProducts() }
             watchFirstHunt()
         }

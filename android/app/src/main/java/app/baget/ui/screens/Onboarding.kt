@@ -183,6 +183,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
             pushOn = Notifier.allowed(context)
             step = 4
             store.loadForYou()
+            // Trending first loaded at sign-in, before there were scouts: it knew nothing they just typed ("no Jordans").
+            store.loadTrending()
             Billing.loadProducts()
             // Watch for the first finds every few seconds while this screen is up (up to 3 minutes).
             if (store.isCloud) for (i in 0 until 22) {
