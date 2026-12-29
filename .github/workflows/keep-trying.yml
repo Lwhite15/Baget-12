@@ -1,18 +1,18 @@
-# Gets an iOS run back in line each time GitHub gives up on finding a free Mac ("not acquired by Runner"), for up to
+# Gets an iOS or Translate run back in line each time GitHub gives up on finding a free Mac ("not acquired by Runner"), for up to
 # 5.5 hours. Started by hand for a run that Larry already approved. Any other failure stops it: that needs a person.
 name: Keep trying for a Mac
 on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "The iOS run to keep retrying"
+        description: "The run to keep retrying"
         required: true
 permissions:
   actions: write
   checks: read
   contents: read
 concurrency:
-  group: keep-trying
+  group: keep-trying-${{ inputs.run_id }}
 jobs:
   retry:
     runs-on: ubuntu-latest
@@ -28,7 +28,7 @@ jobs:
           while true; do
             read -r status result name < <(gh api "repos/$R/actions/runs/$RUN" -q '.status + " " + (.conclusion // "none") + " " + .name' || echo "unknown none none")
             [ "$status" = "unknown" ] && { sleep 60; continue; }
-            [ "$name" = "iOS" ] || { echo "::error::Only iOS runs"; exit 1; }
+            [[ "$name" = "iOS" || "$name" = "Translate" ]] || { echo "::error::Only iOS and Translate runs"; exit 1; }
             if [ "$status" = "completed" ]; then
               [ "$result" = "success" ] && { echo "::notice::Done after $tries retries"; exit 0; }
               why=""
