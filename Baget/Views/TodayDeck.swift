@@ -269,6 +269,7 @@ struct TodayDeck: View {
         busy = true
         if a == .like {
             if f.status != .liked { store.like(f.id) }
+            FindFlight.shared.go(item)
             liked += 1
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
         } else {

@@ -16,6 +16,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -84,7 +86,7 @@ fun RootScreen() {
     // Signed out (or account deleted): close any open sheet, so the sign-in screen shows straight away.
     val needsWelcome = store.needsWelcome
     LaunchedEffect(needsWelcome) { if (needsWelcome) router.closeAll() }
-    Box(Modifier.fillMaxSize().litBackground()) {
+    Box(Modifier.fillMaxSize().litBackground().watchTouches()) {
         when {
             store.needsWelcome -> WelcomeScreen()
             // Once open, setup stays open until they finish: the new scouts arriving mid-setup mustn't close it before "Your scouts are hunting".
@@ -109,6 +111,7 @@ fun RootScreen() {
         for (sheet in router.sheets.toList()) key(sheet) { SheetDialog(sheet) }
         pushAskFor?.let { id -> NotifyAskDialog(id) { pushAskFor = null } }
 
+        FlightLayer()
         Banner(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 8.dp))
         Toast(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 92.dp))
     }
@@ -227,8 +230,8 @@ private fun RowScope.tabItem(tab: AppTab, label: String, icon: ImageVector, badg
         // Tapping Today again while on it scrolls Today back to the top.
         onClick = { if (tab == AppTab.LIVE && Router.tab == AppTab.LIVE) Router.todayTop++; Router.tab = tab },
         icon = {
-            BadgedBox(badge = { if (badge > 0) Badge(containerColor = T.hot) { Text(if (badge > 99) "99+" else "$badge", fontSize = 10.sp) } }) {
-                Icon(icon, label)
+            BadgedBox(badge = { if (badge > 0) Badge(containerColor = T.hot) { RollingText(if (badge > 99) "99+" else "$badge", size = 10.sp, color = Color.White) } }) {
+                Icon(icon, label, if (tab == AppTab.FINDS) Modifier.onGloballyPositioned { FindFlight.tab = it.boundsInRoot().center } else Modifier)
             }
         },
         label = { Text(label, fontSize = 11.sp) },

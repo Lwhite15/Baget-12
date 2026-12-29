@@ -36,6 +36,7 @@ struct RootView: View {
         .environment(\.duoWide, wide)
         .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { wide = $0 }
         .onAppear { duo = Duo.detect() }
+        .overlay { if !wide { FlightLayer() } }
         .overlay(alignment: .top) { bannerView }
         .overlay(alignment: .bottom) { toastView }
         .sheet(item: $router.sheet) { sheet in

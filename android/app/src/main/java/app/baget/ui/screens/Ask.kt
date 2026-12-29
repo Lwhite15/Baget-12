@@ -235,7 +235,7 @@ private fun MyAskRow(ask: Ask) {
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Txt(ask.headline, size = 19.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
+                RollingText(ask.headline, size = 19.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
                 Box {
                     Box(Modifier.size(36.dp).clip(CircleShape).clickable { menu = true }, contentAlignment = Alignment.Center) { Icon(Icons.Filled.MoreHoriz, "More options for this vote", tint = T.muted) }
                     DropdownMenu(menu, { menu = false }, containerColor = T.panel) {

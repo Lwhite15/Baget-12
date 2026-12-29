@@ -450,6 +450,7 @@ private fun ForYouCard(p: ForYouItem, item: Item, context: android.content.Conte
                 store.reactForYou(p, ForYouAction.DISMISS); Router.say("Got it, fewer like this")
             }, contentAlignment = Alignment.Center) { Icon(Icons.Filled.Close, "Not for me", tint = T.muted, modifier = Modifier.size(16.dp)) }
             Box(Modifier.weight(1f).height(34.dp).clip(CircleShape).background(T.fill).clickable {
+                FindFlight.go(item)
                 store.reactForYou(p, ForYouAction.LIKE)
                 Router.say(if (store.state.agents.isEmpty()) "Liked. Baget will show more like this" else "Saved to Finds. More like this coming")
             }, contentAlignment = Alignment.Center) { Icon(Icons.Filled.Favorite, "Like", tint = T.accentInk, modifier = Modifier.size(16.dp)) }

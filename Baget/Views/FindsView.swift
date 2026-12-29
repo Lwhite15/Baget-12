@@ -332,7 +332,7 @@ struct FindsView: View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Finds").font(.heading(30)).foregroundStyle(Theme.ink)
-                Text("\(newTotal) new · \(store.state.agents.count) \(store.state.agents.count == 1 ? String(localized: "scout") : String(localized: "scouts")) hunting")
+                Text("\(newTotal) new · \(store.state.agents.count) \(store.state.agents.count == 1 ? String(localized: "scout") : String(localized: "scouts")) hunting").rolls(newTotal)
                     .font(.footnote).foregroundStyle(Theme.muted).lineLimit(1)
             }
             Spacer()
@@ -413,7 +413,7 @@ struct FindsView: View {
                     }
                     Spacer()
                     if g.newCount > 0 {
-                        Text("\(g.newCount) new")
+                        Text("\(g.newCount) new").rolls(g.newCount)
                             .font(.caption2.weight(.bold)).foregroundStyle(Theme.accentInk)
                             .padding(.horizontal, 8).padding(.vertical, 3)
                             .background(Capsule().fill(Theme.fill))
@@ -598,6 +598,7 @@ struct FindListRow: View {
     }
 
     private func like(_ agent: Agent?) {
+        if let item = Catalog.item(find.itemID) { FindFlight.shared.go(item) }
         withAnimation(.snappy) { store.like(find.id) }
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         router.say(String(localized: "\(agent?.name ?? "Your scout") will find more like this"))
@@ -652,6 +653,7 @@ struct FindTile: View {
                         // ✕ left, ♥ right: the same way you swipe.
                         pill("xmark", filled: false, tint: Theme.muted) { askingWhy = true }.accessibilityLabel("Pass")
                         pill("heart.fill", filled: true, tint: Theme.accentInk) {
+                            FindFlight.shared.go(item)
                             withAnimation(.snappy) { store.like(find.id) }
                             router.say(String(localized: "\(agent?.name ?? "Your scout") will find more like this"))
                         }.accessibilityLabel("Like")

@@ -384,7 +384,7 @@ struct MyAskRow: View {
             ProductThumb(item: ask.item, size: 84)
             VStack(alignment: .leading, spacing: 7) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(ask.headline).font(.heading(18)).foregroundStyle(Theme.ink)
+                    Text(ask.headline).font(.heading(18)).foregroundStyle(Theme.ink).rolls(ask.yes * 1000 + ask.total)
                     Spacer(minLength: 4)
                     Menu {
                         if ask.open { Button { router.sheet = .askFriend(itemID: ask.item.id) } label: { Label("Ask someone else", systemImage: "square.and.arrow.up") } }

@@ -120,6 +120,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val photos = remember { mutableStateListOf<Bitmap>() }
     var working by remember { mutableStateOf(false) }
     var made by remember { mutableIntStateOf(0) }
+    var huntOver by remember { mutableStateOf(false) }
     var quiz by remember { mutableStateOf<List<Item>>(emptyList()) }
     var quizIndex by remember { mutableIntStateOf(0) }
     var quizLoading by remember { mutableStateOf(false) }
@@ -190,9 +191,11 @@ fun OnboardingScreen(onDone: () -> Unit) {
                 store.pull()
                 if (store.state.finds.any { it.status == FindStatus.OPEN } && store.state.agents.all { a -> store.state.finds.any { it.agentID == a.id } }) break
             }
+            huntOver = true
         }
     }
 
+    EdgeGlow(step == 4 && made > 0 && !huntOver && !s.agents.all { a -> s.finds.any { it.agentID == a.id } })
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         // The first screen and the end need no progress bar; the optional tuning steps (1 to 3) show 3.
         if (step in 1..2) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -441,11 +444,11 @@ fun OnboardingScreen(onDone: () -> Unit) {
                                         FocusTag(a.isSpecific)
                                     }
                                     Row {
-                                        Txt(if (n > 0) "Found $n" else "Searching", size = T.caption, color = if (n > 0) T.green else T.cyan)
+                                        RollingText(if (n > 0) "Found $n" else "Searching", size = T.caption, color = if (n > 0) T.green else T.cyan)
                                         Txt(" · ${scoutHunting(a)}", size = T.caption, color = T.muted, maxLines = 1)
                                     }
                                 }
-                                if (n > 0) Icon(Icons.Filled.CheckCircle, null, tint = T.green) else Spinner(16.dp)
+                                HuntRing(n > 0)
                             }
                         }
                         val trial = Billing.proTrial

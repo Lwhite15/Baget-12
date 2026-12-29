@@ -123,11 +123,13 @@ struct OnboardingView: View {
     // First hunt
     @State private var pushOn = false
     @State private var watching = false
+    @State private var huntOver = false
     @State private var showPro = false
 
     var body: some View {
         ZStack {
             LitBackground()
+            EdgeGlow(on: step == 4 && hunting)
             VStack(alignment: .leading, spacing: 18) {
                 // The first screen and the end need no progress bar; the optional tuning steps (1 to 3) show 3.
                 if (1...2).contains(step) {
@@ -728,6 +730,11 @@ struct OnboardingView: View {
         }
     }
 
+    /// Some scout is still on its first hunt (for as long as this screen checks for finds).
+    private var hunting: Bool {
+        made > 0 && !huntOver && !store.state.agents.allSatisfy { a in store.state.finds.contains { $0.agentID == a.id } }
+    }
+
     private var scoutList: some View {
         VStack(spacing: 8) {
             ForEach(store.state.agents) { a in
@@ -741,11 +748,10 @@ struct OnboardingView: View {
                             }
                             (Text(n > 0 ? "Found \(n)" : String(localized: "Searching")).foregroundStyle(n > 0 ? Theme.green : Theme.cyan)
                              + Text(" · \(Self.hunting(a))").foregroundStyle(Theme.muted))
-                                .font(.caption).lineLimit(1)
+                                .font(.caption).lineLimit(1).rolls(n)
                         }
                         Spacer()
-                        if n > 0 { Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.green) }
-                        else { ProgressView().controlSize(.small).tint(Theme.cyan) }
+                        HuntRing(done: n > 0)
                     }
                     .padding(10)
                     .background(Theme.glass, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -798,6 +804,7 @@ struct OnboardingView: View {
                 if store.state.finds.contains(where: { $0.status == .open }) && store.state.agents.allSatisfy({ a in store.state.finds.contains { $0.agentID == a.id } }) { break }
             }
             watching = false
+            huntOver = true
         }
     }
 

@@ -105,6 +105,7 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit, onList: () 
         busy = true
         if (a == "like") {
             if (f.status != FindStatus.LIKED) store.like(f.id)
+            FindFlight.go(item)
             liked++
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         } else {

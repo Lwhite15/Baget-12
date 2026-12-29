@@ -319,7 +319,7 @@ private fun FindsHeader(newTotal: Int, sweeping: Boolean, empty: Boolean, clearL
     Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Txt("Finds", size = 30.sp, weight = FontWeight.Black, tracking = (-0.8).sp)
-            Txt("$newTotal new · $n ${if (n == 1) "scout" else "scouts"} hunting", size = T.footnote, color = T.muted, maxLines = 1)
+            RollingText("$newTotal new · $n ${if (n == 1) "scout" else "scouts"} hunting", size = T.footnote, color = T.muted)
         }
         SquareButton("Hunt now", onSweep, enabled = !sweeping) {
             if (sweeping) Spinner(18.dp) else Icon(Icons.Filled.Refresh, "Hunt now", tint = T.ink, modifier = Modifier.size(20.dp))
@@ -423,7 +423,7 @@ private fun SectionHeader(g: FindGroup, isCollapsed: Boolean, onToggle: () -> Un
             g.subtitle?.let { Txt(it, size = T.caption, color = T.muted, maxLines = 1) }
         }
         if (g.newCount > 0) Box(Modifier.clip(CircleShape).background(T.fill).padding(horizontal = 8.dp, vertical = 3.dp)) {
-            Txt("${g.newCount} new", size = T.caption2, weight = FontWeight.Bold, color = T.accentInk)
+            RollingText("${g.newCount} new", size = T.caption2, weight = FontWeight.Bold, color = T.accentInk)
         }
         Spacer(Modifier.width(6.dp))
         Icon(Icons.Filled.ExpandMore, if (isCollapsed) "Expands the section" else "Collapses the section", tint = T.muted,
@@ -489,6 +489,7 @@ private fun FindListRow(find: Find, groupAgent: Agent?, big: Boolean, highlighte
     val shape = RoundedCornerShape(18.dp)
     val reason = find.why.firstOrNull { !it.startsWith("Discovery") && it.isNotEmpty() } ?: find.why.firstOrNull()
     fun like() {
+        FindFlight.go(item)
         store.like(find.id)
         Router.say("${agent?.name ?: "Your scout"} will find more like this")
     }
@@ -635,6 +636,7 @@ fun FindTile(find: Find, alsoAt: Int = 0, open: () -> Unit) {
                 // ✕ left, ♥ right: the same way you swipe.
                 TilePill(Icons.Filled.Close, "Pass", false, T.muted, Modifier.weight(1f)) { askingWhy = true }
                 TilePill(Icons.Filled.Favorite, "Like", true, T.accentInk, Modifier.weight(1f)) {
+                    FindFlight.go(item)
                     store.like(find.id)
                     Router.say("${agent?.name ?: "Your scout"} will find more like this")
                 }

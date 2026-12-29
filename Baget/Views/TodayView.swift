@@ -400,6 +400,7 @@ struct ForYouSection: View {
                 }
                 .accessibilityLabel("Not for me")
                 Button {
+                    FindFlight.shared.go(item)
                     withAnimation(.snappy) { store.reactForYou(p, .like) }
                     router.say(store.state.agents.isEmpty ? String(localized: "Liked. Baget will show more like this") : String(localized: "Saved to Finds. More like this coming"))
                 } label: {
