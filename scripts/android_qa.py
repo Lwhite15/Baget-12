@@ -254,6 +254,10 @@ def main():
     if crashed():
         return
 
+    def scroll():
+        adb("shell", "input", "swipe", str(size[0] // 2), str(int(size[1] * 0.72)), str(size[0] // 2), str(int(size[1] * 0.35)), "500")
+        time.sleep(1.5)
+
     # Today itself (the button above can land on Finds). The tester said "no Jordans": none anywhere.
     def jordans(where):
         hits = [label(nd)[:80] for nd in nodes() if "jordan" in label(nd).lower()]
@@ -277,9 +281,6 @@ def main():
     store_buttons = [nd for nd in all_nodes if (nd.get("content-desc") or "").startswith("Open at ")]
     # The best find's big photo card can fill the first screen: its buttons and the small rows are just below.
     size = [int(x) for x in re.findall(r"\d+", adb("shell", "wm", "size"))[-2:]]
-    def scroll():
-        adb("shell", "input", "swipe", str(size[0] // 2), str(int(size[1] * 0.72)), str(size[0] // 2), str(int(size[1] * 0.35)), "500")
-        time.sleep(1.5)
     scroll()
     shot("finds-scroll")
     all_nodes = nodes()
