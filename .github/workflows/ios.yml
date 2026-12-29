@@ -38,7 +38,10 @@ jobs:
           UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.upload }}
         run: |
           [ "$UPLOAD" = "true" ] || exit 0
-          for sha in $(gh run list -R "$GITHUB_REPOSITORY" -w ios.yml -b main --status success --limit 10 --json headSha -q '.[].headSha'); do
+          # Any attempt counts: a run whose upload then failed for want of a Mac still passed its check.
+          for run in $(gh run list -R "$GITHUB_REPOSITORY" -w ios.yml -b main --limit 15 --json databaseId -q '.[].databaseId'); do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?filter=all&per_page=50" -q '[.jobs[] | select(.name == "check" and .conclusion == "success")][0].head_sha // empty' || true)
+            [ -n "$sha" ] || continue
             if git diff --quiet "$sha" HEAD -- Baget BagetNotify project.yml scripts/use-xcode.sh; then
               echo "green=$sha" >> "$GITHUB_OUTPUT"; echo "::notice::Same app code already passed the check at ${sha:0:7}"; exit 0
             fi
