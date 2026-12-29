@@ -306,15 +306,20 @@ def main():
 
     # QA_MOTION=1: film two likes (the find flies to the Finds tab, the counts roll).
     if os.environ.get("QA_MOTION") == "1":
-        hearts = [center(nd) for nd in all_nodes if (nd.get("content-desc") or "") == "Like"][:2]
-        film = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "9", "--size", "540x1200", "--bit-rate", "6000000", "/sdcard/like.mp4"])
+        film = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "20", "--size", "540x1200", "--bit-rate", "6000000", "/sdcard/like.mp4"])
         time.sleep(2)
-        for x, y in hearts:
+        hearts = 0
+        for _ in range(2):   # found again each time: the list moves up after a like
+            nd = find("Like", exact=True)
+            if nd is None:
+                break
+            x, y = center(nd)
             adb("shell", "input", "tap", str(x), str(y))
+            hearts += 1
             time.sleep(3)
         film.wait()
         adb("pull", "/sdcard/like.mp4", os.path.join(OUT, "motion-like.mp4"))
-        log(f"filmed {len(hearts)} likes")
+        log(f"filmed {hearts} likes")
         if not hearts:
             problems.append("no Like button to film")
 

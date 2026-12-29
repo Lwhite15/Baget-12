@@ -43,17 +43,17 @@ import kotlinx.coroutines.launch
 // Baget's four moving moments, the same as on iPhone: edges that glow while scouts hunt, a liked find that flies to Finds,
 // numbers that roll, and a spinner that closes into a checkmark. They hold still when the phone's animations are off.
 
-/** Animations are off in the phone's settings (Remove animations). */
+/** Animations are off in the phone's settings (Remove animations). Read again whenever `key` changes. */
 @Composable
-fun holdStill(): Boolean {
+fun holdStill(key: Any? = null): Boolean {
     val c = LocalContext.current
-    return remember { Settings.Global.getFloat(c.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
+    return remember(key) { Settings.Global.getFloat(c.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
 }
 
 /** The screen's edges glow while scouts are out hunting. */
 @Composable
 fun EdgeGlow(on: Boolean) {
-    val still = holdStill()
+    val still = holdStill(on)
     AnimatedVisibility(on, enter = fadeIn(tween(900)), exit = fadeOut(tween(900))) {
         val time = if (still) remember { mutableFloatStateOf(0f) }
             else rememberInfiniteTransition(label = "glow").animateFloat(0f, 1f, infiniteRepeatable(tween(6000, easing = LinearEasing)), label = "t")
@@ -85,7 +85,7 @@ fun EdgeGlow(on: Boolean) {
 /** Spins while a scout searches; when its finds land the ring closes, fills and draws its own checkmark. */
 @Composable
 fun HuntRing(done: Boolean, size: Dp = 22.dp) {
-    val still = holdStill()
+    val still = holdStill(done)
     val close = remember { Animatable(if (done) 1f else 0f) }
     val fill = remember { Animatable(if (done) 1f else 0f) }
     val tick = remember { Animatable(if (done) 1f else 0f) }
@@ -153,9 +153,9 @@ fun Modifier.watchTouches(): Modifier = pointerInput(Unit) {
 
 @Composable
 fun FlightLayer() {
-    val still = holdStill()
     val tab = FindFlight.tab ?: return
     for (trip in FindFlight.trips.toList()) key(trip) {
+        val still = holdStill()
         val t = remember { Animatable(0f) }
         val ring = remember { Animatable(0f) }
         LaunchedEffect(Unit) {
