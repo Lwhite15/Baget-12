@@ -20,7 +20,32 @@ on:
         default: true
 
 jobs:
+  # An upload needs a green check of the same app code. If a run already gave one, it isn't repeated (Macs can be scarce).
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      green: ${{ steps.g.outputs.green }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.upload }}
+        run: |
+          [ "$UPLOAD" = "true" ] || exit 0
+          for sha in $(gh run list -R "$GITHUB_REPOSITORY" -w ios.yml -b main --status success --limit 10 --json headSha -q '.[].headSha'); do
+            if git diff --quiet "$sha" HEAD -- Baget BagetNotify project.yml scripts/use-xcode.sh; then
+              echo "green=$sha" >> "$GITHUB_OUTPUT"; echo "::notice::Same app code already passed the check at ${sha:0:7}"; exit 0
+            fi
+          done
   check:
+    needs: gate
+    if: needs.gate.outputs.green == ''
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v5
@@ -156,8 +181,8 @@ jobs:
           path: build.log
 
   testflight:
-    if: github.event_name == 'workflow_dispatch' && inputs.upload
-    needs: check
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.upload && needs.gate.result == 'success' && (needs.check.result == 'success' || (needs.check.result == 'skipped' && needs.gate.outputs.green != '')) }}
+    needs: [gate, check]
     runs-on: xcode-27
     env:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
