@@ -170,3 +170,8 @@ New formats are welcome. Write them down here when one works.
   the thread again ("WAIT", the friend's reaction, "told u", a heart), "What's your next ___?" cycling words, then the
   logo. Everything stays in the safe zone (screen x 52-948, top line at y 280). Keep the texts true to what Baget does
   and the finds real; the texts are a scripted skit, never a quoted review. No audio: Larry adds a trending sound.
+
+- **Collab ×** (Dec 29 2026, hype sneakers): real app hook with a sneaker photo, then one collab per beat (about 2.4 s): its own bold
+  background color, the two names slam in from the left and right of a big cyan ×, the model name under them, the shoe photo in a
+  rounded panel about 960x700, then "WHY MY SCOUT PICKED IT" and the scout's own words. Ends on a grid of every pair ("Which collab
+  are you wearing first?") and the App Store & Google Play card. About 20 s. Only finds whose title names both sides of the collab.
