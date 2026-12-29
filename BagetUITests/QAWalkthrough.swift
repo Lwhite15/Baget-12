@@ -274,6 +274,40 @@ final class QAWalkthrough: XCTestCase {
 
         // Friends.
         tap("Friends"); snap("friends", wait: 3)
+        if tap("Pick another find", timeout: 3) { snap("friends-pick", wait: 1.5); tap("Cancel", timeout: 2) }
+        if tap("Ask: should I get this?", timeout: 4) {
+            snap("ask-sheet", wait: 2)
+            tap("Copy link", timeout: 3); snap("ask-copied", wait: 2.5)
+            if tap("Text it to a friend", timeout: 3) {
+                snap("ask-share-sheet", wait: 5)
+                // The system share sheet: close it with its own button, or by pulling it down.
+                if app.buttons["Close"].exists && app.buttons["Close"].isHittable { app.buttons["Close"].tap() } else { app.swipeDown(velocity: .fast) }
+                Thread.sleep(forTimeInterval: 1.5)
+            }
+            if app.buttons["Text it to a friend"].exists { closeSheet() }
+            Thread.sleep(forTimeInterval: 1.5)
+            for _ in 0..<3 where !app.staticTexts["You asked"].isHittable { app.swipeUp() }
+            note(app.staticTexts["You asked"].exists ? "the ask shows under You asked" : "PROBLEM: the ask isn't on the Friends tab")
+            snap("friends-asked", wait: 1)
+            if tap("More options for this vote", timeout: 3), tap("Delete this vote", timeout: 3) { tap("Delete", timeout: 3); snap("friends-ask-deleted", wait: 2)
+                note(app.staticTexts["You asked"].exists ? "PROBLEM: the vote is still there after Delete" : "vote deleted") }
+        } else { note("PROBLEM: no Ask button on the Friends tab") }
+        // A friend's invite link (Baget's own test account).
+        app.open(URL(string: "baget://add?u=alex")!)
+        if app.alerts.firstMatch.waitForExistence(timeout: 8) {
+            note("invite asks: \(app.alerts.firstMatch.label)"); snap("invite-alert", wait: 0.5)
+            app.alerts.buttons["Add"].firstMatch.tap(); snap("invite-added", wait: 2)
+            snap("friends-pending", wait: 3)
+        } else { note("PROBLEM: opening an invite link didn't ask to add the friend"); snap("invite-missing", wait: 0) }
+        // The same ask from a find's own page.
+        tap("Finds")
+        let found = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).firstMatch
+        if found.waitForExistence(timeout: 4) && found.isHittable {
+            found.tap(); Thread.sleep(forTimeInterval: 2)
+            for _ in 0..<3 where !(app.buttons["Ask a friend"].exists && app.buttons["Ask a friend"].isHittable) { app.swipeUp() }
+            if tap("Ask a friend", timeout: 3) { snap("find-ask", wait: 2); tap("Close", timeout: 3) } else { note("PROBLEM: no Ask a friend on a find") }
+            snap("find-after-ask", wait: 1); closeSheet()
+        }
 
         // Notifications.
         if tapContaining("Notifications") { snap("inbox", wait: 3); closeSheet() }

@@ -279,7 +279,41 @@ def main():
             if tap("Ask: should I get this?", timeout=5):
                 time.sleep(2)
                 shot("ask-sheet")
+                tap("Text it to a friend", required=True)
+                time.sleep(4)
+                shot("ask-share-sheet")
+                if PKG in (adb("shell", "dumpsys", "activity", "activities").split("mResumedActivity")[-1][:200] if "mResumedActivity" in adb("shell", "dumpsys", "activity", "activities") else ""):
+                    log("share sheet may not have opened (Baget is still in front)")
                 adb("shell", "input", "keyevent", "4")
+                time.sleep(2)
+                if find("Text it to a friend"):
+                    adb("shell", "input", "keyevent", "4")
+                    time.sleep(1.5)
+                for _ in range(3):
+                    if find("You asked", exact=True):
+                        break
+                    scroll()
+                if find("You asked", exact=True):
+                    log("the ask shows under You asked")
+                else:
+                    problems.append("the ask isn't on the Friends tab")
+                shot("friends-asked")
+                # Delete it again.
+                if tap("More options for this vote", timeout=4) and tap("Delete this vote", timeout=4):
+                    tap("Delete", exact=True, timeout=4)
+                    time.sleep(1.5)
+                    if find("You asked", exact=True):
+                        problems.append("the vote is still there after Delete")
+                # A friend's invite link (Baget's own test account).
+                adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "baget://add?u=alex", PKG)
+                if wait_for("Add @alex as a friend?", timeout=12):
+                    shot("invite-alert")
+                    tap("Add", exact=True, last=True, required=True)
+                    time.sleep(2)
+                    shot("invite-added")
+                else:
+                    shot("invite-missing")
+                    problems.append("opening an invite link didn't ask to add the friend")
             else:
                 problems.append("no Ask button on the Friends tab")
         if name == "scouts":

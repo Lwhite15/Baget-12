@@ -30,7 +30,9 @@ jobs:
         run: |
           pip install --quiet playwright
           playwright install --with-deps chromium >/dev/null
-          python3 scripts/vote_check.py
+          python3 scripts/vote_check.py; a=$?
+          python3 scripts/friends_check.py; b=$?
+          [ $a = 0 ] && [ $b = 0 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with:
