@@ -231,6 +231,12 @@ def main():
     labs = " ".join(label(nd) for nd in nodes())
     if "Tobacco Vanille" not in labs or "New Balance" not in labs:
         problems.append("typed text didn't land in both boxes")
+    # QA_MOTION=1: turn the phone's animations on and film the first hunt (glowing edges, rings closing into checks).
+    film = None
+    if os.environ.get("QA_MOTION") == "1":
+        adb("shell", "settings", "put", "global", "animator_duration_scale", "1")
+        film = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "150", "--size", "540x1200", "--bit-rate", "3000000", "/sdcard/hunt.mp4"])
+        time.sleep(1)
     tap("Start hunting", exact=True, required=True)
     build = time.time()
     got = wait_for("Your scouts are hunting", "First finds are in", timeout=90)
@@ -244,6 +250,9 @@ def main():
     got = wait_for("First finds are in", timeout=240)
     log(f"TIME first finds {int(time.time() - build)}s ({'in' if got else 'not yet'})")
     shot("first-finds")
+    if film:
+        film.wait()
+        adb("pull", "/sdcard/hunt.mp4", os.path.join(OUT, "motion-hunt.mp4"))
     if not tap("See my finds", timeout=3):
         tap("Show me Today", timeout=3)
     time.sleep(2)
@@ -294,6 +303,20 @@ def main():
         adb("shell", "input", "tap", str(x), str(y))
         time.sleep(1.5)
         shot("finds-all")
+
+    # QA_MOTION=1: film two likes (the find flies to the Finds tab, the counts roll).
+    if os.environ.get("QA_MOTION") == "1":
+        hearts = [center(nd) for nd in all_nodes if (nd.get("content-desc") or "") == "Like"][:2]
+        film = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "9", "--size", "540x1200", "--bit-rate", "6000000", "/sdcard/like.mp4"])
+        time.sleep(2)
+        for x, y in hearts:
+            adb("shell", "input", "tap", str(x), str(y))
+            time.sleep(3)
+        film.wait()
+        adb("pull", "/sdcard/like.mp4", os.path.join(OUT, "motion-like.mp4"))
+        log(f"filmed {len(hearts)} likes")
+        if not hearts:
+            problems.append("no Like button to film")
 
     # Remove reasons.
     if tap("Pass", exact=True, timeout=5):

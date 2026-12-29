@@ -9,6 +9,10 @@ on:
       run_id:
         description: "Android workflow run to test (empty = newest successful run on main)"
         default: ""
+      motion:
+        description: "Turn animations on and film the first hunt and two likes"
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: read
@@ -63,7 +67,7 @@ jobs:
           script: |
             adb install -r "$(ls apk/*.apk | head -1)"
             adb shell pm grant app.baget android.permission.POST_NOTIFICATIONS || true
-            OUT=qa-android python3 scripts/android_qa.py
+            OUT=qa-android QA_MOTION=${{ inputs.motion && '1' || '' }} python3 scripts/android_qa.py
       - name: Delete the test account
         if: always()
         run: |

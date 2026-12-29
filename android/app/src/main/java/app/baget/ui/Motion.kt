@@ -69,13 +69,14 @@ fun EdgeGlow(on: Boolean) {
             }
             val sweep = Brush.sweepGradient(*stops)
             val breathe = 0.72f + 0.28f * sin(a * 2)
-            // Soft light without a blur (older phones have none): thin rings, fainter toward the middle.
-            val steps = 22
-            for (i in 0 until steps) {
-                val inset = i * 1.7.dp.toPx()
-                val fade = 1f - i / steps.toFloat()
+            // Soft light without a blur (older phones have none): wide rings that overlap, fainter toward the middle.
+            // They start past the edge, so square corners are lit too.
+            val steps = 24
+            for (i in -8 until steps) {
+                val inset = i * 1.5.dp.toPx()
+                val fade = 1f - i.coerceAtLeast(0) / steps.toFloat()
                 drawRoundRect(sweep, Offset(inset, inset), Size(size.width - inset * 2, size.height - inset * 2),
-                    CornerRadius((44.dp.toPx() - inset).coerceAtLeast(6.dp.toPx())), alpha = fade * fade * 0.62f * breathe, style = Stroke(2.2.dp.toPx()))
+                    CornerRadius((44.dp.toPx() - inset).coerceAtLeast(6.dp.toPx())), alpha = fade * fade * 0.2f * breathe, style = Stroke(7.5.dp.toPx()))
             }
         }
     }
