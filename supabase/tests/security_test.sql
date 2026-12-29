@@ -941,6 +941,12 @@ insert into public.listings (fingerprint, title, brand, category, url, image_url
 set role authenticated;
 select set_config('request.jwt.claim.sub', 'eeeeeeee-0000-0000-0000-000000000005', false);
 select t.ok(exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Release Runner Night Drop' and x ->> 'release_at' is not null), 'a release this week in your world shows');
+begin;
+reset role;
+update public.agents set never = array['release runners'] where user_id = auth.uid();
+set local role authenticated;
+select t.ok(not exists (select 1 from public.trending(20) x where x -> 'listing' ->> 'title' = 'Release Runner Night Drop'), 'nor anything they ruled out in their own words');
+rollback;
 select t.ok(exists (select 1 from public.trending(20, 'sneakers') x) and not exists (select 1 from public.trending(20, 'sneakers') x where x -> 'listing' ->> 'category' <> 'sneakers'), 'filters by category');
 reset role;
 
