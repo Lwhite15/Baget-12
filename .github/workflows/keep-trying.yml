@@ -1,0 +1,42 @@
+# Gets an iOS run back in line each time GitHub gives up on finding a free Mac ("not acquired by Runner"), for up to
+# 5.5 hours. Started by hand for a run that Larry already approved. Any other failure stops it: that needs a person.
+name: Keep trying for a Mac
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "The iOS run to keep retrying"
+        required: true
+permissions:
+  actions: write
+  checks: read
+  contents: read
+concurrency:
+  group: keep-trying
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 335
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      RUN: ${{ inputs.run_id }}
+    steps:
+      - run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::Not a run id"; exit 1; }
+          tries=0
+          while true; do
+            read -r status result name < <(gh api "repos/$R/actions/runs/$RUN" -q '.status + " " + (.conclusion // "none") + " " + .name' || echo "unknown none none")
+            [ "$status" = "unknown" ] && { sleep 60; continue; }
+            [ "$name" = "iOS" ] || { echo "::error::Only iOS runs"; exit 1; }
+            if [ "$status" = "completed" ]; then
+              [ "$result" = "success" ] && { echo "::notice::Done after $tries retries"; exit 0; }
+              why=""
+              for j in $(gh api "repos/$R/actions/runs/$RUN/jobs" -q '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | .id'); do
+                why+=$(gh api "repos/$R/check-runs/$j/annotations" -q '.[].message' || true)
+              done
+              grep -q "not acquired by Runner" <<< "$why" || { echo "::error::Stopped: it failed for another reason. $why"; exit 1; }
+              gh run rerun "$RUN" -R "$R" && tries=$((tries + 1)) && echo "$(date -u +%H:%M) retry $tries"
+            fi
+            sleep 30
+          done
