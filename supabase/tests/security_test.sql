@@ -1415,3 +1415,9 @@ insert into public.agents (user_id, name, mission_category, traits, makers, keyw
 select t.ok((select learned = '{"sweet": -1, "oud": 2, "vanille": -2}'::jsonb from public.agents where name = 'Smoke Scout'), 'a pass never teaches "not into" what they asked for; repeated passes on other words stay');
 select t.ok('Nike Air Jordan 1' ~* public.never_pattern('Jordans') and 'Field Watch 38' ~* public.never_pattern('field watches') and not 'Jordanian rug' ~* public.never_pattern('jordan')
   and 'Black Dress' ~* public.never_pattern('dresses') and public.never_pattern('a') is null, 'never words match one or many, whole words only');
+-- The same save from the app, signed in as the scout's owner (not as the database owner).
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'a5000000-0000-4000-8000-000000000003', false);
+update public.agents set learned = '{"smoky": -1, "patchouli": -1}' where name = 'Smoke Scout';
+select t.ok((select learned = '{"patchouli": -1}'::jsonb from public.agents where name = 'Smoke Scout'), 'a signed-in person can save what a pass taught');
+reset role;
