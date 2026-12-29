@@ -59,14 +59,35 @@ def shot(name):
     log(f"snap {n:02d}-{name}")
 
 
+def dismiss_anr(found):
+    """A slow emulator often shows "Pixel Launcher isn't responding" over the app, which hides every button.
+    Tap Wait and carry on. If it's Baget itself that isn't responding, that's a real problem: note it."""
+    for nd in found:
+        t = nd.get("text") or ""
+        if "isn't responding" in t or "isn’t responding" in t:
+            if "baget" in t.lower():
+                problems.append(f"ANR: {t}")
+            for b in found:
+                if (b.get("text") or "") == "Wait":
+                    x, y = center(b)
+                    adb("shell", "input", "tap", str(x), str(y))
+                    log(f"dismissed system dialog: {t}")
+                    time.sleep(1.5)
+                    return True
+    return False
+
+
 def nodes():
-    for _ in range(3):
+    for _ in range(4):
         adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
         xml = adb("shell", "cat", "/sdcard/ui.xml")
         if xml.strip().startswith("<?xml"):
             try:
                 root = ET.fromstring(xml[xml.index("<hierarchy"):])
-                return list(root.iter("node"))
+                found = list(root.iter("node"))
+                if dismiss_anr(found):
+                    continue
+                return found
             except Exception:
                 pass
         time.sleep(1)
