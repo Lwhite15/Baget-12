@@ -307,14 +307,14 @@ def main():
                     log("share sheet may not have opened (Baget is still in front)")
                 adb("shell", "input", "keyevent", "4")
                 time.sleep(2)
-                if find("Text it to a friend"):
+                if find("Text it to a friend") is not None:
                     adb("shell", "input", "keyevent", "4")
                     time.sleep(1.5)
                 for _ in range(3):
-                    if find("You asked", exact=True):
+                    if find("You asked", exact=True) is not None:
                         break
                     scroll()
-                if find("You asked", exact=True):
+                if find("You asked", exact=True) is not None:
                     log("the ask shows under You asked")
                 else:
                     problems.append("the ask isn't on the Friends tab")
@@ -323,7 +323,7 @@ def main():
                 if tap("More options for this vote", timeout=4) and tap("Delete this vote", timeout=4):
                     tap("Delete", exact=True, timeout=4)
                     time.sleep(1.5)
-                    if find("You asked", exact=True):
+                    if find("You asked", exact=True) is not None:
                         problems.append("the vote is still there after Delete")
                 # A friend's invite link (Baget's own test account).
                 adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "baget://add?u=alex", PKG)
