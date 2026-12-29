@@ -53,6 +53,11 @@ const ts = { title: "Travis Scott x Air Jordan 1 Low OG", brand: "Jordan", categ
 await test("match: details passed on twice count against a product; once doesn't", () => {
   const black = { ...ts, title: "Air Jordan 1 Low OG Black Toe" };
   const base = M.match(jumpman, black)!.score;
+  // "No Jordans" (never list): whole words, one or many, in the title or brand.
+  const shoe = { ...jumpman, keywords: ["990v6"], makers: ["New Balance"], traits: ["earth tones"], loves: [], mission_custom: null, never: ["jordans", "field watches"] };
+  assert.ok(M.ruledOut(shoe, { title: "Nike Womens Air Jordan 1 Retro Low", brand: "Nike" }) && M.ruledOut(shoe, { title: "Retro 4", brand: "Jordan" }) && M.ruledOut(shoe, { title: "Seiko 5 Field Watch", brand: "Seiko" }), "ruled out");
+  assert.ok(!M.ruledOut(shoe, { title: "Jordanian Suede Runner", brand: "Salomon" }) && !M.ruledOut({ ...shoe, keywords: ["jordan 4"] }, { title: "Air Jordan 4", brand: "Jordan" }), "part of a word doesn't count, nor what they asked for");
+  assert.equal(M.match({ ...jumpman, keywords: [], makers: [], traits: [], never: [black.title.split(" ")[0]] }, black), null, "a ruled-out thing never matches");
   assert.equal(M.match({ ...jumpman, avoid: { black: 1 } }, black)!.score, base, "one pass changes nothing");
   assert.ok(M.match({ ...jumpman, avoid: { black: 3 } }, black)!.score < base, "passed black things three times: it ranks lower");
   assert.equal(M.match({ ...jumpman, avoid: { black: 3 } }, ts)!.score, M.match(jumpman, ts)!.score, "other products aren't touched");

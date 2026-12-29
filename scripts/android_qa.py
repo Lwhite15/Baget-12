@@ -254,6 +254,21 @@ def main():
     if crashed():
         return
 
+    # Today itself (the button above can land on Finds). The tester said "no Jordans": none anywhere.
+    def jordans(where):
+        hits = [label(nd)[:80] for nd in nodes() if "jordan" in label(nd).lower()]
+        if hits:
+            problems.append(f"{where} shows {hits[0]!r} after 'no Jordans'")
+    adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity", "--es", "go", "live")
+    time.sleep(6)
+    shot("today-feed")
+    jordans("Today")
+    for i in range(1, 7):
+        scroll()
+        time.sleep(1)
+        shot(f"today-feed-{i}")
+        jordans("Today")
+
     # Finds: best 5 per scout, a store button on each find.
     adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity", "--es", "go", "finds")
     time.sleep(5)
@@ -303,13 +318,17 @@ def main():
                 tap("Text it to a friend", required=True)
                 time.sleep(4)
                 shot("ask-share-sheet")
-                if PKG in (adb("shell", "dumpsys", "activity", "activities").split("mResumedActivity")[-1][:200] if "mResumedActivity" in adb("shell", "dumpsys", "activity", "activities") else ""):
-                    log("share sheet may not have opened (Baget is still in front)")
-                adb("shell", "input", "keyevent", "4")
-                time.sleep(2)
-                if find("Text it to a friend") is not None:
+                # Back closes the phone's share sheet, then Baget's own sheet.
+                for back in range(1, 5):
                     adb("shell", "input", "keyevent", "4")
-                    time.sleep(1.5)
+                    time.sleep(3)
+                    here = screen_has("Text it to a friend", "Sharing text", "Copy link")
+                    log(f"back {back}: still showing {here}")
+                    if not here:
+                        break
+                else:
+                    problems.append("Back doesn't close the ask sheet")
+                    tap("Close", timeout=3)
                 for _ in range(3):
                     if find("You asked", exact=True) is not None:
                         break
@@ -341,6 +360,10 @@ def main():
             if tap("Taste and settings", timeout=4):
                 scroll()
                 shot("scouts-open")
+                # The tester asked for smoky scents and Tobacco Vanille, then passed on one: that's never "not into".
+                wrong = [w for w in ("smoky", "tobacco", "woody") if any(label(nd).lower().strip(" |").startswith("not into " + w) for nd in nodes())]
+                if wrong:
+                    problems.append(f"one pass taught 'not into' things the tester asked for: {wrong}")
             else:
                 problems.append("no Taste and settings on the scout card")
         if crashed():

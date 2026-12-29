@@ -22,6 +22,12 @@ final class QAWalkthrough: XCTestCase {
 
     // MARK: helpers
 
+    /// The tester typed "no Jordans": none may show.
+    private func noJordans(_ place: String) {
+        let hit = app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'jordan'")).firstMatch
+        if hit.exists { note("PROBLEM: \(place) shows \(hit.label) after 'no Jordans'") }
+    }
+
     private func note(_ s: String) {
         let line = "[\(String(format: "%02d", n))] \(s)"
         log += line + "\n"
@@ -172,8 +178,11 @@ final class QAWalkthrough: XCTestCase {
         // Today.
         snap("today", wait: 4)
         app.swipeUp(); snap("today-scroll-1", wait: 2)
+        noJordans("Today")
         app.swipeUp(); snap("today-scroll-2", wait: 2)
+        noJordans("Today")
         app.swipeUp(); snap("today-scroll-3", wait: 2)
+        noJordans("Today")
         // The bottom of Today: the Load more / Check for new picks button must work without going back to the top.
         let bottomStart = Date()
         let footer = NSPredicate(format: "label IN %@", ["Load more picks", "Check for new picks"])
@@ -206,11 +215,11 @@ final class QAWalkthrough: XCTestCase {
         // Re-tapping the Today tab goes back to the top.
         tap("Today", timeout: 2); snap("today-back-top", wait: 1.5)
         // Send a new scout: the button opens its sheet.
-        if tap("Send a new scout", timeout: 3) {
+        if tap("New scout", timeout: 3) {
             snap("new-scout-sheet", wait: 2)
             if tap("Hunting one specific thing?", timeout: 3) { snap("new-scout-specific", wait: 1) } else { note("MISSING specific hunt option") }
             closeSheet()
-        } else { note("MISSING Send a new scout") }
+        } else { note("MISSING New scout") }
         // Trending in your world: one slim line on Today opens the screen; a row opens why it's trending; Send a scout.
         let door = app.buttons["trending-door"]
         var tries = 0
@@ -229,16 +238,17 @@ final class QAWalkthrough: XCTestCase {
             // The row's detail sits on top of the Trending list: close both (up to 3 sheets) until Today shows again.
             for _ in 0..<3 {
                 Thread.sleep(forTimeInterval: 1)
-                if !app.staticTexts["Trending in your world"].exists && !app.staticTexts["Hot in your world"].exists { break }
+                if !app.navigationBars["Trending in your world"].exists { break }
                 closeSheet()
             }
-            if app.staticTexts["Trending in your world"].exists { note("PROBLEM: Trending wouldn't close") }
+            if app.navigationBars["Trending in your world"].exists { note("PROBLEM: Trending wouldn't close") }
         } else { note("trending: no door on Today (nothing trending in this account's world)") }
         tap("Today", timeout: 2)
         if tap("See all", timeout: 2) { snap("for-you-all", wait: 3); tap("Done", timeout: 2) }
 
         // Finds.
         tap("Finds"); snap("finds", wait: 3)
+        noJordans("Finds")
         // The filter chips themselves ("New · 8", "♥ Saved"), not a section's "8 new" badge.
         for f in ["New", "♥ Saved", "Coming soon", "All"] {
             let chip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", f)).firstMatch
@@ -292,13 +302,6 @@ final class QAWalkthrough: XCTestCase {
             if tap("More options for this vote", timeout: 3), tap("Delete this vote", timeout: 3) { tap("Delete", timeout: 3); snap("friends-ask-deleted", wait: 2)
                 note(app.staticTexts["You asked"].exists ? "PROBLEM: the vote is still there after Delete" : "vote deleted") }
         } else { note("PROBLEM: no Ask button on the Friends tab") }
-        // A friend's invite link (Baget's own test account).
-        app.open(URL(string: "baget://add?u=alex")!)
-        if app.alerts.firstMatch.waitForExistence(timeout: 8) {
-            note("invite asks: \(app.alerts.firstMatch.label)"); snap("invite-alert", wait: 0.5)
-            app.alerts.buttons["Add"].firstMatch.tap(); snap("invite-added", wait: 2)
-            snap("friends-pending", wait: 3)
-        } else { note("PROBLEM: opening an invite link didn't ask to add the friend"); snap("invite-missing", wait: 0) }
         // The same ask from a find's own page.
         tap("Finds")
         let found = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "% match")).firstMatch

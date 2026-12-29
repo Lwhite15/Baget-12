@@ -163,6 +163,7 @@ export function sweepPrompt(a: Agent, today: string, r: Reactions = { liked: [],
     "Never search for or include porn, sex toys or any other adult or sexual content.",
     a.price_note > 0 ? `Budget: they usually spend up to $${Math.round(a.price_note)} on one item. Mostly stay under it; a standout deal slightly over is fine.` : "",
     minBudgetOf(a) ? `Price floor: they want things from $${Math.round(minBudgetOf(a)!)} up. Skip anything well under that.` : "",
+    a.never?.length ? `Never bring these, whatever the deal (they said so): ${a.never.join(", ")}` : "",
     // Twice or more, or said outright: one pass on one thing isn't a dislike of everything about it.
     Object.entries(a.learned ?? {}).filter(([, w]) => w <= -2).length
       ? `Not into: ${Object.entries(a.learned).filter(([, w]) => w <= -2).map(([k]) => k).join(", ")}` : "",

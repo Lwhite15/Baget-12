@@ -157,13 +157,16 @@ export const handler = handle(async (req) => {
       };
       const drop = (list: string[], vals: string[]) => list.filter((x) => !vals.some((v) => norm(v) === norm(x)));
       const learned = { ...a.learned };
+      // "No Jordans" stays until they ask for them again.
+      const wanted = [...strs(input.add_traits), ...strs(input.add_makers), ...strs(input.add_keywords)];
+      const never = drop(add([...(a.never ?? [])], strs(input.dislikes), true), wanted).slice(-30);
       for (const d of strs(input.dislikes)) learned[norm(d)] = -2;
       const patch: Record<string, unknown> = {
         traits: drop(add([...a.traits], strs(input.add_traits), true), [...strs(input.remove_traits), ...strs(input.dislikes)]).slice(0, 40),
         makers: drop(add([...a.makers], strs(input.add_makers)), [...strs(input.remove_makers), ...strs(input.dislikes)]).slice(0, 20),
         creators: add([...a.creators], strs(input.add_creators)).slice(0, 20),
         keywords: drop(add([...a.keywords], strs(input.add_keywords), true), strs(input.dislikes)).slice(0, 20),
-        learned,
+        learned, never,
       };
       if (typeof input.size === "string" && input.size.trim()) patch.size = input.size.trim().slice(0, 40);
       const cap = Number(input.max_price) || 0;

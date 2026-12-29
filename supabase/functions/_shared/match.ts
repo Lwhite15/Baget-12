@@ -22,6 +22,8 @@ export interface Agent {
   learned: Record<string, number>;
   /** Style details learned from "Not this product" passes (counts 1-3; see style_details in the database). */
   avoid?: Record<string, number>;
+  /** Things they ruled out in their own words ("no Jordans"): never shown. */
+  never?: string[] | null;
   price_note: number;
   /** Exact products they said they already love or own: taste clues, never finds (interest scouts only). */
   loves?: string[] | null;
@@ -300,9 +302,25 @@ export function intel(a: Agent): number {
  *  mission ("outdoor gear") then counts as covered: the scout searched for exactly that, and demanding the mission's own
  *  words in every product title left whole scouts with nothing. Without a size yet, sneaker and clothing scouts still
  *  find things (fit unknown) instead of going silent; the app keeps asking for the size. */
+/** "jordans" rules out "Air Jordan 1"; "field watches" rules out "Seiko Field Watch". Whole words in the title or brand,
+ *  one or many, the same as never_pattern in the database. Not if the scout was also asked for it. */
+export function ruledOut(a: Agent, l: { title: string; brand: string }): boolean {
+  if (!a.never?.length) return false;
+  const plain = (s: string) => norm(s).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const hay = ` ${plain(`${l.title} ${l.brand}`)} `;
+  const asked = ` ${plain([...a.keywords, ...a.traits, ...a.makers, ...(a.loves ?? []), a.mission_custom ?? ""].join(" , "))} `;
+  return a.never.some((n) => {
+    const w = plain(n).replace(/(ch|sh|x|ss)es$|([^s])s$/, "$1$2");
+    if (w.length < 3) return false;
+    const has = (text: string) => ["", "s", "es"].some((end) => text.includes(` ${w}${end} `));
+    return has(hay) && !has(asked);
+  });
+}
+
 export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { own?: boolean; dept?: Dept } = {}): Match | null {
   if (isWeapon(l)) return null;         // nor guns, suppressors, ammo or gun parts (app store rules)
   if (isAdultListing(l)) return null;   // never adult content, whatever the scout asked for
+  if (ruledOut(a, l)) return null;      // nor anything they said they never want
   if (!(opts.own && !a.mission_category) && !covers(a, l)) return null;
   if (wrongDept(`${l.title} ${l.traits.join(" ")}`, opts.dept ?? null, a.mission_category)) return null;
   // Youth and grade-school pairs for a scout hunting adult sizes (a men's 10) are noise; kids' scouts still get them.

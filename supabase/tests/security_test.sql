@@ -440,6 +440,12 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
 select t.ok((select count(*) from public.for_you(24)) between 8 and 24, 'a very big pile still makes a full feed');
 select t.ok(exists (select 1 from public.for_you(24) x where x -> 'listing' ->> 'title' = 'Seedco Trail Suede'), 'and keeps an older item from a brand they like');
+-- Ruled out in their own words: gone from the feed.
+reset role;
+update public.agents set never = array['trail suedes'] where id = (select id from public.agents where user_id = 'aaaaaaaa-0000-0000-0000-000000000001' and mission_category = 'sneakers' limit 1);
+select t.ok((select count(*) = 1 from public.nevers_for('aaaaaaaa-0000-0000-0000-000000000001')), 'the never list is read');
+select t.ok((select count(*) >= 8 and count(*) filter (where x -> 'listing' ->> 'title' ilike '%trail suede%' and x ->> 'kind' <> 'yours') = 0 from public.for_you_build(24) x), 'and what they ruled out never shows in For You');
+
 rollback;
 set role authenticated;
 select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
@@ -1407,3 +1413,5 @@ insert into public.agents (user_id, name, mission_category, traits, makers, keyw
   ('a5000000-0000-4000-8000-000000000003', 'Smoke Scout', 'fragrance', array['smoky'], array['Tom Ford'], array['tobacco vanille'],
    '{"smoky": -3, "tom ford": -2, "tobacco": -1, "sweet": -1, "oud": 2, "vanille": -2}');
 select t.ok((select learned = '{"sweet": -1, "oud": 2, "vanille": -2}'::jsonb from public.agents where name = 'Smoke Scout'), 'a pass never teaches "not into" what they asked for; repeated passes on other words stay');
+select t.ok('Nike Air Jordan 1' ~* public.never_pattern('Jordans') and 'Field Watch 38' ~* public.never_pattern('field watches') and not 'Jordanian rug' ~* public.never_pattern('jordan')
+  and 'Black Dress' ~* public.never_pattern('dresses') and public.never_pattern('a') is null, 'never words match one or many, whole words only');

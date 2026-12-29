@@ -75,6 +75,8 @@ const BRIEF_FIELDS = `{"name": "a short fun agent name (2-3 words, e.g. Oud Hunt
  "loves": exact products they say they already love, wear or own (e.g. "Love Tobacco Vanille" gives "tobacco vanille"; 0-6, product names only,
    never a brand alone). Leave these out of "keywords": they're clues to taste, not things to buy. If they're asking you to FIND that product, it's a keyword instead,
  "creators": designers, perfumers, artists, collaborators (0-4),
+ "avoid": things they said they don't want, for the brief it's about (0-6 short lowercase terms, brands included, e.g. "no Jordans" gives "jordan",
+   "nothing too sweet" gives "sweet"), else [],
  "size": their size if they said one, else "",
  "budget": the most they said they'd spend on one item for THIS interest in their own words (a number, e.g. "under $150 for sneakers" gives 150 on the sneaker brief only), else null,
  "voice": "hype" for streetwear and sneakers, "straight" for cars and big purchases, else "chill",
@@ -90,7 +92,7 @@ async function insertAgent(userId: string, plan: Plan, budget: number | null = n
     user_id: userId, name: plan.name, keywords: plan.keywords, traits: plan.traits, makers: plan.makers,
     creators: plan.creators, size: plan.size, voice: plan.voice, mode: "ask", focus: plan.focus,
     ...(plan.loves.length ? { loves: plan.loves } : {}),
-    ...(plan.avoid.length ? { learned: Object.fromEntries(plan.avoid.map((x) => [x, -2])) } : {}),
+    ...(plan.avoid.length ? { learned: Object.fromEntries(plan.avoid.map((x) => [norm(x), -2])), never: plan.avoid } : {}),
     ...(plan.category ? { mission_category: plan.category } : { mission_custom: plan.custom }),
   };
   try {
@@ -341,7 +343,7 @@ Turn it into a brief for a personal shopping agent. Reply with only JSON:
  "size": their size if they said one, else "",
  "voice": "hype" for streetwear and sneakers, "straight" for cars and big purchases, else "chill",
  "intro": one friendly sentence in the agent's voice saying what it will hunt, e.g. "I'm on it: oud-heavy niche fragrances in the Frederic Malle lane.",
- "avoid": things they said they don't want (0-4 short lowercase terms, e.g. "nothing too sweet" -> "sweet"), else []}
+ "avoid": things they said they don't want (0-4 short lowercase terms, e.g. "nothing too sweet" -> "sweet", "no Jordans" -> "jordan"), else []}
 Use only what they said or clearly implied. Keep every list item short (1-4 words).${langOf(body.lang) ? `
 Write "name" and "intro" in ${langOf(body.lang)}. Keep keywords, makers, traits and creators in English: they're search terms.` : ""}` }],
   });
