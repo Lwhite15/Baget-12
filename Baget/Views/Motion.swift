@@ -143,6 +143,7 @@ private struct Flyer: View {
                 .scaleEffect(pulse ? 1.25 : 0.4).opacity(pulse || t < 1 ? 0 : 0.9)
                 .position(to)
             ProductThumb(item: trip.item, size: 64)
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Theme.cyan, lineWidth: 2))
                 .shadow(color: .black.opacity(0.4), radius: 10, y: 5)
                 .modifier(Arc(t: t, from: trip.from, to: to))
         }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -172,7 +173,10 @@ fun FlightLayer() {
         }.graphicsLayer {
             val p = t.value
             scaleX = 1 - 0.72f * p; scaleY = scaleX; rotationZ = -14 * p; alpha = if (p > 0.93f) (1 - p) / 0.07f else 1f
-        }.clearAndSetSemantics {}) { ProductThumb(trip.item, 64.dp) }
+        }.clearAndSetSemantics {}) {
+            ProductThumb(trip.item, 64.dp)
+            Box(Modifier.size(64.dp).border(2.dp, T.cyan, RoundedCornerShape(14.dp)))
+        }
         if (ring.value > 0f) Box(Modifier.offset { IntOffset((tab.x - half).roundToInt(), (tab.y - half).roundToInt()) }
             .graphicsLayer { scaleX = 0.4f + 0.6f * ring.value; scaleY = scaleX; alpha = 0.9f * (1 - ring.value) }.size(64.dp).border(3.dp, T.cyan, CircleShape))
     }
