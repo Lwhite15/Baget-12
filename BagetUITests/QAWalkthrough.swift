@@ -369,6 +369,15 @@ final class QAWalkthrough: XCTestCase {
         app.launchArguments += ["-BagetSampleTour"]
         app.launch()
         Thread.sleep(forTimeInterval: 4)
+        // Two likes for the camera: the find flies to the Finds tab and the counts roll.
+        if tap("Finds", timeout: 5) {
+            for i in 1...2 {
+                Thread.sleep(forTimeInterval: 2)
+                let hearts = app.buttons.matching(identifier: "Like").allElementsBoundByIndex.filter { $0.isHittable }
+                if let h = hearts.first { note(String(format: "LIKE %d %.2f", i, Date().timeIntervalSince1970)); h.tap() } else { note("MISSING a heart to film") }
+            }
+            snap("finds-liked", wait: 1.5)
+        }
         if tap("Friends", timeout: 5) {
             snap("friends-1", wait: 2)
             tap("Get it", timeout: 3); snap("friends-voted", wait: 1)
