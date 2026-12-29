@@ -589,7 +589,7 @@ private fun RingsPage() {
     LaunchedEffect(Unit) { store.refreshRings() }
     val shown = Ring.listed.filter { r -> if (r == Ring.CREATOR || r == Ring.FOUNDING) state?.owns(r.raw) == true else true }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        FormSection(null, "Wear one around your icon. Friends see it in Your circle and on your profile.") {
+        FormSection(null, "Wear one around your icon. Friends see it on their Friends tab and on your profile.") {
             shown.forEach { r ->
                 val owned = state?.owns(r.raw) == true
                 val wearing = state?.wearing == r.raw

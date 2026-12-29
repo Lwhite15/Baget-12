@@ -195,7 +195,7 @@ struct RingsView: View {
             Section {
                 ForEach(shown) { r in row(r, state) }
             } footer: {
-                Text("Wear one around your icon. Friends see it in Your circle and on your profile.")
+                Text("Wear one around your icon. Friends see it on their Friends tab and on your profile.")
             }
             }
             .listRowBackground(Theme.glass)

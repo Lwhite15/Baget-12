@@ -234,7 +234,9 @@ struct RootView: View {
                     if store.unreadCount > 0 {
                         Text(store.unreadCount > 9 ? "9+" : "\(store.unreadCount)")
                             .font(.system(size: 9, weight: .bold)).foregroundStyle(.white)
-                            .padding(3).background(Circle().fill(Theme.hot)).offset(x: 9, y: -8)
+                            .padding(.horizontal, 3).frame(minWidth: 14, minHeight: 14)
+                            // Inside the round button: iOS 26 cuts off anything past its edge.
+                            .background(Capsule().fill(Theme.hot)).offset(x: 4, y: -5)
                     }
                 }
         }

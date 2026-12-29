@@ -374,6 +374,15 @@ final class QAWalkthrough: XCTestCase {
             if tap("More options for this vote", timeout: 3), tap("Ask someone else", timeout: 3) { snap("ask-sheet", wait: 2) }
         }
         app.terminate()
+        // A friend's invite link asks before adding them.
+        app.launchArguments += ["-BagetInvite"]
+        app.launch()
+        if app.alerts.firstMatch.waitForExistence(timeout: 12) {
+            note("invite asks: \(app.alerts.firstMatch.label)"); snap("friends-invite-alert", wait: 0.5)
+            app.alerts.buttons["Add"].firstMatch.tap(); snap("friends-invite-added", wait: 1)
+        } else { note("PROBLEM: an invite link didn't ask to add the friend"); snap("friends-invite-missing", wait: 0) }
+        app.terminate()
+        app.launchArguments.removeAll { $0 == "-BagetInvite" }
         // The friend profile, Taste Cards and the birthday card.
         app.launchArguments += ["-BagetFriendPreview"]
         app.launch()

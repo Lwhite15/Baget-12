@@ -37,7 +37,7 @@ private val howToPages = listOf(
     HowToPage(Icons.Filled.Groups, T.green, "Your scouts do the hunting",
         "Each scout hunts one thing for you, and every one is yours to shape. Change what it hunts, its brands, styles, size and budget, or how often it texts you, any time.",
         listOf("Talk to a scout or open Detailed hunt setup to fine-tune it", "Send a new scout any time from Today, and it starts hunting right away",
-            "Tap Add in Your circle and type their @username. Set yours in Settings")),
+            "Can't decide? Ask a friend from any find. They vote in one tap")),
 )
 
 /** "How Baget works": a short swipe-through shown once, right after setup and before Today. Also in Settings. */

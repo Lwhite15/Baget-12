@@ -46,7 +46,11 @@ struct BagetApp: App {
                     #if DEBUG
                     if SmokeTest.enabled { await SmokeTest.run(store: store, router: router); return }
                     // QA's language check walks the sample tour; people always sign in now ("Take a look first" is gone).
-                    if ProcessInfo.processInfo.arguments.contains("-BagetSampleTour") && !store.isCloud { store.exploreSamples() }
+                    if ProcessInfo.processInfo.arguments.contains("-BagetSampleTour") && !store.isCloud {
+                        store.exploreSamples()
+                        // QA: a friend's invite link, as if it had just been tapped.
+                        if ProcessInfo.processInfo.arguments.contains("-BagetInvite") { router.open(URL(string: "baget://add?u=alex")!, ready: true) }
+                    }
                     if StoreShots.enabled { await StoreShots.run(store: store, router: router); return }
                     if StoreShots.demoSignedIn { await StoreShots.signInForDemo(store: store); return }
                     if PaywallView.screenshotMode { router.sheet = .pro; return }
