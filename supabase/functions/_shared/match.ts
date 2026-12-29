@@ -346,7 +346,10 @@ export function match(a: Agent, l: Listing, photoTags: string[] = [], opts: { ow
   const keys = Object.keys(learned).length ? [...l.traits, l.brand].map((k) => ({ k, n: learned[norm(k)] ?? 0 })) : [];
   const liked = keys.filter((x) => x.n > 0), disliked = keys.filter((x) => x.n < 0);
   if (liked.length) { pts += liked.reduce((t, x) => t + Math.min(3, x.n) * 6, 0); why.push(`You've gone for ${liked.slice(0, 3).map((x) => x.k).join(", ")} before`); }
-  if (disliked.length) { pts += disliked.reduce((t, x) => t + Math.max(-3, x.n) * 8, 0); why.push(`Heads up: you passed on ${disliked.slice(0, 2).map((x) => x.k).join(", ")} before`); }
+  // One pass is a nudge; from two on it counts in full.
+  if (disliked.length) pts += disliked.reduce((t, x) => t + (x.n > -2 ? -3 : Math.max(-3, x.n) * 8), 0);
+  const twice = disliked.filter((x) => x.n <= -2);
+  if (twice.length) { why.push(`Heads up: you passed on ${twice.slice(0, 2).map((x) => x.k).join(", ")} before`); }
   // Details they've passed on more than once ("Not this product" on two black, suede things): steer away from them.
   const avoid = a.avoid ?? {};
   const avoided = Object.values(avoid).some((n) => n >= 2) ? styleDetails(l.title, l.traits).filter((d) => (avoid[d] ?? 0) >= 2) : [];

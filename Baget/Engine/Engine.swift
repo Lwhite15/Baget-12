@@ -322,3 +322,13 @@ enum FriendVoice {
         return item.traits.first ?? item.brand
     }
 }
+
+extension Agent {
+    /// Whether a word (already normalized) is part of what the person asked this scout for: on its lists, or in what they typed.
+    func askedFor(_ n: String) -> Bool {
+        var said = keywords + style.traits + style.makers
+        if case .custom(let text) = mission { said.append(text) }
+        func plain(_ s: String) -> String { " " + TextMatch.norm(s).split { !$0.isLetter && !$0.isNumber }.joined(separator: " ") + " " }
+        return !n.isEmpty && said.contains { plain($0).contains(plain(n)) }
+    }
+}

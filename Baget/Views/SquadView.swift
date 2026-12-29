@@ -80,7 +80,7 @@ struct AgentCard: View {
     var body: some View {
         let k = Matcher.intel(agent)
         let finds = store.state.finds.filter { $0.agentID == agent.id }.count
-        let learned = agent.learned.filter { $0.value != 0 && !TextMatch.notATaste($0.key) }.sorted { abs($0.value) > abs($1.value) }.prefix(8)
+        let learned = agent.learned.filter { ($0.value > 0 || $0.value <= -2) && !TextMatch.notATaste($0.key) }.sorted { abs($0.value) > abs($1.value) }.prefix(8)
             .map { Learned(key: $0.key, weight: $0.value) }
         // Show "season:aw26" as "aw26": the part before the colon is for the scout, not for people.
         let styleTags = (agent.style.traits + agent.style.makers + agent.style.creators).map { t in

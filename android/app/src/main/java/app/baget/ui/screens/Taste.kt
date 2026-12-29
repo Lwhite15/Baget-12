@@ -44,7 +44,7 @@ fun TasteSheet() {
                 val likes = (a.style.makers + a.style.creators + a.keywords + a.style.traits +
                     a.learned.filter { it.value >= 2 }.entries.sortedByDescending { it.value }.map { it.key })
                     .filter { seen.add(TextMatch.norm(it)) }.take(24)
-                val dislikes = a.learned.filter { it.value < 0 }.entries.sortedBy { it.value }.map { it.key }
+                val dislikes = a.learned.filter { it.value <= -2 }.entries.sortedBy { it.value }.map { it.key }
                 Column(Modifier.fillMaxWidth().glassCard(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         AgentAvatar(a, 36.dp)

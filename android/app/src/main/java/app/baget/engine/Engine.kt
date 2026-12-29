@@ -370,3 +370,10 @@ object AgentEmoji {
     private fun matches(text: String, word: String): Boolean =
         Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(word) + "(s|es|ing)?(?![\\p{L}\\p{N}])").containsMatchIn(text)
 }
+
+/** Whether a word (already normalized) is part of what the person asked this scout for: on its lists, or in what they typed. */
+fun Agent.askedFor(n: String): Boolean {
+    val said = keywords + style.traits + style.makers + listOfNotNull((mission as? Mission.Custom)?.text)
+    fun plain(s: String) = " " + TextMatch.norm(s).split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }.joinToString(" ") + " "
+    return n.isNotEmpty() && said.any { plain(it).contains(plain(n)) }
+}

@@ -465,6 +465,8 @@ object AppStore {
         for (raw in item.traits + item.brand) {
             val k = tasteLabel(raw) ?: continue
             val n = TextMatch.norm(k)
+            // Passing on one thing never teaches "not into" something they asked for (the server does the same).
+            if (delta < 0 && a.askedFor(n)) continue
             val before = a.learned[n] ?: 0
             a.learned[n] = max(-3, min(5, before + delta))
             // a taste that keeps coming up becomes part of the brief

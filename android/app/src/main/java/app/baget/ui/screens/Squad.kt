@@ -72,7 +72,7 @@ private fun AgentCard(agent: Agent) {
     var confirmRetire by remember { mutableStateOf(false) }
     val k = Matcher.intel(agent)
     val finds = s.finds.count { it.agentID == agent.id }
-    val learned = agent.learned.filter { it.value != 0 && !TextMatch.notATaste(it.key) }.entries.sortedByDescending { kotlin.math.abs(it.value) }.take(8)
+    val learned = agent.learned.filter { (it.value > 0 || it.value <= -2) && !TextMatch.notATaste(it.key) }.entries.sortedByDescending { kotlin.math.abs(it.value) }.take(8)
     // Show "season:aw26" as "aw26": the part before the colon is for the scout, not for people. No repeats.
     val styleTags = (agent.style.traits + agent.style.makers + agent.style.creators).map { t ->
         val parts = t.split(":", limit = 2); if (parts.size == 2) parts[1] else t

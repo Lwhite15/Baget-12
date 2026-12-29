@@ -28,7 +28,7 @@ struct TasteView: View {
     private func agentCard(_ a: Agent) -> some View {
         let likes = uniq(a.style.makers + a.style.creators + a.keywords + a.style.traits
                          + a.learned.filter { $0.value >= 2 }.sorted { $0.value > $1.value }.map(\.key))
-        let dislikes = a.learned.filter { $0.value < 0 }.sorted { $0.value < $1.value }.map(\.key)
+        let dislikes = a.learned.filter { $0.value <= -2 }.sorted { $0.value < $1.value }.map(\.key)
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 AgentAvatarView(agent: a, size: 36)

@@ -162,7 +162,7 @@ export const handler = handle(async (req) => {
         traits: drop(add([...a.traits], strs(input.add_traits), true), [...strs(input.remove_traits), ...strs(input.dislikes)]).slice(0, 40),
         makers: drop(add([...a.makers], strs(input.add_makers)), [...strs(input.remove_makers), ...strs(input.dislikes)]).slice(0, 20),
         creators: add([...a.creators], strs(input.add_creators)).slice(0, 20),
-        keywords: add([...a.keywords], strs(input.add_keywords), true).slice(0, 20),
+        keywords: drop(add([...a.keywords], strs(input.add_keywords), true), strs(input.dislikes)).slice(0, 20),
         learned,
       };
       if (typeof input.size === "string" && input.size.trim()) patch.size = input.size.trim().slice(0, 40);

@@ -430,6 +430,8 @@ final class AppStore {
         for raw in item.traits + [item.brand] {
             guard let k = Self.tasteLabel(raw) else { continue }
             let n = TextMatch.norm(k)
+            // Passing on one thing never teaches "not into" something they asked for (the server does the same).
+            if delta < 0 && state.agents[i].askedFor(n) { continue }
             let before = state.agents[i].learned[n] ?? 0
             state.agents[i].learned[n] = max(-3, min(5, before + delta))
             // a taste that keeps coming up becomes part of the brief

@@ -1401,3 +1401,9 @@ set role authenticated;
 select public.close_ask((select (j ->> 'id')::uuid from ask1));
 select t.ok(t.n('select * from public.my_asks()') = 0, 'and an ask can be deleted');
 reset role;
+
+-- What someone asked for wins over what one pass teaches.
+insert into public.agents (user_id, name, mission_category, traits, makers, keywords, learned) values
+  ('a5000000-0000-4000-8000-000000000003', 'Smoke Scout', 'fragrance', array['smoky'], array['Tom Ford'], array['tobacco vanille'],
+   '{"smoky": -3, "tom ford": -2, "tobacco": -1, "sweet": -1, "oud": 2, "vanille": -2}');
+select t.ok((select learned = '{"sweet": -1, "oud": 2, "vanille": -2}'::jsonb from public.agents where name = 'Smoke Scout'), 'a pass never teaches "not into" what they asked for; repeated passes on other words stay');
