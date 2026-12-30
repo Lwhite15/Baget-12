@@ -52,7 +52,7 @@ Never paste keys into a chat or commit them. They all go into GitHub secrets.
 ### 2. Anthropic
 
 Create an API key at console.anthropic.com and add credit. Set a monthly spend limit there too (Settings > Limits),
-so a busy month can't surprise you. See Costs below.
+so a busy month can't surprise you.
 
 ### 3. Apple ($99/year Developer Program)
 
@@ -155,22 +155,6 @@ Agents search the web with Claude. Two optional sources make them sharper:
 
 Search phrases come from each agent's makers, keywords, traits, creators and what you liked, rotating every run.
 
-## Costs
-
-| What | Cost |
-|---|---|
-| Supabase | Free tier covers a personal squad and a handful of friends |
-| Web sweep | About $0.10 to $0.20 per agent per sweep: up to 6 searches at $0.01 each, plus reading the results |
-| Product photo search | About $0.001 per listing on Serper (2,500 free searches to start) |
-| Product photo check | Under $0.01 per listing (a small Claude model looks at up to 3 candidate photos) |
-| Chat message | About $0.01 to $0.05, more when the agent searches the web |
-| Reading a taste photo | About $0.01 |
-| Apple Developer Program | $99/year |
-
-Example: 5 agents sweeping every 3 hours is 40 sweeps a day, but the daily cap of 30 holds it to about $3 to $6 a day. Change how often agents search
-in the app (your icon at the top left > Notifications and background), and cap it with `SWEEP_DAILY_CAP` and your Anthropic spend limit.
-Each person has at most 12 agents, and each agent can be swept by hand at most once every 10 minutes.
-
 ## Data and privacy
 
 - Every table has row-level security: people see only their own data, plus what friends deliberately share.
@@ -198,7 +182,6 @@ psql -f supabase/tests/security_test.sql | grep -E "PASS|FAIL"
 In the Supabase SQL editor, for example `select * from metrics.monthly_spend;`. Views: `monthly_spend`,
 `spend_by_category`, `find_funnel`, `agent_hit_rate`, `pass_reasons`, `notification_engagement`,
 `notification_by_voice`, `friend_activity`, `daily_active`, `agents_deployed`, `taste_photos`, `live_sections`.
-Sweep costs per run (searches, tokens, errors) are in the `sweep_runs` table.
 
 ## Not in this version
 
