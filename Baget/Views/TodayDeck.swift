@@ -99,11 +99,12 @@ struct TodayDeck: View {
     /// After a pass: what was off, for a few seconds. Optional. It names and shows the item, because by now the next
     /// card is up and the question would seem to be about that one.
     private func reasonRow(_ item: Item) -> some View {
-        HStack(spacing: 10) {
+        let title = item.title.trimmingCharacters(in: .whitespaces)
+        let name = title.count <= 28 ? title : title.prefix(27).trimmingCharacters(in: .whitespaces) + "\u{2026}"
+        return HStack(spacing: 10) {
             ProductThumb(item: item, size: 48)
             VStack(alignment: .leading, spacing: 6) {
-                Text("What was off about \(item.title)?").font(.caption.weight(.semibold)).foregroundStyle(Theme.ink)
-                    .lineLimit(1).truncationMode(.middle)
+                Text("What was off about \(name)?").font(.caption.weight(.semibold)).foregroundStyle(Theme.ink).lineLimit(1)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
                         ForEach(AppStore.PassReason.options(for: item)) { r in

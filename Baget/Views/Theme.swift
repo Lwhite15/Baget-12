@@ -233,7 +233,9 @@ struct Plate: View {
         .task(id: photoURL) {
             guard let url = photoURL else { photo = nil; return }
             if let hit = ImageCache.shared.cached(url) { photo = hit; return }
+            photo = nil   // never the last item's photo under this one's name while it loads
             let p = await ImageCache.shared.load(url)
+            guard !Task.isCancelled else { return }
             withAnimation(.easeOut(duration: 0.25)) { photo = p }
         }
         .onReceive(NotificationCenter.default.publisher(for: .bagetPhotoUpdated)) { note in

@@ -720,7 +720,9 @@ struct ProductThumb: View {
         .task(id: photoURL) {
             guard let url = photoURL else { photo = nil; return }
             if let hit = ImageCache.shared.cached(url) { photo = hit; return }
-            photo = await ImageCache.shared.load(url)
+            photo = nil   // never the last item's photo while this one's loads
+            let p = await ImageCache.shared.load(url)
+            if !Task.isCancelled { photo = p }
         }
         .onReceive(NotificationCenter.default.publisher(for: .bagetPhotoUpdated)) { note in
             guard let url = note.object as? URL, url == photoURL, let p = ImageCache.shared.cached(url) else { return }
