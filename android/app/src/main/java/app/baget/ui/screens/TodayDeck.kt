@@ -1,5 +1,6 @@
 package app.baget.ui.screens
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -33,6 +34,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -85,8 +87,8 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit, onList: () 
     if (cur == null) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (ids.isNotEmpty()) DeckHeader(ids.size, index) { commitPass(); onList() }
-            pending?.let { (_, pi) -> ReasonRow(pi) { r -> commitPass(r) } }
             DeckDone(ids.isEmpty(), liked, passed)
+            pending?.let { (_, pi) -> ReasonRow(pi) { r -> commitPass(r) } }
         }
         return
     }
@@ -178,9 +180,17 @@ fun TodayDeck(ids: List<String>, index: Int, onIndex: (Int) -> Unit, onList: () 
                 }
             }
         }
-        val p = pending
-        if (p != null) ReasonRow(p.second) { r -> commitPass(r) }
-        else Txt("Swipe right to save, left to pass. Tap for details.", size = T.caption, color = T.muted)
+        // The swipe hint, or after a pass, what was off. Both share one space, always as tall as the question, so
+        // nothing below moves when it comes and goes.
+        Box(contentAlignment = Alignment.Center) {
+            Box(Modifier.alpha(0f).clearAndSetSemantics {}) { ReasonRow(item, live = false) {} }
+            Crossfade(pending, label = "reasons") { p ->
+                if (p != null) ReasonRow(p.second, live = p == pending) { r -> commitPass(r) }
+                else Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Txt("Swipe right to save, left to pass. Tap for details.", size = T.caption, color = T.muted, align = TextAlign.Center)
+                }
+            }
+        }
     }
 }
 
@@ -200,20 +210,27 @@ private fun DeckHeader(total: Int, index: Int, onList: () -> Unit) {
     }
 }
 
-/** After a pass: what was off, for a few seconds. Optional. */
+/**
+ * After a pass: what was off, for a few seconds. Optional. It names and shows the item, because by now the next card is
+ * up and the question would seem to be about that one.
+ */
 @Composable
-private fun ReasonRow(item: Item, onPick: (PassReason) -> Unit) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Txt("What was off? (optional)", size = T.caption, color = T.muted)
+private fun ReasonRow(item: Item, live: Boolean = true, onPick: (PassReason) -> Unit) {
+  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+    ProductThumb(item, 48.dp)
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val name = item.title.trim().let { if (it.length <= 28) it else it.take(27).trimEnd() + "\u2026" }
+        Txt("What was off about $name?", size = T.caption, weight = FontWeight.SemiBold, maxLines = 1)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (r in PassReason.options(item)) {
-                Box(Modifier.clip(CircleShape).background(T.glass).border(1.dp, T.line, CircleShape).clickable { onPick(r) }
+                Box(Modifier.clip(CircleShape).background(T.glass).border(1.dp, T.line, CircleShape).clickable(enabled = live) { onPick(r) }
                     .padding(horizontal = 11.dp, vertical = 7.dp)) {
-                    Txt(r.label(item), size = T.caption, weight = FontWeight.SemiBold)
+                    Txt(r.label(item), size = T.caption, weight = FontWeight.SemiBold, maxLines = 1)
                 }
             }
         }
     }
+  }
 }
 
 @Composable

@@ -369,6 +369,18 @@ final class QAWalkthrough: XCTestCase {
         app.launchArguments += ["-BagetSampleTour"]
         app.launch()
         Thread.sleep(forTimeInterval: 4)
+        // Today: a pass asks what was off about the item just passed, by name, and nothing below moves when it goes.
+        if tap("Pass", timeout: 5) {
+            let q = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "What was off about")).firstMatch
+            note(q.waitForExistence(timeout: 2) ? "today pass asks: \(q.label)" : "PROBLEM: the pass question doesn't name the item")
+            let below = app.staticTexts["New scout"].firstMatch
+            let y1 = below.exists ? below.frame.minY : 0
+            snap("today-pass", wait: 0.3)
+            Thread.sleep(forTimeInterval: 4)
+            let y2 = below.exists ? below.frame.minY : 0
+            snap("today-pass-after", wait: 0.3)
+            note(abs(y1 - y2) < 2 ? "today holds still after the question (\(y1), \(y2))" : "PROBLEM: Today moves when the pass question goes away (\(y1) to \(y2))")
+        } else { note("MISSING Pass on Today") }
         // Two likes for the camera: the find flies to the Finds tab and the counts roll.
         if tap("Finds", timeout: 5) {
             for i in 1...2 {

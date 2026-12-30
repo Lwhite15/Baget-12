@@ -48,13 +48,11 @@ struct TodayDeck: View {
                     buyButton(f, item)
                 }
               }
-                if pending != nil { reasonRow } else {
-                    Text("Swipe right to save, left to pass. Tap for details.").font(.caption).foregroundStyle(Theme.muted)
-                }
+                hintOrReasons(item)
             }
           } else {
-            if pending != nil { reasonRow }
             done
+            if let p = pending { reasonRow(p.item).transition(.opacity) }
           }
         }
         .onDisappear { commitPass() }
@@ -85,16 +83,32 @@ struct TodayDeck: View {
         }
     }
 
-    /// After a pass: what was off, for a few seconds. Optional.
-    private var reasonRow: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("What was off? (optional)").font(.caption).foregroundStyle(Theme.muted)
-            if let p = pending {
+    /// Under the buttons: the swipe hint, or after a pass, what was off. Both share one space, always as tall as the
+    /// question, so nothing below moves when it comes and goes.
+    private func hintOrReasons(_ current: Item) -> some View {
+        ZStack {
+            reasonRow(current).hidden().accessibilityHidden(true)
+            if let p = pending { reasonRow(p.item).transition(.opacity) }
+            else {
+                Text("Swipe right to save, left to pass. Tap for details.").font(.caption).foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center).transition(.opacity)
+            }
+        }
+    }
+
+    /// After a pass: what was off, for a few seconds. Optional. It names and shows the item, because by now the next
+    /// card is up and the question would seem to be about that one.
+    private func reasonRow(_ item: Item) -> some View {
+        HStack(spacing: 10) {
+            ProductThumb(item: item, size: 48)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("What was off about \(item.title)?").font(.caption.weight(.semibold)).foregroundStyle(Theme.ink)
+                    .lineLimit(1).truncationMode(.middle)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
-                        ForEach(AppStore.PassReason.options(for: p.item)) { r in
+                        ForEach(AppStore.PassReason.options(for: item)) { r in
                             Button { commitPass(r) } label: {
-                                Text(r.label(for: p.item)).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
+                                Text(r.label(for: item)).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
                                     .padding(.horizontal, 11).padding(.vertical, 7)
                                     .background(Theme.glass, in: Capsule()).overlay(Capsule().strokeBorder(Theme.line))
                             }
@@ -105,7 +119,6 @@ struct TodayDeck: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 
     /// Saves the waiting pass with the reason they picked, or "Not this product" if they didn't.

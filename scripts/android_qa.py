@@ -336,6 +336,24 @@ def main():
     else:
         problems.append("no Pass button on Finds")
 
+    # Today: a pass asks what was off about the item just passed, by name, and nothing below moves when the question goes.
+    adb("shell", "am", "force-stop", PKG)
+    adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity")
+    time.sleep(6)
+    if tap("Pass", exact=True, timeout=8):
+        time.sleep(0.4)
+        shot("today-pass")
+        asked = find("What was off about")
+        during = find("New scout")
+        time.sleep(5)
+        after = find("New scout")
+        shot("today-pass-after")
+        log(f"today pass: asked by name={asked is not None}, New scout {center(during) if during is not None else None} -> {center(after) if after is not None else None}")
+        if during is not None and after is not None and abs(center(during)[1] - center(after)[1]) > 4:
+            problems.append("Today moves when the pass question goes away")
+    else:
+        problems.append("no Pass button on Today")
+
     for go, name in [("squad", "scouts"), ("friends", "friends"), ("sheet:profile", "profile")]:
         adb("shell", "am", "start", "-n", f"{PKG}/app.baget.MainActivity", "--es", "go", go)
         time.sleep(4)
