@@ -1,0 +1,70 @@
+[  13s] snap 01-welcome
+[  16s] tap Sign in
+[  18s] snap 02-email-sheet
+[  24s] tap field Email
+[  34s] tap field Password
+[  42s] snap 03-email-filled
+[  44s] tap Sign in
+[  49s] TIME sign-in to setup 2s
+[  50s] snap 04-setup-boxes
+[  52s] tap field What should scout 1 hunt?
+[  71s] snap 05-setup-scout1
+[  73s] tap Sneakers in size
+[  91s] snap 06-setup-typed
+[  95s] tap Start hunting
+[ 107s] TIME build scouts 10s
+[ 107s] snap 07-first-hunt
+[ 109s] scout rows on the first-hunt screen: 0
+[ 160s] TIME first finds 63s (in)
+[ 161s] snap 08-first-finds
+[ 163s] tap See my finds
+[ 168s] tap Next
+[ 172s] MISSING Next
+[ 175s] MISSING Got it
+[ 178s] MISSING Let's go
+[ 180s] tap Start exploring
+[ 185s] MISSING Next
+[ 188s] MISSING Got it
+[ 191s] MISSING Let's go
+[ 194s] MISSING Start exploring
+[ 197s] MISSING Start
+[ 197s] snap 09-today
+[ 204s] snap 10-today-feed
+[ 209s] snap 11-today-feed-1
+[ 215s] snap 12-today-feed-2
+[ 220s] snap 13-today-feed-3
+[ 226s] snap 14-today-feed-4
+[ 231s] snap 15-today-feed-5
+[ 237s] snap 16-today-feed-6
+[ 244s] snap 17-finds
+[ 249s] snap 18-finds-scroll
+[ 251s] store buttons on screen: 3; 'See more' links: 0
+[ 253s] tap Pass
+[ 254s] snap 19-pass-reasons
+[ 257s] pass reasons shown: ['Too pricey', 'Not my style', 'Already have it', 'Not what I hunt', 'Wrong size']
+[ 259s] tap Not my style
+[ 262s] snap 20-after-pass
+[ 270s] tap Pass
+[ 272s] snap 21-today-pass
+[ 284s] snap 22-today-pass-after
+[ 284s] today pass: asked by name=True, New scout None -> None
+[ 288s] snap 23-scouts
+[ 290s] tap Taste and settings
+[ 294s] snap 24-scouts-open
+[ 304s] snap 25-friends
+[ 306s] tap Ask: should I get this?
+[ 310s] snap 26-ask-sheet
+[ 312s] tap Text it to a friend
+[ 317s] snap 27-ask-share-sheet
+[ 322s] back 1: still showing ['Text it to a friend', 'Copy link']
+[ 327s] back 2: still showing []
+[ 331s] the ask shows under You asked
+[ 331s] snap 28-friends-asked
+[ 333s] tap More options for this vote
+[ 337s] tap Delete this vote
+[ 340s] tap Delete
+[ 347s] snap 29-invite-alert
+[ 349s] tap Add
+[ 353s] snap 30-invite-added
+[ 357s] snap 31-profile
+[ 358s] TIME whole walkthrough 358s
