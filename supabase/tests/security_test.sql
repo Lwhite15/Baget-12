@@ -734,6 +734,19 @@ select public.record_finds((select id from public.agents where name = 'Twin Scou
   jsonb_build_array(jsonb_build_object('listing_id', (select id from public.listings where fingerprint = 'twin|c'), 'score', 80, 'why', '[]'::jsonb)));
 select t.ok(not exists (select 1 from public.finds where listing_id = (select id from public.listings where fingerprint = 'twin|c')), 'and it never comes back from a third store');
 
+-- The same product under a slightly different name (brand, size and packaging words differ) isn't a second find
+select t.ok(public.product_core('Nasomatto Black Afgano Extrait de Parfum', 'Nasomatto') = public.product_core('Black Afgano Extrait de Parfum 30ml Flacon', 'Nasomatto'), 'brand, size and packaging words don''t make another product');
+select t.ok(public.product_core('Gypsy Water Eau de Parfum', 'Byredo') <> public.product_core('Gypsy Water Eau de Toilette', 'Byredo'), 'another strength is another product');
+select t.ok(public.product_core('Nike Air Max 90', 'Nike') <> public.product_core('Nike Air Max 95', 'Nike'), 'another model number still is');
+select t.ok(public.product_core('Beach Sweats / Salt', 'John Elliott') <> public.product_core('Beach Sweats / Black', 'John Elliott'), 'another color still is');
+insert into public.listings (fingerprint, title, brand, category, url) values
+  ('core|a', 'Nasomatto Black Afgano Extrait de Parfum', 'Nasomatto', 'fragrance', 'https://a.example/n1'),
+  ('core|b', 'Black Afgano Extrait de Parfum 30ml Flacon', 'Nasomatto', 'fragrance', 'https://b.example/n1'),
+  ('core|c', 'Duro Extrait de Parfum 30ml Flacon', 'Nasomatto', 'fragrance', 'https://b.example/n2');
+select t.ok(public.record_finds((select id from public.agents where name = 'Twin Scout'),
+  (select jsonb_agg(jsonb_build_object('listing_id', id, 'score', 80, 'why', '[]'::jsonb)) from public.listings where fingerprint like 'core|%')) = 2,
+  'two stores, one find; the house''s other perfume still arrives');
+
 -- Full taste lists roll over instead of failing
 reset role;
 update public.agents set traits = (select array_agg('t' || g) from generate_series(1, 40) g) where name = 'Twin Scout';
