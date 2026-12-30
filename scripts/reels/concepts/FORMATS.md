@@ -175,3 +175,9 @@ New formats are welcome. Write them down here when one works.
   background color, the two names slam in from the left and right of a big cyan ×, the model name under them, the shoe photo in a
   rounded panel about 960x700, then "WHY MY SCOUT PICKED IT" and the scout's own words. Ends on a grid of every pair ("Which collab
   are you wearing first?") and the App Store & Google Play card. About 20 s. Only finds whose title names both sides of the collab.
+
+- **This or that, split rounds** (Dec 30 2026): 3-4 rounds of two finds on the same theme ("JORDANS", "990 COLLABS"), each round
+  on its own diagonal two-color split, A on top and B below on white photo cards with big A/B badges, a cyan OR badge
+  in the middle, the find date and a short quote from the scout under each. About 4.5 s a round, then a grid of every
+  pair labeled 1A/1B... with "Comment your picks, like “A B B A”". Pair an early find with a recent one in each round to
+  get the legacy/new mix. Never compare prices.
