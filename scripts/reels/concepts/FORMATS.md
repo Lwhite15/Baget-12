@@ -181,3 +181,8 @@ New formats are welcome. Write them down here when one works.
   in the middle, the find date and a short quote from the scout under each. About 4.5 s a round, then a grid of every
   pair labeled 1A/1B... with "Comment your picks, like “A B B A”". Pair an early find with a recent one in each round to
   get the legacy/new mix. Never compare prices.
+
+- **Texts with share bubbles** (Dec 31 2026): the texts-on-a-monitor skit, but each find arrives inside the iMessage
+  thread as a rich "me" bubble (white photo panel on the left; "<SCOUT> FOUND", brand, name, the scout's own words and
+  the find date on the right), each led by a one-line text ("starts with names i know", "then it goes deeper"...). Give
+  the room its own mood each time (Dec 31: night, gold string lights) and end on an A/B photo card ("Comment A or B").
