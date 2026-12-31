@@ -1,0 +1,29 @@
+[00] tap Pass
+[00] today pass asks about the item by name
+[01] snap 01-today-pass
+[02] snap 02-today-pass-after
+[02] tap Finds
+[02] LIKE 1 1798747555.08
+[02] LIKE 2 1798747562.61
+[03] snap 03-finds-liked
+[03] tap Friends
+[04] snap 04-friends-1
+[04] tap Get it
+[05] snap 05-friends-voted
+[06] snap 06-friends-2
+[07] snap 07-friends-3
+[08] snap 08-friends-4
+[08] tap More options for this vote
+[08] tap Ask someone else
+[09] snap 09-ask-sheet
+[09] invite asks: Add @alex as a friend?
+[10] snap 10-friends-invite-alert
+[11] snap 11-friends-invite-added
+[12] snap 12-friend-1
+[13] snap 13-friend-2
+[14] snap 14-friend-3
+[15] snap 15-friend-4
+[15] tap Close
+[16] snap 16-friend-closed
+[16] tap Friends
+[17] snap 17-friends-birthday

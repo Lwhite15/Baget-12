@@ -1,0 +1,318 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building "-only-testing:BagetUITests/QAWalkthrough/testFriendPreview" -project Baget.xcodeproj -scheme BagetQA -derivedDataPath build -destination id=8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F -resultBundlePath /Users/runner/work/_temp/qa.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/qa.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+2026-12-31 20:04:15.200452+0000 BagetUITests-Runner[19963:58316] [Default] Running tests...
+2026-12-31 20:04:15.358197+0000 BagetUITests-Runner[19963:59903] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-31 20:04:15.401045+0000 BagetUITests-Runner[19963:59905] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[19963]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106690310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106718398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 20:04:34.954.
+Test Suite 'BagetUITests.xctest' started at 2026-12-31 20:04:34.955.
+Test Suite 'QAWalkthrough' started at 2026-12-31 20:04:34.955.
+Test Case '-[BagetUITests.QAWalkthrough testFriendPreview]' started.
+    t =     0.00s Start Test at 2026-12-31 20:04:34.956
+    t =     0.26s Set Up
+    t =     0.28s Open app.baget.ios
+    t =     0.28s     Launch app.baget.ios
+2026-12-31 20:04:56.450 xcodebuild[15239:46173] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 20:04:56.453 xcodebuild[15239:46173] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    32.82s         Setting up automation session
+    t =    36.72s         Wait for app.baget.ios to idle
+    t =    47.48s Get number of matches for: Elements matching predicate 'label == "Pass"'
+    t =    50.04s Checking existence of `Button (Element at index 0)`
+    t =    50.30s Find the Button (Element at index 0)
+    t =    50.53s Find the "xmark" Button
+    t =    51.02s Tap "xmark" Button
+    t =    51.02s     Wait for app.baget.ios to idle
+    t =    51.03s     Find the "xmark" Button
+    t =    54.69s     Check for interrupting elements affecting "xmark" Button
+    t =    56.95s     Synthesize event
+    t =    58.06s     Wait for app.baget.ios to idle
+QA: [00] tap Pass
+    t =    58.18s Waiting 2.0s for StaticText (First Match) to exist
+    t =    59.25s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    59.25s         Checking existence of `StaticText (First Match)`
+    t =    60.44s         Capturing element debug description
+    t =    60.45s     Checking existence of `StaticText (First Match)`
+QA: [00] today pass asks about the item by name
+    t =    62.46s Added attachment named '01-today-pass'
+    t =    62.46s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =    63.10s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [01] snap 01-today-pass
+    t =    67.58s Added attachment named '02-today-pass-after'
+    t =    67.58s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =    68.33s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [02] snap 02-today-pass-after
+    t =    68.61s Get number of matches for: Elements matching predicate 'label == "Finds"'
+    t =    68.96s Checking existence of `Button (Element at index 0)`
+    t =    69.28s Find the Button (Element at index 0)
+    t =    69.45s Find the "bag.fill" Button
+    t =    69.87s Tap "bag.fill" Button
+    t =    69.87s     Wait for app.baget.ios to idle
+    t =    69.88s     Find the "bag.fill" Button
+    t =    70.20s     Check for interrupting elements affecting "bag.fill" Button
+    t =    70.48s     Synthesize event
+    t =    71.35s     Wait for app.baget.ios to idle
+QA: [02] tap Finds
+    t =    76.23s Get all elements bound by index for: Elements matching predicate '"Like" IN identifiers'
+    t =    77.04s Find the "Like" Button
+    t =    77.32s Find the "Like" Button
+    t =    77.80s Find the "Like" Button
+    t =    78.74s Find the "Like" Button
+    t =    79.10s Find the "Like" Button
+    t =    79.80s Find the "Like" Button
+QA: [02] LIKE 1 1798747555.08
+    t =    80.14s Tap "heart.fill" Button
+    t =    80.14s     Wait for app.baget.ios to idle
+    t =    80.17s     Find the "heart.fill" Button
+    t =    80.36s     Check for interrupting elements affecting "heart.fill" Button
+    t =    80.54s     Synthesize event
+    t =    80.88s     Wait for app.baget.ios to idle
+    t =    83.12s Get all elements bound by index for: Elements matching predicate '"Like" IN identifiers'
+    t =    86.34s Find the "Like" Button
+    t =    86.62s Find the "Like" Button
+    t =    86.84s Find the "Like" Button
+    t =    87.01s Find the "Like" Button
+    t =    87.26s Find the "Like" Button
+QA: [02] LIKE 2 1798747562.61
+    t =    88.08s Tap "heart.fill" Button
+    t =    88.08s     Wait for app.baget.ios to idle
+    t =    88.10s     Find the "heart.fill" Button
+    t =    88.71s     Check for interrupting elements affecting "heart.fill" Button
+    t =    88.86s     Synthesize event
+    t =    89.21s     Wait for app.baget.ios to idle
+    t =    91.30s Added attachment named '03-finds-liked'
+    t =    91.30s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =    92.20s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [03] snap 03-finds-liked
+    t =    92.47s Get number of matches for: Elements matching predicate 'label == "Friends"'
+    t =    92.70s Checking existence of `Button (Element at index 0)`
+    t =    93.04s Find the Button (Element at index 0)
+    t =    93.23s Find the "heart.circle.fill" Button
+    t =    93.42s Tap "heart.circle.fill" Button
+    t =    93.42s     Wait for app.baget.ios to idle
+    t =    93.43s     Find the "heart.circle.fill" Button
+    t =    93.57s     Check for interrupting elements affecting "heart.circle.fill" Button
+    t =    93.67s     Synthesize event
+    t =    94.04s     Wait for app.baget.ios to idle
+QA: [03] tap Friends
+    t =    99.45s Added attachment named '04-friends-1'
+    t =    99.46s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =   100.30s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [04] snap 04-friends-1
+    t =   100.49s Get number of matches for: Elements matching predicate 'label == "Get it"'
+    t =   100.82s Checking existence of `Button (Element at index 0)`
+    t =   100.95s Find the Button (Element at index 0)
+    t =   101.08s Find the "Get it" Button
+    t =   101.21s Tap "Get it" Button
+    t =   101.21s     Wait for app.baget.ios to idle
+    t =   101.21s     Find the "Get it" Button
+    t =   101.32s     Check for interrupting elements affecting "Get it" Button
+    t =   101.42s     Synthesize event
+    t =   101.76s     Wait for app.baget.ios to idle
+QA: [04] tap Get it
+    t =   103.20s Added attachment named '05-friends-voted'
+    t =   103.20s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =   104.01s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [05] snap 05-friends-voted
+    t =   104.17s Swipe up Target Application 'app.baget.ios'
+    t =   104.17s     Wait for app.baget.ios to idle
+    t =   104.17s     Find the Target Application 'app.baget.ios'
+    t =   104.30s     Check for interrupting elements affecting "Baget" Application
+    t =   104.45s     Synthesize event
+    t =   104.89s     Wait for app.baget.ios to idle
+    t =   109.02s Added attachment named '06-friends-2'
+    t =   109.03s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =   109.66s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [06] snap 06-friends-2
+    t =   109.88s Swipe up Target Application 'app.baget.ios'
+    t =   109.88s     Wait for app.baget.ios to idle
+    t =   109.88s     Find the Target Application 'app.baget.ios'
+    t =   110.06s     Check for interrupting elements affecting "Baget" Application
+    t =   110.28s     Synthesize event
+    t =   110.79s     Wait for app.baget.ios to idle
+    t =   113.65s Added attachment named '07-friends-3'
+    t =   113.65s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =   114.30s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [07] snap 07-friends-3
+    t =   114.49s Swipe up Target Application 'app.baget.ios'
+    t =   114.49s     Wait for app.baget.ios to idle
+    t =   114.50s     Find the Target Application 'app.baget.ios'
+    t =   114.65s     Check for interrupting elements affecting "Baget" Application
+    t =   114.89s     Synthesize event
+    t =   115.33s     Wait for app.baget.ios to idle
+    t =   116.75s Added attachment named '08-friends-4'
+    t =   116.75s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =   117.31s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [08] snap 08-friends-4
+    t =   117.50s Swipe down Target Application 'app.baget.ios'
+    t =   117.50s     Wait for app.baget.ios to idle
+    t =   117.51s     Find the Target Application 'app.baget.ios'
+    t =   117.72s     Check for interrupting elements affecting "Baget" Application
+    t =   117.88s     Synthesize event
+    t =   118.34s     Wait for app.baget.ios to idle
+    t =   121.70s Swipe down Target Application 'app.baget.ios'
+    t =   121.70s     Wait for app.baget.ios to idle
+    t =   121.73s     Find the Target Application 'app.baget.ios'
+    t =   122.12s     Check for interrupting elements affecting "Baget" Application
+    t =   122.34s     Synthesize event
+    t =   122.79s     Wait for app.baget.ios to idle
+    t =   124.66s Swipe down Target Application 'app.baget.ios'
+    t =   124.66s     Wait for app.baget.ios to idle
+    t =   124.66s     Find the Target Application 'app.baget.ios'
+    t =   124.95s     Check for interrupting elements affecting "Baget" Application
+    t =   125.32s     Synthesize event
+    t =   125.77s     Wait for app.baget.ios to idle
+    t =   126.72s Swipe down Target Application 'app.baget.ios'
+    t =   126.72s     Wait for app.baget.ios to idle
+    t =   126.74s     Find the Target Application 'app.baget.ios'
+    t =   127.07s     Check for interrupting elements affecting "Baget" Application
+    t =   127.18s     Synthesize event
+    t =   127.64s     Wait for app.baget.ios to idle
+    t =   128.42s Get number of matches for: Elements matching predicate 'label == "More options for this vote"'
+    t =   128.73s Checking existence of `Button (Element at index 0)`
+    t =   128.89s Find the Button (Element at index 0)
+    t =   129.01s Find the "More options for this vote" Button
+    t =   129.15s Tap "More options for this vote" Button
+    t =   129.15s     Wait for app.baget.ios to idle
+    t =   129.15s     Find the "More options for this vote" Button
+    t =   129.30s     Check for interrupting elements affecting "More options for this vote" Button
+    t =   129.43s     Synthesize event
+    t =   129.75s     Wait for app.baget.ios to idle
+QA: [08] tap More options for this vote
+    t =   130.73s Get number of matches for: Elements matching predicate 'label == "Ask someone else"'
+    t =   131.36s Checking existence of `Button (Element at index 0)`
+    t =   131.61s Find the Button (Element at index 0)
+    t =   132.05s Find the "square.and.arrow.up" Button
+    t =   132.30s Tap "square.and.arrow.up" Button
+    t =   132.30s     Wait for app.baget.ios to idle
+    t =   132.31s     Find the "square.and.arrow.up" Button
+    t =   132.44s     Check for interrupting elements affecting "square.and.arrow.up" Button
+    t =   132.59s     Synthesize event
+    t =   132.90s     Wait for app.baget.ios to idle
+QA: [08] tap Ask someone else
+    t =   137.40s Added attachment named '09-ask-sheet'
+    t =   137.40s Requesting snapshot of accessibility hierarchy for app with pid 21024
+    t =   138.22s Requesting snapshot of accessibility hierarchy for app with pid 21024
+QA: [09] snap 09-ask-sheet
+    t =   138.43s Terminate app.baget.ios:21024
+    t =   139.52s Open app.baget.ios
+    t =   139.52s     Launch app.baget.ios
+2026-12-31 20:06:54.581 xcodebuild[15239:46173] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 20:06:54.581 xcodebuild[15239:46173] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   142.21s         Setting up automation session
+    t =   144.57s         Wait for app.baget.ios to idle
+    t =   150.77s Waiting 12.0s for Alert (First Match) to exist
+    t =   151.83s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   151.84s         Checking existence of `Alert (First Match)`
+    t =   153.60s Find the Alert (First Match)
+QA: [09] invite asks: Add @alex as a friend?
+    t =   154.67s Added attachment named '10-friends-invite-alert'
+    t =   154.68s Requesting snapshot of accessibility hierarchy for app with pid 23538
+    t =   156.07s Requesting snapshot of accessibility hierarchy for app with pid 23538
+QA: [10] snap 10-friends-invite-alert
+    t =   156.28s Tap "Add" Button
+    t =   156.28s     Wait for app.baget.ios to idle
+    t =   156.29s     Find the "Add" Button
+    t =   156.62s     Check for interrupting elements affecting "Add" Button
+    t =   157.09s     Synthesize event
+    t =   157.65s     Wait for app.baget.ios to idle
+    t =   159.81s Added attachment named '11-friends-invite-added'
+    t =   159.81s Requesting snapshot of accessibility hierarchy for app with pid 23538
+    t =   160.41s Requesting snapshot of accessibility hierarchy for app with pid 23538
+QA: [11] snap 11-friends-invite-added
+    t =   160.57s Terminate app.baget.ios:23538
+    t =   161.59s Open app.baget.ios
+    t =   161.59s     Launch app.baget.ios
+2026-12-31 20:07:16.755 xcodebuild[15239:46173] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 20:07:16.756 xcodebuild[15239:46173] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   163.64s         Setting up automation session
+    t =   166.96s         Wait for app.baget.ios to idle
+    t =   177.66s Added attachment named '12-friend-1'
+    t =   177.68s Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   179.51s Requesting snapshot of accessibility hierarchy for app with pid 24055
+QA: [12] snap 12-friend-1
+    t =   179.78s Swipe up Target Application 'app.baget.ios'
+    t =   179.78s     Wait for app.baget.ios to idle
+    t =   179.79s     Find the Target Application 'app.baget.ios'
+    t =   179.96s     Check for interrupting elements affecting "Baget" Application
+    t =   180.20s     Synthesize event
+    t =   180.67s     Wait for app.baget.ios to idle
+    t =   184.33s Added attachment named '13-friend-2'
+    t =   184.34s Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   185.19s Requesting snapshot of accessibility hierarchy for app with pid 24055
+QA: [13] snap 13-friend-2
+    t =   185.45s Swipe up Target Application 'app.baget.ios'
+    t =   185.45s     Wait for app.baget.ios to idle
+    t =   185.45s     Find the Target Application 'app.baget.ios'
+    t =   185.61s     Check for interrupting elements affecting "Baget" Application
+    t =   185.78s     Synthesize event
+    t =   186.22s     Wait for app.baget.ios to idle
+    t =   188.21s Added attachment named '14-friend-3'
+    t =   188.21s Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   188.97s Requesting snapshot of accessibility hierarchy for app with pid 24055
+QA: [14] snap 14-friend-3
+    t =   189.15s Swipe up Target Application 'app.baget.ios'
+    t =   189.15s     Wait for app.baget.ios to idle
+    t =   189.16s     Find the Target Application 'app.baget.ios'
+    t =   189.30s     Check for interrupting elements affecting "Baget" Application
+    t =   189.42s     Synthesize event
+    t =   189.87s     Wait for app.baget.ios to idle
+    t =   191.88s Added attachment named '15-friend-4'
+    t =   191.89s Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   192.63s Requesting snapshot of accessibility hierarchy for app with pid 24055
+QA: [15] snap 15-friend-4
+    t =   192.86s Get number of matches for: Elements matching predicate 'label == "Close"'
+    t =   193.26s Checking existence of `Button (Element at index 0)`
+    t =   193.46s Find the Button (Element at index 0)
+    t =   193.67s Find the "xmark" Button
+    t =   193.92s Tap "xmark" Button
+    t =   193.92s     Wait for app.baget.ios to idle
+    t =   193.93s     Find the "xmark" Button
+    t =   194.14s     Check for interrupting elements affecting "xmark" Button
+    t =   194.40s     Synthesize event
+    t =   194.77s     Wait for app.baget.ios to idle
+QA: [15] tap Close
+    t =   196.84s Added attachment named '16-friend-closed'
+    t =   196.85s Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   197.59s Requesting snapshot of accessibility hierarchy for app with pid 24055
+QA: [16] snap 16-friend-closed
+    t =   197.75s Get number of matches for: Elements matching predicate 'label == "Friends"'
+    t =   198.18s Checking existence of `Button (Element at index 0)`
+    t =   198.53s Find the Button (Element at index 0)
+    t =   198.75s Find the "Friends" Button
+    t =   199.16s Tap "Friends" Button
+    t =   199.16s     Wait for app.baget.ios to idle
+    t =   199.19s     Find the "Friends" Button
+    t =   199.43s     Check for interrupting elements affecting "Friends" Button
+    t =   199.79s     Synthesize event
+    t =   200.24s     Wait for app.baget.ios to idle
+QA: [16] tap Friends
+    t =   205.86s Added attachment named '17-friends-birthday'
+    t =   205.86s Requesting snapshot of accessibility hierarchy for app with pid 24055
+    t =   206.96s Requesting snapshot of accessibility hierarchy for app with pid 24055
+QA: [17] snap 17-friends-birthday
+    t =   207.22s Tear Down
+Test Case '-[BagetUITests.QAWalkthrough testFriendPreview]' passed (208.518 seconds).
+Test Suite 'QAWalkthrough' passed at 2026-12-31 20:08:03.479.
+	 Executed 1 test, with 0 failures (0 unexpected) in 208.518 (208.523) seconds
+Test Suite 'BagetUITests.xctest' passed at 2026-12-31 20:08:03.488.
+	 Executed 1 test, with 0 failures (0 unexpected) in 208.518 (208.533) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 20:08:03.489.
+	 Executed 1 test, with 0 failures (0 unexpected) in 208.518 (208.535) seconds
+2026-12-31 20:08:05.608 xcodebuild[15239:46173] [MT] IDETestOperationsObserverDebug: 392.150 elapsed -- Testing started completed.
+2026-12-31 20:08:05.608 xcodebuild[15239:46173] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 20:08:05.608 xcodebuild[15239:46173] [MT] IDETestOperationsObserverDebug: 392.150 sec, +392.150 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/qa.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

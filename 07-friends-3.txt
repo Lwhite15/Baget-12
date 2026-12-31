@@ -1,0 +1,166 @@
+Optional(Attributes: Application, 0x1135b0780, pid: 21024, label: 'Baget'
+Element subtree:
+ →Application, 0x1135b0780, pid: 21024, label: 'Baget'
+    Window (Main), 0x1135b0000, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1135b0500, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1135b0640, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1135b0140, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1135b0280, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1135b03c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1135b0a00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1135b0b40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1135b0c80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1135b0dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1135b0f00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1135b1040, {{0.0, 0.0}, {402.0, 874.0}}, value: 3
+                            NavigationBar, 0x1135b1180, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x1135b12c0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                Other, 0x1135b1400, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x1135b1540, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x1135b1680, {{20.0, 66.0}, {42.0, 36.0}}, label: 'B'
+                              Other, 0x1135b17c0, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x1135b1900, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x1135b1a40, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x1135b1b80, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x1135b1cc0, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x1135b1e00, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Notifications, 22 unread'
+                                Other, 0x1135b1f40, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x1135b2080, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 22 unread'
+                                    Image, 0x1135b21c0, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x1135b2300, {{365.0, 67.2}, {12.7, 11.0}}, label: '9+'
+                            Other, 0x1135b2440, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1135b2580, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x1135b26c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1135b2800, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x1135b2940, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x1135b2a80, {{0.0, -1071.3}, {402.0, 1862.3}}
+                                        StaticText, 0x1135b2bc0, {{20.0, -1070.5}, {129.0, 42.3}}, label: 'Friends'
+                                        Button, 0x1135b2d00, {{309.0, -1071.3}, {73.0, 44.0}}, label: 'Invite'
+                                        ScrollView, 0x1135b2e40, {{20.0, -1009.3}, {362.0, 83.3}}
+                                          Other, 0x1135b2f80, {{20.0, -1009.3}, {296.0, 83.3}}
+                                            Button, 0x1135b30c0, {{22.0, -1007.3}, {58.0, 77.3}}, label: 'Dre Johnson'
+                                              StaticText, 0x1135b3200, {{36.3, -991.5}, {29.3, 26.3}}, label: 'DJ'
+                                              StaticText, 0x1135b3340, {{41.0, -944.3}, {20.0, 14.3}}, label: 'Dre'
+                                            Button, 0x1135b3480, {{100.0, -1007.3}, {58.0, 77.3}}, label: 'Maya Chen'
+                                              StaticText, 0x1135b35c0, {{111.2, -991.5}, {35.7, 26.3}}, label: 'MC'
+                                              StaticText, 0x1135b3700, {{114.0, -944.3}, {30.0, 14.3}}, label: 'Maya'
+                                            Button, 0x1135b3840, {{178.0, -1007.3}, {58.0, 77.3}}, label: 'Sam Patel'
+                                              StaticText, 0x1135b3980, {{192.5, -991.5}, {29.0, 26.3}}, label: 'SP'
+                                              StaticText, 0x1135b3ac0, {{194.5, -944.3}, {25.0, 14.3}}, label: 'Sam'
+                                            Button, 0x1135b3c00, {{256.0, -1007.3}, {58.0, 79.3}}, label: 'Add a friend by username'
+                                              Image, 0x1135b3d40, {{276.3, -989.7}, {23.3, 22.7}}, identifier: 'person.badge.plus', label: 'person.badge.plus'
+                                              StaticText, 0x1135b3e80, {{273.2, -942.3}, {23.7, 14.3}}, label: 'Add'
+                                        StaticText, 0x113072d00, {{154.0, -879.3}, {116.7, 18.0}}, label: 'Dre is asking you'
+                                        StaticText, 0x113072f80, {{154.0, -857.3}, {181.3, 26.7}}, label: 'Should I get this?'
+                                        StaticText, 0x1130735c0, {{154.0, -826.7}, {197.7, 18.0}}, label: 'Saucony Shadow 5000, $110'
+                                        StaticText, 0x113073700, {{36.0, -778.0}, {199.7, 19.3}}, label: 'You said get it. Dre knows.'
+                                        TextField, 0x1130730c0, {{50.0, -731.7}, {220.3, 22.0}}, placeholderValue: 'Say why (optional)'
+                                        Button, 0x113073480, {{310.3, -730.3}, {39.7, 19.3}}, label: 'Send'
+                                        StaticText, 0x113072e40, {{20.0, -654.7}, {97.7, 25.3}}, label: 'You asked'
+                                        StaticText, 0x113073200, {{118.0, -612.7}, {132.7, 21.7}}, label: '3 of 4 say get it'
+                                        Button, 0x113073d40, {{346.0, -615.3}, {36.0, 28.0}}, label: 'More options for this vote'
+                                          Button, 0x113073340, {{346.0, -615.3}, {36.0, 28.0}}
+                                            Image, 0x113071040, {{346.0, -615.3}, {36.0, 28.0}}, identifier: 'ellipsis', label: 'More'
+                                        Other, 0x113073840, {{118.0, -580.3}, {264.0, 9.0}}, label: '3 get it, 1 pass'
+                                        StaticText, 0x113072bc0, {{118.0, -564.3}, {173.7, 15.7}}, label: 'Air Jordan 1 Mid 'Black Gum''
+                                        StaticText, 0x113073980, {{118.0, -541.7}, {239.0, 18.0}}, label: 'Dre: “Looks like it costs way more.”'
+                                        StaticText, 0x113070f00, {{20.0, -503.7}, {334.0, 25.3}}, label: 'You and Dre would both love this'
+                                        StaticText, 0x113073c00, {{154.0, -447.0}, {192.7, 40.3}}, label: 'Supreme Small Box Logo Hooded Sweatshirt, $168'
+                                        Button, 0x113072080, {{172.0, -385.3}, {90.7, 19.3}}, label: 'Send to Dre'
+                                        StaticText, 0x1130712c0, {{20.0, -314.3}, {108.0, 25.3}}, label: 'Sent to you'
+                                        StaticText, 0x113071540, {{345.3, -306.7}, {36.7, 15.7}}, label: '3 new'
+                                        StaticText, 0x113073e80, {{25.5, -250.8}, {13.0, 11.7}}, label: 'DJ'
+                                        StaticText, 0x113071400, {{53.0, -252.8}, {104.0, 15.7}}, label: 'Dre Johnson · 1h'
+                                        Button, 0x113070dc0, {{20.0, -219.0}, {362.0, 104.0}}, label: 'Jordan, Air Jordan 1 Mid 'Black Gum', $140 · Nike SNKRS · not in your size', Disabled
+                                          Image, 0x113071680, {{20.0, -219.0}, {104.0, 104.0}}, Disabled
+                                          StaticText, 0x113071900, {{140.0, -197.5}, {52.7, 19.3}}, label: 'Jordan', Disabled
+                                          StaticText, 0x1130717c0, {{140.0, -175.2}, {204.7, 18.0}}, label: 'Air Jordan 1 Mid 'Black Gum'', Disabled
+                                          StaticText, 0x113071180, {{140.0, -152.2}, {217.7, 15.7}}, label: '$140 · Nike SNKRS · not in your size', Disabled
+                                        StaticText, 0x113071e00, {{32.0, -101.0}, {330.7, 38.3}}, label: 'Black and gum on a Jordan 1. Your size is still showing on SNKRS.'
+                                        Button, 0x113071f40, {{20.0, -48.7}, {125.7, 38.0}}, label: 'Add to Finds'
+                                        Button, 0x113072580, {{163.7, -38.7}, {73.0, 18.0}}, label: 'Not for me'
+                                        StaticText, 0x113071a40, {{24.0, 45.5}, {16.0, 11.7}}, label: 'MC'
+                                        StaticText, 0x113071b80, {{53.0, 43.5}, {96.3, 15.7}}, label: 'Maya Chen · 5h'
+                                        Button, 0x1130708c0, {{20.0, 77.3}, {362.0, 104.0}}, label: 'Ormonde Jayne, Ormonde Jayne Nawab of Oudh Intensivo, $365 · Luckyscent', Disabled
+                                          Image, 0x113070b40, {{20.0, 77.3}, {104.0, 104.0}}, Disabled
+                                          StaticText, 0x113070a00, {{140.0, 88.8}, {120.0, 19.3}}, label: 'Ormonde Jayne', Disabled
+                                          StaticText, 0x113070780, {{140.0, 111.2}, {188.0, 38.0}}, label: 'Ormonde Jayne Nawab of Oudh Intensivo', Disabled
+                                          StaticText, 0x113070c80, {{140.0, 154.2}, {112.7, 15.7}}, label: '$365 · Luckyscent', Disabled
+                                        StaticText, 0x113071cc0, {{32.0, 195.3}, {271.0, 38.3}}, label: 'Rose and oud together. Literally your whole thing.'
+                                        Button, 0x113072940, {{20.0, 247.7}, {125.7, 38.0}}, label: 'Add to Finds'
+                                        Button, 0x113072a80, {{163.7, 257.7}, {73.0, 18.0}}, label: 'Not for me'
+                                        StaticText, 0x113072800, {{25.5, 341.8}, {13.0, 11.7}}, label: 'SP'
+                                        StaticText, 0x1130726c0, {{53.0, 339.8}, {97.3, 15.7}}, label: 'Sam Patel · 20h'
+                                        Button, 0x113072440, {{20.0, 373.7}, {362.0, 104.0}}, label: 'BMW M, 2011 BMW 1M Coupe, 6-speed manual, $64,993 · Classic.com', Disabled
+                                          Image, 0x113070640, {{20.0, 373.7}, {104.0, 104.0}}, Disabled
+                                          StaticText, 0x1130703c0, {{140.0, 385.2}, {58.3, 19.3}}, label: 'BMW M', Disabled
+                                          StaticText, 0x113070000, {{140.0, 407.5}, {174.7, 38.0}}, label: '2011 BMW 1M Coupe, 6-speed manual', Disabled
+                                          StaticText, 0x113072300, {{140.0, 450.5}, {135.7, 15.7}}, label: '$64,993 · Classic.com', Disabled
+                                        StaticText, 0x113070140, {{32.0, 491.7}, {345.7, 19.3}}, label: 'Manual, coupe, inline-six. You know you want it.'
+                                        Button, 0x113070280, {{20.0, 525.0}, {125.7, 38.0}}, label: 'Add to Finds'
+                                        Button, 0x113070500, {{163.7, 535.0}, {73.0, 18.0}}, label: 'Not for me'
+                                        StaticText, 0x102a17e80, {{36.0, 619.0}, {137.7, 20.3}}, label: 'What friends see'
+                                        Button, 0x102a17d40, {{337.3, 620.2}, {28.7, 18.0}}, label: 'Edit'
+                                        Image, 0x102a17980, {{50.0, 671.3}, {16.7, 15.3}}, identifier: 'heart', label: 'Love'
+                                        StaticText, 0x102a17840, {{78.7, 662.3}, {40.0, 18.0}}, label: 'Taste'
+                                        Image, 0x102a16d00, {{220.3, 671.0}, {11.3, 16.3}}, identifier: 'lock.fill', label: 'Lock'
+                                        StaticText, 0x102a16e40, {{244.0, 662.3}, {77.0, 18.0}}, label: 'Purchases'
+                                        StaticText, 0x102a17200, {{78.7, 681.3}, {40.0, 14.3}}, label: 'Shared'
+                                        StaticText, 0x102a16f80, {{244.0, 681.3}, {39.3, 14.3}}, label: 'Private'
+                                        StaticText, 0x102a170c0, {{20.0, 736.7}, {355.0, 30.3}}, label: 'Sample data: Dre, Maya and Sam are sample friends, and their replies are simulated.'
+                                      Other, 0x102a17340, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x102a17480, {{0.0, 0.0}, {402.0, 170.8}}
+                                        Other, 0x102a17700, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x102a175c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x102a17ac0, {{0.0, 0.0}, {402.0, 170.8}}
+                                          Image, 0x102a17c00, {{-120.0, -166.0}, {642.0, 332.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x1130e4000, {{0.0, 0.0}, {402.0, 106.0}}
+                                          Other, 0x1130e4140, {{0.0, 0.0}, {402.0, 170.8}}
+                                            Other, 0x1130e4280, {{0.0, 0.0}, {402.0, 170.8}}
+                                          Other, 0x1130e43c0, {{0.0, 0.0}, {402.0, 170.8}}
+                                            Other, 0x1130e4500, {{0.0, 0.0}, {402.0, 170.8}}
+                                          Other, 0x1130e4640, {{0.0, 0.0}, {402.0, 170.8}}
+                                            Other, 0x1130e4780, {{0.0, 0.0}, {402.0, 170.8}}
+                                            Other, 0x1130e48c0, {{0.0, 0.0}, {402.0, 170.8}}
+                            Other, 0x1130e4a00, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1130e4b40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1130e4c80, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x1130e4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x1130e4f00, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x1130e5040, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x1130e5180, {{21.0, 791.0}, {98.0, 54.0}}
+                        Other, 0x1130e52c0, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x1130e5400, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today'
+                            Image, 0x1130e5540, {{60.0, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                          Button, 0x1130e5680, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'bag.fill', label: 'Finds'
+                            Image, 0x1130e57c0, {{145.7, 801.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                          Button, 0x1130e5900, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                            Image, 0x1130e5a40, {{225.3, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'binoculars.fill'
+                          Button, 0x1130e5b80, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends', Selected
+                            Image, 0x1130e5cc0, {{314.0, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                        Other, 0x1130e5e00, {{279.0, 795.0}, {98.0, 54.0}}
+                          Other, 0x1130e5f40, {{279.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x1130e6080, {{279.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x1130e61c0, {{279.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x1130e6300, {{279.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x1130e6440, {{279.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1130e6580, {{279.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x1130e66c0, {{279.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x1130e6800, {{279.0, 795.0}, {98.0, 54.0}}
+                  Other, 0x1130e6940, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1130e6a80, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1130e6bc0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1130e6d00, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1130e6e40, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1130e6f80, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1130e70c0, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1130e7200, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x1130e7340, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1135b0780, pid: 21024, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1130e7480, pid: 21024, label: 'Baget'
+  }
+)

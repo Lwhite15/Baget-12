@@ -1,0 +1,168 @@
+Optional(Attributes: Application, 0x113564b40, pid: 21024, label: 'Baget'
+Element subtree:
+ →Application, 0x113564b40, pid: 21024, label: 'Baget'
+    Window (Main), 0x113564c80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113564dc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113564f00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113565040, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113565180, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1135652c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113565400, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x113565540, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x113565680, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1135657c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x113565900, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x113565a40, {{0.0, 0.0}, {402.0, 874.0}}, value: 17
+                            NavigationBar, 0x113567ac0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x113566bc0, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                Other, 0x113566d00, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x113566e40, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x113566f80, {{20.0, 66.0}, {42.0, 36.0}}, label: 'B'
+                              Other, 0x1135670c0, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x113567200, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x1135675c0, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x113567700, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x113567840, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x113567980, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Notifications, 22 unread'
+                                Other, 0x113566a80, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x113565b80, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 22 unread'
+                                    Image, 0x113565cc0, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x113565e00, {{365.0, 67.2}, {12.7, 11.0}}, label: '9+'
+                            Other, 0x113565f40, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113566080, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x113567340, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x113567480, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x1135661c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x113566300, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x113566440, {{0.0, 0.0}, {402.0, 170.8}}
+                                        Other, 0x113566580, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x1135666c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x113566800, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Image, 0x113566940, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x113567c00, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x113567d40, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Other, 0x113567e80, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x113568000, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x113568140, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x113568280, {{0.0, 116.0}, {402.0, 3886.0}}
+                                        Other, 0x1135683c0, {{16.0, 120.0}, {370.0, 1471.0}}
+                                          StaticText, 0x113568500, {{16.0, 120.0}, {80.7, 36.0}}, label: 'Finds'
+                                          StaticText, 0x113568640, {{16.0, 158.0}, {154.0, 15.7}}, label: '17 new · 5 scouts hunting'
+                                          Button, 0x113568780, {{298.0, 127.0}, {40.0, 40.0}}, identifier: 'arrow.clockwise', label: 'Hunt now'
+                                          Button, 0x1135688c0, {{346.0, 127.0}, {40.0, 40.0}}, label: 'More'
+                                            Button, 0x113568a00, {{346.0, 127.0}, {40.0, 40.0}}
+                                              Image, 0x113568b40, {{358.0, 145.0}, {16.0, 3.7}}, identifier: 'ellipsis', label: 'More'
+                                          ScrollView, 0x113568c80, {{16.0, 187.7}, {370.0, 29.7}}
+                                            Other, 0x113568dc0, {{16.0, 187.7}, {332.0, 29.7}}
+                                              Button, 0x113568f00, {{16.0, 187.7}, {75.0, 29.7}}, label: 'New · 17', Selected
+                                              Button, 0x113569040, {{97.0, 187.7}, {96.0, 29.7}}, label: '♥ Saved · 2'
+                                              Button, 0x113569180, {{199.0, 187.7}, {104.7, 29.7}}, label: 'Coming soon'
+                                              Button, 0x1135692c0, {{309.7, 187.7}, {38.3, 29.7}}, label: 'All'
+                                          Button, 0x113569400, {{16.0, 238.7}, {121.7, 15.3}}, label: 'Sort:, Best match'
+                                            Button, 0x113569540, {{16.0, 238.7}, {121.7, 15.3}}
+                                              StaticText, 0x113569680, {{16.0, 238.5}, {29.3, 15.7}}, label: 'Sort:'
+                                              StaticText, 0x1135697c0, {{49.3, 238.5}, {71.7, 15.7}}, label: 'Best match'
+                                              Image, 0x113569900, {{126.3, 243.3}, {10.0, 6.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Button, 0x113569a40, {{278.0, 231.3}, {36.0, 30.0}}, identifier: 'list.bullet', label: 'List', Selected
+                                          Button, 0x113569b80, {{324.7, 240.0}, {14.7, 12.7}}, identifier: 'rectangle.grid.1x2', label: 'Photos'
+                                          Button, 0x113569cc0, {{362.0, 240.3}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          Image, 0x113569e00, {{29.3, 295.7}, {11.7, 11.0}}, identifier: 'heart.fill', label: 'Love'
+                                          StaticText, 0x113569f40, {{50.3, 284.3}, {233.0, 33.7}}, label: 'Tap the heart (or swipe right) to teach your scout'
+                                          Button, 0x11356a080, {{362.7, 296.3}, {10.0, 10.0}}, identifier: 'xmark', label: 'Dismiss tip'
+                                          Button, 0x11356a1c0, {{16.0, 347.0}, {370.0, 38.3}}, label: 'Knightsbridge Nose, 4 finds, 4 new'
+                                            StaticText, 0x11356a300, {{16.0, 351.0}, {30.0, 30.3}}, label: '🧴'
+                                            StaticText, 0x11356a440, {{56.0, 347.0}, {184.0, 23.0}}, label: 'Knightsbridge Nose'
+                                            StaticText, 0x11356a580, {{56.0, 371.0}, {57.3, 14.3}}, label: 'Fragrance'
+                                            StaticText, 0x11356a6c0, {{319.3, 359.5}, {33.7, 13.3}}, label: '4 new'
+                                            Image, 0x11356a800, {{372.7, 362.7}, {11.7, 7.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Other, 0x11356a940, {{16.0, 399.3}, {370.0, 397.7}}
+                                            Image, 0x11356aa80, {{125.3, 437.3}, {151.3, 180.0}}, label: 'Maison Francis Kurkdjian Oud Satin Mood Extrait, 70ml'
+                                            StaticText, 0x11356abc0, {{28.0, 411.3}, {157.3, 15.7}}, label: 'Maison Francis Kurkdjian'
+                                            StaticText, 0x11356ad00, {{30.0, 643.3}, {334.3, 45.7}}, label: 'Maison Francis Kurkdjian Oud Satin Mood Extrait, 70ml'
+                                            StaticText, 0x11356ae40, {{30.0, 695.0}, {38.3, 18.0}}, label: '$425'
+                                            StaticText, 0x11356af80, {{30.0, 719.0}, {326.7, 18.0}}, label: 'From Maison Francis Kurkdjian, a house you like'
+                                            Button, 0x11356b0c0, {{292.0, 747.0}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            Button, 0x11356b200, {{336.0, 747.0}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Other, 0x11356b340, {{16.0, 805.0}, {370.0, 100.0}}
+                                            Image, 0x11356b480, {{26.0, 815.0}, {80.0, 80.0}}
+                                            StaticText, 0x11356b5c0, {{117.0, 818.7}, {188.0, 38.0}}, label: 'Ormonde Jayne Nawab of Oudh Intensivo'
+                                            StaticText, 0x11356b700, {{117.0, 859.7}, {105.3, 14.3}}, label: 'Luckyscent · $365'
+                                            StaticText, 0x11356b840, {{117.0, 877.0}, {205.7, 14.3}}, label: 'Shares your oud, rose, saffron notes'
+                                            Button, 0x11356b980, {{340.0, 816.0}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11356bac0, {{340.0, 858.0}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                          Other, 0x11356bc00, {{16.0, 913.0}, {370.0, 100.0}}
+                                            Image, 0x11356bd40, {{26.0, 923.0}, {80.0, 80.0}}
+                                            StaticText, 0x11356be80, {{117.0, 936.7}, {189.0, 18.0}}, label: 'Amouage Outlands, 100ml'
+                                            StaticText, 0x1130e4000, {{117.0, 957.7}, {149.3, 14.3}}, label: 'Twisted Lily · $404 · IN 2D'
+                                            StaticText, 0x1130e4140, {{117.0, 975.0}, {177.7, 14.3}}, label: 'Shares your oud, incense notes'
+                                            Button, 0x1130e4280, {{340.0, 924.0}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1130e43c0, {{340.0, 966.0}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                          Other, 0x1130e4500, {{16.0, 1021.0}, {370.0, 100.0}}
+                                            Image, 0x1130e4640, {{26.0, 1031.0}, {80.0, 80.0}}
+                                            StaticText, 0x1130e4780, {{117.0, 1044.7}, {173.3, 18.0}}, label: 'Parfums de Marly Herod'
+                                            StaticText, 0x1130e48c0, {{117.0, 1065.7}, {139.7, 14.3}}, label: 'Parfums de Marly · $290'
+                                            StaticText, 0x1130e4a00, {{117.0, 1083.0}, {149.3, 14.3}}, label: 'Shares your incense notes'
+                                            Button, 0x1130e4b40, {{340.0, 1032.0}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x1130e4c80, {{340.0, 1074.0}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                          Button, 0x1130e4dc0, {{16.0, 1141.0}, {370.0, 38.3}}, label: 'Studio Hunter, 4 finds, 4 new'
+                                            StaticText, 0x1130e4f00, {{16.0, 1145.3}, {30.0, 30.0}}, label: '🛋️'
+                                            StaticText, 0x1130e5040, {{56.0, 1141.0}, {129.7, 23.0}}, label: 'Studio Hunter'
+                                            StaticText, 0x1130e5180, {{56.0, 1165.0}, {51.3, 14.3}}, label: 'Furniture'
+                                            StaticText, 0x1130e52c0, {{319.3, 1153.5}, {33.7, 13.3}}, label: '4 new'
+                                            Image, 0x1130e5400, {{372.7, 1156.7}, {11.7, 7.0}}, identifier: 'chevron.down', label: 'Go Down'
+                                          Other, 0x1130e5540, {{16.0, 1193.3}, {370.0, 397.7}}
+                                            Image, 0x1130e5680, {{128.7, 1231.3}, {144.7, 180.0}}, label: 'Eames Molded Plywood Lounge Chair, Walnut'
+                                            StaticText, 0x1130e57c0, {{28.0, 1205.3}, {88.7, 15.7}}, label: 'Herman Miller'
+                                            StaticText, 0x1130e5900, {{30.0, 1437.3}, {297.7, 45.7}}, label: 'Eames Molded Plywood Lounge Chair, Walnut'
+                                            StaticText, 0x1130e5a40, {{30.0, 1489.0}, {52.0, 18.0}}, label: '$2,285'
+                                            StaticText, 0x1130e5b80, {{30.0, 1513.0}, {252.0, 18.0}}, label: 'From Herman Miller, a maker you like'
+                                            Button, 0x1130e5cc0, {{292.0, 1541.0}, {36.0, 36.0}}, identifier: 'xmark', label: 'Pass'
+                                            Button, 0x1130e5e00, {{336.0, 1541.0}, {36.0, 36.0}}, identifier: 'heart.fill', label: 'Like'
+                            Other, 0x1130e5f40, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1130e6080, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1130e61c0, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x1130e6300, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x1130e6440, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x1130e6580, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x1130e66c0, {{21.0, 791.0}, {98.0, 54.0}}
+                        Other, 0x1130e6800, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x1130e6940, {{25.0, 795.0}, {98.0, 54.0}}, identifier: 'sun.max.fill', label: 'Today'
+                            Image, 0x1130e6a80, {{60.0, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                          Button, 0x1130e6bc0, {{109.7, 795.0}, {98.0, 54.0}}, identifier: 'bag.fill', label: 'Finds', Selected
+                            Image, 0x1130e6d00, {{145.7, 801.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                          Button, 0x1130e6e40, {{194.3, 795.0}, {98.0, 54.0}}, identifier: 'binoculars.fill', label: 'Scouts'
+                            Image, 0x1130e6f80, {{225.3, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'binoculars.fill'
+                          Button, 0x1130e70c0, {{279.0, 795.0}, {98.0, 54.0}}, identifier: 'heart.circle.fill', label: 'Friends'
+                            Image, 0x1130e7200, {{314.0, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                        Other, 0x1130e7340, {{109.7, 795.0}, {98.0, 54.0}}
+                          Other, 0x1130e7480, {{109.7, 795.0}, {98.0, 54.0}}
+                            Other, 0x1130e75c0, {{109.7, 795.0}, {98.0, 54.0}}
+                            Other, 0x1130e7700, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x1130e7840, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x1130e7980, {{109.7, 795.0}, {98.0, 54.0}}
+                                  Other, 0x1130e7ac0, {{109.7, 795.0}, {98.0, 54.0}}
+                                Other, 0x1130e7c00, {{109.7, 795.0}, {98.0, 54.0}}
+                              Other, 0x1130e7d40, {{109.7, 795.0}, {98.0, 54.0}}
+                  Other, 0x1130e7e80, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x1130d0000, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x1130d0140, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1130d0280, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1130d03c0, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x1130d0500, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x1130d0640, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x1130d0780, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x1130d08c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x1130d0a00, {{12.0, 62.0}, {378.0, 79.7}}, label: 'Air-Cooled Desk, now, Profile updated: added limited edition and heritage design.'
+                StaticText, 0x1130d0b40, {{24.0, 74.0}, {36.0, 36.0}}, label: '🏎️'
+                StaticText, 0x1130d0c80, {{71.0, 74.0}, {103.3, 15.7}}, label: 'Air-Cooled Desk'
+                StaticText, 0x1130d0dc0, {{356.3, 75.2}, {21.7, 13.3}}, label: 'now'
+                StaticText, 0x1130d0f00, {{71.0, 91.7}, {290.0, 38.0}}, label: 'Profile updated: added limited edition and heritage design.'
+              StaticText, 0x1130d1040, {{63.3, 747.0}, {275.3, 18.0}}, label: 'Air-Cooled Desk will find more like this'
+Path to element:
+ →Application, 0x113564b40, pid: 21024, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x1130d1180, pid: 21024, label: 'Baget'
+  }
+)

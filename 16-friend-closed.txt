@@ -1,0 +1,176 @@
+Optional(Attributes: Application, 0x1130d2a80, pid: 24055, label: 'Baget'
+Element subtree:
+ →Application, 0x1130d2a80, pid: 24055, label: 'Baget'
+    Window (Main), 0x1130d2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1130d2d00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1130d2e40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1130d2f80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1130d30c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1130d3200, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1130d3340, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1130d3480, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1130d35c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1130d3700, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1130d3840, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1130d3980, {{0.0, 0.0}, {402.0, 874.0}}
+                            NavigationBar, 0x1130d3ac0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Other, 0x1130d3c00, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                Other, 0x1130d3d40, {{20.0, 66.0}, {42.0, 36.0}}
+                                  Button, 0x1130d3e80, {{20.0, 66.0}, {42.0, 36.0}}, label: 'You: icon, settings and account'
+                                    StaticText, 0x113564000, {{20.0, 66.0}, {42.0, 36.0}}, label: 'B'
+                              Other, 0x113564140, {{151.3, 70.7}, {99.0, 26.7}}
+                                Other, 0x113564280, {{151.3, 70.7}, {99.0, 26.7}}
+                                  StaticText, 0x1135643c0, {{151.3, 71.0}, {26.0, 26.0}}
+                                  StaticText, 0x113564500, {{185.3, 70.8}, {59.0, 26.3}}, label: 'Baget'
+                                  StaticText, 0x113564640, {{244.3, 70.8}, {6.0, 26.3}}, label: '.'
+                              Other, 0x113564780, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Notifications, 11 unread'
+                                Other, 0x1135648c0, {{346.0, 66.0}, {36.0, 36.0}}
+                                  Button, 0x113564a00, {{349.3, 66.0}, {29.3, 36.0}}, label: 'Notifications, 11 unread'
+                                    Image, 0x113564b40, {{353.7, 72.7}, {20.7, 22.7}}, identifier: 'bell.fill', label: 'Notifications'
+                                    StaticText, 0x113564c80, {{365.0, 67.2}, {12.7, 11.0}}, label: '9+'
+                            Other, 0x113564dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113564f00, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x113565040, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x113565180, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x1135652c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x113565400, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x113565540, {{0.0, 0.0}, {402.0, 170.8}}
+                                        Other, 0x113565680, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x1135657c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x113565900, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Image, 0x113565a40, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x113565b80, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x113565cc0, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Other, 0x113565e00, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x113565f40, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x113566080, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x1135661c0, {{0.0, 116.0}, {402.0, 5135.0}}
+                                        Other, 0x113566300, {{16.0, 120.0}, {370.0, 5106.3}}
+                                          StaticText, 0x113566440, {{16.0, 120.0}, {186.7, 33.7}}, label: 'Good evening'
+                                          StaticText, 0x113566580, {{16.0, 156.7}, {262.3, 15.7}}, label: '5 scouts hunting for you · Thursday, Dec 31'
+                                          Button, 0x1135666c0, {{314.0, 140.3}, {36.0, 30.0}}, identifier: 'rectangle.portrait', label: 'Swipe cards', Selected
+                                          Button, 0x113566800, {{362.0, 149.3}, {12.0, 12.0}}, identifier: 'square.grid.2x2', label: 'Grid'
+                                          StaticText, 0x113566940, {{16.0, 192.3}, {148.3, 24.0}}, label: 'Today's 11 picks'
+                                          Button, 0x113566a80, {{313.3, 196.7}, {72.7, 18.0}}, label: 'See as list'
+                                          Other, 0x113566bc0, {{16.0, 224.3}, {370.0, 4.0}}
+                                          Other, 0x113566d00, {{25.2, 262.7}, {351.5, 394.6}}
+                                          StaticText, 0x113566e40, {{16.0, 240.3}, {370.0, 415.3}}, label: 'Air Jordan 1 Retro High OG 'Red Suede', Jordan, 1 of 11, from Jumpman Scout, Air Jordan 1 Retro High OG 'Red Suede', $180 · Nike SNKRS, Matches your keywords: aj1, retro'
+                                            Image, 0x113566f80, {{114.7, 278.3}, {172.7, 230.0}}, label: 'Air Jordan 1 Retro High OG 'Red Suede''
+                                            StaticText, 0x1135670c0, {{28.0, 252.3}, {44.0, 15.7}}, label: 'Jordan'
+                                            StaticText, 0x113567200, {{30.0, 532.3}, {39.7, 13.3}}, label: '1 of 11'
+                                            StaticText, 0x113567340, {{255.0, 532.3}, {117.0, 13.3}}, label: 'from Jumpman Scout'
+                                            StaticText, 0x113567480, {{30.0, 549.7}, {255.7, 48.0}}, label: 'Air Jordan 1 Retro High OG 'Red Suede''
+                                            StaticText, 0x1135675c0, {{30.0, 601.7}, {130.0, 18.0}}, label: '$180 · Nike SNKRS'
+                                            StaticText, 0x113567700, {{30.0, 625.7}, {229.3, 18.0}}, label: 'Matches your keywords: aj1, retro'
+                                          Button, 0x113567840, {{137.0, 671.7}, {52.0, 52.0}}, identifier: 'xmark', label: 'Pass'
+                                          Button, 0x113567980, {{205.0, 667.7}, {60.0, 60.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Other, 0x113567ac0, {{16.0, 739.7}, {370.0, 50.0}}
+                                          StaticText, 0x113567c00, {{66.7, 757.5}, {268.7, 14.3}}, label: 'Swipe right to save, left to pass. Tap for details.'
+                                          Button, 0x113567d40, {{16.0, 809.7}, {370.0, 70.0}}, label: 'New scout'
+                                            Image, 0x113567e80, {{42.3, 836.0}, {17.3, 17.3}}, identifier: 'plus', label: 'Add'
+                                            StaticText, 0x113568000, {{84.0, 834.5}, {84.3, 20.3}}, label: 'New scout'
+                                            Image, 0x113568140, {{362.7, 837.3}, {8.3, 14.7}}, identifier: 'chevron.right', label: 'Forward'
+                                          Button, 0x113568280, {{16.0, 899.7}, {370.0, 58.0}}, identifier: 'trending-door', label: 'Trending in your world'
+                                            Image, 0x1135683c0, {{63.0, 918.3}, {32.0, 20.7}}, label: 'Nike Air Bakin High SP 'Black and Varsity Red''
+                                            Image, 0x113568500, {{47.0, 920.3}, {32.0, 16.7}}, label: 'ASICS GEL-Kayano 14'
+                                            Image, 0x113568640, {{31.0, 917.3}, {32.0, 22.7}}, label: 'Air Jordan 1 Mid 'Black Gum''
+                                            Image, 0x113568780, {{111.0, 914.0}, {10.3, 13.3}}, identifier: 'flame.fill', label: 'Flame'
+                                            StaticText, 0x1135688c0, {{127.3, 911.5}, {163.7, 18.0}}, label: 'Trending in your world'
+                                            StaticText, 0x113568a00, {{110.0, 931.5}, {225.3, 14.3}}, label: 'Air Jordan 1 Mid 'Black Gum' · Popular on Baget'
+                                            Image, 0x113568b40, {{366.7, 923.3}, {6.7, 11.0}}, identifier: 'chevron.right', label: 'Forward'
+                                          StaticText, 0x113568c80, {{16.0, 977.7}, {132.3, 25.3}}, label: 'More for you'
+                                          StaticText, 0x113568dc0, {{16.0, 1015.0}, {279.0, 14.3}}, label: 'Ranked by your taste. Every ♥ and ✕ sharpens it.'
+                                          ScrollView, 0x113568f00, {{16.0, 1041.3}, {370.0, 29.7}}
+                                            Other, 0x113569040, {{16.0, 1041.3}, {739.3, 29.7}}
+                                              Button, 0x113569180, {{16.0, 1041.3}, {38.3, 29.7}}, label: 'All'
+                                              Button, 0x1135692c0, {{61.3, 1041.3}, {98.7, 29.7}}, label: 'Accessories'
+                                              Button, 0x113569400, {{167.0, 1041.3}, {51.3, 29.7}}, label: 'Cars'
+                                              Button, 0x113569540, {{225.3, 1041.3}, {75.3, 29.7}}, label: 'Clothing'
+                                              Button, 0x113569680, {{307.7, 1041.3}, {96.7, 29.7}}, label: 'Collectibles'
+                                              Button, 0x1135697c0, {{411.3, 1041.3}, {86.0, 29.7}}, label: 'Fragrance'
+                                              Button, 0x113569900, {{504.3, 1041.3}, {80.0, 29.7}}, label: 'Furniture'
+                                              Button, 0x113569a40, {{591.3, 1041.3}, {80.3, 29.7}}, label: 'Sneakers'
+                                              Button, 0x113569b80, {{678.7, 1041.3}, {76.7, 29.7}}, label: 'Watches'
+                                          Other, 0x113569cc0, {{16.0, 1083.0}, {370.0, 613.3}}
+                                            Button, 0x113569e00, {{16.0, 1083.0}, {179.0, 150.0}}, label: 'Eames Lounge Chair and Ottoman, Walnut, Herman Miller'
+                                              Image, 0x113569f40, {{30.0, 1129.0}, {151.0, 84.0}}, label: 'Eames Lounge Chair and Ottoman, Walnut'
+                                              StaticText, 0x11356a080, {{28.0, 1095.0}, {88.7, 15.7}}, label: 'Herman Miller'
+                                            StaticText, 0x11356a1c0, {{16.0, 1239.0}, {159.0, 33.7}}, label: 'Eames Lounge Chair and Ottoman, Walnut'
+                                            StaticText, 0x11356a300, {{16.0, 1279.0}, {71.3, 13.3}}, label: '$4,100 · eBay'
+                                            StaticText, 0x11356a440, {{16.0, 1298.3}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x11356a580, {{16.0, 1330.3}, {179.0, 13.3}}, label: 'From Herman Miller, a maker you like'
+                                            Button, 0x11356a6c0, {{16.0, 1349.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x11356a800, {{109.7, 1349.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11356a940, {{207.0, 1083.0}, {179.0, 150.0}}, label: 'Eames Molded Plywood Lounge Chair, Walnut, Herman Miller'
+                                              Image, 0x11356aa80, {{255.0, 1121.0}, {83.0, 100.0}}, label: 'Eames Molded Plywood Lounge Chair, Walnut'
+                                              StaticText, 0x11356abc0, {{219.0, 1095.0}, {88.7, 15.7}}, label: 'Herman Miller'
+                                            StaticText, 0x11356ad00, {{207.0, 1239.0}, {152.7, 33.7}}, label: 'Eames Molded Plywood Lounge Chair, Walnut'
+                                            StaticText, 0x11356ae40, {{207.0, 1279.0}, {145.0, 13.3}}, label: '$2,285 · Design Warehouse'
+                                            StaticText, 0x11356af80, {{207.0, 1298.3}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x11356b0c0, {{207.0, 1330.3}, {179.0, 13.3}}, label: 'From Herman Miller, a maker you like'
+                                            Button, 0x11356b200, {{207.0, 1349.7}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x11356b340, {{300.7, 1349.7}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x11356b480, {{16.0, 1395.7}, {179.0, 150.0}}, label: 'Porsche 911 Spirit 70, Porsche'
+                                              Image, 0x11356b5c0, {{26.0, 1460.0}, {159.0, 47.3}}, label: 'Porsche 911 Spirit 70'
+                                              StaticText, 0x11356b700, {{28.0, 1407.7}, {51.7, 15.7}}, label: 'Porsche'
+                                            StaticText, 0x11356b840, {{16.0, 1551.7}, {133.0, 15.7}}, label: 'Porsche 911 Spirit 70'
+                                            StaticText, 0x11356b980, {{16.0, 1591.7}, {129.7, 13.3}}, label: '$254,300 · Porsche USA'
+                                            StaticText, 0x11356bac0, {{16.0, 1611.0}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x11356bc00, {{16.0, 1643.0}, {151.7, 13.3}}, label: 'Matches your keywords: 911'
+                                            Button, 0x11356bd40, {{16.0, 1662.3}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x11356be80, {{109.7, 1662.3}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                            Button, 0x114fa8000, {{207.0, 1395.7}, {179.0, 150.0}}, label: '2011 BMW 1M Coupe, 6-speed manual, BMW M'
+                                              Image, 0x114fa8140, {{217.0, 1439.0}, {159.0, 89.3}}, label: '2011 BMW 1M Coupe, 6-speed manual'
+                                              StaticText, 0x114fa8280, {{219.0, 1407.7}, {48.3, 15.7}}, label: 'BMW M'
+                                            StaticText, 0x114fa83c0, {{207.0, 1551.7}, {154.0, 33.7}}, label: '2011 BMW 1M Coupe, 6-speed manual'
+                                            StaticText, 0x114fa8500, {{207.0, 1591.7}, {117.7, 13.3}}, label: '$64,993 · Classic.com'
+                                            StaticText, 0x114fa8640, {{207.0, 1611.0}, {3.3, 13.3}}, label: ' '
+                                            StaticText, 0x114fa8780, {{207.0, 1643.0}, {160.0, 13.3}}, label: 'From BMW M, a make you like'
+                                            Button, 0x114fa88c0, {{207.0, 1662.3}, {85.7, 34.0}}, identifier: 'xmark', label: 'Not for me'
+                                            Button, 0x114fa8a00, {{300.7, 1662.3}, {85.3, 34.0}}, identifier: 'heart.fill', label: 'Like'
+                                          Button, 0x114fa8b40, {{16.0, 5154.0}, {370.0, 46.0}}, label: 'Check for new picks'
+                                            Image, 0x114fa8c80, {{117.7, 5170.0}, {11.7, 14.3}}, identifier: 'arrow.clockwise', label: 'Refresh'
+                                            StaticText, 0x114fa8dc0, {{138.2, 5168.0}, {147.3, 18.0}}, label: 'Check for new picks'
+                                          StaticText, 0x114fa8f00, {{127.5, 5212.0}, {147.0, 14.3}}, label: 'That's everything for now.'
+                            Other, 0x114fa9040, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x114fa9180, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x114fa92c0, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x114fa9400, {{0.0, 0.0}, {402.0, 874.0}}
+                    TabBar, 0x114fa9540, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                      Other, 0x114fa9680, {{21.0, 791.0}, {360.0, 62.0}}
+                        Other, 0x114fa97c0, {{21.0, 791.0}, {98.0, 54.0}}
+                        Other, 0x114fa9900, {{21.0, 791.0}, {360.0, 62.0}}
+                          Button, 0x114fa9a40, {{25.0, 795.0}, {98.0, 54.0}}, label: 'Today', Selected
+                            Image, 0x114fa9b80, {{60.0, 800.0}, {29.0, 29.3}}, identifier: 'sun.max.fill', label: 'brightness higher'
+                          Button, 0x114fa9cc0, {{109.7, 795.0}, {98.0, 54.0}}, label: 'Finds'
+                            Image, 0x114fa9e00, {{145.7, 801.3}, {26.3, 27.0}}, identifier: 'bag.fill', label: 'shopping bag'
+                          Button, 0x114fa9f40, {{194.3, 795.0}, {98.0, 54.0}}, label: 'Scouts'
+                            Image, 0x114faa080, {{225.3, 802.3}, {35.3, 25.7}}, identifier: 'binoculars.fill', label: 'binoculars.fill'
+                          Button, 0x114faa1c0, {{279.0, 795.0}, {98.0, 54.0}}, label: 'Friends'
+                            Image, 0x114faa300, {{314.0, 801.3}, {27.3, 27.3}}, identifier: 'heart.circle.fill', label: 'love'
+                        Other, 0x114faa440, {{25.0, 795.0}, {98.0, 54.0}}
+                          Other, 0x114faa580, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x114faa6c0, {{25.0, 795.0}, {98.0, 54.0}}
+                            Other, 0x114faa800, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x114faa940, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x114faaa80, {{25.0, 795.0}, {98.0, 54.0}}
+                                  Other, 0x114faabc0, {{25.0, 795.0}, {98.0, 54.0}}
+                                Other, 0x114faad00, {{25.0, 795.0}, {98.0, 54.0}}
+                              Other, 0x114faae40, {{25.0, 795.0}, {98.0, 54.0}}
+                  Other, 0x114faaf80, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x114fab0c0, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x114fab200, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x114fab340, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x114fab480, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x114fab5c0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x114fab700, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x114fab840, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x114fab980, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1130d2a80, pid: 24055, label: 'Baget'
+Query chain:
+ →Find: Target Application 'app.baget.ios'
+  Output: {
+    Application, 0x114fabac0, pid: 24055, label: 'Baget'
+  }
+)
