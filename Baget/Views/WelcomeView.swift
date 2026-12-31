@@ -7,7 +7,6 @@ import ImageIO
 struct WelcomeView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var nonce = Backend.makeNonce()
     @State private var working = false
     @State private var error: String?
     @State private var showEmail = false
@@ -145,9 +144,8 @@ struct WelcomeView: View {
                 ProgressView().tint(Theme.cyan).frame(height: 52).frame(maxWidth: .infinity)
             } else {
                 SignInWithAppleButton(.continue) { req in
-                    nonce = Backend.makeNonce()
                     req.requestedScopes = [.fullName]
-                    req.nonce = Backend.sha256(nonce)
+                    req.nonce = AppleNonces.issue()
                 } onCompletion: { result in
                     Task { await handle(result) }
                 }
@@ -261,7 +259,7 @@ struct WelcomeView: View {
             working = true
             defer { working = false }
             do {
-                try await Backend.shared.signInWithApple(idToken: token, nonce: nonce)
+                try await Backend.shared.signInWithApple(idToken: token)
                 let name = [cred.fullName?.givenName, cred.fullName?.familyName].compactMap { $0 }.joined(separator: " ")
                 await store.didSignIn(fullName: name.isEmpty ? nil : name)
             } catch {
@@ -282,7 +280,6 @@ struct EmailSignInView: View {
     @State private var showPassword = false
     @State private var working = false
     @State private var error: String?
-    @State private var nonce = Backend.makeNonce()
     @FocusState private var focus: Field?
 
     private enum Field { case email, password }
@@ -359,9 +356,8 @@ struct EmailSignInView: View {
                 .padding(.top, 30)
 
                 SignInWithAppleButton(.signUp) { req in
-                    nonce = Backend.makeNonce()
                     req.requestedScopes = [.fullName]
-                    req.nonce = Backend.sha256(nonce)
+                    req.nonce = AppleNonces.issue()
                 } onCompletion: { result in
                     Task { await apple(result) }
                 }
@@ -429,7 +425,7 @@ struct EmailSignInView: View {
         working = true
         defer { working = false }
         do {
-            try await Backend.shared.signInWithApple(idToken: token, nonce: nonce)
+            try await Backend.shared.signInWithApple(idToken: token)
             let full = [cred.fullName?.givenName, cred.fullName?.familyName].compactMap { $0 }.joined(separator: " ")
             dismiss()
             await store.didSignIn(fullName: full.isEmpty ? nil : full)

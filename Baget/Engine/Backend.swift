@@ -55,7 +55,8 @@ final class Backend {
         SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
-    func signInWithApple(idToken: String, nonce: String) async throws {
+    func signInWithApple(idToken: String) async throws {
+        guard let nonce = await AppleNonces.raw(for: idToken) else { throw AppleNonces.Stale() }
         let data = try await raw("POST", "/auth/v1/token", query: [URLQueryItem(name: "grant_type", value: "id_token")],
                                  json: ["provider": "apple", "id_token": idToken, "nonce": nonce], authorized: false)
         try store(sessionFrom: data)
@@ -280,5 +281,35 @@ enum Keychain {
 
     static func clear() {
         SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service] as CFDictionary)
+    }
+}
+
+/// The nonces given to Apple since launch. Apple can be asked twice for one sign-in (a double tap, a screen redrawn
+/// mid-tap), and keeping only the latest then sent the server the wrong one: "invalid nonce" (Dec 31, 2026). Apple's
+/// token says which one it answers, so that's the one sent.
+@MainActor enum AppleNonces {
+    private static var issued: [String: String] = [:]   // what Apple gets (SHA-256) → the original
+
+    /// For a sign-in request: a new nonce, already hashed.
+    static func issue() -> String {
+        let raw = Backend.makeNonce(), hash = Backend.sha256(raw)
+        issued[hash] = raw
+        return hash
+    }
+
+    /// The original nonce behind this token, or nil if this app didn't ask for it.
+    static func raw(for idToken: String) -> String? {
+        let parts = idToken.split(separator: ".")
+        guard parts.count == 3 else { return nil }
+        var b64 = parts[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        while b64.count % 4 != 0 { b64 += "=" }
+        guard let data = Data(base64Encoded: b64),
+              let claims = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let hash = claims["nonce"] as? String else { return nil }
+        return issued[hash]
+    }
+
+    struct Stale: LocalizedError {
+        var errorDescription: String? { String(localized: "Sign in with Apple didn't finish. Try again.") }
     }
 }
