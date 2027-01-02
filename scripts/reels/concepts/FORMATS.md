@@ -186,3 +186,9 @@ New formats are welcome. Write them down here when one works.
   thread as a rich "me" bubble (white photo panel on the left; "<SCOUT> FOUND", brand, name, the scout's own words and
   the find date on the right), each led by a one-line text ("starts with names i know", "then it goes deeper"...). Give
   the room its own mood each time (Dec 31: night, gold string lights) and end on an A/B photo card ("Comment A or B").
+
+- **One bottle, full story, in chapters** (Jan 2 2027): one rare find for the whole Reel, told in numbered chapters
+  ("01 · THE FIND", "02 · THE HOUSE", "03 · HOW IT SMELLS", "WHY MY SCOUT PICKED IT"), each on a different close crop of the
+  same product photo (whole bottle, label, stopper) with a slow push-in or pan. The facts come from listings.about and
+  brand_about, the reason from finds.why. Ends on an A/B question about the object itself ("would you open it? / keep it
+  sealed") and the App Store & Google Play card. About 25 s. Give each one its own mood (Jan 2: oxblood, gold, film grain).
